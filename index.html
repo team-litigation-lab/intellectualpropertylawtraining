@@ -1646,10 +1646,29 @@ function adminSheet(h, rows) {
 const tagOf = k => k === 'Slide error' ? 'err' : k === 'Clarification' ? 'note' : '';
 const kindLabel = k => ({'Outdated': 'Rule updated', 'Slide error': 'Error corrected', 'Clarification': 'Context added'})[k] || k;
 const baHTML = (d, u) => baSlides(u).map(n => `<div class="ba"><figure><img src="assets/slides/original/day${d.day}/${n}.webp" alt="Original slide ${n}" loading="lazy"><figcaption><b>Before</b> · original slide ${n}</figcaption></figure><figure><a href="#day-${d.day}-s${n}"><img src="${img(d.day, n)}" alt="Revised slide ${n}" loading="lazy"></a><figcaption><b>After</b> · revised slide ${n}</figcaption></figure></div>`).join('');
-function updatesPage() {
-  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Revision Log`, `Reviewed against current law · ${esc(C.reviewedOn || '')}`)}
+/* one update per page (a strip of them by day, Previous / Next), its before / after slides fitted beside it; then every
+   source, paged. #updates-ba opens the first update with a before / after, #updates-sources the sources. */
+const updAt = {k: 0};
+function updatesPage(jump) {
+  const all = D.flatMap(d => (d.updates || []).map(u => ({d, u})));
+  const links = u => u.sources.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>` : esc(x.label)).join('');
+  const page = ({d, u}, i) => { const ba = baSlides(u);
+    return `<div class="pg" data-chip="${i + 1}" ${i === 0 || all[i - 1].d !== d ? `data-group="Day ${d.day}"` : ''} data-title="${esc(u.title)}" ${ba.length ? 'data-ba' : ''}><div class="upd up1 ${ba.length ? 'has-ba' : ''}"><div class="up-tx">
+      <div class="lbl k">Day ${d.day} · ${esc(d.title)} · update ${i + 1} of ${all.length}</div>
+      <span class="tag ${tagOf(u.kind)}">${esc(kindLabel(u.kind))}</span><span class="sl">${u.slides.length > 1 ? 'Slides' : 'Slide'} ${u.slides.map(n => `<a href="#day-${d.day}-s${n}">${n}</a>`).join(', ')}</span>
+      <b>${esc(u.title)}</b><p>${esc(u.text)}</p>${u.sources.length ? `<div class="src">Sources: ${links(u)}</div>` : ''}</div>
+      ${ba.length ? `<div class="ba-fit" style="--n:${ba.length}">${baHTML(d, u)}</div>` : ''}</div></div>`; };
+  const src = `<div class="pg" id="upsrc" data-chip="🔗" data-group="Sources" data-title="Every source"><div class="wp"><div class="lbl k">Sources <span class="pg-of"></span></div><div class="src-all pg-items">${all.filter(({u}) => u.sources.length).map(({d, u}) => `<div class="sr"><b>Day ${d.day} · ${esc(u.title)}</b><div class="src">${links(u)}</div></div>`).join('')}</div></div></div>`;
+  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Revision Log`, `Reviewed against current law · ${esc(C.reviewedOn || '')}`)}
   <div class="lc-b"><div class="x"><b>${nBa()} slides revised in the original deck design</b><span>Only the wording changed; the originals are archived in the course files. ${nRev() - nBa()} more slides carry a current-law note beside them in the Lesson Deck. Re-check the linked sources before each new cohort.</span></div><div class="toolbar"><a class="btn lt" href="#updates-ba">Before / after</a><a class="btn lt" href="#updates-sources">Sources</a>${backAdmin}</div></div>
-  <div class="lc-body wide"><div class="stack">${D.map(d => `<div class="wp"><div class="lbl k">Day ${d.day} · ${esc(d.title)}</div>${(d.updates || []).map(u => `<div class="upd"><span class="tag ${tagOf(u.kind)}">${esc(kindLabel(u.kind))}</span><b>${esc(u.title)}</b><span class="sl">${u.slides.length > 1 ? 'Slides' : 'Slide'} ${u.slides.map(n => `<a href="#day-${d.day}-s${n}">${n}</a>`).join(', ')}</span><p>${esc(u.text)}</p>${baHTML(d, u)}${u.sources.length ? `<div class="src">Sources: ${u.sources.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>` : esc(x.label)).join('')}</div>` : ''}</div>`).join('') || '<p>No revisions.</p>'}</div>`).join('')}</div></div></div></div></section>`;
+  <div class="lc-body wide">${all.length ? pagerHTML(all.map(page).join('') + src, '', 'upp') : '<div class="wp"><p>No revisions.</p></div>'}</div></div></div></section>`;
+  if (!all.length) return false;
+  pager(document.getElementById('upp'), {at: V => jump === 'ba' ? V.findIndex(v => v.pg.hasAttribute('data-ba')) : jump === 'sources' ? V.findIndex(v => v.pg.id === 'upsrc') : updAt.k,
+    onShow: (v, k) => { updAt.k = k; const n = v.pg.querySelector('.pg-of'); if (n) n.textContent = v.of > 1 ? `· page ${v.n} of ${v.of}` : ''; }});
+  if (!jump) return false;
+  const el = app.querySelector(jump === 'ba' ? '.pg:not([hidden]) .ba' : '#upsrc .src-all');
+  if (el) { if (!fitMode()) el.scrollIntoView({block: 'center'}); el.classList.add('flash'); }
+  return true;
 }
 
 /* ---------- 🧰 Know Your Tools, as in CM: every tool the course uses, one at a time (#tools-1 … #tools-N) ---------- */
