@@ -340,7 +340,7 @@
     const seed = [{ text: `12/02/2026 - Matter opened; exhibits saved to the Doc Hub - Assistant to work the file 12/03 - (PR)`, by: "PR" }];
     const all = [...seed, ...cur.w.notes.map((n) => ({ ...n, mine: true }))].reverse();
     const draw = (q) => { const t = q.trim().toLowerCase(); const hit = all.filter((n) => !t || n.text.toLowerCase().includes(t));
-      el.querySelector(".cn-l").innerHTML = hit.map((n) => `<div class="cn-i ${n.mine ? "mine" : ""}"><span class="cn-d">${esc((n.text.match(/^\s*\d{1,2}\/\d{1,2}\/\d{2,4}/) || [""])[0])}</span><p>${esc(n.text)}</p>${n.mine ? `<small>${n.ok ? "✓ Matches the convention" : "Check the convention"}</small>` : ""}</div>`).join("") || '<p class="none">No Case Note matches.</p>'; };
+      el.querySelector(".cn-l").innerHTML = hit.map((n) => `<div class="cn-i ${n.mine ? "mine" : ""}"><p>${esc(n.text)}</p>${n.mine ? `<small>${n.ok ? "✓ Matches the convention" : "Check the convention"}</small>` : ""}</div>`).join("") || '<p class="none">No Case Note matches.</p>'; };
     el.innerHTML = `<div class="cn ipd-fit"><div class="cn-h"><b>🕑 Latest updates</b><input type="search" placeholder="Search the Case Notes: a word or a date" aria-label="Search the Case Notes"></div><div class="cn-l"></div>
       <div class="cn-rule"><b>Convention</b> <code>MM/DD/YYYY - What you did - Next step - (initials)</code> · facts only, no legal conclusions.</div></div>`;
     el.querySelector("input").oninput = (e) => draw(e.target.value); draw("");
