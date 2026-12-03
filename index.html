@@ -19,17 +19,16 @@
 :root{color-scheme:light;
   --navy:#262B45;--navy-deep:#1E2340;--navy-soft:#3C4268;--orange:#DB8437;--orange-deep:#B5651F;--kick:#9A3412;
   --ink:#1B1E2E;--ink-soft:#4A4F66;--line:#DCE0EA;--tile:#F1F5F9;--tile-ink:#334155;--cream:#FFF7ED;--cream-line:#F3D3AE;
-  --page:#EEF0F6;--veil:rgba(238,240,246,.72);--foot:#1B1E2E;
+  --page:#F6F7FB;--veil:rgba(246,247,251,.12);--foot:#1B1E2E;
   --gold:linear-gradient(180deg,#fde7b0 0%,#f5c451 50%,#e0a43a 100%);--gold-h:linear-gradient(180deg,#ffefc4 0%,#f7cf6a 50%,#e8b04a 100%);
   --frame:linear-gradient(180deg,#1E2340 0%,#2C3360 30%,#A8692F 78%,#DB8437 100%);
   --hero:radial-gradient(900px 320px at 85% -20%,rgba(219,132,55,.28),transparent 60%),radial-gradient(600px 300px at -5% 120%,rgba(120,132,190,.25),transparent 60%),linear-gradient(135deg,#1F2440 0%,#2B3158 55%,#353C68 100%);
   --g:#1F7A4D;--gf:#E3F4EA;--a:#8A5A00;--af:#FBF0D9;--r:#B83A30;--rf:#FBE6E3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#141728;--veil:rgba(20,23,40,.80);--foot:#E4E6F0}}
-:root[data-theme="dark"]{color-scheme:dark;--page:#141728;--veil:rgba(20,23,40,.80);--foot:#E4E6F0}
+/* the page stays light in every theme: a soft American flag behind the course (assets/bg-flag.webp) */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 "League Spartan",-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.015em;overflow-x:clip;position:relative}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(assets/bg-office.webp) right bottom/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(assets/bg-flag.webp) right center/cover no-repeat}
 a{color:var(--orange-deep)}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
@@ -384,7 +383,7 @@ details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
 dl.gl{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);margin:0}
 dl.gl dt,dl.gl dd{margin:0;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
 dl.gl dt{font-weight:700;color:var(--navy-deep)}
-.stack{display:grid;gap:14px}
+.stack{display:grid;gap:20px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 /* 🧰 Know Your Tools (CM's kt-page) */
 .kt-deck{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(135deg,#1F2440,#2B3158 60%,#353C68);border-radius:20px;padding:18px 22px;color:#fff}
@@ -505,10 +504,10 @@ dl.gl dt{font-weight:900}
   main#app{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
   footer.foot{flex:none;padding-block:6px;font-size:12.5px}
   main.fit{overflow:hidden;display:flex}
-  main.fit>section{flex:1;display:flex;min-height:0;padding-block:12px}
+  main.fit>section{flex:1;display:flex;min-height:0;padding-block:16px}
   main.fit>section>.wrap{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
   /* dashboard */
-  main.fit .wrap.stack{gap:10px}
+  main.fit .wrap.stack{gap:18px}
   main.fit .hero{padding:10px 24px;gap:18px}
   main.fit .hero .logo{width:min(120px,12vh)}
   main.fit .hero .seal{width:min(56px,7vh)}
@@ -550,7 +549,7 @@ dl.gl dt{font-weight:900}
   main.fit .adm .kt-card{min-height:0;padding:10px 24px}
   main.fit .adm .kt-card .ic{font-size:34px}
   main.fit .adm .statband{padding:6px}
-  body.has-fnav main.fit .wrap.stack{gap:8px}
+  body.has-fnav main.fit .wrap.stack{gap:14px}
   body.has-fnav main.fit .hero{padding-block:6px}
   body.has-fnav main.fit .tools{padding-block:6px}
   body.has-fnav main.fit .statband{padding:6px;gap:8px}
