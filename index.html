@@ -671,10 +671,10 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .up1.has-ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
   main.fit .up1 .up-tx{min-height:0;min-width:0}
   main.fit .ba-fit{display:grid;grid-template-rows:repeat(var(--n,1),minmax(0,1fr));gap:10px;min-height:0}
-  main.fit .ba-fit .ba{margin:0;min-height:0}
-  main.fit .ba-fit figure{display:flex;flex-direction:column;min-height:0;min-width:0}
-  main.fit .ba-fit figure>img,main.fit .ba-fit figure>a{flex:1;min-height:0;display:block}
-  main.fit .ba-fit img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center top;background:transparent;border:0;border-radius:6px}
+  main.fit .ba-fit .ba{margin:0;min-height:0;container-type:size;align-items:center}
+  main.fit .ba-fit figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0}
+  main.fit .ba-fit figure>a{display:block}
+  main.fit .ba-fit img{width:min((100cqw - 10px) / 2,(100cqh - 24px) * 16 / 9);height:auto;aspect-ratio:16/9}
   main.fit .ba-fit figcaption{flex:none;text-align:center}
   /* Know Your Tools: the tool list shares out the height; the sheet's type scales down to fit */
   main.fit .kt-deck{padding:14px 20px}
