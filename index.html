@@ -9,6 +9,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ip-desk.css">
+<script src="js/ip-desk.js"></script>
 <style>
 /* VOICE work: LSH course dashboard, the same system as the Case Management Training
    IDEA the LSH course dashboard: navy hero panel with the LSH mark and gold completion seal, white day cards in the navy-to-gold frame
@@ -577,8 +579,9 @@ dl.gl dt{font-weight:900}
 .pgr.mini>.pg-bar{gap:6px}
 .pgr.mini>.pg-bar .btn{min-height:34px;padding:4px 12px;font-size:14px}
 .pgr.mini .pg-strip button{min-width:32px;height:30px;font-size:13.5px}
-.fz{display:flex;flex-direction:column;gap:inherit;min-width:0}
-.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fz{display:flex;flex-direction:column;gap:inherit;min-width:0;flex:none}
+.fz>*{flex-shrink:0}
+.clamp2,.row .tt small.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 dl.gl.gp{display:block}
 dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr)}
 .tkx{display:flex;flex-direction:column;gap:8px}
@@ -597,6 +600,13 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .src-all .sr b{display:block;font-size:16.5px;color:var(--navy-deep)}
 .src-all .src{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .cs-back{display:none}
+.tkp{margin-top:6px}
+.tko{display:flex;flex-direction:column;gap:8px}
+.tko .fb{margin-top:0}
+.tko .fb.ma{background:var(--cream);border:1px solid var(--cream-line)}
+.rub-h{display:block;color:var(--navy-deep)}
+.rub-i{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;color:var(--ink)}
+.rub-i input{accent-color:var(--g);width:18px;height:18px;margin-top:3px;flex:none}
 .kt-list a b{font-weight:inherit;flex:1;min-width:0}
 @media(max-width:1000px){.pd-day{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){dl.gl.gp>div{grid-template-columns:minmax(0,1fr)}dl.gl.gp dt{border-bottom:0;padding-bottom:0}}
@@ -621,7 +631,9 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .pg-view{flex:1;min-height:0;position:relative}
   main.fit .pg{height:100%;overflow:hidden;display:flex;flex-direction:column;min-width:0}
   main.fit .pg.split>.fz{height:100%;min-height:0}
-  main.fit .pg>.fz>*,main.fit .pg>.wp,main.fit .pg>.pd-day{flex:1 1 auto}
+  main.fit .pg>.fz>*,main.fit .pg>.wp,main.fit .pg>.pd-day{flex:1 0 auto}
+  main.fit .pg.split>.wp{flex:1 1 0;min-height:0}
+  main.fit .pg>.pd-day{flex:1 1 0;min-height:0}
   main.fit .pg-items{flex:1;min-height:0;overflow:hidden;position:relative}
   main.fit .pg-room{flex:1;min-height:0;overflow:hidden}
   main.fit .pg-bar{flex:none;flex-wrap:nowrap}
@@ -629,9 +641,11 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .lc-body>.col>.pgr,main.fit .lc-body>.wp>.pgr{flex:1}
   /* Knowledge Check: one question per screen beside the ladder; each Takeaway on its own screen */
   main.fit .ladder{flex:1;min-height:0;justify-content:space-between}
-  main.fit .ladder.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,11),auto);grid-template-columns:1fr 1fr;gap:4px 8px;align-content:space-between}
-  main.fit #tkw .q{flex:1;display:flex;flex-direction:column;min-height:0}
+  main.fit .ladder.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,11),auto);grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:4px 8px;align-content:space-between}
+  main.fit #tkw .q{flex:1;min-height:0;display:flex;flex-direction:column}
+  main.fit #tkw .q>.pgr{flex:1;min-height:0}
   main.fit #tkw textarea{flex:1 1 90px;min-height:90px;resize:none}
+  main.fit .tko{display:flex;flex-direction:column;gap:8px}
   main.fit .row .clamp2{-webkit-line-clamp:2}
   /* Scorecards: Overview, then a page per day; a trainee's graded work notes page one note at a time */
   main.fit .pd-day{height:100%;grid-template-rows:minmax(0,1fr)}
@@ -693,6 +707,7 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   .foot .dk-nav .nextup{max-width:230px}
   .foot .dk-nav .dots{flex:1 1 40px;overflow:hidden}
   main.fit .adm .tbl th{white-space:normal;line-height:1.15}
+  main.fit .lc.pf>.lc-body:not(.wide):not(.r){grid-template-columns:minmax(0,360px) minmax(0,1fr)}
 }
 /* shorter screens: a slimmer page header and admin header, so the cards keep the room */
 @media(min-width:1001px) and (min-height:480px) and (max-height:820px){
@@ -710,6 +725,10 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .adm-hd h2{font-size:22px}
   main.fit .sys small{display:none}
   main.fit .kt-head p{display:none}
+  main.fit .ladder .rung{padding:2px 10px}
+  main.fit .lc.pf .opt{padding:7px 12px;margin-bottom:5px}
+  main.fit .lc.pf .fb{padding:7px 12px}
+  main.fit .lc.pf .q .p{margin:4px 0 8px}
 }
 @media(min-width:1001px) and (min-height:480px) and (max-height:660px){
   main.fit .lc.pf>.lc-h .logo,main.fit .lc.pf>.lc-h .seal,main.fit .lc.pf>.lc-h .track{display:none}
@@ -717,7 +736,10 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .lc.pf>.lc-h h1{font-size:20px}
   main.fit .adm-hd .sb{display:none}
   main.fit .lc.pf,main.fit .adm-b{gap:10px}
+  main.fit>section{padding-block:10px}
+  main.fit .lc.pf:has(>.lc-b)>.lc-h{display:none}
 }
+@media(min-width:1001px) and (min-height:480px) and (max-height:620px){main.fit .lc.pf>.lc-b .x span{display:none}}
 
 </style>
 
@@ -863,10 +885,10 @@ function adminShell(h, inner) {
   return `<section class="band"><div class="wrap stack">${backPill()}<div class="adm">
     <div class="adm-tabs" role="tablist"><a href="#admin" ${tab === 'admin' ? 'aria-current="page"' : ''}>🏅 Scorecard<em>${RT.trainer ? scoredRows().length : 0}</em></a><a href="#admin-control" ${tab !== 'admin' ? 'aria-current="page"' : ''}>🛡 Admin Master Control<em>4</em></a></div>
     ${tab === 'admin' ? `<nav class="adm-sub" aria-label="Scorecard">${SC_SUBS.map(([k, t]) => `<a href="#${k}" ${k === sub ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : ''}
-    ${inner}</div></div></section>`;
+    <div class="adm-b">${inner}</div></div></div></section>`;
 }
 const admHead = (title, subtitle, pills, tb) => `<div class="adm-hd"><div><div class="ey">Legal Support Help · Intellectual Property Law Training</div><h2>${title}</h2><div class="sb">${subtitle}</div></div><div class="pills">${pills}</div>${tb ? `<div class="tb">${tb}</div>` : ''}</div>`;
-const admCard = (title, small, body) => `<div class="adm-card"><div class="h">${title}<small>${small}</small></div><div class="b">${body}</div></div>`;
+const admCard = (title, small, body, cls = '') => `<div class="adm-card ${cls}"><div class="h">${title}<small>${small}</small></div><div class="b">${body}</div></div>`;
 const LEGEND = `<div class="legend"><span class="chip t-g">85%+</span><span class="chip t-a">70–84%</span><span class="chip t-r">Under 70%</span><span>The overall is the average of the grading systems that have a score, so each counts the same.</span></div>`;
 const trainersOnly = `<p style="margin:0">Trainers see every trainee here. Open the course with Editor access to see the sheet. Your own scores are on <a href="#scorecards">🏅 My Scorecard</a>.</p>`;
 async function adminPage() {
@@ -892,19 +914,22 @@ function adminControl(h) {
     <div class="statband"><a class="st" href="#admin"><span class="num">${RT.trainer ? nRows : '–'}</span><span class="lbl">Trainees with scores</span></a><div class="st"><span class="num">6</span><span class="lbl">Grading systems</span></div><div class="st"><span class="num">${D.length * 5}</span><span class="lbl">AI-graded work notes</span></div><div class="st"><span class="num">${D.length * 2}</span><span class="lbl">AI-graded Takeaways</span></div><a class="st" href="#updates"><span class="num">${nBa()}</span><span class="lbl">Slides revised</span></a></div>
 `);
   document.getElementById('admrm').onclick = () => openRoadmap(0, -1);
+  fitInside(app.querySelector('.adm-b'));
   graderStatus().then(g => { const a = document.getElementById('gstat'), b = document.getElementById('gbtn'); if (!a) return; a.textContent = g.txt; b.textContent = g.on ? '● Live' : '○ Not connected'; b.classList.add(g.on ? 'live' : 'off'); });
 }
 function adminRubric(h) {
-  app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${SYS.length} systems</span><span>Ready at ${READY}%</span>`) +
-    admCard('🏅 Grading systems', 'what each counts', `<div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${LEGEND}<p style="margin:0">The overall is the average of the systems with a score; a trainee is <b>Ready</b> at ${READY}% or more with all five days passed.</p>`) +
-    admCard('🤖 AI Grader rubric', 'Skill Activity work notes', `<div class="tbl"><table><thead><tr><th>Dimension</th><th class="c">Weight</th><th>What it checks</th></tr></thead><tbody>${DIMS.map(([, l, w, x]) => `<tr><td><b>${l}</b></td><td class="c">${w}%</td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div><p style="margin:0">Takeaways are graded point by point against each question's rubric and model answer.</p>`));
+  app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${SYS.length} systems</span><span>Ready at ${READY}%</span>`) + pagerHTML('<div class="pg" data-chip="🏅 Grading systems">' +
+    admCard('🏅 Grading systems', 'what each counts', `<div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${LEGEND}<p style="margin:0">The overall is the average of the systems with a score; a trainee is <b>Ready</b> at ${READY}% or more with all five days passed.</p>`) + '</div><div class="pg" data-chip="🤖 AI Grader rubric">' +
+    admCard('🤖 AI Grader rubric', 'Skill Activity work notes', `<div class="tbl"><table><thead><tr><th>Dimension</th><th class="c">Weight</th><th>What it checks</th></tr></thead><tbody>${DIMS.map(([, l, w, x]) => `<tr><td><b>${l}</b></td><td class="c">${w}%</td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div><p style="margin:0">Takeaways are graded point by point against each question's rubric and model answer.</p>`) + '</div>', '', 'rbp'));
+  pager(document.getElementById('rbp'));
 }
 function adminRank(h, rows) {
   const list = rows.slice().sort((a, b) => (b.sys.overall ?? -1) - (a.sys.overall ?? -1) || b.sys.passed - a.sys.passed);
   const done = d => rows.filter(r => (r.summary.days?.[d - 1] ?? -1) >= PASS).length;
   app.innerHTML = adminShell(h, admHead('🏆 Rankings & Progress Report', 'Ranked by overall score', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${rows.filter(r => r.sys.result === 'Ready').length} ready</span>`) +
-    admCard('🏆 Rankings', `${list.length} trainees`, `<div class="tbl"><table><thead><tr><th class="c">#</th><th>Trainee</th><th>Batch</th><th class="c">Overall</th><th class="c">Days passed</th><th class="c">Result</th></tr></thead><tbody>${list.map((r, i) => `<tr><td class="c"><b>${i + 1}</b></td><td><b>${esc(trName(r))}</b></td><td>${esc(r.batch || '–')}</td><td class="c">${chip(r.sys.overall)}</td><td class="c">${r.sys.passed}/${D.length}</td><td class="c">${resChip(r.sys.result)}</td></tr>`).join('') || `<tr><td colspan="6">No trainee scores yet.</td></tr>`}</tbody></table></div>`) +
+    admCard('🏆 Rankings', `${list.length} trainees`, pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr><th class="c">#</th><th>Trainee</th><th>Batch</th><th class="c">Overall</th><th class="c">Days passed</th><th class="c">Result</th></tr></thead><tbody class="pg-items">${list.map((r, i) => `<tr><td class="c"><b>${i + 1}</b></td><td><b>${esc(trName(r))}</b></td><td>${esc(r.batch || '–')}</td><td class="c">${chip(r.sys.overall)}</td><td class="c">${r.sys.passed}/${D.length}</td><td class="c">${resChip(r.sys.result)}</td></tr>`).join('') || `<tr><td colspan="6">No trainee scores yet.</td></tr>`}</tbody></table></div></div>`, 'mini', 'rkp'), 'grow') +
     admCard('📈 Progress by day', 'trainees who passed each day', `<div class="tbl"><table><thead><tr>${D.map(d => `<th class="c">Day ${d.day}</th>`).join('')}</tr></thead><tbody><tr>${D.map(d => `<td class="c"><b>${done(d.day)}</b> / ${rows.length}</td>`).join('')}</tr></tbody></table></div>`));
+  pager(document.getElementById('rkp'), {mini: true, hideSingle: true});
 }
 /* ---------- section pages: Practice Lab and Knowledge Checks, as day cards ---------- */
 function hub(kind) {
@@ -1202,50 +1227,20 @@ function gradeChoice(box, q, multi) {
   return picked.length === ans.length && ans.every(a => picked.includes(a)) ? 1 : 0;
 }
 
-/* ---------- practice lab ---------- */
+/* ---------- practice lab: the IP Desk (js/ip-desk.js, css/ip-desk.css) ----------
+   Each Skill Activity is worked at a one-screen matter desk at Raman IP Law Group: Mail, Doc Hub, Case Notes, Calendar,
+   Time & Billing, Tasks and simulated USPTO / Copyright sites. Scores are saved as before (p.act[id] = {score, attempts, at});
+   the work note is the reply to Atty. Raman, drawn by drawGrader below, unchanged. */
+const labKit = () => ({app, dp, save, chip, tint, labPct, flowBar, drawGrader, ATTY, ATTY_SHORT, PASS});
 function labHome(d) {
-  const L = d.practiceLab, p = dp(d.day), lp = labPct(d);
-  app.innerHTML = dayShell(d, 'lab',
-    `<div class="x"><b>${esc(L.title)}</b><span>Five graded Skill Activities on one client file, each with an AI-graded work note. Latest attempt counts; all feed your Scorecard.</span></div>${lp == null ? '' : chip(lp, 'Lab ' + lp + '%')}`,
-    `<div class="col"><div class="lbl">Skill Activities</div>
-      ${L.activities.map((a, i) => { const r = p.act[a.id]; return `<a class="row" href="#day-${d.day}-lab-${i + 1}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(a.title)}<small>${a.minutes || 10} min · ${a.tasks.length} tasks${r ? ` · ${r.attempts} attempt${r.attempts > 1 ? 's' : ''}` : ''}${p.aig?.[a.id]?.score != null ? ` · AI Grader ${p.aig[a.id].score}%` : ''}</small></span>${r ? chip(r.score) : '<span class="pill">Skill Activity</span>'}</a>`; }).join('')}
-      <a class="row" href="#day-${d.day}-quiz"><span class="n">${two(L.activities.length + 1)}</span><span class="tt">Knowledge Check<small>20 questions · 70% to pass</small></span><span class="pill hot">Next</span></a></div>
-    <div class="wp"><div><div class="lbl k">Case File</div><div class="focus"><span>${esc(L.caseFile.client)}: ${esc(L.caseFile.matter)}</span></div></div><hr>
-      <div><div class="lbl">Situation</div><p>${esc(L.caseFile.summary)}</p></div>
-      <div><div class="lbl">Your Role</div><p>${esc(L.role)}. ${esc(ATTY)} supervises the file and makes every legal call.</p></div>
-      <div style="margin-top:auto"><div class="lbl">Scoring</div><ul><li>Each Skill Activity is scored on its latest attempt: the share of tasks you get right.</li><li>Then the AI Grader scores your written work note against the case file: accuracy, completeness, scope and writing. Three attempts; the latest counts.</li><li>Ordering tasks give partial credit for each step in the right place.</li><li>Scores are tinted green at 85% and up, amber 70 to 84%, red under 70%.</li></ul></div></div>`);
+  if (window.IPDesk) return window.IPDesk.home(d, labKit());
+  app.innerHTML = dayShell(d, 'lab', `<div class="x"><b>${esc(d.practiceLab.title)}</b><span>The IP Desk did not load. Reload the page.</span></div>`, '');
 }
 function activity(d, k) {
   const L = d.practiceLab, a = L.activities[k - 1];
   if (!a) return labHome(d);
-  const p = dp(d.day), r = p.act[a.id];
-  app.innerHTML = dayShell(d, 'lab',
-    `<div class="x"><b>Skill Activity ${two(k)} · ${esc(a.title)}</b><span>${esc(L.caseFile.client)} · ${esc(L.caseFile.matter)}</span></div><span class="pill">${a.minutes || 10} min</span>${r ? chip(r.score, 'Last ' + r.score + '%') : ''}`,
-    `<div class="col"><div class="lbl">Brief</div><div class="brief">${esc(a.brief)}</div>
-      ${(a.exhibits || []).map(x => `<div class="dexh"><b>${esc(x.label)}</b><pre>${esc(x.content)}</pre></div>`).join('')}
-      <div class="ctl"><a class="btn" href="#day-${d.day}-lab">All activities</a>${a.slideRefs?.length ? `<a class="btn" href="#day-${d.day}-s${a.slideRefs[0]}">Review slides</a>` : ''}</div></div>
-    <div class="wp" id="act"><div class="lbl k">Tasks · answer all, then submit</div>
-      ${a.tasks.map((t, i) => `<div class="q" data-i="${i}"><div class="qn"><span>Task ${i + 1} of ${a.tasks.length}</span><span>${t.type === 'multi' ? 'Select all that apply' : t.type === 'order' ? 'Put in order' : 'Choose one'}</span></div><div class="p">${esc(t.prompt)}</div>
-      ${t.type === 'order' ? '<ul class="ordl"></ul>' : optList(`t${i}`, t, t.type === 'multi')}<div class="out"></div></div>`).join('')}
-      <div class="ctl" id="actctl"><button class="btn pri" id="sub">Submit activity</button><span id="msg" style="color:var(--wlbl)"></span></div>
-      <div class="aig" id="aig"></div></div>`);
-  drawGrader(d, a);
-  const box = document.getElementById('act');
-  const graders = {};
-  a.tasks.forEach((t, i) => { if (t.type === 'order') graders[i] = orderWidget(box.querySelector(`.q[data-i="${i}"]`), t.items, 97 + i * 13 + k); });
-  document.getElementById('sub').onclick = () => {
-    const un = a.tasks.findIndex((t, i) => t.type !== 'order' && !box.querySelector(`.q[data-i="${i}"] input:checked`));
-    if (un >= 0) { document.getElementById('msg').textContent = `Answer task ${un + 1} first.`; box.querySelector(`.q[data-i="${un}"]`).scrollIntoView({block: 'center'}); return; }
-    let sum = 0;
-    a.tasks.forEach((t, i) => { const q = box.querySelector(`.q[data-i="${i}"]`); const v = t.type === 'order' ? graders[i]() : gradeChoice(q, t, t.type === 'multi'); sum += v;
-      q.querySelector('.out').innerHTML = `<div class="fb ${v === 1 ? 'ok' : 'no'}"><b>${v === 1 ? 'Correct.' : t.type === 'order' ? `${Math.round(v * 100)}% in the right place.` : 'Not quite.'}</b> ${esc(t.explanation)}${ref(d.day, t.slideRef)}</div>`; });
-    const sc = Math.round(100 * sum / a.tasks.length);
-    p.act[a.id] = {score: sc, attempts: (r?.attempts || 0) + 1, at: new Date().toISOString()}; save();
-    drawGrader(d, a);
-    const nx = k < L.activities.length ? `<a class="btn pri" href="#day-${d.day}-lab-${k + 1}">Next activity</a>` : `<a class="btn pri" href="#day-${d.day}-quiz">Knowledge Check</a>`;
-    document.getElementById('actctl').innerHTML = `<span class="chip ${tint(sc)}">${sc}%</span><button class="btn lt" id="again">Retry activity</button>${nx}<span style="color:var(--wlbl)">Saved to your Scorecard. Now write your work note for the AI Grader below.</span>`;
-    document.getElementById('again').onclick = () => { activity(d, k); window.scrollTo(0, 0); };
-  };
+  if (window.IPDesk) return window.IPDesk.activity(d, k, labKit());
+  app.innerHTML = dayShell(d, 'lab', `<div class="x"><b>Skill Activity ${two(k)} · ${esc(a.title)}</b><span>The IP Desk did not load. Reload the page.</span></div>`, '');
 }
 
 
@@ -1424,7 +1419,7 @@ function quizPage(d, focusTk) {
       put(`<div class="x"><b>${pass ? 'Passed.' : 'Not yet passed.'} ${right} of ${d.knowledgeCheck.length} correct.</b><span>${pass ? (d.day < D.length ? `Day ${d.day + 1} is now open. Answer the two Takeaways next.` : 'All five days are done once each check is passed. Answer the two Takeaways next.') : `You need ${PASS}% to open the next day. Review the missed items and retake.`}</span></div><span class="big">${s}%</span>`,
         `<div class="col"><div class="lbl">Missed Questions</div>${miss ? pagerHTML(`<div class="pg"><div class="tkx pg-items">${miss}</div></div>`, 'mini', 'mq') : '<div class="note">None. Every question correct.</div>'}
           <div class="ctl"><button class="btn" type="button" id="again">Retake</button>${pass && d.day < D.length ? `<a class="btn pri" href="#day-${d.day + 1}">Go to Day ${d.day + 1}</a>` : pass ? '<a class="btn pri" href="#final">Final Assessment</a>' : ''}</div></div>
-        <div class="wp"><div class="lbl k">Next · the Takeaways</div><p style="margin-top:0">Two written answers on today's work, each on its own screen. Claude grades each one against the rubric.</p>${tkIndex(d)}<div class="ctl"><button class="btn pri" type="button" data-tk="0">✍ Answer the Takeaways</button></div></div>`);
+        <div class="wp"><div class="lbl k">Next · the Takeaways</div><p style="margin-top:0">Two written answers on today's work, each on its own screen. Claude grades each one against the rubric.</p>${tkIndex(d)}<div class="ctl"><button class="btn pri" type="button" data-tk="0">✍ Answer the Takeaways</button></div></div>`, 'r');
       pager(document.getElementById('mq'), {mini: true, hideSingle: true});
       document.getElementById('again').onclick = () => run();
       wireIdx();
@@ -1446,17 +1441,28 @@ function quizPage(d, focusTk) {
 }
 
 /* ---------- takeaways: written answers, AI-graded ---------- */
-function takeawaysHTML(d) {
+function takeawaysHTML(d, only) {   // only: one Takeaway on its own screen, its answer and its feedback as two pages
   const p = dp(d.day);
-  return `<div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</p>` +
-    d.takeaways.map((t, i) => { const r = p.tk[i]; return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div><div class="p">${esc(t.prompt)}</div>
+  const outHTML = r => r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>${r.by === 'ai' ? 'AI feedback' : 'Self-assessed'}:</b> ${esc(r.feedback)}</div>` : '';
+  return (only == null ? `<div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</p>` : '') +
+    d.takeaways.map((t, i) => { const r = p.tk[i]; if (only != null && i !== only) return '';
+      const ask = `<div class="p">${esc(t.prompt)}</div>
       <textarea aria-label="Your answer to takeaway ${i + 1}" placeholder="Write your answer here.">${esc(r?.answer || '')}</textarea>
-      <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo">${r ? 'Re-grade my answer' : 'Submit for grading'}</button></div><div class="out">${r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>${r.by === 'ai' ? 'AI feedback' : 'Self-assessed'}:</b> ${esc(r.feedback)}</div>` : ''}</div></div>`; }).join('');
+      <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo">${r ? 'Re-grade my answer' : 'Submit for grading'}</button></div>`;
+      return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div>${only == null ? `${ask}<div class="out">${outHTML(r)}</div>` :
+        pagerHTML(`<div class="pg" data-chip="✍ Your answer">${ask}</div><div class="pg" data-chip="💬 Feedback"><div class="out tko pg-items">${outHTML(r) || '<div class="note tk-none">Submit your answer for grading; the feedback shows here.</div>'}</div></div>`, 'mini tkp')}</div>`; }).join('');
 }
+// a long answer in short paragraphs (sentences grouped to about 260 characters), so a page can show as many as fit
+const paras = (txt, cls = '') => { const ss = String(txt).split(/(?<!\b(?:Atty|Mr|Mrs|Ms|Dr|No|Nos|v|vs|Inc|Co|Corp|Ltd|St|Fed|Cir|Reg|Sec|Pat|Ser|App|Art|U\.S|e\.g|i\.e|[A-Z])\.)(?<=[.!?]['"’”)]?)\s+(?=[A-Z0-9'"‘“(])/), out = []; for (const x of ss) { if (out.length && out.at(-1).length + x.length < 260) out[out.length - 1] += ' ' + x; else out.push(x); } return out.map(x => `<div class="fb ${cls}">${esc(x)}</div>`); };
+const modelHTML = t => paras(t.modelAnswer, 'ma').map((x, k) => k ? x : x.replace('<div class="fb ma">', '<div class="fb ma"><b>Model answer:</b> ')).join('');
+const tkChip = (i, sc) => app.querySelectorAll(`.tkx [data-tk="${i}"] :is(.chip,.pill)`).forEach(c => c.outerHTML = chip(sc));
 function wireTakeaways(d) {
   const p = dp(d.day);
   document.querySelectorAll('#tkw .q').forEach(box => {
     const i = +box.dataset.t, t = d.takeaways[i], out = box.querySelector('.out'), btn = box.querySelector('.tkgo'), ta = box.querySelector('textarea');
+    // on its own screen: the feedback page is re-paged and opened whenever new feedback comes in
+    const pg = pager(box.querySelector('.tkp'), {mini: true});
+    if (pg) new MutationObserver(() => { pg.refresh(); pg.show(pg.V.findIndex(v => v.pg.contains(out))); }).observe(out, {childList: true});
     btn.onclick = async () => {
       const ans = ta.value.trim();
       if (ans.length < 20) { out.innerHTML = '<div class="fb">Write at least a sentence or two first.</div>'; return; }
@@ -1464,15 +1470,15 @@ function wireTakeaways(d) {
       const g = await aiGrade('takeaway', d, i, ans);
       if (g.ok) {
         applyTk(p, i, ans, g.result); const sc = p.tk[i].score;
-        out.innerHTML = `<div class="fb ${sc >= 70 ? 'ok' : 'no'}"><b>AI feedback · ${sc}%:</b> ${esc(p.tk[i].feedback)}<div style="margin-top:6px"><b>Model answer:</b> ${esc(t.modelAnswer)}</div></div>`;
-        box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`;
+        out.innerHTML = paras(p.tk[i].feedback, sc >= 70 ? 'ok' : 'no').map((x, k) => k ? x : x.replace('">', `"><b>AI feedback · ${sc}%:</b> `)).join('') + modelHTML(t);
+        box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`; tkChip(i, sc);
         btn.disabled = false; btn.textContent = 'Re-grade my answer';
       } else if (g.code === 'retry') {
         p.tk[i] = {...(p.tk[i] || {}), answer: ans, pending: {at: new Date().toISOString(), n: 0}}; save();
         out.innerHTML = '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>'; btn.disabled = false;
       } else {
-        out.innerHTML = `<div class="fb"><b>Model answer</b><p style="margin:4px 0 8px">${esc(t.modelAnswer)}</p><b>Tick each point your answer covers</b><div class="rub">${t.rubric.map(r => `<label><input type="checkbox"> ${esc(r)}</label>`).join('')}</div><button class="btn pri" style="margin-top:6px">Save my self-assessment</button></div>`;
-        out.querySelector('button').onclick = () => { const rb = [...out.querySelectorAll('.rub input')]; const n = rb.filter(x => x.checked).length, sc = Math.round(100 * n / rb.length); p.tk[i] = {score: sc, answer: ans, feedback: `${n} of ${rb.length} rubric points covered.`, by: 'self', at: new Date().toISOString()}; save(); box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`; out.innerHTML = `<div class="fb ${sc >= 70 ? 'ok' : 'no'}"><b>Self-assessed · ${sc}%</b></div>`; btn.disabled = false; };
+        out.innerHTML = `${modelHTML(t)}<b class="rub-h">Tick each point your answer covers</b>${t.rubric.map(r => `<label class="rub-i"><input type="checkbox"> ${esc(r)}</label>`).join('')}<div class="ctl"><button class="btn pri" type="button">Save my self-assessment</button></div>`;
+        out.querySelector('button').onclick = () => { const rb = [...out.querySelectorAll('.rub-i input')]; const n = rb.filter(x => x.checked).length, sc = Math.round(100 * n / rb.length); p.tk[i] = {score: sc, answer: ans, feedback: `${n} of ${rb.length} rubric points covered.`, by: 'self', at: new Date().toISOString()}; save(); box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`; tkChip(i, sc); out.innerHTML = `<div class="fb ${sc >= 70 ? 'ok' : 'no'}"><b>Self-assessed · ${sc}%</b></div>`; btn.disabled = false; };
       }
     };
   });
@@ -1481,7 +1487,7 @@ function wireTakeaways(d) {
 /* ---------- final assessment ---------- */
 function finalPage() {
   const pool = D.flatMap(d => d.knowledgeCheck.map(q => ({...q, day: d.day})));
-  const shell = (band, body, cls) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Final Assessment`, `All five days · 25 questions`)}<div class="lc-b">${band}</div><div class="lc-body ${cls || ''}">${body}</div></div></div></section>`; };
+  const shell = (band, body, cls) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Final Assessment`, `All five days · 25 questions`)}<div class="lc-b">${band}</div><div class="lc-body ${cls || ''}">${body}</div></div></div></section>`; fitCards(); };
   const f = P.final;
   shell(`<div class="x"><b>Twenty-five questions drawn at random from all five Knowledge Checks.</b><span>${f ? `Best ${f.best}% · ${f.attempts} attempt${f.attempts > 1 ? 's' : ''}` : 'Pass all five days first for the best result.'}</span></div>${f ? chip(f.best, 'Best ' + f.best + '%') : '<span class="pill hot">25 questions</span>'}`,
     `<div class="col"><div class="lbl">How it counts</div><div class="note">The Final Assessment is one of the four grading systems on your Scorecard. Your best attempt counts.</div><div class="ctl"><button class="btn pri" id="start">${f ? 'Retake' : 'Start'}</button></div></div>
@@ -1493,18 +1499,34 @@ function finalPage() {
 }
 
 /* ---------- scorecards ---------- */
-let scSort = {k: 'batch', dir: 1}, scSel = null, scBatch = '';
-function personDetail(S, name, R, editId) {
+let scSort = {k: 'batch', dir: 1}, scSel = null, scBatch = '', scPg = 0;
+function personDetail(S, name, R, editId, extra = '') {
   if (R === undefined && S === P) R = RT.myRev;
   const s = systems(S, R);
-  return `<div class="systems">${SYS.map(([k, t, x]) => `<div class="sys"><span class="k">${t}</span><span class="v ${tint(s[k])}">${s[k] == null ? '–' : s[k] + '%'}</span><small>${x}</small></div>`).join('')}<div class="sys ov"><span class="k">Overall · ${esc(s.result)}</span><span class="v">${s.overall == null ? '–' : s.overall + '%'}</span><small>Average of the grading systems that have a score · ${s.passed}/${D.length} days passed · Ready at ${READY}% with every day passed</small></div></div>
-  <div class="wp"><div class="lbl k">${esc(name)} · by day</div><div class="dgrid">${D.map(d => { const x = S.days?.[d.day] || {}, rv = R?.days?.[d.day];
-    return `<div class="dd"><h3>Day ${d.day}</h3><div class="kv">Knowledge Check ${chip(x.kc?.best ?? null)}</div><div class="kv">Attempts <span>${x.kc?.attempts || 0}</span></div>
-    ${d.practiceLab.activities.map((a, i) => `<div class="kv"><span>${two(i + 1)} ${esc(a.title)}</span><span style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">${chip(x.act?.[a.id]?.score ?? null, x.act?.[a.id] ? 'Tasks ' + x.act[a.id].score + '%' : null)}${chip(x.aig?.[a.id]?.score ?? null, x.aig?.[a.id] ? (x.aig[a.id].by === 'self' ? 'Self ' : 'AI ') + x.aig[a.id].score + '%' : null)}</span></div>`).join('')}
-    ${d.takeaways.map((t, i) => `<div class="kv"><span>Takeaway ${i + 1}${x.tk?.[i]?.by === 'self' ? ' (self)' : ''}</span>${chip(x.tk?.[i]?.score ?? null)}</div>`).join('')}
-    <div class="kv"><span>Trainer Review</span>${chip(rv?.score ?? null)}</div>${rv?.note && !editId ? `<p style="font-size:14px;margin:4px 0 0"><b>Trainer:</b> ${esc(rv.note)}</p>` : ''}
-    ${editId ? `<div class="trv" data-day="${d.day}"><input type="number" min="0" max="100" inputmode="numeric" aria-label="Day ${d.day} trainer score" placeholder="Score 0–100" value="${rv?.score ?? ''}"><button class="btn pri" type="button">Save</button><textarea aria-label="Day ${d.day} trainer note" placeholder="Note to the trainee">${esc(rv?.note || '')}</textarea></div>` : ''}
-    ${Object.keys(x.aig || {}).length ? `<details class="wk"><summary>Graded work notes</summary>${d.practiceLab.activities.filter(a => x.aig?.[a.id]?.draft).map(a => { const g = x.aig[a.id]; return `<p><b>${esc(a.title)} · ${g.score ?? '–'}%</b>${g.summary ? `\n${esc(g.summary)}` : ''}\n<i>${esc(g.draft)}</i></p>`; }).join('')}</details>` : ''}</div>`; }).join('')}</div></div>`;
+  // the card pages: Overview (the six systems and each day at a glance), then a page per day, then any extra page
+  const dayRow = d => { const x = S.days?.[d.day] || {}, as = d.practiceLab.activities, of = k => avg(as.map(a => x[k]?.[a.id]?.score).filter(fin));
+    return `<tr data-day="${d.day}" title="Open Day ${d.day}"><td style="white-space:normal"><b>Day ${d.day}</b> · ${esc(d.title)}</td><td class="c">${chip(x.kc?.best ?? null)}</td><td class="c">${chip(of('act'))}</td><td class="c">${chip(of('aig'))}</td><td class="c">${chip(avg(Object.values(x.tk || {}).map(t => t.score).filter(fin)))}</td><td class="c">${chip(R?.days?.[d.day]?.score ?? null)}</td></tr>`; };
+  const over = `<div class="pg" data-chip="Overview" data-title="${esc(name)} · overview"><div class="systems">${SYS.map(([k, t, x]) => `<div class="sys"><span class="k">${t}</span><span class="v ${tint(s[k])}">${s[k] == null ? '–' : s[k] + '%'}</span><small>${x}</small></div>`).join('')}<div class="sys ov"><span class="k">Overall · ${esc(s.result)}</span><span class="v">${s.overall == null ? '–' : s.overall + '%'}</span><small>Average of the grading systems that have a score · ${s.passed}/${D.length} days passed · Ready at ${READY}% with every day passed</small></div></div>
+    <div class="tbl pd-tbl"><table><thead><tr><th>${esc(name)} · by day</th><th class="c">Knowledge Check</th><th class="c">Skill Activities</th><th class="c">AI Grader</th><th class="c">Takeaways</th><th class="c">Trainer</th></tr></thead><tbody>${D.map(dayRow).join('')}</tbody></table></div>${LEGEND}</div>`;
+  const day = d => { const x = S.days?.[d.day] || {}, rv = R?.days?.[d.day], notes = d.practiceLab.activities.map((a, i) => [a, i]).filter(([a]) => x.aig?.[a.id]?.draft);
+    return `<div class="pg" data-chip="Day ${d.day}" data-day="${d.day}" data-title="Day ${d.day}: ${esc(d.title)}" data-nofit><div class="pd-day">
+      <div class="dd pd-c"><h3>Day ${d.day} · Checks and review</h3><div class="kv">Knowledge Check ${chip(x.kc?.best ?? null)}</div><div class="kv">Attempts <span>${x.kc?.attempts || 0}</span></div>
+        ${d.takeaways.map((t, i) => `<div class="kv"><span>Takeaway ${i + 1}${x.tk?.[i]?.by === 'self' ? ' (self)' : ''}</span>${chip(x.tk?.[i]?.score ?? null)}</div>`).join('')}
+        <div class="kv"><span>Trainer Review</span>${chip(rv?.score ?? null)}</div>${rv?.note && !editId ? `<p style="font-size:14.5px;margin:4px 0 0"><b>Trainer:</b> ${esc(rv.note)}</p>` : ''}
+        ${editId ? `<div class="trv" data-day="${d.day}"><input type="number" min="0" max="100" inputmode="numeric" aria-label="Day ${d.day} trainer score" placeholder="Score 0–100" value="${rv?.score ?? ''}"><button class="btn pri" type="button">Save</button><textarea aria-label="Day ${d.day} trainer note" placeholder="Note to the trainee">${esc(rv?.note || '')}</textarea></div>` : ''}</div>
+      <div class="dd pd-c"><h3>Skill Activities</h3>${d.practiceLab.activities.map((a, i) => `<div class="kv"><span>${two(i + 1)} ${esc(a.title)}</span><span style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">${chip(x.act?.[a.id]?.score ?? null, x.act?.[a.id] ? 'Tasks ' + x.act[a.id].score + '%' : null)}${chip(x.aig?.[a.id]?.score ?? null, x.aig?.[a.id] ? (x.aig[a.id].by === 'self' ? 'Self ' : 'AI ') + x.aig[a.id].score + '%' : null)}</span></div>`).join('')}</div>
+      <div class="dd pd-w"><h3>Graded work notes</h3>${notes.length ? pagerHTML(notes.map(([a, i]) => { const g = x.aig[a.id]; return `<div class="pg" data-chip="${two(i + 1)}" data-title="${esc(a.title)}"><div class="wn"><b>${two(i + 1)} ${esc(a.title)} · ${g.score ?? '–'}%${g.by === 'self' ? ' (self-assessed)' : ''}</b>${g.summary ? `<p>${esc(g.summary)}</p>` : ''}<i>${esc(g.draft)}</i></div></div>`; }).join(''), 'mini pdn') : '<p class="muted" style="margin:0">No graded work notes yet.</p>'}</div>
+    </div></div>`; };
+  return pagerHTML(over + D.map(day).join('') + extra, 'pd', 'pd');
+}
+// page the card: the Overview's day rows open their day; each column fits its room; the work notes go one at a time
+const pdAt = {};   // the card page each person was left on, kept across live updates
+function wirePerson(key, at) {
+  const root = document.getElementById('pd'); if (!root) return;
+  const pg = pager(root, {at: at ?? pdAt[key] ?? 0, onShow: (v, k) => { pdAt[key] = k; }});
+  root.querySelectorAll('.pd-c').forEach(c => fitInside(c));
+  root.querySelectorAll('.pdn').forEach(r => pager(r, {mini: true}));
+  root.querySelectorAll('.pd-tbl tr[data-day]').forEach(tr => tr.onclick = () => pg.show(pg.V.findIndex(v => v.pg.dataset.day === tr.dataset.day)));
 }
 function wireReviews(id) {
   document.querySelectorAll('.trv').forEach(box => {
@@ -1523,14 +1545,15 @@ function wireReviews(id) {
 async function scorecards() {
   if (RT.db && RT.uid) await loadMyReview();
   if (location.hash !== '#scorecards') return;
-  const head = (band, body) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Scorecards`, `Intellectual Property Law · grading systems`)}<div class="lc-b">${band}</div><div class="lc-body wide"><div class="stack">${body}</div></div></div></div></section>`; };
+  const head = (band, body) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Scorecards`, `Intellectual Property Law · grading systems`)}<div class="lc-b">${band}</div><div class="lc-body wide">${body}</div></div></div></section>`; };
   const legend = `<div class="legend"><span class="chip t-g">85%+</span><span class="chip t-a">70–84%</span><span class="chip t-r">Under 70%</span><span>The overall is the average of the grading systems that have a score, so each counts the same.</span></div>`;
-  const sysTable = `<div class="wp"><div class="lbl k">Grading systems and graders</div><p style="margin-top:0">Knowledge Checks and Skill Activity tasks are graded automatically. Takeaways and work notes are graded by the AI Grader against a rubric and the case file. Your trainer adds a Trainer Review for each day. The overall is the average of the systems with a score; you are <b>Ready</b> at ${READY}% or more with all five days passed.</p><div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${legend}</div>`;
+  const sysTable = `<div class="pg" data-chip="How it's graded" data-title="Grading systems and graders"><div class="wp"><div class="lbl k">Grading systems and graders</div><p style="margin-top:0">Knowledge Checks and Skill Activity tasks are graded automatically. Takeaways and work notes are graded by the AI Grader against a rubric and the case file. Your trainer adds a Trainer Review for each day. The overall is the average of the systems with a score; you are <b>Ready</b> at ${READY}% or more with all five days passed.</p><div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${legend}</div></div>`;
   {
     const ms = systems(P);
     head(`<div class="x"><b>Your Scorecard · ${ms.overall == null ? "–" : ms.overall + "%"}${resChip(ms.result)}</b><span>${RT.db && RT.uid ? 'Saved to the course and visible to your trainer.' : 'Saved in this browser. Open the course from its shared link to send scores to your trainer.'}</span></div>
       <label class="toolbar" style="color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Batch ID <input id="batch" value="${esc(P.batch || '')}" maxlength="24" placeholder="e.g. IP-2026-12"></label>`,
-      personDetail(P, 'Your scores') + sysTable);
+      personDetail(P, 'Your scores', undefined, null, sysTable));
+    wirePerson('me');
     const b = document.getElementById('batch'); let bt; b.oninput = () => { clearTimeout(bt); bt = setTimeout(() => { P.batch = b.value.trim(); save(); }, 600); };
     return;
   }
@@ -1546,20 +1569,21 @@ function adminSheet(h, rows) {
   const sel = list.find(r => r.id === scSel);
   const pass = rows.filter(r => r.sys.result === 'Ready').length;
   app.innerHTML = adminShell(h, admHead('🏅 Scorecards', scBatch ? 'Batch ' + esc(scBatch) : 'All batches', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${pass} ready</span>`,
-    `Batch <select id="bsel" aria-label="Batch"><option value="">All batches</option>${batches.map(b => `<option value="${esc(b)}" ${b === scBatch ? 'selected' : ''}>${esc(b || 'No batch')}</option>`).join('')}</select><button type="button" id="csv">⬇ Download</button><button type="button" id="scref">↻ Refresh</button>`) +
-    admCard('🏅 Scores', `${list.length} row${list.length === 1 ? '' : 's'}`, `<p style="margin:0">Click a trainee for their card and Trainer Review. Updates live as they work.</p><div class="tbl"><table><thead><tr>${cols.map(([k, l]) => `<th class="${k === 'name' || k === 'batch' ? '' : 'c'}"><button data-k="${k}">${l}${scSort.k === k ? (scSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-    <tbody>${list.map(r => { const s = {...r.sys, days: r.summary.days}; return `<tr class="rw ${r.id === scSel ? 'on' : ''}" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td>${esc(r.batch || '–')}</td>${D.map((d, i) => `<td class="c">${chip(s.days?.[i] ?? null)}</td>`).join('')}<td class="c">${chip(s.kc)}</td><td class="c">${chip(s.tk)}</td><td class="c">${chip(s.act)}</td><td class="c">${chip(s.aig)}</td><td class="c">${chip(s.tr)}</td><td class="c">${chip(s.final)}</td><td class="c">${chip(s.overall)}</td><td class="c">${s.passed}/${D.length}</td><td class="c">${resChip(s.result)}</td></tr>`; }).join('') || `<tr><td colspan="${cols.length}" style="white-space:normal">No trainee scores yet. Trainees appear here once they open the course from its shared link and start working. Share it with them as Contributors so their scores can save.</td></tr>`}</tbody></table></div>${legend}`) +
-    (sel ? `<div class="wp"><div class="lbl k">Trainer Review · ${esc(nm(sel))}</div><p style="margin:0">Score each day's work 0–100 and leave a note. It counts as the Trainer Review grading system and the trainee sees it on their Scorecard.</p></div>` + personDetail(sel.state || {days: {}}, nm(sel), RT.rev[sel.id] || null, sel.id) : ''));
-  if (sel) wireReviews(sel.id);
-  document.querySelectorAll('.tbl th button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; scSort = {k, dir: scSort.k === k ? -scSort.dir : (k === 'name' || k === 'batch' ? 1 : -1)}; adminPage(); });
+    `${sel ? '<button type="button" id="scback">← All trainees</button>' : ''}Batch <select id="bsel" aria-label="Batch"><option value="">All batches</option>${batches.map(b => `<option value="${esc(b)}" ${b === scBatch ? 'selected' : ''}>${esc(b || 'No batch')}</option>`).join('')}</select><button type="button" id="csv">⬇ Download</button><button type="button" id="scref">↻ Refresh</button>`) +
+    (sel ? admCard(`🧑‍🎓 ${esc(nm(sel))}`, "Trainer Review: score each day's work 0–100 and leave a note; it counts as the Trainer Review grading system and the trainee sees it on their Scorecard.", personDetail(sel.state || {days: {}}, nm(sel), RT.rev[sel.id] || null, sel.id), 'grow') :
+    admCard('🏅 Scores', `${list.length} row${list.length === 1 ? '' : 's'}`, `<p style="margin:0">Click a trainee for their card and Trainer Review. Updates live as they work.</p>${pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr>${cols.map(([k, l]) => `<th class="${k === 'name' || k === 'batch' ? '' : 'c'}"><button data-k="${k}">${l}${scSort.k === k ? (scSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+    <tbody class="pg-items">${list.map(r => { const s = {...r.sys, days: r.summary.days}; return `<tr class="rw ${r.id === scSel ? 'on' : ''}" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td>${esc(r.batch || '–')}</td>${D.map((d, i) => `<td class="c">${chip(s.days?.[i] ?? null)}</td>`).join('')}<td class="c">${chip(s.kc)}</td><td class="c">${chip(s.tk)}</td><td class="c">${chip(s.act)}</td><td class="c">${chip(s.aig)}</td><td class="c">${chip(s.tr)}</td><td class="c">${chip(s.final)}</td><td class="c">${chip(s.overall)}</td><td class="c">${s.passed}/${D.length}</td><td class="c">${resChip(s.result)}</td></tr>`; }).join('') || `<tr><td colspan="${cols.length}" style="white-space:normal">No trainee scores yet. Trainees appear here once they open the course from its shared link and start working. Share it with them as Contributors so their scores can save.</td></tr>`}</tbody></table></div>${legend}</div>`, 'mini', 'scp')}`, 'grow')));
+  if (sel) { wireReviews(sel.id); wirePerson(sel.id); document.getElementById('scback').onclick = () => { scSel = null; adminPage(); }; }
+  else pager(document.getElementById('scp'), {mini: true, hideSingle: true, at: scPg, onShow: (v, k) => { scPg = k; }});
+  document.querySelectorAll('.tbl th button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; scSort = {k, dir: scSort.k === k ? -scSort.dir : (k === 'name' || k === 'batch' ? 1 : -1)}; scPg = 0; adminPage(); });
   document.querySelectorAll('tr.rw').forEach(tr => { const f = () => { scSel = scSel === tr.dataset.id ? null : tr.dataset.id; adminPage(); }; tr.onclick = f; tr.onkeydown = e => { if (e.key === 'Enter') f(); }; });
-  document.getElementById('bsel').onchange = e => { scBatch = e.target.value; adminPage(); };
+  document.getElementById('bsel').onchange = e => { scBatch = e.target.value; scPg = 0; adminPage(); };
   const sub = (h.match(/-(csv|review)$/) || [])[1];
   document.getElementById('scref').onclick = () => adminPage();
   if (sub) { history.replaceState(null, '', '#admin'); const cv = document.getElementById('csv');
     if (sub === 'csv') { cv.focus(); setTimeout(() => cv.click(), 0); }
-    else if (sub === 'review' && !sel && list[0]) { scSel = list[0].id; adminPage(); setTimeout(() => document.querySelector('.trv')?.scrollIntoView({block: 'start'}), 50); return; }
-    else document.querySelector('.tbl')?.scrollIntoView({block: 'start'}); }
+    else if (sub === 'review' && !sel && list[0]) { scSel = list[0].id; pdAt[scSel] = 1; adminPage(); if (!fitMode()) setTimeout(() => document.querySelector('.trv')?.scrollIntoView({block: 'start'}), 50); return; }
+    else if (!fitMode()) document.querySelector('.tbl')?.scrollIntoView({block: 'start'}); }
   document.getElementById('csv').onclick = async () => {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const lines = [cols.map(c => q(c[1])).join(','), ...list.map(r => { const s = r.sys; return [nm(r), r.batch || '', ...D.map((d, i) => r.summary.days?.[i] ?? ''), s.kc ?? '', s.tk ?? '', s.act ?? '', s.aig ?? '', s.tr ?? '', s.final ?? '', s.overall ?? '', `${s.passed}/${D.length}`, s.result].map(q).join(','); })];
@@ -1713,7 +1737,8 @@ function fitZoom(box, inner, min = .76) {
   if (!fitMode() || !box.offsetHeight || !overflows(box)) return;
   let lo = min, hi = 1;
   for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; inner.style.zoom = m; if (overflows(box)) hi = m; else lo = m; }
-  inner.style.zoom = lo.toFixed(3);
+  let z = Math.floor(lo * 1000) / 1000; inner.style.zoom = z;
+  while (z > min && overflows(box)) inner.style.zoom = z = Math.max(min, z - .01);   // a line that rewraps at the rounded size
 }
 // keep a card fitted to its room as it changes (an answer marked, feedback shown, the window resized); prep runs first
 function fitInside(box, min, prep) {
@@ -1730,7 +1755,8 @@ function fitInside(box, min, prep) {
   return inner;
 }
 // the question ladder takes two columns when one is too tall for the room
-const fitLadder = col => fitInside(col, .8, () => { const l = col.querySelector('.ladder'); if (!l) return; l.classList.remove('two'); if (fitMode() && overflows(col)) { l.style.setProperty('--r', Math.ceil(l.children.length / 2)); l.classList.add('two'); } });
+const fitLadder = col => fitInside(col, .8, () => { const l = col.querySelector('.ladder'); if (!l) return; l.classList.remove('two');
+  for (let c = 2; c <= 3 && fitMode() && overflows(col); c++) { l.style.setProperty('--c', c); l.style.setProperty('--r', Math.ceil(l.children.length / c)); l.classList.add('two'); } });
 // fit every card of a page: a pager pages itself, the ladder column folds, any other card zooms
 function fitCards(scope = app) {
   scope.querySelectorAll('.lc-body>.col,.lc-body>.wp').forEach(c => c.querySelector('.pgr') ? null : c.querySelector('.ladder') ? fitLadder(c) : fitInside(c));
@@ -1752,7 +1778,7 @@ function pager(root, o = {}) {
     pgs.forEach(pg => pg.hidden = true);
     for (const pg of pgs) {
       const list = listOf(pg), items = list ? [...list.children] : [];
-      items.forEach(x => x.hidden = false);
+      items.forEach(x => { x.hidden = false; x.style.zoom = ''; });
       if (!items.length || !fitMode()) { V.push({pg, items: null, n: 1, of: 1}); continue; }
       pg.hidden = false;
       const room = list.closest('.pg-room') || list, R = room.getBoundingClientRect(), cs = getComputedStyle(room);
@@ -1768,7 +1794,7 @@ function pager(root, o = {}) {
   const drawBar = () => {
     if (V.length < 2 && o.hideSingle) { bar.innerHTML = ''; return; }
     let strip = '';
-    if (!o.mini || V.length > 1) V.forEach((v, k) => { const d = v.pg.dataset, c = (d.chip ?? String(pgs.indexOf(v.pg) + 1)) + (v.of > 1 ? '·' + v.n : '');
+    if (!o.mini || V.length > 1) V.forEach((v, k) => { const d = v.pg.dataset, c = pgs.length === 1 ? String(v.n) : (d.chip ?? String(pgs.indexOf(v.pg) + 1)) + (v.of > 1 ? '·' + v.n : '');
       if (d.group && v.n === 1) strip += `<i>${esc(d.group)}</i>`;
       strip += `<button type="button" data-k="${k}" ${k === cur ? 'aria-current="page"' : ''} title="${esc((d.title || c) + (v.of > 1 ? ` (${v.n} of ${v.of})` : ''))}">${esc(c)}</button>`; });
     bar.innerHTML = `<button type="button" class="btn lt" data-k="${cur - 1}" ${cur ? '' : 'disabled'}>← ${o.mini ? '' : o.prev || 'Previous'}</button><div class="pg-strip">${strip}</div>${o.mini ? '' : `<span class="pg-n">${cur + 1} / ${V.length}</span>`}<button type="button" class="btn ${o.mini ? 'lt' : 'pri'}" data-k="${cur + 1}" ${cur < V.length - 1 ? '' : 'disabled'}>${o.mini ? '' : o.next || 'Next'} →</button>`;
@@ -1788,10 +1814,11 @@ function pager(root, o = {}) {
     drawBar();
     o.onShow?.(v, cur, V);
     if (!v.pg.hasAttribute('data-nofit') && !v.items) v.pg._fit?.();
+    if (v.items?.length === 1) fitZoom(listOf(v.pg), v.items[0], o.min);
   };
   bar.onclick = e => { const b = e.target.closest('button[data-k]'); if (b && !b.disabled) show(+b.dataset.k); };
   pgs.forEach(pg => { if (!pg.hasAttribute('data-nofit') && !pg.classList.contains('split')) fitInside(pg, o.min); });
-  drawBar();
+  bar.innerHTML = `<button type="button" class="btn lt" disabled>←</button>`;   // the bar's height, while the room is measured
   const refresh = () => { const i = split(); size = view.clientWidth + 'x' + view.clientHeight; show(i >= 0 ? i : cur); };
   split(); size = view.clientWidth + 'x' + view.clientHeight;
   const at = typeof o.at === 'function' ? o.at(V) : o.at;
@@ -1806,7 +1833,7 @@ const pagerHTML = (pages, cls = '', id = '') => `<div class="pgr ${cls}" ${id ? 
 function route() {
   const h = (location.hash || '#overview').slice(1);
   // one screen fits all: every page but the Practice Lab's (day-N-lab, day-N-lab-K) fits the room on laptops and up
-  app.classList.toggle('fit', /^(overview|practice|checks|final|scorecards|updates(-ba|-sources)?|admin(-\w+)?|tools(-\d+)?|case-status(-\w+)?|day-\d(-slides|-s\d+|-notes|-quiz|-quiz-tk)?)$/.test(h) || !/^(day-|final|scorecards|updates|practice|checks|admin|tools)/.test(h));
+  app.classList.toggle('fit', /^(overview|practice|checks|final|scorecards|updates(-ba|-sources)?|admin(-\w+)?|tools(-\d+)?|case-status(-\w+)?|day-\d(-slides|-s\d+|-notes|-quiz|-quiz-tk|-lab(-\d)?)?)$/.test(h) || !/^(day-|final|scorecards|updates|practice|checks|admin|tools)/.test(h));
   nav(h);
   const m = h.match(/^day-(\d)(?:-(slides|notes|lab|quiz|quiz-tk|s(\d+)|lab-(\d)))?$/);
   const d = m && D.find(x => x.day === +m[1]);

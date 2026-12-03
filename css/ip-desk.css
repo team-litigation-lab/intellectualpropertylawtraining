@@ -1,0 +1,321 @@
+/* ============================================================
+   🖥 The IP Desk (js/ip-desk.js): the Practice Lab's matter system, in the standard LSH course design:
+   a white card in the navy-to-gold frame, a navy hero band for the matter header, orange accents, gold buttons,
+   League Spartan big and bold. The app windows have realistic chrome inside the frame.
+   On laptops and up (1001 × 480 and over) the desk fills the room between the top bar and the footer and nothing
+   scrolls: panels scale their type (--k, set by fit() in the script) and documents are paged.
+   Phones stack the desk and scroll down, never sideways.
+   ============================================================ */
+.ipd{--k:1;display:flex;flex-direction:column;gap:0;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;border-radius:20px;box-shadow:0 16px 34px -20px rgba(30,35,64,.55);overflow:hidden;color:var(--ink)}
+.ipd .btn.sm{min-height:36px;padding:6px 14px;font-size:15px}
+.ipd .none{color:var(--ink-soft);font-weight:600;margin:6px 0}
+.ipd code{font:700 .92em/1.3 ui-monospace,Menlo,Consolas,monospace;background:#EEF1F8;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* matter header: the navy hero band */
+.ipd-mh{flex:none;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:9px 16px;background:var(--hero);color:#fff;border-bottom:3px solid var(--orange)}
+.mh-f{display:flex;align-items:center;gap:10px;flex:none}
+.mh-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy-deep);font-size:21px;box-shadow:0 4px 12px -6px rgba(245,196,81,.9)}
+.mh-f b{display:block;font-size:16px;font-weight:900;letter-spacing:.04em;color:#fff}
+.mh-f small,.mh-c small,.mh-a small,.mh-q>small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F5C99A}
+.mh-c{flex:0 1 260px;min-width:0;border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
+.mh-c b{display:block;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-c small{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;color:#C9CDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-a{flex:1 1 200px;min-width:0;border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
+.mh-a b{display:block;font-size:19px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-q>div{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.wq{display:inline-flex;align-items:center;gap:3px;height:32px;min-width:44px;padding:0 7px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:800 14px/1 "League Spartan",sans-serif}
+.wq:hover{background:rgba(255,255,255,.18)}
+.wq.on{outline:3px solid var(--orange);outline-offset:1px}
+.wq.ok{background:#1F7A4D;border-color:#4ADE80}.wq.part{background:#8A5A00;border-color:#F5C451}.wq.no{background:#9B2C24;border-color:#FCA5A5}
+.wq.note{background:var(--gold);color:var(--navy-deep);border-color:#e0a43a}
+.mh-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.mh-r .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.mh-r .btn.lt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8)}
+.mh-r .btn.lt:hover{background:#fff;color:var(--navy-deep)}
+.mh-today{font-weight:800;color:#F5C99A}
+
+.ipd-body{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+/* app rail */
+.ipd-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;padding:10px;background:#F1F3F9;border-bottom:1px solid var(--line)}
+.rl-g{grid-column:1/-1;font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--kick);padding:2px 4px 0}
+.rl{position:relative;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--navy-deep);font:800 15px/1.1 "League Spartan",sans-serif;text-align:left}
+.rl:hover{background:#fff;border-color:var(--line)}
+.rl.on{background:#0F2148;color:#FDBA74;border-color:#0F2148}
+.rl .ic{font-size:19px;flex:none;width:24px;text-align:center}
+.rl .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl .bd{flex:none;min-width:22px;height:22px;border-radius:999px;background:var(--orange);color:#fff;font-size:12.5px;display:grid;place-items:center;padding:0 6px}
+.rl .bd.wk{background:var(--gold);color:var(--navy-deep)}
+
+/* the app window: realistic chrome inside the standard frame */
+.ipd-win{display:flex;flex-direction:column;min-width:0;background:#fff}
+.aw-bar{flex:none;display:flex;align-items:center;gap:12px;padding:7px 12px;background:linear-gradient(180deg,#F7F8FB,#E9ECF4);border-bottom:1px solid #D9DEEA;font-size:14px;color:#3A3F55;min-width:0}
+.aw-dots{display:flex;gap:6px;flex:none}.aw-dots i{width:11px;height:11px;border-radius:50%;background:#E5675B}.aw-dots i:nth-child(2){background:#E9B949}.aw-dots i:nth-child(3){background:#5FB56C}
+.aw-app{display:flex;align-items:center;gap:7px;font-weight:900;color:var(--navy-deep);flex:none;white-space:nowrap}.aw-app b{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--navy);font-size:13px}
+.aw-title{flex:1;min-width:0;text-align:center;font-weight:700;color:#4A4F66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-sim{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:#9A3412;background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:3px 9px}
+.aw-main{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.aw-pane{min-width:0;padding:12px 14px;display:flex;flex-direction:column}
+.aw-work{min-width:0;display:flex;flex-direction:column;background:#FBFAF7;border-top:1px solid var(--line)}
+
+/* the work panel */
+.wk-h{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#0F2148;color:#FDBA74}
+.wk-h b{font-size:16px;font-weight:900;letter-spacing:.04em}
+.wk-n{display:flex;gap:4px}.wk-n button{min-width:30px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 13.5px "League Spartan",sans-serif}
+.wk-n button.on{background:var(--gold);color:var(--navy-deep);border-color:#e0a43a}.wk-n button.dn:not(.on){background:rgba(74,222,128,.25)}
+.wk-c{margin-left:auto;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4E6F0}
+.wk-b{--k:1;flex:1;padding:calc(var(--k)*12px) 14px;display:flex;flex-direction:column;gap:calc(var(--k)*9px);min-height:0}
+.wk-p{font-size:calc(var(--k)*20px);font-weight:800;line-height:1.28;color:var(--navy-deep)}
+.wk-o{display:flex;flex-direction:column;gap:calc(var(--k)*6px)}
+.wo{display:flex;gap:10px;align-items:flex-start;padding:calc(var(--k)*9px) 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:calc(var(--k)*17px);font-weight:600;line-height:1.35}
+.wo:hover{border-color:var(--orange)}
+.wo:has(input:checked){border-color:var(--orange);background:var(--cream)}
+.wo input{flex:none;width:calc(var(--k)*18px + 2px);height:calc(var(--k)*18px + 2px);margin-top:2px;accent-color:var(--orange-deep)}
+.wo.right{border-color:var(--g);background:var(--gf)}.wo.wrong{border-color:var(--r);background:var(--rf)}
+.wk-ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--k)*6px)}
+.wk-ord li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:calc(var(--k)*5px) 8px calc(var(--k)*5px) 12px;background:#fff;font-size:calc(var(--k)*16.5px);font-weight:600;line-height:1.3}
+.wk-ord .ix{font-weight:900;color:var(--orange-deep);min-width:16px}
+.wk-ord small{display:block;font-size:.82em;color:var(--r);font-weight:700}
+.wk-ord .mv{display:flex;gap:4px}
+.wk-ord .mv button{width:calc(var(--k)*40px + 4px);height:calc(var(--k)*40px + 4px);border-radius:8px;border:1px solid var(--line);background:var(--tile);color:#0F2148;font-size:calc(var(--k)*17px);font-weight:900}
+.wk-ord .mv button:disabled{opacity:.35}
+.wk-ord li.right{border-color:var(--g);background:var(--gf)}.wk-ord li.wrong{border-color:var(--r);background:var(--rf)}
+.wk-fl{display:flex;flex-direction:column;gap:calc(var(--k)*8px)}
+.wf{display:flex;flex-direction:column;gap:4px}
+.wf>span:first-child{font-size:calc(var(--k)*13.5px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--kick)}
+.wf input,.wf textarea{width:100%;min-height:0;font:600 calc(var(--k)*17px)/1.35 "League Spartan",sans-serif;padding:calc(var(--k)*8px) 11px;border:1.5px solid #8a90a6;border-radius:9px;background:#fff;color:var(--ink);resize:none}
+.wf textarea{height:calc(var(--k)*74px + 10px)}
+.wf input:disabled,.wf textarea:disabled{background:#F4F6FA;color:var(--ink)}
+.wf.right input,.wf.right textarea{border-color:var(--g)}.wf.wrong input,.wf.wrong textarea{border-color:var(--r)}
+.wf small{font-size:calc(var(--k)*14.5px);font-weight:700}.wf.right small{color:var(--g)}.wf.wrong small{color:var(--r)}
+.wf .nb{display:flex;align-items:center;gap:8px}.wf .nb i{font-style:normal;font-weight:900;font-size:calc(var(--k)*19px);color:var(--navy)}.wf .nb input{max-width:240px}
+.wk-fb .fb{margin:0;font-size:calc(var(--k)*15.5px);font-weight:600;line-height:1.4}
+.wk-f{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:#fff}
+.wk-f #wkmsg{color:var(--r);font-weight:700}
+.wk-q{margin:0;font-weight:800;color:var(--navy-deep);font-size:calc(var(--k)*17px)}
+.wk-ql{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--k)*5px)}
+.wk-ql button{width:100%;display:flex;gap:6px;align-items:baseline;text-align:left;padding:calc(var(--k)*6px) 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 calc(var(--k)*15px)/1.3 "League Spartan",sans-serif;color:var(--ink)}
+.wk-ql button span{margin-left:auto;flex:none;font-weight:900;color:var(--ink-soft)}
+.wk-ql button.ok{border-color:var(--g);background:var(--gf)}.wk-ql button.no{border-color:#F3B4AE}
+.wk-ql button:hover{border-color:var(--orange)}
+.wk-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--navy-deep)}
+.wk-sum .chip{font-size:16px}
+
+/* panes: mail */
+.ml{flex:1;min-height:0;display:grid;grid-template-columns:minmax(170px,.5fr) minmax(0,1.6fr);gap:12px}
+.ml-l{display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+.ml-i{display:flex;flex-direction:column;gap:1px;text-align:left;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 13.5px/1.25 "League Spartan",sans-serif;color:var(--ink-soft)}
+.ml-i.on{border-color:var(--orange);background:var(--cream)}
+.ml-i.un .ml-f,.ml-i.un .ml-s{font-weight:900;color:var(--navy-deep)}
+.ml-f{font-size:14.5px;font-weight:700;color:var(--navy-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-f .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:6px}
+.ml-s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-d{font-size:12px}
+.ml-r{--k:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--k)*8px);border:1px solid var(--line);border-radius:12px;padding:calc(var(--k)*12px) 14px;background:#fff}
+.ml-h{font-size:calc(var(--k)*14.5px);color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:calc(var(--k)*6px)}
+.ml-h h3{font-size:calc(var(--k)*20px);font-weight:900;color:var(--navy-deep);margin-bottom:4px}
+.ml-h b{display:inline-block;min-width:44px;color:var(--navy);font-weight:800}
+.ml-body{font-size:calc(var(--k)*16.5px);font-weight:600;line-height:1.45}
+.ml-at{display:flex;gap:6px;flex-wrap:wrap}
+.att{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--k)*6px) 10px;border-radius:9px;border:1px solid var(--cream-line);background:var(--cream);font:800 calc(var(--k)*14px)/1.2 "League Spartan",sans-serif;color:var(--navy-deep);max-width:100%;text-align:left}
+.att small{font-weight:600;color:#5c3d17;font-size:.85em}
+.ml-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--ink-soft);font-size:calc(var(--k)*15px)}
+/* the reply (work note) */
+.cm{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.cm-h{flex:none;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:8px}
+.cm-h b{color:var(--navy);font-weight:900;margin-right:6px}
+.cm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.cm-tabs button{min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--tile-ink);font:800 14.5px "League Spartan",sans-serif}
+.cm-tabs button.on{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.cm-tabs button:disabled{opacity:.4;cursor:default}
+.cm-b{--k:1;flex:1;min-height:0;display:flex;flex-direction:column}
+.ipd .aig{margin:0;border:0;padding:0;background:transparent;flex:1;min-height:0;gap:calc(var(--k)*9px);font-size:calc(var(--k)*16px)}
+.ipd .aig p{font-size:calc(var(--k)*16px)}
+.ipd .aig textarea{flex:1;min-height:110px;font-size:calc(var(--k)*17px)}
+.ipd .aig[data-view=draft] .aig-r,.ipd .aig[data-view=draft] .key,.ipd .aig[data-view=draft]>.fb{display:none}
+.ipd .aig[data-view=result]>:not(.aig-h):not(.aig-r):not(.fb){display:none}
+.ipd .aig[data-view=key]>:not(.aig-h):not(.key){display:none}
+.ipd .aig .key ol{columns:2;column-gap:28px}.ipd .aig .key li{break-inside:avoid}
+.ipd .aig .aig-r,.ipd .aig .key,.ipd .aig .gap,.ipd .aig .rub label{font-size:calc(var(--k)*15.5px)}
+.ipd .aig .aig-top .big{font-size:calc(var(--k)*40px)}
+
+/* panes: documents (Doc Hub), paged */
+.dh{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.dh-tabs{flex:none;display:flex;gap:5px;flex-wrap:wrap}
+.dh-tabs button{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--tile);font:800 14px/1.2 "League Spartan",sans-serif;color:var(--tile-ink)}
+.dh-tabs button.on{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.pv{position:relative;flex:1;min-height:300px;overflow:hidden;background:#fff;border:1px solid #D9DEEA;border-top:4px solid var(--navy);border-radius:8px;padding:16px 22px;box-shadow:0 8px 20px -12px rgba(20,24,48,.45);outline:none}
+.pv-clip{height:100%;overflow:hidden}
+.pv:focus-visible{outline:3px solid var(--orange)}
+.pv-cols{height:100%;font-size:16px;transition:transform .2s}
+.pv-nav{flex:none;display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy)}
+.pv-fn{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.pp{font-family:"League Spartan",sans-serif;color:#1b1e2e;line-height:1.42}
+.pp-lh{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:8px;break-inside:avoid}
+.pp-lh b{display:block;font-size:1.08em;font-weight:900;color:var(--navy);letter-spacing:.02em}
+.pp-lh small{display:block;font-size:.78em;font-weight:700;color:#5A5F76}
+.pp-lh.us{border-bottom-color:#1D3D6B}.pp-lh.us b{color:#1D3D6B;text-transform:uppercase;font-size:.98em}
+.pp-seal{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:#1D3D6B;color:#F5C451;font-size:1em;flex:none}
+.pp-lh.lt{border-bottom:1px solid #9aa0b4}.pp-lh.ct{border-bottom:2px double #4A4F66}.pp-lh.fm,.pp-lh.dk{border-bottom-color:var(--orange)}
+.pp-t{font-size:1.06em;font-weight:900;color:var(--kick);margin:0 0 6px;break-after:avoid}
+.pp-b p{margin:0 0 .18em;font-weight:500}
+.pp-b h4{margin:.35em 0 .15em;font-size:.92em;font-weight:900;letter-spacing:.06em;color:var(--navy-deep);break-after:avoid}
+.pp-b ul{margin:0 0 .2em;padding-left:1.2em}.pp-b li{margin:0 0 .1em;font-weight:500}
+.pp-b .k{font-weight:800;color:var(--navy-deep)}
+.pp-b .sp{height:.4em}
+.pp-b .hr{border-top:1px dashed #9aa0b4;margin:.35em 0;text-align:center;font-size:.8em;color:#5A5F76}.pp-b .hr span{background:#fff;padding:0 8px;position:relative;top:-.7em}
+.pp-b .ck{font-size:1.05em;color:#5A5F76}.pp-b .ck.on{color:var(--g)}
+.pp-b table{width:100%;border-collapse:collapse;font-size:.86em;margin:.2em 0 .4em;break-inside:avoid}
+.pp-b th,.pp-b td{border:1px solid #9aa0b4;padding:3px 5px;text-align:left;vertical-align:top}.pp-b th{background:#EEF0F6}
+.pp-uspto .pp-b{font-family:"League Spartan",sans-serif}
+.pp-letter .pp-b p:nth-child(-n+5) .k{color:#5A5F76}
+.pp-end{margin-top:.5em;font-size:.75em;font-weight:700;color:#8A8FA6;text-align:center;border-top:1px solid #E3E6EE;padding-top:4px}
+
+/* panes: Case Notes, Calendar, Time & Billing, Tasks */
+.cn,.cal,.tb,.tl,.site,.ph{--k:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--k)*9px);font-size:calc(var(--k)*16px)}
+.cn-h,.cal-h,.tb-h,.tl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:calc(var(--k)*17px);color:var(--navy-deep)}
+.cn-h b,.cal-h>b,.tb-h b,.tl-h b{font-weight:900}
+.cn-h input{flex:1 1 220px;max-width:360px;font:600 calc(var(--k)*15.5px) "League Spartan",sans-serif;padding:calc(var(--k)*7px) 10px;border:1.5px solid #8a90a6;border-radius:9px}
+.cn-l,.cal-l{display:flex;flex-direction:column;gap:calc(var(--k)*6px)}
+.cn-i{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;padding:calc(var(--k)*7px) 11px;background:#fff}
+.cn-i.mine{border-left-color:var(--orange)}
+.cn-i p{margin:0;font-weight:600;line-height:1.38}
+.cn-d{font-size:.8em;font-weight:900;letter-spacing:.08em;color:var(--kick)}
+.cn-i small{font-weight:800;color:var(--ink-soft);font-size:.82em}
+.cn-rule{margin-top:auto;background:var(--cream);border:1px solid var(--cream-line);border-radius:10px;padding:calc(var(--k)*7px) 11px;font-size:calc(var(--k)*14.5px);font-weight:600;color:#5c3d17}
+.cn-rule b{color:var(--navy-deep)}
+.cal-h span{font-weight:700;color:var(--ink-soft)}
+.cal-i{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:9px;padding:calc(var(--k)*6px) 10px;background:#fff}
+.cal-i.bad{border-left-color:var(--r);background:var(--rf)}
+.cal-d{font-weight:900;color:var(--navy-deep);font-variant-numeric:tabular-nums}.cal-d small,.cal-t small{display:block;font-size:.78em;font-weight:700;color:var(--ink-soft)}
+.cal-t{font-weight:600;line-height:1.3}
+.cal-i .x{border:0;background:transparent;font-size:1em;color:var(--ink-soft);width:34px;height:34px;border-radius:8px}
+.cal-f,.cal-c{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F4F6FA;border:1px solid var(--line);border-radius:10px;padding:calc(var(--k)*7px) 10px}
+.cal-f b,.cal-c b{font-weight:900;color:var(--navy-deep);font-size:.95em}
+.cal-f input,.cal-c input,.cal-c select{font:600 calc(var(--k)*15px) "League Spartan",sans-serif;padding:calc(var(--k)*6px) 8px;border:1.5px solid #8a90a6;border-radius:8px;background:#fff;min-width:0}
+.cal-f input[name=dt],.cal-c input{width:118px}.cal-f input[name=tx]{flex:1 1 200px}.cal-c input[name=n]{width:56px}
+.cal-c output{font-weight:900;color:var(--orange-deep)}
+.cal-or{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;color:var(--ink-soft)}
+.tb table,.st-t{width:100%;border-collapse:collapse;font-size:calc(var(--k)*15px)}
+.tb th,.tb td,.st-t th,.st-t td{border-bottom:1px solid var(--line);padding:calc(var(--k)*6px) 7px;text-align:left;vertical-align:top}
+.tb th,.st-t th{background:#0F2148;color:#FDBA74;font-weight:800;font-size:.86em;letter-spacing:.05em;text-transform:uppercase}
+.tb tr.mine td{background:var(--cream)}
+.tb-h span{font-weight:700;color:var(--ink-soft);font-size:.9em}
+.tb-t{font-weight:700}
+.tl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--k)*5px)}
+.tl li button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:calc(var(--k)*7px) 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 calc(var(--k)*15.5px)/1.3 "League Spartan",sans-serif;color:var(--ink)}
+.tl li button:hover{border-color:var(--orange)}
+.tl .bx{display:grid;place-items:center;width:calc(var(--k)*20px + 2px);height:calc(var(--k)*20px + 2px);border:2px solid var(--navy);border-radius:5px;font-weight:900;color:#fff}
+.tl li.done .bx{background:var(--g);border-color:var(--g)}.tl li.done .tx{text-decoration:line-through;color:var(--ink-soft)}
+.tl .ap{font-size:.8em;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
+
+/* panes: simulated sites */
+.st-brand{font-size:calc(var(--k)*21px);font-weight:900;color:#1D3D6B;border-bottom:3px solid #1D3D6B;padding-bottom:calc(var(--k)*5px)}
+.st-brand small{display:block;font-size:.62em;font-weight:700;color:#5A5F76}
+.st-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-f label{font-weight:800;color:var(--navy-deep);font-size:.95em}
+.st-f>input{flex:1 1 200px;max-width:320px;font:700 calc(var(--k)*17px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;padding:calc(var(--k)*9px) 10px;border:1.5px solid #8a90a6;border-radius:8px;text-transform:uppercase}
+.st-ck{display:flex;align-items:center;gap:5px;font-weight:700!important;font-size:.88em!important}
+.st-ck input{accent-color:var(--orange-deep);width:17px;height:17px}
+.st-cnt{margin:0;font-weight:800;color:var(--navy-deep)}
+.st-t td small{display:block;font-size:.82em;color:var(--ink-soft);font-weight:600}
+.st-t .m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lv{display:inline-block;font-weight:900;font-size:.82em;padding:1px 8px;border-radius:999px;background:#E9EBEF;color:#64748B}.lv.on{background:var(--gf);color:var(--g)}
+.st-note{margin:0;font-size:calc(var(--k)*14.5px);font-weight:600;color:var(--ink-soft)}
+.st-dir{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:.9em;color:var(--ink-soft)}
+.st-dir button{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--k)*4px) 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font:800 calc(var(--k)*14px)/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--navy-deep)}
+.st-dir button small{font:600 .78em "League Spartan",sans-serif;color:var(--ink-soft)}
+.st-err{padding:calc(var(--k)*9px) 12px;border-left:5px solid #B42318;background:#FEF3F2;border-radius:0 10px 10px 0;font-weight:600}
+.st-res{border:1px solid var(--line);border-radius:10px;padding:calc(var(--k)*9px) 12px;background:#fff}
+.st-res small{font-size:.8em;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
+.st-res h3{font-size:calc(var(--k)*19px);font-weight:900;color:#1D3D6B;margin:2px 0 4px}
+.st-res p{margin:0 0 4px;font-weight:600;line-height:1.38}
+.st-h{margin:4px 0 0;padding-left:1.1em;font-size:.92em}.st-h li span{font-weight:900;color:var(--navy);margin-right:8px;font-variant-numeric:tabular-nums}
+.fs-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.fs-tabs button{padding:calc(var(--k)*6px) 12px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font:800 calc(var(--k)*14.5px) "League Spartan",sans-serif;color:var(--tile-ink)}
+.fs-tabs button.on{background:#1D3D6B;border-color:#1D3D6B;color:#fff}
+.cp-steps{display:flex;gap:4px;flex-wrap:wrap}.cp-steps span{font-size:calc(var(--k)*12.5px);font-weight:800;padding:3px 8px;border-radius:6px;background:#E9EBEF;color:#64748B}.cp-steps span.on{background:#1D3D6B;color:#fff}
+.cp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--k)*5px)}
+.cp-form label{display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,1fr);gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:calc(var(--k)*4px)}
+.cp-form label span{font-weight:900;color:var(--navy-deep);font-size:.92em}
+.cp-form output{font-weight:600}
+.ph-card{display:flex;align-items:center;gap:12px;padding:calc(var(--k)*10px) 14px;border-radius:12px;background:var(--hero);color:#fff}
+.ph-ic{font-size:calc(var(--k)*30px)}.ph-card b{display:block;font-size:1.1em;font-weight:900}.ph-card small{color:#C9CDE3;font-weight:600}
+.ph-live{margin-left:auto;font-weight:900;color:#4ADE80}
+.ph-rule{border:1px solid var(--cream-line);background:var(--cream);border-radius:10px;padding:calc(var(--k)*8px) 12px;color:#5c3d17;font-weight:600}.ph-rule b{color:var(--navy-deep)}.ph-rule ul{margin:4px 0 0;padding-left:1.2em}
+.ph-log{font-weight:600;color:var(--ink-soft)}.ph-log b{display:block;color:var(--navy-deep)}
+
+/* the Practice Lab home */
+.hm-b{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.hm-m,.hm-l{--k:1;padding:calc(var(--k)*14px) 18px;display:flex;flex-direction:column;gap:calc(var(--k)*7px);min-width:0}
+.hm-m{background:#FBFAF7;border-bottom:1px solid var(--line)}
+.hm-k{font-size:calc(var(--k)*13px);font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--kick)}
+.hm-m h2{font-size:calc(var(--k)*26px);font-weight:900;color:var(--navy-deep)}
+.hm-mt{margin:0;font-size:calc(var(--k)*17px);font-weight:800;color:var(--navy)}
+.hm-m p{margin:0;font-size:calc(var(--k)*16.5px);font-weight:600;line-height:1.45}
+.hm-lbl{font-size:calc(var(--k)*13px);font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--kick);margin-top:calc(var(--k)*4px)}
+.hm-rows{display:flex;flex-direction:column;gap:calc(var(--k)*6px)}
+.hm-row{display:flex;align-items:center;gap:12px;padding:calc(var(--k)*8px) 12px;border-radius:12px;border:1px solid #E2E8F0;background:var(--tile);text-decoration:none;color:var(--navy-deep)}
+.hm-row:hover{border-color:var(--orange);background:#fff}
+.hm-row .n{flex:none;font-size:calc(var(--k)*20px);font-weight:900;color:var(--orange-deep);min-width:26px}
+.hm-row .tt{flex:1;min-width:0;font-size:calc(var(--k)*17.5px);font-weight:800;line-height:1.2}
+.hm-row .tt small{display:block;font-size:.8em;font-weight:600;color:var(--ink-soft);margin-top:2px}
+.hm-row .sc{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.hm-row.kc{background:var(--cream);border-color:var(--cream-line)}
+.hm-how ul{margin:2px 0 0;padding-left:1.15em;font-size:calc(var(--k)*15px);font-weight:600;line-height:1.4}
+
+/* laptops and up: one screen, no scrolling */
+@media(min-width:1001px) and (min-height:480px){
+  main.fit .ipd-band>.wrap{min-height:0}
+  main.fit .ipd{flex:1;min-height:0}
+  .ipd-body{flex:1;min-height:0;grid-template-columns:clamp(150px,11.5vw,186px) minmax(0,1fr)}
+  .ipd-rail{display:flex;flex-direction:column;gap:clamp(1px,.45vh,5px);padding:8px;border-bottom:0;border-right:1px solid var(--line);overflow:hidden}
+  .rl{min-height:0;padding:clamp(4px,.75vh,8px) 9px;font-size:clamp(13.5px,1.75vh,16px)}
+  .rl-g{padding-top:clamp(2px,.6vh,8px);font-size:clamp(10.5px,1.3vh,12px)}
+  .ipd-win{min-height:0}
+  .aw-main{flex:1;min-height:0;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+  .ipd-win.wide .aw-main{grid-template-columns:minmax(0,1fr)}
+  .aw-pane,.aw-work{min-height:0;overflow:clip}
+  .aw-work{border-top:0;border-left:1px solid var(--line)}
+  .wk-b{overflow:clip}
+  .ipd-fit{flex:1;min-height:0;overflow:clip}
+  .ml-r.ipd-fit{flex:none;height:100%}
+  .cm-b{overflow:clip}
+  .ipd-mh{padding:clamp(5px,.9vh,9px) 16px}
+  .ipd .ipd-mh{flex-wrap:nowrap}
+  .mh-q{flex:none}.mh-r{flex:none}.mh-f{flex:none}
+  .hm-b{flex:1;min-height:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .hm-m{border-bottom:0;border-right:1px solid var(--line)}
+  .hm-m,.hm-l{overflow:hidden;min-height:0}
+  .pv{min-height:0}
+}
+@media(min-width:1001px) and (max-width:1599px){.mh-c{display:none}}
+@media(min-width:1001px) and (max-width:1300px){
+  .ipd-body{grid-template-columns:150px minmax(0,1fr)}
+  .rl{gap:6px;padding-left:7px;padding-right:7px;font-size:clamp(13px,1.7vh,14.5px)}.rl .ic{width:20px;font-size:17px}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:800px){
+  .mh-f small,.mh-a small,.mh-q>small{display:none}
+  .mh-logo{width:32px;height:32px;font-size:18px}
+  .wq{height:30px}
+}
+/* phones and tablets: stacked, scrolls down, never sideways */
+@media(max-width:1000px){
+  .ipd-mh{gap:10px}.mh-c,.mh-a{border-left:0;padding-left:0;flex-basis:100%}
+  .mh-r{margin-left:0}
+  .ml{grid-template-columns:minmax(0,1fr)}
+  .ml-l{max-height:none}
+  .pv{height:auto;min-height:0}.pv-clip{height:auto}
+  .aw-title{display:none}
+  .ipd .aig .key ol{columns:1}
+  .cp-form label{grid-template-columns:minmax(0,1fr)}
+  .st-t{display:block;overflow-x:auto}
+  .tb table{display:block;overflow-x:auto}
+}
+@media(max-width:600px){
+  .ipd{border-width:4px;border-radius:16px}
+  .ipd-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aw-sim{display:none}
+  .wk-c{margin-left:0}
+  .cal-i{grid-template-columns:minmax(0,1fr) auto}.cal-i .cal-t{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.pv-cols{transition:none}}

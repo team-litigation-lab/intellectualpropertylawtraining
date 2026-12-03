@@ -4,9 +4,24 @@ A static, five-day Intellectual Property law training portal (trademarks, copyri
 
 1. **Lesson Deck** (the day's landing page): one deck in the LSH lesson-deck pattern. Slide 0 is the Lesson Card, which scales its type to fill the deck and centres itself, with the Activity & Task Sequence, Today's Focus, the Objective and the Key Takeaways. It is followed by the original slides (with the legal updates), each under its section band. A bottom bar holds Previous, 🗺 Roadmap, a progress row, Next up and Next.
 
-**One screen fits all:** on laptops and desktops (1001×480 and up) the window never scrolls. The top bar and footer stay in place. The dashboard and the lesson deck fit the screen exactly, with each slide sized to the room left. Longer pages (Practice Lab, Knowledge Check, Scorecards) scroll inside the area between the bar and the footer. **The 🗺 Roadmap is a pop-up** that lists every day's sections, labs and checks; it opens from the dashboard and from the deck.
+**One screen fits all:** on laptops and desktops (1001×480 and up) the window never scrolls. The top bar and footer stay in place. The dashboard, the lesson deck and every Practice Lab screen (the IP Desk) fit the screen exactly, with each slide sized to the room left. Longer pages (Knowledge Check, Scorecards) scroll inside the area between the bar and the footer. **The 🗺 Roadmap is a pop-up** that lists every day's sections, labs and checks; it opens from the dashboard and from the deck.
 2. **Key Points**: a summary of each section, plus the glossary.
-3. **Practice Lab**: five graded Skill Activities on one running client file at the fictional Raman IP Law Group (supervising attorney: Atty. Priya Raman). Each takes about 10 minutes and uses single-choice, select-all and ordering tasks. The latest attempt counts.
+3. **Practice Lab: the 🖥 IP Desk.** Five graded Skill Activities on one running client file at the fictional Raman IP Law Group (supervising attorney: Atty. Priya Raman). The lab stays on its own pages (`#day-N-lab`, `#day-N-lab-K`), not in the deck, and opens with the day's matter and its five assignments. Each activity opens as a one-screen matter desk (`js/ip-desk.js`, `css/ip-desk.css`), the way an IP legal assistant works a file:
+   - **The matter header** (navy band): firm, matter number, client, the activity, and the **work queue** (one chip per work item, coloured as it is done, plus 📝 for the work note).
+   - **Matter apps:**
+     - **✉️ Mail:** the assignment arrives as an e-mail from Atty. Raman (built from the brief) with the exhibits attached. Every e-mail in the exhibits is its own message, with unread state.
+     - **📄 Doc Hub:** the cover sheet, each exhibit styled as the real document (intake form, USPTO office action, letter, agreement, docket, memo), and the firm's desk manual (file names `Client_Document-Name_YYYY-MM-DD`, subject lines, Case Notes, docket and time entry rules). Long documents are paged and their type scales to fit.
+     - **🗒️ Case Notes** (searchable), **📅 Calendar** (the docket, with entries and a date calculator), **⏱️ Time & Billing** (tenths of an hour) and **✔️ Tasks** (the matter's work list).
+     - **📞 Phone** when a caller is on the line.
+   - **Simulated sites**, marked as such, on the course's fictional data: 🔤 Mark Search (`trademarkRecords` in each day's file), 🔎 Records Status (`statusRecords`), 💵 Fees (`fees` in `content/course.json`, a snapshot as of December 3, 2026), and, where an activity needs them, ©️ the Copyright Registration Portal and 📜 Assignment Recordation. Nothing links out for the work.
+   - **Every task sits in the window of the app where it happens** (its `app` in the content), beside what it is about:
+     - the original single-choice, select-all and ordering tasks;
+     - 51 hands-on tasks: `fields` (a Doc Hub file name, an e-mail subject line, a Case Note, a docket date, a time entry, a number from the lookup or the search), each checked against a rule; and `number` (a fee total, a day or hour count), checked within a tolerance.
+
+     A completed entry lands in its app: docket dates on the Calendar, notes in Case Notes, time in Time & Billing. Each task shows its feedback when completed.
+   - **Scoring:** each task is worth 1; ordering and multi-field tasks earn their share right. When the last work item is done, the activity's score is saved to the Scorecard's Skill Activities as before. The latest attempt counts.
+   - **The work note:** the AI Grader is the reply to Atty. Raman in Mail, with Draft, Grader feedback and Answer key views. It keeps its 3 attempts, automatic re-grading and self-assessment fallback, and its answer key includes the hands-on tasks.
+   - Desk conveniences (read mail, entries, the attempt in progress) are kept per browser in `lsh-ip-desk-v1`; scores stay in the progress record.
 4. **Knowledge Check**: 20 questions, shown one at a time on a question ladder. **70% passes and opens the next day**; the best score counts. Two written **Takeaways** follow. They are AI-graded against a rubric, with a self-assessment fallback when AI grading is unavailable.
 
 The **Final Assessment** draws 25 random questions from all five Knowledge Checks.
