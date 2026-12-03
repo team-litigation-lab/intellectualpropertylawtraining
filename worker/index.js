@@ -7,7 +7,7 @@
    read here from data/course.js, and the prompt is built by grading.js (the same file the page uses), so the endpoint
    grades this course's work and nothing else.
    Replies {ok: true, result} (result as grading.js cleanNote / cleanTakeaway keep it, the score worked out here), or
-   {ok: false, error, retry}: not_configured (no ANTHROPIC_API_KEY: the page falls back to self-assessment), busy
+   {ok: false, error, retry}: not_configured (no ANTHROPIC_API_KEY and no AI_GATEWAY_SECRET: the page falls back to self-assessment), busy
    (rate limited or Claude overloaded: the page retries later by itself), bad_request, incomplete.
    Claude: the official SDK, model ANTHROPIC_MODEL or claude-opus-5-5, effort medium, structured outputs (the JSON schemas
    in grading.js), server-side fallbacks on a refusal. One call per grading (maxRetries 0); the page owns retries.
@@ -41,9 +41,33 @@ function clientFor(key) {
   return client;
 }
 
+/* The Portal's shared AI gateway (Training-Portal functions/api/ai-gateway.js): with no ANTHROPIC_API_KEY on this Worker but
+   AI_GATEWAY_SECRET set (the same secret the Portal, the CMS and the other programs use), grading goes there, on the Portal's
+   master key pool and shared budget (json requests get the grading model and the review reserve). PORTAL_URL overrides the Portal. */
+const PORTAL = "https://cm-training-activity.pages.dev";
+const gatewayOn = (env) => !!String(env.AI_GATEWAY_SECRET || "").trim();
+async function viaGateway(env, prompt, clean) {
+  let res, data = null;
+  try {
+    res = await fetch(String(env.PORTAL_URL || PORTAL).replace(/\/+$/, "") + "/api/ai-gateway", {
+      method: "POST",
+      headers: { "content-type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
+      body: JSON.stringify({ module: "standard", user: "ip-law-training", json: true, tier: "grading", maxTokens: 4000,
+        messages: [{ role: "user", text: prompt + "\nReturn the JSON object only." }] }),
+    });
+    data = await res.json().catch(() => null);
+  } catch (e) { return fail("busy", 503, true); }
+  if (res.status === 401 || res.status === 501) return fail("not_configured", 503);
+  if (res.status === 429 || res.status >= 500 || !data?.success) return fail("busy", 503, true);
+  let parsed = null;
+  try { parsed = JSON.parse(String(data.text || "").replace(/^```(?:json)?\s*|\s*```$/g, "")); } catch (e) {}
+  const result = clean(parsed);
+  return result ? json({ ok: true, result, model: data.model }) : fail("incomplete", 502, true);
+}
+
 async function grade(request, env) {
   const key = String(env.ANTHROPIC_API_KEY || "").trim();
-  if (!key) return fail("not_configured", 503);
+  if (!key && !gatewayOn(env)) return fail("not_configured", 503);
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return fail("bad_request", 403);
   if (limited(request.headers.get("cf-connecting-ip") || "local")) return fail("busy", 429, true);
@@ -66,6 +90,7 @@ async function grade(request, env) {
     prompt = G.takeawayPrompt(t, answer); schema = G.TAKEAWAY_SCHEMA; clean = G.cleanTakeaway;
   } else return fail("bad_request", 400);
 
+  if (!key) return viaGateway(env, prompt, clean);
   let msg;
   try {
     msg = await clientFor(key).beta.messages.create({
@@ -97,7 +122,7 @@ export default {
       if (request.method !== "POST") return fail("bad_request", 405);
       return grade(request, env);
     }
-    if (url.pathname === "/api/grade/status") return json({ ok: true, configured: !!String(env.ANTHROPIC_API_KEY || "").trim() });
+    if (url.pathname === "/api/grade/status") return json({ ok: true, configured: !!String(env.ANTHROPIC_API_KEY || "").trim() || gatewayOn(env), via: String(env.ANTHROPIC_API_KEY || "").trim() ? "claude" : gatewayOn(env) ? "portal-gateway" : null });
     return env.ASSETS.fetch(request);
   },
 };
