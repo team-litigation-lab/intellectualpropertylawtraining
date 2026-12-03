@@ -753,7 +753,8 @@
       ],
       "answer": 2,
       "explanation": "Trade secret law protects confidential business information that provides a competitive advantage, such as formulas, methods, processes, customer lists, and strategies.",
-      "slideRef": 35
+      "slideRef": 35,
+      "app": "docs"
      },
      {
       "type": "multi",
@@ -771,7 +772,8 @@
        3
       ],
       "explanation": "Trademark protects names, logos, slogans, colors, sounds, and designs that distinguish goods. Trade dress (the visual appearance of a product or its packaging that signifies source) can also be protected under trademark law. The formula is a trade secret and the tablet mechanism is a potential invention.",
-      "slideRef": 33
+      "slideRef": 33,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -784,7 +786,8 @@
       ],
       "answer": 1,
       "explanation": "Utility patents protect the functional aspects of an invention, such as new machines, processes, compositions, or improvements. Patents require the invention to be novel, useful, and non-obvious, which Atty. Raman will assess.",
-      "slideRef": 34
+      "slideRef": 34,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -797,7 +800,40 @@
       ],
       "answer": 1,
       "explanation": "Assistants clarify the client's goals: protection, enforcement, commercialization, or dispute resolution. A concern about someone copying the brand points to enforcement or dispute resolution, which Atty. Raman will evaluate.",
-      "slideRef": 54
+      "slideRef": 54,
+      "app": "notes"
+     },
+     {
+      "type": "fields",
+      "prompt": "Save the completed intake form (Exhibit 1) to the matter folder. Name it using the desk naming convention in the Matter File: the date is the date the form was received.",
+      "fields": [
+       {
+        "label": "File name",
+        "re": "^brightfern_[a-z0-9-]*(intake)[a-z0-9-]*_2026-11-30(\\.pdf)?$",
+        "answer": "Brightfern_Intake-Form_2026-11-30",
+        "placeholder": "Client_Document-Name_YYYY-MM-DD"
+       }
+      ],
+      "explanation": "Client short name, a hyphenated document name, then the document's own date (received 11/30/2026) in YYYY-MM-DD so the folder sorts by date. A consistent name is how anyone at the firm finds the intake later.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Section 5 of the intake says Leila filed FERNLY online herself but gives no number. Look the application up in the IP Status Lookup and log it on the matter cover sheet.",
+      "fields": [
+       {
+        "label": "U.S. serial number",
+        "re": "^99[ ,]?418[ ,]?273$",
+        "answer": "99418273"
+       },
+       {
+        "label": "Filing basis",
+        "re": "^((section|sec\\.?|§) ?)?1 ?\\(b\\)|intent[ -]to[ -]use|\\bitu\\b",
+        "answer": "Section 1(b), intent to use"
+       }
+      ],
+      "explanation": "TSDR (simulated in the IP Status Lookup) shows Serial No. 99418273, filed 05/12/2026 under Section 1(b), intent to use, in Class 3. Log the number, the status and the date you checked it; the client's own filings are part of a complete intake.",
+      "app": "status"
      }
     ]
    },
@@ -836,7 +872,8 @@
       ],
       "answer": 3,
       "explanation": "A generic term cannot function as a trademark because it names a general category of goods or services, like 'Soap' for soap. 'Cleaning Tablets' for cleaning tablets names the product itself. Atty. Raman will advise Leila.",
-      "slideRef": 10
+      "slideRef": 10,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -849,7 +886,8 @@
       ],
       "answer": 1,
       "explanation": "Trademark conflicts can arise from similar names or logos. A live registration for a similar name on related goods is exactly what Atty. Raman needs to see first.",
-      "slideRef": 49
+      "slideRef": 49,
+      "app": "marks"
      },
      {
       "type": "mc",
@@ -862,7 +900,8 @@
       ],
       "answer": 2,
       "explanation": "Whether two businesses can share a name in different industries is a myth-or-fact question from the training, and the answer depends on legal analysis. The assistant records the facts and routes the question to Atty. Raman.",
-      "slideRef": 64
+      "slideRef": 64,
+      "app": "mail"
      },
      {
       "type": "order",
@@ -875,7 +914,39 @@
        "Atty. Raman advises Leila on risk and next steps"
       ],
       "explanation": "Strong intake comes first: collect brand materials and check for previous registrations or filings. Then the results are reviewed and summarized for the attorney, who gives the legal advice. GlowBerry's 'PureGlow' mistake shows what happens when the search step is skipped.",
-      "slideRef": 55
+      "slideRef": 55,
+      "app": "tasks"
+     },
+     {
+      "type": "fields",
+      "prompt": "Leila's question 2 is about the FERNLY landscaping company. Confirm that record in the Trademark Search and log it in your neutral summary.",
+      "fields": [
+       {
+        "label": "Registration number",
+        "re": "^(reg\\.? (no\\.? )?)?6,?980,?155$",
+        "answer": "6,980,155"
+       },
+       {
+        "label": "Class",
+        "re": "^(class |ic )?0?44$",
+        "answer": "44"
+       }
+      ],
+      "explanation": "FERNLY, Reg. No. 6,980,155, is live in Class 44 (landscape gardening services) for Fernly Gardens LLC. You record the facts; whether a Class 44 registration matters to a Class 3 application is Atty. Raman's analysis, not something you confirm to Leila.",
+      "app": "marks"
+     },
+     {
+      "type": "fields",
+      "prompt": "Write the subject line for the e-mail that sends your neutral search summary to Atty. Raman, using the desk convention (Client - Mark or Matter - Topic).",
+      "fields": [
+       {
+        "label": "Subject line",
+        "re": "^(?=.*(^brightfern\\b))(?=.*(\\bfernly\\b))(?=.*(clearance|knockout|search)).{10,}$",
+        "answer": "Brightfern - FERNLY - Clearance Search Summary"
+       }
+      ],
+      "explanation": "Client first, then the mark, then what the e-mail is. A neutral subject such as 'Clearance Search Summary' reports results without a conclusion; 'FERNLY is clear' or 'FERNLY conflict' would be a legal judgment.",
+      "app": "mail"
      }
     ]
    },
@@ -916,7 +987,8 @@
       ],
       "answer": 3,
       "explanation": "Ownership disputes often arise in work-for-hire situations. GlowBerry made the same mistake by hiring a freelance designer without a contract and assuming automatic ownership. Atty. Raman will determine who owns the logo.",
-      "slideRef": 46
+      "slideRef": 46,
+      "app": "docs"
      },
      {
       "type": "multi",
@@ -934,7 +1006,8 @@
        3
       ],
       "explanation": "Trade secret rights arise when information is kept confidential and reasonable steps are taken to protect it, such as NDAs, access controls, and internal policies. The confidentiality clause and the locked cabinet are protective steps.",
-      "slideRef": 43
+      "slideRef": 43,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -947,7 +1020,8 @@
       ],
       "answer": 0,
       "explanation": "An NDA is a contract that prevents parties from disclosing confidential information and is commonly used to protect trade secrets. Atty. Raman decides whether and how to put one in place.",
-      "slideRef": 27
+      "slideRef": 27,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -960,7 +1034,40 @@
       ],
       "answer": 3,
       "explanation": "Assistants never make legal calls and must avoid discussing client matters with unauthorized people. Tomas is a third party, so you take a message and route it to Atty. Raman.",
-      "slideRef": 57
+      "slideRef": 57,
+      "app": "phone"
+     },
+     {
+      "type": "fields",
+      "prompt": "Atty. Raman wants a dated chronology with the ownership memo. Log these two dates from Exhibits 4 and 5.",
+      "fields": [
+       {
+        "label": "Formula e-mailed to Northgate Fillers (no NDA)",
+        "re": "^(0?8/0?14/(20)?26|(august|aug)\\.? 0?14,? 2026)$",
+        "answer": "08/14/2026"
+       },
+       {
+        "label": "Tomas says he keeps the rights",
+        "re": "^(0?11/0?28/(20)?26|(november|nov)\\.? 0?28,? 2026)$",
+        "answer": "11/28/2026"
+       }
+      ],
+      "explanation": "Exhibit 5 dates the co-packer disclosure 08/14/2026; Exhibit 4 is Tomas's 11/28/2026 e-mail (the $1,200 payment e-mail is 04/03/2026). Dates let Atty. Raman see the sequence of disclosures and the ownership claim; she draws the conclusions.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "app": "notes",
+      "prompt": "Add today's Case Note for the ownership and confidentiality review, using the Case Notes convention (date - what you did - next step - initials).",
+      "fields": [
+       {
+        "label": "Case Note",
+        "re": "^(?=0?12/0?3/(20)?26)(?=.*(tomas|logo|designer))(?=.*(formula|trade secret|nda|northgate))(?=.*(raman|attorney)).{30,}$",
+        "answer": "12/03/2026 - Flagged logo ownership gap (Tomas Reyes, no written agreement) and formula confidentiality gaps (no NDA with Northgate, open folder, recipe e-mailed to friends) - Sent to Atty. Raman for review - (JD)",
+        "long": true
+       }
+      ],
+      "explanation": "A Case Note starts with the date, says what came in and what you did, and who has it next, in facts only. Anyone opening the matter tomorrow can pick it up from the note; a conclusion such as 'they infringe' or 'we own it' does not belong in it."
      }
     ]
    },
@@ -1000,7 +1107,8 @@
        "Client intake at Raman IP Law Group"
       ],
       "explanation": "IP work is deadline-driven, and assistants track dates carefully. Ordering the events lets Atty. Raman see which disclosures came before any filing.",
-      "slideRef": 59
+      "slideRef": 59,
+      "app": "docs"
      },
      {
       "type": "multi",
@@ -1016,7 +1124,8 @@
        1
       ],
       "explanation": "Public disclosure is any form of making an invention available to the public, and disclosing an invention before filing may destroy novelty. Internal testing in a locked workshop and a confidential attorney meeting are not public.",
-      "slideRef": 53
+      "slideRef": 53,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1029,7 +1138,8 @@
       ],
       "answer": 2,
       "explanation": "Patent pending is the status after an application is filed but before it is granted, and patent rights arise only after filing and approval. GlowBerry's 'we have a patent now' claim made the same mistake. Flag the footer for Atty. Raman; she decides what Leila should change.",
-      "slideRef": 42
+      "slideRef": 42,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1042,7 +1152,31 @@
       ],
       "answer": 0,
       "explanation": "A provisional patent application secures an early filing date but does not become a patent unless followed by a non-provisional application. Whether to file one is Atty. Raman's decision.",
-      "slideRef": 18
+      "slideRef": 18,
+      "app": "mail"
+     },
+     {
+      "type": "fields",
+      "prompt": "Atty. Raman asked that the U.S. one-year grace period be docketed for her review, counted from the FIRST public disclosure in Exhibit 6. Enter the docket date.",
+      "fields": [
+       {
+        "label": "Grace period outside date",
+        "re": "^(0?10/0?17/(20)?27|(october|oct)\\.? 0?17,? 2027)$",
+        "answer": "10/17/2027",
+        "docket": "FERNLY tablet: U.S. 1-year grace period ends (from 10/17/2026 expo disclosure). For Atty. Raman's review."
+       }
+      ],
+      "explanation": "Under 35 U.S.C. 102(b)(1), an inventor's own public disclosure is not prior art against a U.S. application filed within one year, so the outside date runs from the 10/17/2026 expo demonstration: 10/17/2027. Many other countries have no such grace period. Docket the date; whether and where to file is Atty. Raman's decision.",
+      "app": "calendar"
+     },
+     {
+      "type": "number",
+      "unit": "days",
+      "answer": 318,
+      "tol": 1,
+      "prompt": "How many days are left from today (12/03/2026) to that outside date (10/17/2027)? Atty. Raman wants the count in her timeline.",
+      "explanation": "From 12/03/2026 to 10/17/2027 is 318 days. The count shows the attorney how much time remains; it is not a reason to wait, and you do not tell Leila whether a patent can still be filed.",
+      "app": "calendar"
      }
     ]
    },
@@ -1081,7 +1215,8 @@
       ],
       "answer": 2,
       "explanation": "Assistants track office action due dates. Exhibit 8 states the response deadline is 03/01/2027. 05/12/2026 is the filing date and 12/01/2026 is the issue date.",
-      "slideRef": 59
+      "slideRef": 59,
+      "app": "calendar"
      },
      {
       "type": "order",
@@ -1094,7 +1229,8 @@
        "Follow up with Leila for any missing documents or clarifications"
       ],
       "explanation": "Keep organized files, track the deadline, and get the document to the attorney first. Client updates on office actions and follow-up for missing documents come after the attorney has reviewed it.",
-      "slideRef": 61
+      "slideRef": 61,
+      "app": "tasks"
      },
      {
       "type": "mc",
@@ -1107,7 +1243,8 @@
       ],
       "answer": 2,
       "explanation": "An office action is a formal written communication explaining issues with an application that must be addressed. Trademarks may face refusals, so you explain the process clearly without predicting the outcome and route the advice to Atty. Raman.",
-      "slideRef": 17
+      "slideRef": 17,
+      "app": "mail"
      },
      {
       "type": "mc",
@@ -1120,7 +1257,55 @@
       ],
       "answer": 3,
       "explanation": "'Anything posted online is free to use' is one of the training's myths, and the GlowBerry scenario shows the risk of using a Google Images photo on a label. You flag the facts; Atty. Raman decides.",
-      "slideRef": 69
+      "slideRef": 69,
+      "app": "notes"
+     },
+     {
+      "type": "fields",
+      "prompt": "Docket the backup date: the deadline that would apply if Atty. Raman files the one three-month extension for the FERNLY office action.",
+      "fields": [
+       {
+        "label": "Extended response deadline",
+        "re": "^(0?6/0?1/(20)?27|(june|jun)\\.? 0?1,? 2027)$",
+        "answer": "06/01/2027",
+        "docket": "FERNLY (SN 99418273): extended response deadline IF the 3-month extension is filed by 03/01/2027."
+       }
+      ],
+      "explanation": "Trademark office actions now carry a three-month response period with one three-month extension available for a fee. The extension must be requested by 03/01/2027 and moves the deadline to 06/01/2027. Keep 03/01/2027 as the working deadline; the extension is Atty. Raman's call.",
+      "app": "calendar"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 125,
+      "tol": 0,
+      "prompt": "Leila will ask what an extension costs. Using the Fee Schedule, what is the USPTO fee for that one three-month extension (one application)?",
+      "explanation": "The USPTO fee to extend the deadline for responding to an office action on an application is $125. You may give the fee figure once Atty. Raman decides to extend; whether to extend is her decision.",
+      "app": "fees"
+     },
+     {
+      "type": "fields",
+      "app": "time",
+      "prompt": "Record your time in Time & Billing. This work took you 12 minutes today, 12/03/2026. Bill in tenths of an hour, rounding up, with a past-tense narrative.",
+      "fields": [
+       {
+        "label": "Date",
+        "re": "^(0?12/0?3/(20)?26|(december|dec)\\.? 0?3,? 2026)$",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Hours",
+        "re": "^0?\\.20?( ?(h|hr|hrs|hours?))?$",
+        "answer": "0.2"
+       },
+       {
+        "label": "Narrative",
+        "re": "^(?=.*(office action))(?=.*(docket|calendar)).{10,}$",
+        "answer": "Docketed the FERNLY office action response deadline and drafted a holding reply to the client for attorney review",
+        "long": true
+       }
+      ],
+      "explanation": "12 minutes is 0.2 hours: each tenth is 6 minutes, and a part-tenth rounds up. The narrative says what you did, specifically enough for the client's bill, with no legal conclusions."
      }
     ]
    }
@@ -1432,5 +1617,47 @@
    "note": "Nothing filed. The tablet was shown at the Pacific Home & Garden Expo on 10/17/2026 and on Instagram on 10/18/2026, and the website calls it 'patented.' Atty. Raman is reviewing the timeline before any filing decision."
   }
  ],
- "icon": "💡"
+ "icon": "💡",
+ "trademarkRecords": [
+  {
+   "mark": "FERNLEA HOME",
+   "reg": "7412309",
+   "sn": "98204417",
+   "cls": "3",
+   "goods": "Laundry detergent pods; household cleaning preparations",
+   "owner": "Fernlea Home Goods Inc.",
+   "status": "LIVE",
+   "detail": "Registered 03/11/2025"
+  },
+  {
+   "mark": "FERNLY",
+   "reg": "6980155",
+   "sn": "97311086",
+   "cls": "44",
+   "goods": "Landscape gardening services",
+   "owner": "Fernly Gardens LLC",
+   "status": "LIVE",
+   "detail": "Registered 2023"
+  },
+  {
+   "mark": "FERNLY",
+   "reg": "",
+   "sn": "99418273",
+   "cls": "3",
+   "goods": "Cleaning stuff and related items (as filed; identification under office action)",
+   "owner": "Brightfern Botanics LLC",
+   "status": "LIVE",
+   "detail": "Pending: non-final office action 12/01/2026"
+  },
+  {
+   "mark": "FERN & FIELD",
+   "reg": "",
+   "sn": "90377215",
+   "cls": "3",
+   "goods": "Hand soap",
+   "owner": "Fern & Field Soapworks",
+   "status": "DEAD",
+   "detail": "Abandoned 2021"
+  }
+ ]
 }

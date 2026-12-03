@@ -559,6 +559,165 @@ dl.gl dt{font-weight:900}
   body.has-fnav .foot .dk-nav .btn{min-height:34px;padding-block:6px}
   main.fit .dk-band{padding:6px 14px;font-size:clamp(13px,1.8vh,15.5px)}
 }
+/* ONE SCREEN FITS ALL, the long pages: Key Points, Knowledge Check, Final, Scorecards, Revision Log, Know Your Tools,
+   IP Status Lookup and Admin page instead of scrolling. A pager (.pgr) shows one page (.pg) at a time with ← Previous,
+   a page strip and Next →; a list page (.pg-items) is split into as many pages as its rows need, worked out from the
+   room; a card a little too tall is zoomed down (.fz) to fit, keeping body text at about 13px or more. */
+.pgr{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.pg-bar:empty{display:none}
+.pg-bar .btn{min-height:40px;padding:6px 16px;font-size:15px}
+.pg-strip{flex:1;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0}
+.pg-strip button{flex:none;font:inherit;font-size:14px;font-weight:800;min-width:36px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--navy-deep);cursor:pointer;font-variant-numeric:tabular-nums}
+.pg-strip button:hover{border-color:var(--orange);background:#fff}
+.pg-strip button[aria-current=page]{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.pg-strip i{flex:none;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--kick);margin:0 1px 0 8px}
+.pg-strip i:first-child{margin-left:0}
+.pg-n{flex:none;font-size:14px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pgr.mini>.pg-bar{gap:6px}
+.pgr.mini>.pg-bar .btn{min-height:34px;padding:4px 12px;font-size:14px}
+.pgr.mini .pg-strip button{min-width:32px;height:30px;font-size:13.5px}
+.fz{display:flex;flex-direction:column;gap:inherit;min-width:0}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dl.gl.gp{display:block}
+dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr)}
+.tkx{display:flex;flex-direction:column;gap:8px}
+.pd-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:12px}
+.pd-day .dd{display:flex;flex-direction:column;min-width:0}
+.pd-day .dd h3{flex:none}
+.wn{font-size:15px;line-height:1.45;color:var(--ink)}
+.wn b{display:block;color:var(--navy-deep);font-size:16px}
+.wn p{margin:4px 0 0;white-space:pre-wrap}
+.wn i{display:block;margin-top:6px;padding:8px 12px;border-left:3px solid var(--orange);background:var(--tile);border-radius:0 8px 8px 0;white-space:pre-wrap}
+.pd-tbl tr{cursor:pointer}
+.up1 .lbl{margin-bottom:6px}
+.up1 .sl{margin-left:0}
+.up1>.up-tx>b{display:block;margin:8px 0 2px}
+.src-all{display:flex;flex-direction:column;gap:10px}
+.src-all .sr b{display:block;font-size:16.5px;color:var(--navy-deep)}
+.src-all .src{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.cs-back{display:none}
+.kt-list a b{font-weight:inherit;flex:1;min-width:0}
+@media(max-width:1000px){.pd-day{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){dl.gl.gp>div{grid-template-columns:minmax(0,1fr)}dl.gl.gp dt{border-bottom:0;padding-bottom:0}}
+@media(min-width:1001px) and (min-height:480px){
+  .fz{min-height:100%}
+  /* the top bar keeps to one row of pills (two rows on the narrowest laptops), and the day bar in the footer to one row */
+  .bar .in{gap:12px}
+  .foot .dk-nav{flex-wrap:nowrap}
+  main.fit .wrap.stack:has(>.pgr,>.cs,>.kt-deck,>.adm){gap:12px}
+  main.fit .backp{margin-bottom:0;padding:5px 14px;flex:none}
+  /* a day's page (and Final, Scorecards, Revision Log): the band, then the cards fill the room */
+  main.fit .lc.pf{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+  main.fit .lc.pf>*{flex:none}
+  main.fit .lc.pf>.lc-b{padding:8px 22px;gap:6px 18px}
+  main.fit .lc.pf>.lc-b .x b{font-size:clamp(18px,2.6vh,23px)}
+  main.fit .lc.pf>.lc-b .x span{font-size:clamp(14px,2vh,16.5px)}
+  main.fit .lc.pf>.lc-b .big{font-size:clamp(34px,5.4vh,58px)}
+  main.fit .lc.pf>.lc-body{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  main.fit .lc.pf>.lc-body>*{min-height:0;overflow:hidden}
+  main.fit .lc.pf .col,main.fit .lc.pf .wp{min-height:0}
+  main.fit .pgr{flex:1;min-height:0}
+  main.fit .pg-view{flex:1;min-height:0;position:relative}
+  main.fit .pg{height:100%;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  main.fit .pg.split>.fz{height:100%;min-height:0}
+  main.fit .pg>.fz>*,main.fit .pg>.wp,main.fit .pg>.pd-day{flex:1 1 auto}
+  main.fit .pg-items{flex:1;min-height:0;overflow:hidden;position:relative}
+  main.fit .pg-room{flex:1;min-height:0;overflow:hidden}
+  main.fit .pg-bar{flex:none;flex-wrap:nowrap}
+  main.fit .pg-strip{flex-wrap:nowrap;overflow:hidden}
+  main.fit .lc-body>.col>.pgr,main.fit .lc-body>.wp>.pgr{flex:1}
+  /* Knowledge Check: one question per screen beside the ladder; each Takeaway on its own screen */
+  main.fit .ladder{flex:1;min-height:0;justify-content:space-between}
+  main.fit .ladder.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,11),auto);grid-template-columns:1fr 1fr;gap:4px 8px;align-content:space-between}
+  main.fit #tkw .q{flex:1;display:flex;flex-direction:column;min-height:0}
+  main.fit #tkw textarea{flex:1 1 90px;min-height:90px;resize:none}
+  main.fit .row .clamp2{-webkit-line-clamp:2}
+  /* Scorecards: Overview, then a page per day; a trainee's graded work notes page one note at a time */
+  main.fit .pd-day{height:100%;grid-template-rows:minmax(0,1fr)}
+  main.fit .pd-day .dd{overflow:hidden;min-height:0}
+  main.fit .pd-day .dd>.pgr{flex:1;min-height:0}
+  main.fit .sys{padding:9px 12px}
+  main.fit .pd-tbl td,main.fit .pd-tbl th{padding:6px 10px}
+  /* Revision Log: one update per page, its before / after slides fitted beside it */
+  main.fit .up1{height:100%;display:flex;flex-direction:column;gap:6px}
+  main.fit .up1.has-ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
+  main.fit .up1 .up-tx{min-height:0;min-width:0}
+  main.fit .ba-fit{display:grid;grid-template-rows:repeat(var(--n,1),minmax(0,1fr));gap:10px;min-height:0}
+  main.fit .ba-fit .ba{margin:0;min-height:0}
+  main.fit .ba-fit figure{display:flex;flex-direction:column;min-height:0;min-width:0}
+  main.fit .ba-fit figure>img,main.fit .ba-fit figure>a{flex:1;min-height:0;display:block}
+  main.fit .ba-fit img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center top;background:transparent;border:0;border-radius:6px}
+  main.fit .ba-fit figcaption{flex:none;text-align:center}
+  /* Know Your Tools: the tool list shares out the height; the sheet's type scales down to fit */
+  main.fit .kt-deck{padding:14px 20px}
+  main.fit .kt-head h2{font-size:clamp(22px,3.4vh,30px)}
+  main.fit .kt-head p{margin:2px 0 10px}
+  main.fit .kt-list{overflow:hidden;gap:4px}
+  main.fit .kt-list li{flex:1 1 0;min-height:0;display:flex;max-height:52px}
+  main.fit .kt-list a{flex:1;min-height:0;padding:2px 12px;font-size:clamp(13.5px,2vh,15.5px)}
+  main.fit .kt-list a b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main.fit .kt-sheet{overflow:hidden;display:flex;flex-direction:column}
+  main.fit .kt-sheet .kt-k{font-size:14px}
+  /* IP Status Lookup: the directory is paged; a status result takes the whole card, the directory a button away */
+  main.fit .cs-list{overflow:hidden}
+  main.fit .cs-card{overflow:hidden;display:flex;flex-direction:column}
+  main.fit .cs-dir .pgr{flex:1;min-height:0}
+  main.fit .cs.res{grid-template-columns:minmax(0,1fr)}
+  main.fit .cs.res .cs-dir,main.fit .cs.res .cs-intro{display:none}
+  main.fit .cs.res .cs-back{display:inline-flex}
+  main.fit .cs.res .cs-res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+  main.fit .cs-out{margin:10px 0 6px}
+  /* Admin: the panel fills the room; tables page their rows */
+  main.fit .wrap.stack>.adm{flex:1;min-height:0}
+  main.fit .adm-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  main.fit .adm-b>.adm-card{flex:none;display:flex;flex-direction:column;min-height:0}
+  main.fit .adm-b>.adm-card.grow,main.fit .adm-b>.pgr{flex:1}
+  main.fit .adm-card>.b{flex:1;min-height:0}
+  main.fit .adm-card>.h{padding:8px 16px;font-size:20px}
+  main.fit .adm .tbl th,main.fit .adm .tbl td{padding:7px 8px}
+  main.fit .adm .tbl .chip{min-width:46px;padding:3px 7px}
+  main.fit .adm-hd{padding:12px 18px}
+}
+/* the narrower laptops: smaller pills so the bar keeps to one row (two on the narrowest), the footer bar to one row */
+@media(min-width:1001px) and (max-width:1439px) and (min-height:480px){
+  .bar{padding-top:6px;padding-bottom:6px}
+  nav.days{gap:6px;padding:4px}
+  nav.days a{padding:6px 11px;font-size:14px}
+  .brand{font-size:17px}
+}
+@media(min-width:1001px) and (max-width:1250px) and (min-height:480px){
+  nav.days{margin-left:0;flex:1;justify-content:space-between;flex-wrap:nowrap}
+  nav.days a{padding:5px 9px;font-size:13.5px;gap:4px}
+  .foot .dk-nav .nph{display:none}
+  .foot .dk-nav .nextup{max-width:230px}
+  .foot .dk-nav .dots{flex:1 1 40px;overflow:hidden}
+  main.fit .adm .tbl th{white-space:normal;line-height:1.15}
+}
+/* shorter screens: a slimmer page header and admin header, so the cards keep the room */
+@media(min-width:1001px) and (min-height:480px) and (max-height:820px){
+  main.fit .lc.pf>.lc-h{padding:6px 20px;gap:14px}
+  main.fit .lc.pf>.lc-h .logo{width:min(84px,9vh)}
+  main.fit .lc.pf>.lc-h .seal{width:min(40px,5.4vh)}
+  main.fit .lc.pf>.lc-h h1{font-size:clamp(19px,3vh,26px)}
+  main.fit .lc.pf>.lc-h .track{margin-bottom:2px}
+  main.fit .lc.pf .col,main.fit .lc.pf .wp{padding:12px 16px}
+  main.fit .adm{padding:12px 18px;gap:10px}
+  main.fit .adm-tabs a{padding:6px 16px}
+  main.fit .adm-sub a{padding:2px 2px 6px}
+  main.fit .adm-hd{padding:8px 16px}
+  main.fit .adm-hd .ey{display:none}
+  main.fit .adm-hd h2{font-size:22px}
+  main.fit .sys small{display:none}
+  main.fit .kt-head p{display:none}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:660px){
+  main.fit .lc.pf>.lc-h .logo,main.fit .lc.pf>.lc-h .seal,main.fit .lc.pf>.lc-h .track{display:none}
+  main.fit .lc.pf>.lc-h{padding:6px 20px}
+  main.fit .lc.pf>.lc-h h1{font-size:20px}
+  main.fit .adm-hd .sb{display:none}
+  main.fit .lc.pf,main.fit .adm-b{gap:10px}
+}
 
 </style>
 
@@ -879,7 +1038,7 @@ function flowBar(d) {
   </div>`;
 }
 function dayShell(d, tab, bandHTML, bodyHTML, bodyClass = '') {
-  return `<section class="band"><div class="wrap"><div class="lc">
+  return `<section class="band"><div class="wrap"><div class="lc pf">
     ${pageHead(esc(d.title), `IP Law Day ${d.day} · Intellectual Property Law`)}
     ${bandHTML ? `<div class="lc-b">${bandHTML}</div>` : ''}
     <div class="lc-body ${bodyClass}">${bodyHTML}</div>
@@ -887,11 +1046,12 @@ function dayShell(d, tab, bandHTML, bodyHTML, bodyClass = '') {
   </div></div></section>`;
 }
 function lockedPage(d) {
-  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc lockc">
+  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc lockc pf">
     ${pageHead(esc(d.title), `IP Law Day ${d.day} · Locked`)}
     <div class="wp"><div class="lbl">How to open this day</div><div class="focus"><span>Pass the Day ${d.day - 1} Knowledge Check at 70% or more.</span></div>
     <p>Your best Day ${d.day - 1} score so far: ${dp(d.day - 1).kc?.best != null ? dp(d.day - 1).kc.best + '%' : 'not taken yet'}.</p>
     <div class="ctl" style="margin-top:6px"><a class="btn pri" href="#day-${d.day - 1}-quiz">Day ${d.day - 1} Knowledge Check</a><a class="btn lt" href="#day-${d.day - 1}">Day ${d.day - 1} Lesson Deck</a></div></div></div></div></section>`;
+  fitInside(app.querySelector('.lockc>.wp'));
 }
 
 /* ---------- the lesson deck: the Lesson Card, then the original (updated) slides, in one deck ---------- */
@@ -1009,11 +1169,15 @@ function deckPage(d, start) {
   show(start);
 }
 
-/* ---------- key points ---------- */
+/* ---------- key points: one section per page (Previous / Next and a page strip), then the glossary, paged ---------- */
+const kpAt = {};   // the Key Points page each day was left on
 function notes(d) {
-  app.innerHTML = dayShell(d, 'notes', `<div class="x"><b>Key Points</b><span>Every section in brief, with the glossary for review.</span></div>`,
-    `<div class="stack"><div class="two">${d.sections.map((s, i) => `<div class="wp"><div class="lbl k">${two(i + 1)} · <a href="#day-${d.day}-s${s.start}">Slides ${s.start}–${s.end}</a></div><div class="focus"><span>${esc(s.title)}</span></div><p>${esc(s.summary)}</p><ul>${s.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="wp"><div class="lbl">Glossary</div><dl class="gl">${d.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.definition)}</dd>`).join('')}</dl></div></div>`, 'wide');
+  const N = d.sections.length;
+  const secs = d.sections.map((s, i) => `<div class="pg" data-chip="${two(i + 1)}" ${i ? '' : 'data-group="Sections"'} data-title="${esc(s.title)}"><div class="wp"><div class="lbl k">Section ${two(i + 1)} of ${two(N)} · <a href="#day-${d.day}-s${s.start}">Slides ${s.start}–${s.end}</a></div><div class="focus"><span>${esc(s.title)}</span></div><p>${esc(s.summary)}</p><ul>${s.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>`).join('');
+  const gl = `<div class="pg" data-chip="📖" data-group="Glossary" data-title="Glossary"><div class="wp"><div class="lbl">Glossary <span class="gl-n"></span></div><dl class="gl gp pg-items">${d.glossary.map(g => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.definition)}</dd></div>`).join('')}</dl></div></div>`;
+  app.innerHTML = dayShell(d, 'notes', `<div class="x"><b>Key Points</b><span>Every section in brief, one page at a time, then the glossary for review.</span></div><span class="pill">${N} sections · ${d.glossary.length} terms</span>`,
+    pagerHTML(secs + gl, '', 'kp'), 'wide');
+  pager(document.getElementById('kp'), {at: kpAt[d.day] || 0, onShow: (v, k) => { kpAt[d.day] = k; const n = v.pg.querySelector('.gl-n'); if (n) n.textContent = v.of > 1 ? `· page ${v.n} of ${v.of}` : ''; }});
 }
 
 /* ---------- task widgets ---------- */
@@ -1231,32 +1395,54 @@ function runCheck(o) {
   };
   draw();
 }
-function quizPage(d, focusTk) {
+const tkAt = {};   // the Takeaway screen each day was left on, so #day-N-quiz-tk (and a re-render) comes back to it
+function tkIndex(d, on) {
   const p = dp(d.day);
-  const put = (band, body, cls) => { app.innerHTML = dayShell(d, 'quiz', band, body, cls); };
-  const run = () => runCheck({qs: d.knowledgeCheck, title: `Knowledge Check · Day ${d.day}`, day: d.day,
+  return `<div class="tkx">${d.takeaways.map((t, i) => { const r = p.tk[i]; return `<button type="button" class="row ${i === on ? 'on' : ''}" data-tk="${i}"><span class="n">T${i + 1}</span><span class="tt">Takeaway ${i + 1}<small class="clamp2">${esc(t.prompt)}</small></span>${r?.pending ? '<span class="pill">Queued</span>' : chip(r?.score ?? null)}</button>`; }).join('')}</div>`;
+}
+function quizPage(d, focusTk) {
+  const p = dp(d.day), nT = d.takeaways.length;
+  const put = (band, body, cls) => { app.innerHTML = dayShell(d, 'quiz', band, body, cls); fitCards(); };
+  const setHash = h => { if (location.hash !== '#' + h) try { history.replaceState(null, '', '#' + h); } catch (e) {} };
+  const wireIdx = () => app.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => takeaway(+b.dataset.tk));
+  // each Takeaway on its own screen: the list of Takeaways beside it, its answer box filling the room
+  const takeaway = i => {
+    tkAt[d.day] = i = Math.max(0, Math.min(nT - 1, i)); setHash(`day-${d.day}-quiz-tk`);
+    const r = p.tk[i];
+    put(`<div class="x"><b>Takeaway ${i + 1} of ${nT} · Day ${d.day}</b><span>Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</span></div>${r?.score != null ? chip(r.score) : '<span class="pill hot">Written answer</span>'}`,
+      `<div class="col"><div class="lbl">Takeaways · written answers</div>${tkIndex(d, i)}
+        <div class="ctl"><button class="btn lt" type="button" id="tkback">← Knowledge Check</button>${i < nT - 1 ? `<button class="btn pri" type="button" data-tk="${i + 1}">Takeaway ${i + 2} →</button>` : ''}</div></div>
+      <div class="wp" id="tkw">${takeawaysHTML(d, i)}</div>`);
+    wireTakeaways(d); wireIdx();
+    document.getElementById('tkback').onclick = intro;
+  };
+  const run = () => { setHash(`day-${d.day}-quiz`); runCheck({qs: d.knowledgeCheck, title: `Knowledge Check · Day ${d.day}`, day: d.day,
     render: (b, x) => put(b, x),
     onDone: s => { const k = p.kc || {best: 0, attempts: 0}; p.kc = {best: Math.max(k.best, s), last: s, attempts: k.attempts + 1, at: new Date().toISOString()}; save(); nav(location.hash.slice(1)); },
     result: (s, right, res) => {
-      const pass = s >= PASS;
-      put(`<div class="x"><b>${pass ? 'Passed.' : 'Not yet passed.'} ${right} of ${d.knowledgeCheck.length} correct.</b><span>${pass ? (d.day < D.length ? `Day ${d.day + 1} is now open. Answer the two Takeaways below.` : 'All five days are done once each check is passed. Answer the two Takeaways below.') : `You need ${PASS}% to open the next day. Review the missed items and retake.`}</span></div><span class="big">${s}%</span>`,
-        `<div class="col"><div class="lbl">Missed Questions</div>${res.map((r, i) => r ? '' : `<a class="row" href="#day-${d.day}-s${d.knowledgeCheck[i].slideRef}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(d.knowledgeCheck[i].q)}<small>Answer: ${esc(d.knowledgeCheck[i].options[d.knowledgeCheck[i].answer])}</small></span><span class="pill">Slide ${d.knowledgeCheck[i].slideRef}</span></a>`).join('') || '<div class="note">None. Every question correct.</div>'}
-          <div class="ctl"><button class="btn" id="again">Retake</button>${pass && d.day < D.length ? `<a class="btn pri" href="#day-${d.day + 1}">Go to Day ${d.day + 1}</a>` : pass ? '<a class="btn pri" href="#final">Final Assessment</a>' : ''}</div></div>
-        <div class="wp" id="tkw">${takeawaysHTML(d)}</div>`);
+      const pass = s >= PASS, miss = res.map((r, i) => r ? '' : `<a class="row" href="#day-${d.day}-s${d.knowledgeCheck[i].slideRef}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(d.knowledgeCheck[i].q)}<small>Answer: ${esc(d.knowledgeCheck[i].options[d.knowledgeCheck[i].answer])}</small></span><span class="pill">Slide ${d.knowledgeCheck[i].slideRef}</span></a>`).join('');
+      put(`<div class="x"><b>${pass ? 'Passed.' : 'Not yet passed.'} ${right} of ${d.knowledgeCheck.length} correct.</b><span>${pass ? (d.day < D.length ? `Day ${d.day + 1} is now open. Answer the two Takeaways next.` : 'All five days are done once each check is passed. Answer the two Takeaways next.') : `You need ${PASS}% to open the next day. Review the missed items and retake.`}</span></div><span class="big">${s}%</span>`,
+        `<div class="col"><div class="lbl">Missed Questions</div>${miss ? pagerHTML(`<div class="pg"><div class="tkx pg-items">${miss}</div></div>`, 'mini', 'mq') : '<div class="note">None. Every question correct.</div>'}
+          <div class="ctl"><button class="btn" type="button" id="again">Retake</button>${pass && d.day < D.length ? `<a class="btn pri" href="#day-${d.day + 1}">Go to Day ${d.day + 1}</a>` : pass ? '<a class="btn pri" href="#final">Final Assessment</a>' : ''}</div></div>
+        <div class="wp"><div class="lbl k">Next · the Takeaways</div><p style="margin-top:0">Two written answers on today's work, each on its own screen. Claude grades each one against the rubric.</p>${tkIndex(d)}<div class="ctl"><button class="btn pri" type="button" data-tk="0">✍ Answer the Takeaways</button></div></div>`);
+      pager(document.getElementById('mq'), {mini: true, hideSingle: true});
       document.getElementById('again').onclick = () => run();
-      wireTakeaways(d);
-    }});
+      wireIdx();
+    }}); };
   const kb = p.kc?.best;
-  put(`<div class="x"><b>Knowledge Check · Day ${d.day}</b><span>Twenty questions, about 10 to 15 minutes. 70% or more ${d.day < D.length ? `opens Day ${d.day + 1}` : 'passes the final day'}. Then answer two written Takeaways.</span></div>${p.kc ? chip(kb, 'Best ' + kb + '%') : '<span class="pill hot">20 questions</span>'}`,
-    `<div class="col"><div class="lbl">Your Record</div>
-      <div class="row"><span class="n">01</span><span class="tt">Knowledge Check<small>${p.kc ? `${p.kc.attempts} attempt${p.kc.attempts > 1 ? 's' : ''} · last ${p.kc.last}%` : 'Not taken yet'}</small></span>${chip(kb ?? null)}</div>
-      <div class="row"><span class="n">02</span><span class="tt">Takeaways<small>${Object.keys(p.tk).length} of ${d.takeaways.length} graded</small></span>${chip(avg(Object.values(p.tk).map(t => t.score)))}</div>
-      <div class="note"><b>Pass rule:</b> ${PASS}% on the Knowledge Check opens the next day. Retakes are allowed; your best score counts.</div>
-      <div class="ctl"><button class="btn pri" id="start">${p.kc ? 'Retake the check' : 'Start the check'}</button></div></div>
-    <div class="wp" id="tkw">${takeawaysHTML(d)}</div>`);
-  document.getElementById('start').onclick = () => { run(); window.scrollTo(0, 0); };
-  wireTakeaways(d);
-  if (focusTk) document.getElementById('tkw').scrollIntoView();
+  const intro = () => {
+    setHash(`day-${d.day}-quiz`);
+    put(`<div class="x"><b>Knowledge Check · Day ${d.day}</b><span>Twenty questions, about 10 to 15 minutes. 70% or more ${d.day < D.length ? `opens Day ${d.day + 1}` : 'passes the final day'}. Then answer two written Takeaways.</span></div>${p.kc ? chip(kb, 'Best ' + kb + '%') : '<span class="pill hot">20 questions</span>'}`,
+      `<div class="col"><div class="lbl">Your Record</div>
+        <div class="row"><span class="n">01</span><span class="tt">Knowledge Check<small>${p.kc ? `${p.kc.attempts} attempt${p.kc.attempts > 1 ? 's' : ''} · last ${p.kc.last}%` : 'Not taken yet'}</small></span>${chip(kb ?? null)}</div>
+        <div class="row"><span class="n">02</span><span class="tt">Takeaways<small>${Object.keys(p.tk).length} of ${nT} graded</small></span>${chip(avg(Object.values(p.tk).map(t => t.score).filter(fin)))}</div>
+        <div class="note"><b>Pass rule:</b> ${PASS}% on the Knowledge Check opens the next day. Retakes are allowed; your best score counts.</div>
+        <div class="ctl"><button class="btn pri" type="button" id="start">${p.kc ? 'Retake the check' : 'Start the check'}</button></div></div>
+      <div class="wp"><div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">After the check, answer two written Takeaways, each on its own screen. Claude grades each answer against the rubric; if AI grading is unavailable, you mark your answer against the model answer.</p>${tkIndex(d)}<div class="ctl"><button class="btn" type="button" data-tk="0">✍ Open the Takeaways</button></div></div>`);
+    document.getElementById('start').onclick = () => { run(); window.scrollTo(0, 0); };
+    wireIdx();
+  };
+  if (focusTk) takeaway(tkAt[d.day] || 0); else intro();
 }
 
 /* ---------- takeaways: written answers, AI-graded ---------- */
@@ -1515,10 +1701,112 @@ function caseStatusPage(q) {
   if (q) { inp.value = q; btn.disabled = false; show(q); }
 }
 
+/* ---------- ONE SCREEN FITS ALL: paging and fit-scaling, as on the sibling LSH courses ----------
+   On laptops and desktops (1001×480 and up) nothing scrolls. A long page is split into pages that each fit between the
+   top bar and the footer (how many rows go on a page is worked out from the room), and a card a little too tall for its
+   room has its type zoomed down until it fits (to a floor that keeps body text at about 13px). Phones scroll as usual. */
+const fitMode = () => app.classList.contains('fit') && innerWidth >= 1001 && innerHeight >= 480;
+const overflows = el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+function fitZoom(box, inner, min = .76) {
+  if (!box?.isConnected || !inner) return;
+  inner.style.zoom = '';
+  if (!fitMode() || !box.offsetHeight || !overflows(box)) return;
+  let lo = min, hi = 1;
+  for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; inner.style.zoom = m; if (overflows(box)) hi = m; else lo = m; }
+  inner.style.zoom = lo.toFixed(3);
+}
+// keep a card fitted to its room as it changes (an answer marked, feedback shown, the window resized); prep runs first
+function fitInside(box, min, prep) {
+  if (!box) return null;
+  if (box._fit) { box._fit(); return box.firstElementChild; }
+  let inner = box.firstElementChild;
+  if (!(inner?.classList.contains('fz') && box.children.length === 1)) { inner = document.createElement('div'); inner.className = 'fz'; inner.append(...box.childNodes); box.append(inner); }
+  let q = 0;
+  const run = () => { q = 0; if (!box.isConnected) { ro.disconnect(); mo.disconnect(); return; } inner.style.zoom = ''; prep?.(box, inner); fitZoom(box, inner, min); mo.takeRecords(); };
+  const later = () => { if (!q) q = requestAnimationFrame(run); };
+  const ro = new ResizeObserver(later), mo = new MutationObserver(later);
+  ro.observe(box); mo.observe(inner, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['open', 'hidden', 'class', 'disabled']});
+  box._fit = run; run();
+  return inner;
+}
+// the question ladder takes two columns when one is too tall for the room
+const fitLadder = col => fitInside(col, .8, () => { const l = col.querySelector('.ladder'); if (!l) return; l.classList.remove('two'); if (fitMode() && overflows(col)) { l.style.setProperty('--r', Math.ceil(l.children.length / 2)); l.classList.add('two'); } });
+// fit every card of a page: a pager pages itself, the ladder column folds, any other card zooms
+function fitCards(scope = app) {
+  scope.querySelectorAll('.lc-body>.col,.lc-body>.wp').forEach(c => c.querySelector('.pgr') ? null : c.querySelector('.ladder') ? fitLadder(c) : fitInside(c));
+}
+/* A pager: one page at a time, with ← Previous, a page strip and Next →. Each child .pg of its .pg-view is a page; a page
+   holding a .pg-items list is split into as many pages as its items need, the items per page worked out from the room
+   (on laptops and up). o: at (the page to open, or a function of the pages), onShow(v, k, V), mini (a smaller bar),
+   prev / next (button words), min (zoom floor). Returns {show, refresh}. */
+function pager(root, o = {}) {
+  if (!root) return null;
+  const view = root.querySelector(':scope>.pg-view'), bar = root.querySelector(':scope>.pg-bar'), pgs = [...view.children];
+  const own = el => el.closest('.pgr') === root;
+  const listOf = pg => [...pg.querySelectorAll('.pg-items')].find(own);
+  pgs.forEach(pg => { if (listOf(pg)) pg.classList.add('split'); });
+  let V = [], cur = 0, size = '';
+  const split = () => {
+    const keep = V[cur], keepItem = keep?.items?.[0];
+    V = [];
+    pgs.forEach(pg => pg.hidden = true);
+    for (const pg of pgs) {
+      const list = listOf(pg), items = list ? [...list.children] : [];
+      items.forEach(x => x.hidden = false);
+      if (!items.length || !fitMode()) { V.push({pg, items: null, n: 1, of: 1}); continue; }
+      pg.hidden = false;
+      const room = list.closest('.pg-room') || list, R = room.getBoundingClientRect(), cs = getComputedStyle(room);
+      const bottom = R.bottom - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth) + .5, top0 = items[0].getBoundingClientRect().top;
+      const pages = [[]]; let shift = 0;
+      for (const x of items) { const r = x.getBoundingClientRect(); if (r.bottom - shift > bottom && pages.at(-1).length) { pages.push([]); shift = r.top - top0; } pages.at(-1).push(x); }
+      pg.hidden = true;
+      pages.forEach((p, k) => V.push({pg, items: p, all: items, n: k + 1, of: pages.length}));
+    }
+    const i = keep ? V.findIndex(v => v.pg === keep.pg && (!keepItem || v.items?.includes(keepItem))) : -1;
+    return i < 0 ? V.findIndex(v => v.pg === keep?.pg) : i;
+  };
+  const drawBar = () => {
+    if (V.length < 2 && o.hideSingle) { bar.innerHTML = ''; return; }
+    let strip = '';
+    if (!o.mini || V.length > 1) V.forEach((v, k) => { const d = v.pg.dataset, c = (d.chip ?? String(pgs.indexOf(v.pg) + 1)) + (v.of > 1 ? '·' + v.n : '');
+      if (d.group && v.n === 1) strip += `<i>${esc(d.group)}</i>`;
+      strip += `<button type="button" data-k="${k}" ${k === cur ? 'aria-current="page"' : ''} title="${esc((d.title || c) + (v.of > 1 ? ` (${v.n} of ${v.of})` : ''))}">${esc(c)}</button>`; });
+    bar.innerHTML = `<button type="button" class="btn lt" data-k="${cur - 1}" ${cur ? '' : 'disabled'}>← ${o.mini ? '' : o.prev || 'Previous'}</button><div class="pg-strip">${strip}</div>${o.mini ? '' : `<span class="pg-n">${cur + 1} / ${V.length}</span>`}<button type="button" class="btn ${o.mini ? 'lt' : 'pri'}" data-k="${cur + 1}" ${cur < V.length - 1 ? '' : 'disabled'}>${o.mini ? '' : o.next || 'Next'} →</button>`;
+    // a long strip keeps the chips nearest the page shown
+    const st = bar.querySelector('.pg-strip');
+    if (fitMode() && st.scrollWidth > st.clientWidth + 1) {
+      st.querySelectorAll('i').forEach(x => x.hidden = true);
+      const bs = [...st.querySelectorAll('button')].sort((a, b) => Math.abs(b.dataset.k - cur) - Math.abs(a.dataset.k - cur));
+      for (const b of bs) { if (st.scrollWidth <= st.clientWidth + 1) break; b.hidden = true; }
+    }
+  };
+  const show = k => {
+    cur = Math.max(0, Math.min(V.length - 1, k));
+    const v = V[cur];
+    pgs.forEach(pg => pg.hidden = pg !== v.pg);
+    if (v.items) v.all.forEach(x => x.hidden = !v.items.includes(x));
+    drawBar();
+    o.onShow?.(v, cur, V);
+    if (!v.pg.hasAttribute('data-nofit') && !v.items) v.pg._fit?.();
+  };
+  bar.onclick = e => { const b = e.target.closest('button[data-k]'); if (b && !b.disabled) show(+b.dataset.k); };
+  pgs.forEach(pg => { if (!pg.hasAttribute('data-nofit') && !pg.classList.contains('split')) fitInside(pg, o.min); });
+  drawBar();
+  const refresh = () => { const i = split(); size = view.clientWidth + 'x' + view.clientHeight; show(i >= 0 ? i : cur); };
+  split(); size = view.clientWidth + 'x' + view.clientHeight;
+  const at = typeof o.at === 'function' ? o.at(V) : o.at;
+  show(at >= 0 ? at : 0);
+  const ro = new ResizeObserver(() => { if (!root.isConnected) return ro.disconnect(); if (view.clientWidth + 'x' + view.clientHeight !== size) refresh(); });
+  ro.observe(view);
+  return root._pg = {show, refresh, get cur() { return cur; }, get V() { return V; }};
+}
+const pagerHTML = (pages, cls = '', id = '') => `<div class="pgr ${cls}" ${id ? `id="${id}"` : ''}><div class="pg-view">${pages}</div><div class="pg-bar"></div></div>`;
+
 /* ---------- router ---------- */
 function route() {
   const h = (location.hash || '#overview').slice(1);
-  app.classList.toggle('fit', /^(overview|practice|checks|admin-control|tools(-\d+)?|case-status(-\w+)?|day-\d(-slides|-s\d+)?)$/.test(h) || !/^(day-|final|scorecards|updates|practice|checks|admin|tools)/.test(h));
+  // one screen fits all: every page but the Practice Lab's (day-N-lab, day-N-lab-K) fits the room on laptops and up
+  app.classList.toggle('fit', /^(overview|practice|checks|final|scorecards|updates(-ba|-sources)?|admin(-\w+)?|tools(-\d+)?|case-status(-\w+)?|day-\d(-slides|-s\d+|-notes|-quiz|-quiz-tk)?)$/.test(h) || !/^(day-|final|scorecards|updates|practice|checks|admin|tools)/.test(h));
   nav(h);
   const m = h.match(/^day-(\d)(?:-(slides|notes|lab|quiz|quiz-tk|s(\d+)|lab-(\d)))?$/);
   const d = m && D.find(x => x.day === +m[1]);
@@ -1535,8 +1823,7 @@ function route() {
   } else if (h === 'final') { finalPage(); app.dataset.day = ''; }
   else if (/^scorecards-(csv|review)$/.test(h)) { location.replace('#admin-' + h.slice(11)); return; }
   else if (h === 'scorecards') { scorecards(); app.dataset.day = ''; }
-  else if (/^updates(-ba|-sources)?$/.test(h)) { updatesPage(); app.dataset.day = ''; const t = h.endsWith('-ba') ? '.ba' : h.endsWith('-sources') ? '.src' : null;
-    if (t) { const el = document.querySelector(t); if (el) { el.scrollIntoView({block: 'center'}); el.classList.add('flash'); } return; } }
+  else if (/^updates(-ba|-sources)?$/.test(h)) { app.dataset.day = ''; if (updatesPage(h.endsWith('-ba') ? 'ba' : h.endsWith('-sources') ? 'sources' : null)) return; }
   else if (/^case-status(-[A-Z0-9]+)?$/i.test(h)) { caseStatusPage(h.slice(12)); app.dataset.day = ''; }
   else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
   else if (/^admin(-csv|-review|-rank|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }

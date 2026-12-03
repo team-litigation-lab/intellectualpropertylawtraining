@@ -983,7 +983,8 @@
       ],
       "answer": 1,
       "explanation": "Novelty requires that the invention not be publicly used or described before the filing date, and even the inventor's own public disclosure can destroy novelty unless it falls within the 1-year U.S. grace period. You flag the date and the outside deadline; Atty. Raman decides what it means for the filing plan.",
-      "slideRef": 19
+      "slideRef": 19,
+      "app": "calendar"
      },
      {
       "type": "multi",
@@ -999,7 +1000,8 @@
        1
       ],
       "explanation": "The intake checklist asks for full legal names and contacts of all inventors and a signed invention disclosure form. Sam's name and contact are 'TBD' and his form is not signed. Employment status (employees vs. contractor) and the public disclosure dates and blog URL are already recorded.",
-      "slideRef": 72
+      "slideRef": 72,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1012,7 +1014,8 @@
       ],
       "answer": 3,
       "explanation": "A Provisional Patent Application is a 12-month placeholder that establishes an early filing date; it is cheaper and less formal, and no claims are required. The non-provisional is the formal, examined application with claims, drawings and a specification.",
-      "slideRef": 26
+      "slideRef": 26,
+      "app": "docs"
      },
      {
       "type": "order",
@@ -1026,7 +1029,35 @@
        "Calendar critical dates (provisional expiry, priority claims, PCT deadlines)"
       ],
       "explanation": "Step 1 of the Legal VA Workflow Checklist runs from collecting disclosures, to verifying inventors, assignees and entity status, creating the matter folder, saving the engagement letter and confirmed deadlines, entering the docket, and calendaring critical dates.",
-      "slideRef": 97
+      "slideRef": 97,
+      "app": "tasks"
+     },
+     {
+      "type": "fields",
+      "prompt": "Docket the U.S. one-year grace period from TrailLock's first public disclosure (Exhibit 1) for Atty. Raman's review.",
+      "fields": [
+       {
+        "label": "Grace period outside date",
+        "re": "^(0?10/0?17/(20)?27|(october|oct)\\.? 0?17,? 2027)$",
+        "answer": "10/17/2027",
+        "docket": "TrailLock: U.S. 1-year grace period ends (from 10/17/2026 Cascade Ride Expo demo). For Atty. Raman's review."
+       }
+      ],
+      "explanation": "The first public disclosure is the 10/17/2026 expo demo (the video followed on 10/20/2026), so the outside date under 35 U.S.C. 102(b)(1) is 10/17/2027. Foreign rights may already be affected; that is Atty. Raman's analysis.",
+      "app": "calendar"
+     },
+     {
+      "type": "fields",
+      "prompt": "Save the signed engagement letter to the new matter folder using the desk naming convention.",
+      "fields": [
+       {
+        "label": "File name",
+        "re": "^kestrel_[a-z0-9-]*(engagement)[a-z0-9-]*_2026-12-02(\\.pdf)?$",
+        "answer": "Kestrel_TrailLock-Engagement-Letter_2026-12-02"
+       }
+      ],
+      "explanation": "The engagement letter was signed 12/02/2026; it opens the matter and belongs first in the folder.",
+      "app": "docs"
      }
     ]
    },
@@ -1064,7 +1095,8 @@
       ],
       "answer": 2,
       "explanation": "Correct identification of inventors is central to validity and ownership, and the training says to confirm all inventors early and collect documentation of conception (dated emails, sketches, prototypes) because that evidence matters in inventorship disputes. Deciding inventorship is the attorney's call.",
-      "slideRef": 55
+      "slideRef": 55,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1077,7 +1109,8 @@
       ],
       "answer": 1,
       "explanation": "The training says an assignment should include clear present transfer language ('hereby assigns ...') and a clause requiring the inventor to cooperate with prosecution and execute necessary documents. Section 7 is only a promise to assign later, and the agreement is also unwitnessed. Atty. Raman decides how to fix it.",
-      "slideRef": 71
+      "slideRef": 71,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1090,7 +1123,8 @@
       ],
       "answer": 3,
       "explanation": "U.S. patent law does not include moral rights like integrity of the invention, control over alteration or perpetual attribution; moral rights apply to copyrights and VARA. Inventors generally have no continuing control once rights are transferred unless a contract creates it, which is the attorney's matter to negotiate.",
-      "slideRef": 46
+      "slideRef": 46,
+      "app": "mail"
      },
      {
       "type": "mc",
@@ -1103,7 +1137,39 @@
       ],
       "answer": 0,
       "explanation": "Client records should show executed assignments that are signed, witnessed and dated, and assignment records should be filed promptly with the patent office where applicable.",
-      "slideRef": 65
+      "slideRef": 65,
+      "app": "assign"
+     },
+     {
+      "type": "fields",
+      "prompt": "Exhibit 1 lists Sam's full legal name as 'TBD'. Find it in the exhibits and complete the contributor line, with the date of his first sketches.",
+      "fields": [
+       {
+        "label": "Full legal name",
+        "re": "^samuel o\\.? adeyemi$",
+        "answer": "Samuel O. Adeyemi"
+       },
+       {
+        "label": "First sketches sent",
+        "re": "^(0?8/0?11/(20)?26|(august|aug)\\.? 0?11,? 2026)$",
+        "answer": "08/11/2026"
+       }
+      ],
+      "explanation": "The Design Services Agreement is signed 'Samuel O. Adeyemi', and Theo's e-mail dates the sketches 08/11/2026 (first CAD model 08/19/2026). Full legal names matter: every inventor named on an application must be identified correctly. Whether Sam is an inventor is Atty. Raman's decision.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Write the subject line for your e-mail to Atty. Raman with the inventorship and ownership facts (desk convention: Client - Matter - Topic).",
+      "fields": [
+       {
+        "label": "Subject line",
+        "re": "^(?=.*(^kestrel\\b))(?=.*(traillock))(?=.*(inventor|ownership|assignment)).{10,}$",
+        "answer": "Kestrel - TrailLock - Inventorship and Assignment Facts"
+       }
+      ],
+      "explanation": "A neutral subject ('facts', not 'Sam is an inventor') keeps the conclusion where it belongs, with the attorney.",
+      "app": "mail"
      }
     ]
    },
@@ -1136,7 +1202,8 @@
       ],
       "answer": 2,
       "explanation": "The Office Action support checklist says to download and categorize the action (non-final rejection, final rejection or restriction/election) and calendar response deadlines, noting whether they are extendable. Exhibit 4 states the action is non-final, sets 3 months from 11/05/2026, and mentions possible extensions.",
-      "slideRef": 106
+      "slideRef": 106,
+      "app": "calendar"
      },
      {
       "type": "mc",
@@ -1149,7 +1216,8 @@
       ],
       "answer": 0,
       "explanation": "Non-obviousness asks whether the invention is an obvious variation of what exists, judged by a PHOSITA who combines prior art references. The checklist labels these as '103 obviousness' issues. Atty. Raman decides how to argue or amend.",
-      "slideRef": 20
+      "slideRef": 20,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1162,7 +1230,8 @@
       ],
       "answer": 3,
       "explanation": "The checklist tells VAs to summarize issues as 102 anticipation, 103 obviousness or 112 issues, and the examination slide notes that the most common rejections involve prior art and clarity. This is a § 112 clarity issue for Atty. Raman to address.",
-      "slideRef": 31
+      "slideRef": 31,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1175,7 +1244,46 @@
       ],
       "answer": 3,
       "explanation": "IDS management means tracking references cited by inventors or found in searches, keeping the IDS spreadsheet, preparing PTO/SB/08 forms, confirming no duplicates and calendaring IDS deadlines. Whether and when to file it is the attorney's decision.",
-      "slideRef": 105
+      "slideRef": 105,
+      "app": "notes"
+     },
+     {
+      "type": "fields",
+      "prompt": "Docket the reply date for the non-final rejection and the latest date a reply could be filed with extensions of time.",
+      "fields": [
+       {
+        "label": "Reply due (shortened period)",
+        "re": "^(0?2/0?5/(20)?27|(february|feb)\\.? 0?5,? 2027)$",
+        "answer": "02/05/2027",
+        "docket": "18/642,317 Rotor Hub: reply to non-final rejection due (3-month shortened period)."
+       },
+       {
+        "label": "Latest date with extensions",
+        "re": "^(0?5/0?5/(20)?27|(may|may)\\.? 0?5,? 2027)$",
+        "answer": "05/05/2027",
+        "docket": "18/642,317 Rotor Hub: 6-month statutory maximum with extension fees. Application abandons if no reply."
+       }
+      ],
+      "explanation": "The shortened statutory period is three months from the 11/05/2026 notification date: 02/05/2027. Extensions under 37 CFR 1.136(a) can be bought month by month, but never past the six-month statutory limit (35 U.S.C. 133): 05/05/2027. The fees rise each month, so treat 02/05/2027 as the target.",
+      "app": "calendar"
+     },
+     {
+      "type": "fields",
+      "prompt": "Log the issue summary header: the application number as Patent Center takes it (check it in the IP Status Lookup), and the claims rejected under 35 U.S.C. 103.",
+      "fields": [
+       {
+        "label": "Application number",
+        "re": "^18[ /]?642[ ,]?317$",
+        "answer": "18642317"
+       },
+       {
+        "label": "Claims rejected under 103",
+        "re": "^(claims? )?1 ?(-|to|through|thru) ?8$",
+        "answer": "1-8"
+       }
+      ],
+      "explanation": "Patent Center takes the 8-digit number without the slash or comma (18642317). Claims 1-8 are rejected as obvious over Brandt in view of Takeda; claim 9 is the separate 112(b) indefiniteness rejection.",
+      "app": "status"
      }
     ]
    },
@@ -1208,7 +1316,8 @@
       ],
       "answer": 1,
       "explanation": "Maintenance fees are post-issuance fees for utility patents, due at 3.5, 7.5 and 11.5 years. Counting 3.5 years from the 08/22/2023 grant gives 02/22/2027; the later fees fall on 02/22/2031 and 02/22/2035.",
-      "slideRef": 34
+      "slideRef": 34,
+      "app": "calendar"
      },
      {
       "type": "mc",
@@ -1221,7 +1330,8 @@
       ],
       "answer": 2,
       "explanation": "PTA may extend the term to make up for USPTO examination delays, and the VA's role is to verify adjustments and update expiration dates in internal trackers. PTE, not PTA, is the extension specific to pharmaceuticals under Hatch-Waxman.",
-      "slideRef": 35
+      "slideRef": 35,
+      "app": "calendar"
      },
      {
       "type": "mc",
@@ -1234,7 +1344,8 @@
       ],
       "answer": 0,
       "explanation": "The maintenance fee checklist says to verify entity status for the correct fee structure. A change such as a new license is exactly the kind of fact to flag; Atty. Raman determines the correct status.",
-      "slideRef": 107
+      "slideRef": 107,
+      "app": "fees"
      },
      {
       "type": "order",
@@ -1248,7 +1359,37 @@
        "Pay maintenance fees at 3.5, 7.5 and 11.5 years"
       ],
       "explanation": "The application process runs from conception and documentation, through the prior art search, filing, examination and Office Actions, to the Notice of Allowance and issue fee, and then post-issuance maintenance fees.",
-      "slideRef": 33
+      "slideRef": 33,
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Correct the tracker and the docket: enter SpokeGuard's expiration date with the 112 days of Patent Term Adjustment added, and the end of the 3.5-year fee's grace period.",
+      "fields": [
+       {
+        "label": "Corrected expiration date",
+        "re": "^(0?9/0?23/(20)?41|(september|sep)\\.? 0?23,? 2041)$",
+        "answer": "09/23/2041",
+        "docket": "SpokeGuard (US 11,786,514): expiration with 112 days PTA, subject to maintenance fees."
+       },
+       {
+        "label": "3.5-year fee grace period ends",
+        "re": "^(0?8/0?22/(20)?27|(august|aug)\\.? 0?22,? 2027)$",
+        "answer": "08/22/2027",
+        "docket": "SpokeGuard (US 11,786,514): 3.5-year maintenance fee grace period ends (surcharge). Target 02/22/2027."
+       }
+      ],
+      "explanation": "20 years from the 06/03/2021 filing date is 06/03/2041; adding 112 days of PTA gives 09/23/2041. The 3.5-year fee is due without surcharge by 02/22/2027, then a six-month grace period with surcharge runs to 08/22/2027. Atty. Raman confirms both.",
+      "app": "calendar"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 2150,
+      "tol": 0,
+      "prompt": "If Atty. Raman confirms that the exclusive license to Northfork (about 1,400 employees) ended small entity status, what is the 3.5-year maintenance fee? Use the Fee Schedule.",
+      "explanation": "Licensing rights to a large entity ends small entity status. The undiscounted 3.5-year fee is $2,150 (small entity $860). Paying the small entity fee by mistake has to be corrected, so the attorney confirms status before payment.",
+      "app": "fees"
      }
     ]
    },
@@ -1283,7 +1424,8 @@
       ],
       "answer": 2,
       "explanation": "Claim chart instructions: copy the exact claim language, identify the matching feature with citations, and write a short note on literal match vs. equivalent, marking 'Not Present' only where no matching feature is found. Literal infringement needs every element; the doctrine of equivalents asks about substantially the same function, way and result. The legal conclusion is Atty. Raman's.",
-      "slideRef": 85
+      "slideRef": 85,
+      "app": "docs"
      },
      {
       "type": "multi",
@@ -1300,7 +1442,8 @@
        2
       ],
       "explanation": "The red flags slide lists a competing product that looks or works like the client's invention, importers selling knockoffs online, and a sudden drop in sales of the patented product. Patent marking is something the client should do to support enforcement, not a red flag.",
-      "slideRef": 96
+      "slideRef": 96,
+      "app": "notes"
      },
      {
       "type": "order",
@@ -1313,7 +1456,8 @@
        "Litigation in district court or the ITC if unresolved"
       ],
       "explanation": "The enforcement process overview runs from monitoring, to preliminary infringement analysis, to a cease-and-desist letter as the first attempt to resolve without litigation, to negotiation or licensing, and finally litigation if unresolved.",
-      "slideRef": 89
+      "slideRef": 89,
+      "app": "tasks"
      },
      {
       "type": "mc",
@@ -1326,7 +1470,40 @@
       ],
       "answer": 3,
       "explanation": "Litigation is filed in U.S. District Court or at the ITC for import-related cases, and an ITC exclusion order bans imports. Importing is also one of the acts of direct infringement under 35 U.S.C. § 271(a). Choosing a forum is the attorney's decision.",
-      "slideRef": 93
+      "slideRef": 93,
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Send Atty. Raman the completed claim chart. Name the file and write the e-mail subject line using the desk conventions (the chart is dated 12/03/2026).",
+      "fields": [
+       {
+        "label": "File name",
+        "re": "^kestrel_[a-z0-9-]*(claim-chart)[a-z0-9-]*_2026-12-03(\\.pdf)?$",
+        "answer": "Kestrel_SpokeGuard-Claim-Chart_2026-12-03"
+       },
+       {
+        "label": "Subject line",
+        "re": "^(?=.*(^kestrel\\b))(?=.*(spokeguard|11,?786,?514))(?=.*(ridgeline|trailguard|claim chart|knockoff)).{10,}$",
+        "answer": "Kestrel - SpokeGuard - Draft Claim Chart (Ridgeline TrailGuard Pro)"
+       }
+      ],
+      "explanation": "A clear name and subject let the attorney file the draft chart with the evidence. Mark it draft: whether TrailGuard Pro infringes, literally or by equivalents, is her conclusion, not the chart's.",
+      "app": "mail"
+     },
+     {
+      "type": "fields",
+      "app": "notes",
+      "prompt": "Add today's Case Note for the knockoff review, using the Case Notes convention (date - what you did - next step - initials).",
+      "fields": [
+       {
+        "label": "Case Note",
+        "re": "^(?=0?12/0?3/(20)?26)(?=.*(claim chart|ridgeline|trailguard))(?=.*(raman|attorney)).{30,}$",
+        "answer": "12/03/2026 - Completed the draft claim chart and red-flag list for Ridgeline's TrailGuard Pro - Sent to Atty. Raman for review; no contact with Ridgeline - (JD)",
+        "long": true
+       }
+      ],
+      "explanation": "A Case Note starts with the date, says what came in and what you did, and who has it next, in facts only. Anyone opening the matter tomorrow can pick it up from the note; a conclusion such as 'they infringe' or 'we own it' does not belong in it."
      }
     ]
    }

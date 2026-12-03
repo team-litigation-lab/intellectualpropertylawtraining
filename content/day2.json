@@ -957,7 +957,8 @@
        1
       ],
       "explanation": "Software and a completed script are original expression fixed in a tangible form. A one-line concept is an idea, like 'a movie about a heroic robot,' and a recipe that lists only ingredients is not copyrightable.",
-      "slideRef": 59
+      "slideRef": 59,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -970,7 +971,8 @@
       ],
       "answer": 0,
       "explanation": "Copyright law does not protect ideas because they must remain free for everyone and protecting them would create monopolies over thought. The specific form of expression is what is protected.",
-      "slideRef": 57
+      "slideRef": 57,
+      "app": "mail"
      },
      {
       "type": "mc",
@@ -983,7 +985,8 @@
       ],
       "answer": 2,
       "explanation": "Copyright protection is automatic upon creation and does not require registration. Registration strengthens enforcement but is not what creates the right.",
-      "slideRef": 4
+      "slideRef": 4,
+      "app": "mail"
      },
      {
       "type": "order",
@@ -996,7 +999,40 @@
        "Flag missing or unclear information (such as the AI-texture details) for attorney review"
       ],
       "explanation": "The intake checklist runs from receiving the request, to sending the attorney-approved questionnaire, collecting the details, setting up the client folder, and flagging gaps for the attorney.",
-      "slideRef": 94
+      "slideRef": 94,
+      "app": "tasks"
+     },
+     {
+      "type": "fields",
+      "prompt": "Start the matter cover sheet. Log the game's date of first publication (Exhibit 1) and the Copyright Office record number of the soundtrack claim Nadia filed herself (IP Status Lookup).",
+      "fields": [
+       {
+        "label": "Tidecaller first published",
+        "re": "^(0?9/0?22/(20)?26|(september|sep)\\.? 0?22,? 2026)$",
+        "answer": "09/22/2026"
+       },
+       {
+        "label": "Soundtrack claim record number",
+        "re": "^sr ?0*1024587$",
+        "answer": "SR0001024587"
+       }
+      ],
+      "explanation": "Tidecaller was released 09/22/2026. The status lookup shows the soundtrack claim SR0001024587 with correspondence sent 11/24/2026, so it needs Atty. Raman's attention now. Log numbers exactly as the record shows them.",
+      "app": "status"
+     },
+     {
+      "type": "fields",
+      "app": "notes",
+      "prompt": "Add today's Case Note for the intake screening, using the Case Notes convention (date - what you did - next step - initials).",
+      "fields": [
+       {
+        "label": "Case Note",
+        "re": "^(?=0?12/0?3/(20)?26)(?=.*(intake|screen))(?=.*(soundtrack|sr0*1024587|correspondence))(?=.*(raman|attorney)).{30,}$",
+        "answer": "12/03/2026 - Screened the Brightwater intake; soundtrack claim SR0001024587 has Copyright Office correspondence pending - Sent the screening sheet to Atty. Raman - (JD)",
+        "long": true
+       }
+      ],
+      "explanation": "A Case Note starts with the date, says what came in and what you did, and who has it next, in facts only. Anyone opening the matter tomorrow can pick it up from the note; a conclusion such as 'they infringe' or 'we own it' does not belong in it."
      }
     ]
    },
@@ -1032,7 +1068,8 @@
       ],
       "answer": 2,
       "explanation": "Under Prong 1 of the work made for hire test, works created by employees during their job automatically belong to the employer, which is deemed the author.",
-      "slideRef": 40
+      "slideRef": 40,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1045,7 +1082,8 @@
       ],
       "answer": 1,
       "explanation": "Contractor work belongs to the client only with a written agreement and a work in one of nine categories. A software project outside those categories with only a work made for hire clause may leave the contractor owning the copyright unless a valid assignment clause is included.",
-      "slideRef": 40
+      "slideRef": 40,
+      "app": "notes"
      },
      {
       "type": "multi",
@@ -1062,7 +1100,8 @@
        3
       ],
       "explanation": "The checklist says to flag inconsistencies such as missing signatures. An exclusive license must be in writing and signed, and a contractor's software work may need an assignment. Theo's employment duties support the employer's ownership and are not a gap. Atty. Raman decides whether Selene's signed assignment is sufficient.",
-      "slideRef": 84
+      "slideRef": 84,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1075,7 +1114,55 @@
       ],
       "answer": 3,
       "explanation": "Under Section 204, an exclusive license is not valid unless it is in writing and signed by the owner. The grant of rights clause should specify the exact rights, media, and territory. Recordation is optional.",
-      "slideRef": 41
+      "slideRef": 41,
+      "app": "mail"
+     },
+     {
+      "type": "fields",
+      "prompt": "Send Atty. Raman the ownership gaps. Log the two dates she will ask for, and write the e-mail subject line using the desk convention.",
+      "fields": [
+       {
+        "label": "Selene's assignment signed",
+        "re": "^(0?3/0?5/(20)?26|(march|mar)\\.? 0?5,? 2026)$",
+        "answer": "03/05/2026"
+       },
+       {
+        "label": "Harborline phone deal",
+        "re": "^(0?11/0?12/(20)?26|(november|nov)\\.? 0?12,? 2026)$",
+        "answer": "11/12/2026"
+       },
+       {
+        "label": "Subject line",
+        "re": "^(?=.*(^brightwater\\b))(?=.*(ownership|assignment|contract|transfer)).{10,}$",
+        "answer": "Brightwater - Tidecaller - Ownership Gaps for Review"
+       }
+      ],
+      "explanation": "Selene signed the Music Rights Assignment on 03/05/2026 but Brightwater never countersigned; Harborline's 'exclusive' deal of 11/12/2026 is oral only. An exclusive license is a transfer that must be in writing and signed (17 U.S.C. 204(a)), so both go to Atty. Raman.",
+      "app": "mail"
+     },
+     {
+      "type": "fields",
+      "app": "time",
+      "prompt": "Record your time in Time & Billing. This work took you 15 minutes today, 12/03/2026. Bill in tenths of an hour, rounding up, with a past-tense narrative.",
+      "fields": [
+       {
+        "label": "Date",
+        "re": "^(0?12/0?3/(20)?26|(december|dec)\\.? 0?3,? 2026)$",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Hours",
+        "re": "^0?\\.30?( ?(h|hr|hrs|hours?))?$",
+        "answer": "0.3"
+       },
+       {
+        "label": "Narrative",
+        "re": "^(?=.*(ownership|contract|assignment))(?=.*(summar|map|review|flag)).{10,}$",
+        "answer": "Reviewed the Tidecaller contracts and prepared an ownership map flagging paperwork gaps for attorney review",
+        "long": true
+       }
+      ],
+      "explanation": "15 minutes is 0.3 hours: each tenth is 6 minutes, and a part-tenth rounds up. The narrative says what you did, specifically enough for the client's bill, with no legal conclusions."
      }
     ]
    },
@@ -1112,7 +1199,8 @@
       ],
       "answer": 0,
       "explanation": "VARA covers paintings existing in a single copy, protects against destruction of a work of recognized stature, and its rights cannot be transferred but can be waived in writing. Inez was not an employee, so the Carter work for hire exception is not suggested by these facts.",
-      "slideRef": 34
+      "slideRef": 34,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1125,7 +1213,8 @@
       ],
       "answer": 1,
       "explanation": "VARA does not cover posters or mass-produced items. Prints are covered only in limited editions of 200 or fewer, signed and numbered by the artist.",
-      "slideRef": 35
+      "slideRef": 35,
+      "app": "mail"
      },
      {
       "type": "mc",
@@ -1138,7 +1227,8 @@
       ],
       "answer": 1,
       "explanation": "Works published from 1923 to 1963 required renewal in the 28th year; if not renewed, the work entered the public domain. Automatic renewal applied only to works from 1964 to 1977. Atty. Raman decides whether the search is complete and the novel is free to use.",
-      "slideRef": 74
+      "slideRef": 74,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1151,7 +1241,26 @@
       ],
       "answer": 2,
       "explanation": "The VA handles operational work and client communication, but rights decisions belong to the attorney. Summarize the facts for Atty. Raman and update the client only on her instruction.",
-      "slideRef": 93
+      "slideRef": 93,
+      "app": "mail"
+     },
+     {
+      "type": "number",
+      "unit": "days",
+      "answer": 43,
+      "tol": 0,
+      "prompt": "How many days are there from today (12/03/2026) to the office move on 01/15/2027? Atty. Raman will compare it with VARA's notice period.",
+      "explanation": "28 days remain in December after the 3rd, plus 15 in January: 43 days. VARA gives an artist 90 days after notice to remove a work that can be removed without destroying it (17 U.S.C. 113(d)(2)), so the timing goes in your summary; whether it applies is Atty. Raman's call.",
+      "app": "calendar"
+     },
+     {
+      "type": "number",
+      "unit": "year",
+      "answer": 2046,
+      "tol": 0,
+      "prompt": "For contrast in your summary: if 'The Salt Lantern' (published 1951) HAD been renewed, through the end of which year would its copyright last?",
+      "explanation": "Works published 1928 to 1963 that were renewed get 95 years from publication: 1951 + 95 = 2046, through December 31, 2046. Without renewal the work entered the public domain after its first 28-year term. Atty. Raman decides whether the renewal search is complete.",
+      "app": "docs"
      }
     ]
    },
@@ -1187,7 +1296,8 @@
        "Save the draft for attorney review"
       ],
       "explanation": "The checklist runs from logging in, to starting the application, completing the fields, double-checking, and saving the draft for attorney review.",
-      "slideRef": 97
+      "slideRef": 97,
+      "app": "tasks"
      },
      {
       "type": "mc",
@@ -1200,7 +1310,8 @@
       ],
       "answer": 1,
       "explanation": "Deposit preparation includes removing confidential data not required for the deposit and ensuring no confidential or privileged information is unintentionally included.",
-      "slideRef": 98
+      "slideRef": 98,
+      "app": "copyright"
      },
      {
       "type": "mc",
@@ -1213,7 +1324,8 @@
       ],
       "answer": 2,
       "explanation": "The filing and payment steps are: confirm the fee, prepare a fee summary, submit after attorney approval, process payment with an authorized card or account, and save the receipt.",
-      "slideRef": 99
+      "slideRef": 99,
+      "app": "copyright"
      },
      {
       "type": "mc",
@@ -1226,7 +1338,30 @@
       ],
       "answer": 2,
       "explanation": "The Copyright Office requires you to identify the work type. Software or program code is one of the listed categories; the draft files the program as a literary work, and Atty. Raman confirms the category.",
-      "slideRef": 96
+      "slideRef": 96,
+      "app": "copyright"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 65,
+      "tol": 0,
+      "prompt": "The checklist says the fee is to be confirmed. Using the Fee Schedule, what eCO fee applies to this application (a work made for hire, so not eligible for the Single Application)?",
+      "explanation": "The Single Application ($45) is only for one work by one author who is also the claimant and not a work made for hire. The Tidecaller code names the studio as employer for hire, so the Standard Application fee of $65 applies. Pay only after Atty. Raman approves.",
+      "app": "copyright"
+     },
+     {
+      "type": "fields",
+      "prompt": "Name the corrected deposit file after you black out the passwords and API keys, using the desk convention (dated today, 12/03/2026, and say it is redacted).",
+      "fields": [
+       {
+        "label": "File name",
+        "re": "^brightwater_(?=[a-z0-9-]*redact)[a-z0-9-]+_2026-12-03(\\.pdf)?$",
+        "answer": "Brightwater_Tidecaller-Source-Deposit-Redacted_2026-12-03"
+       }
+      ],
+      "explanation": "The redacted copy gets its own name and today's date so no one uploads the old excerpt with the server password by mistake. Copyright Office deposit rules let trade secret material in source code be blocked out; Atty. Raman confirms the deposit before anything is submitted.",
+      "app": "docs"
      }
     ]
    },
@@ -1263,7 +1398,8 @@
        "Track follow-up communications"
       ],
       "explanation": "Enforcement support starts with capturing evidence, saving it with timestamps, summarizing it for the attorney, drafting notices for approval, and tracking follow-up.",
-      "slideRef": 102
+      "slideRef": 102,
+      "app": "tasks"
      },
      {
       "type": "mc",
@@ -1276,7 +1412,8 @@
       ],
       "answer": 2,
       "explanation": "Under the DMCA anti-circumvention rules it is illegal to break or bypass DRM or distribute tools that crack digital locks. Circumventing DRM is also listed as a form of infringement.",
-      "slideRef": 53
+      "slideRef": 53,
+      "app": "notes"
      },
      {
       "type": "mc",
@@ -1289,7 +1426,8 @@
       ],
       "answer": 0,
       "explanation": "A DMCA takedown is used to remove infringing content online by asking platforms to take down uploaded content that violates copyright. The VA drafts it for attorney approval.",
-      "slideRef": 50
+      "slideRef": 50,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -1302,7 +1440,31 @@
       ],
       "answer": 1,
       "explanation": "In the U.S., registration is not required for copyright but is required before filing a lawsuit and provides eligibility for statutory damages and attorney's fees. Atty. Raman decides what remedies to pursue and what to tell the client about amounts.",
-      "slideRef": 54
+      "slideRef": 54,
+      "app": "mail"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 6187.6,
+      "tol": 0.01,
+      "prompt": "Log the facts for Atty. Raman: ArcadeVault's counter shows 1,240 sold at $4.99. What gross sales figure goes in the evidence summary?",
+      "explanation": "1,240 x $4.99 = $6,187.60. Log it as what the page shows, with the screenshot reference. What can be recovered, and whether the counter is reliable, is Atty. Raman's analysis; never quote Nadia a figure.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Registration made within three months of first publication keeps statutory damages and attorney's fees available (17 U.S.C. 412). Tidecaller was first published 09/22/2026. Docket the last day of that window for Atty. Raman.",
+      "fields": [
+       {
+        "label": "Three-month registration window ends",
+        "re": "^(0?12/0?22/(20)?26|(december|dec)\\.? 0?22,? 2026)$",
+        "answer": "12/22/2026",
+        "docket": "Tidecaller: last day to register within 3 months of first publication (17 U.S.C. 412). URGENT, for Atty. Raman."
+       }
+      ],
+      "explanation": "Three months from 09/22/2026 is 12/22/2026. The effective date of registration is the day the Office receives the application, deposit and fee, so the filing has to be in by then. It is 19 days away: flag it to Atty. Raman today; she decides what to file and whether to pay for special handling.",
+      "app": "calendar"
      }
     ]
    }

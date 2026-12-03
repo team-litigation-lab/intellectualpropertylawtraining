@@ -792,7 +792,8 @@
       ],
       "answer": 3,
       "explanation": "Fanciful marks are completely made-up or invented words with no meaning outside the brand, like Kodak or Xerox. They are highly protectable and easy to register.",
-      "slideRef": 17
+      "slideRef": 17,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -805,7 +806,8 @@
       ],
       "answer": 0,
       "explanation": "Descriptive marks directly describe a feature, purpose, or quality of the product, like Quick Print for printing. They are weak and registrable only if the owner proves secondary meaning. Whether to file is for Atty. Raman to decide.",
-      "slideRef": 20
+      "slideRef": 20,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -818,7 +820,8 @@
       ],
       "answer": 1,
       "explanation": "Common-law rights arise simply by using a mark in commerce, with no registration required, but protection is limited to the geographic area where the mark is used, like the local bakery example.",
-      "slideRef": 12
+      "slideRef": 12,
+      "app": "notes"
      },
      {
       "type": "multi",
@@ -835,7 +838,40 @@
        3
       ],
       "explanation": "USPTO registration under the Lanham Act grants nationwide protection, a presumption of ownership, the ability to bring federal lawsuits, use of the ® symbol, and border protection through U.S. Customs. Protection limited to state borders describes state registration.",
-      "slideRef": 14
+      "slideRef": 14,
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "The intake notes give TIDEWELL's registration number but not its class. Pull the record in the Trademark Search and complete the brand overview line.",
+      "fields": [
+       {
+        "label": "Registration number",
+        "re": "^(reg\\.? (no\\.? )?)?6,?312,?874$",
+        "answer": "6,312,874"
+       },
+       {
+        "label": "International class",
+        "re": "^(class |ic )?0?18$",
+        "answer": "18"
+       }
+      ],
+      "explanation": "TIDEWELL, Reg. No. 6,312,874, registered 03/09/2021 on the Principal Register for backpacks and daypacks in Class 18. The class drives the maintenance filings and fees, so it belongs on the overview.",
+      "app": "marks"
+     },
+     {
+      "type": "fields",
+      "app": "notes",
+      "prompt": "Add today's Case Note for the brand overview, using the Case Notes convention (date - what you did - next step - initials).",
+      "fields": [
+       {
+        "label": "Case Note",
+        "re": "^(?=0?12/0?3/(20)?26)(?=.*(overview|brand))(?=.*(kestryl|tidewell))(?=.*(raman|attorney)).{30,}$",
+        "answer": "12/03/2026 - Prepared the brand overview (TIDEWELL Reg. 6,312,874, Class 18; TIDEWELL BASECAMP; KESTRYL; tagline; pine-tree logo) - Sent to Atty. Raman before her meeting with Jonah - (JD)",
+        "long": true
+       }
+      ],
+      "explanation": "A Case Note starts with the date, says what came in and what you did, and who has it next, in facts only. Anyone opening the matter tomorrow can pick it up from the note; a conclusion such as 'they infringe' or 'we own it' does not belong in it."
      }
     ]
    },
@@ -874,7 +910,8 @@
        3
       ],
       "explanation": "Flag marks that are nearly identical, in the same or related class, registered and LIVE, actively used online, and marks that appear recently abandoned, which may still pose risk. KESTRAL AVIATION is dead, long cancelled, and for unrelated goods, like the low-concern items in the MOONLITE exercise.",
-      "slideRef": 26
+      "slideRef": 26,
+      "app": "marks"
      },
      {
       "type": "order",
@@ -888,7 +925,8 @@
        "Organize the findings in a simple report for Atty. Raman"
       ],
       "explanation": "The slides list six steps: go to the word mark search, enter the exact spelling first, run variations, review each result, export or screenshot, and organize the findings in a report for the attorney. (The slides now use USPTO Trademark Search, which replaced TESS.)",
-      "slideRef": 25
+      "slideRef": 25,
+      "app": "marks"
      },
      {
       "type": "mc",
@@ -901,7 +939,8 @@
       ],
       "answer": 2,
       "explanation": "VA notes are non-legal observations only, such as 'domain name not available' or 'strong competitor using similar slogan'. Statements about registrability, risk, or filing strategy are legal conclusions for the attorney.",
-      "slideRef": 28
+      "slideRef": 28,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -914,7 +953,39 @@
       ],
       "answer": 2,
       "explanation": "A VA must not tell the client the mark is 'safe' or 'clear', give legal conclusions about risk, or decide whether it can be registered. You support the attorney by gathering data, and she advises the client.",
-      "slideRef": 29
+      "slideRef": 29,
+      "app": "mail"
+     },
+     {
+      "type": "fields",
+      "prompt": "Record the live USPTO hit that most needs Atty. Raman's attention in the search packet, as the Trademark Search shows it.",
+      "fields": [
+       {
+        "label": "Mark",
+        "re": "^kestrel$",
+        "answer": "KESTREL"
+       },
+       {
+        "label": "Registration number",
+        "re": "^(reg\\.? (no\\.? )?)?5,?877,?102$",
+        "answer": "5,877,102"
+       }
+      ],
+      "explanation": "KESTREL, Reg. No. 5,877,102, is live in Class 21 for drinkware and tumblers: a similar spelling on related goods. The dead KESTRYLL and KESTRAL AVIATION records still go in the packet, but the live one is the first thing the attorney reviews.",
+      "app": "marks"
+     },
+     {
+      "type": "fields",
+      "prompt": "Save the packet to the matter folder using the desk naming convention. Date it with the date of the search.",
+      "fields": [
+       {
+        "label": "File name",
+        "re": "^tidewell_[a-z0-9-]*(search)[a-z0-9-]*_2026-12-02(\\.pdf)?$",
+        "answer": "Tidewell_KESTRYL-Search-Packet_2026-12-02"
+       }
+      ],
+      "explanation": "The search was run 12/02/2026, and the date in the name tells the attorney how current the results are. Searches go stale; she may want an updated search before filing.",
+      "app": "docs"
      }
     ]
    },
@@ -951,7 +1022,8 @@
       ],
       "answer": 1,
       "explanation": "Section 1(b) is used when the client has not yet used the mark but plans to. Section 1(a) needs current use with dates of first use and specimens, and Section 44 requires a filing or registration in another country. The attorney makes the final choice.",
-      "slideRef": 36
+      "slideRef": 36,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -964,7 +1036,8 @@
       ],
       "answer": 2,
       "explanation": "A Section 1(b) Intent to Use application requires additional filings later (Statement of Use), so the deadline must be docketed.",
-      "slideRef": 36
+      "slideRef": 36,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -977,7 +1050,8 @@
       ],
       "answer": 2,
       "explanation": "A specimen is listed 'for use-based filings'. KESTRYL is not in use yet, so there is no specimen to collect now; owner information, attorney of record, and mark format are needed for any application.",
-      "slideRef": 38
+      "slideRef": 38,
+      "app": "docs"
      },
      {
       "type": "mc",
@@ -990,7 +1064,35 @@
       ],
       "answer": 1,
       "explanation": "The required-information slide lists 'translation or transliteration (if foreign words used)'. Section 44 is for foreign filings, not foreign words, and judging registrability is the attorney's role.",
-      "slideRef": 38
+      "slideRef": 38,
+      "app": "notes"
+     },
+     {
+      "type": "fields",
+      "prompt": "Fill in the owner block of the application draft exactly as Exhibit 3 gives it.",
+      "fields": [
+       {
+        "label": "Applicant name",
+        "re": "^tidewell outdoor co\\.?,? llc\\.?$",
+        "answer": "Tidewell Outdoor Co., LLC"
+       },
+       {
+        "label": "Entity type and state",
+        "re": "^(?=.*oregon)(?=.*(limited liability company|llc)).*$",
+        "answer": "Oregon limited liability company"
+       }
+      ],
+      "explanation": "The owner must be named exactly as on the LLC filing, with its entity type and state of organization. An application filed in the wrong owner's name, such as Jonah personally, can be void, so copy it from the record rather than from memory.",
+      "app": "docs"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 550,
+      "tol": 0,
+      "prompt": "Atty. Raman wants a cost note: if she approves a free-form goods description (not an ID Manual entry) for one class, what is the total USPTO filing fee? Use the Fee Schedule.",
+      "explanation": "Since January 18, 2025 the base application is $350 per class, and free-form goods text instead of an ID Manual entry adds a $200 surcharge per class: $550. With an ID Manual entry and complete information it would be $350.",
+      "app": "fees"
      }
     ]
    },
@@ -1029,7 +1131,8 @@
       ],
       "answer": 0,
       "explanation": "The Section 8 Declaration is due in years 5 to 6 after registration and confirms the mark is still in use. TIDEWELL registered 03/09/2021, so the window runs to 03/09/2027. The Sections 8 and 9 renewal comes at 10 years, and a Statement of Use belongs to the 1(b) BASECAMP application.",
-      "slideRef": 43
+      "slideRef": 43,
+      "app": "calendar"
      },
      {
       "type": "mc",
@@ -1042,7 +1145,8 @@
       ],
       "answer": 1,
       "explanation": "The Section 8 Declaration requires a specimen showing current use, and the VA role is to request updated specimens from the client. The 2019 catalog is old, and 'Tidewel' is not the registered spelling. The attorney approves the specimen.",
-      "slideRef": 43
+      "slideRef": 43,
+      "app": "mail"
      },
      {
       "type": "order",
@@ -1054,7 +1158,8 @@
        "Second combined Sections 8 and 9 renewal (20-year mark, 2041)"
       ],
       "explanation": "The Section 8 Declaration falls in years 5 to 6, and Sections 8 and 9 are filed together every 10 years after registration. Calendar each window with multiple reminders.",
-      "slideRef": 44
+      "slideRef": 44,
+      "app": "calendar"
      },
      {
       "type": "mc",
@@ -1067,7 +1172,37 @@
       ],
       "answer": 2,
       "explanation": "The slides call docketing a Legal VA's most critical role and say it must be accurate, duplicated (for example digital plus spreadsheet), and updated weekly, with multiple reminders before each deadline.",
-      "slideRef": 50
+      "slideRef": 50,
+      "app": "calendar"
+     },
+     {
+      "type": "fields",
+      "prompt": "Complete the TIDEWELL docket in the 📅 Docket: the end of the Section 8 grace period and the blank combined Sections 8 & 9 renewal deadline.",
+      "fields": [
+       {
+        "label": "Section 8 grace period ends",
+        "re": "^(0?9/0?9/(20)?27|(september|sep)\\.? 0?9,? 2027)$",
+        "answer": "09/09/2027",
+        "docket": "TIDEWELL (Reg. 6312874): Section 8 six-month grace period ends (surcharge). Target remains 03/09/2027."
+       },
+       {
+        "label": "Combined Sections 8 & 9 renewal due",
+        "re": "^(0?3/0?9/(20)?31|(march|mar)\\.? 0?9,? 2031)$",
+        "answer": "03/09/2031",
+        "docket": "TIDEWELL (Reg. 6312874): combined Sections 8 & 9 renewal due (10-year)."
+       }
+      ],
+      "explanation": "The Section 8 window closes 03/09/2027 with a six-month grace period (with surcharge) to 09/09/2027. The first renewal (Sections 8 and 9) falls in the year before the 10th anniversary, so it is due 03/09/2031. Docket both systems, firm software and the master spreadsheet.",
+      "app": "calendar"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 575,
+      "tol": 0,
+      "prompt": "If Atty. Raman files the Section 8 and Section 15 declarations together for TIDEWELL's one class, what are the USPTO fees in total? Use the Fee Schedule.",
+      "explanation": "Section 8 is $325 per class and Section 15 is $250 per class: $575 for one class. Whether TIDEWELL qualifies for Section 15 (five years of continuous use after registration with no adverse decision) is Atty. Raman's call.",
+      "app": "fees"
      }
     ]
    },
@@ -1103,7 +1238,8 @@
       ],
       "answer": 0,
       "explanation": "Counterfeiting is fake goods intentionally copying an existing brand. The copied logo, the 'Official' claim, the much lower price, and reviews saying 'not the real Tidewell' are the kinds of bad-faith indicators the checklist says to flag for attorney review.",
-      "slideRef": 62
+      "slideRef": 62,
+      "app": "notes"
      },
      {
       "type": "multi",
@@ -1121,7 +1257,8 @@
        3
       ],
       "explanation": "The takedown prep list includes the full URL, screenshots (product name, images, seller info, price), the capture timestamp, seller/storefront information, trademark ownership proof, a description of the infringing behavior, and consumer confusion indicators such as reviews.",
-      "slideRef": 83
+      "slideRef": 83,
+      "app": "docs"
      },
      {
       "type": "order",
@@ -1134,7 +1271,8 @@
        "Send only as Atty. Raman instructs (email, certified mail, or platform messaging)"
       ],
       "explanation": "Cease-and-desist prep runs from the factual background, to trademark details, to the evidence summary, to compliance actions and deadlines, and finally sending via attorney instructions.",
-      "slideRef": 77
+      "slideRef": 77,
+      "app": "tasks"
      },
      {
       "type": "mc",
@@ -1147,7 +1285,59 @@
       ],
       "answer": 2,
       "explanation": "Best practice: use attorney-approved templates and never send enforcement communications without attorney authorization. Takedowns are submitted only with attorney direction. Enforcement strategy is Atty. Raman's decision.",
-      "slideRef": 70
+      "slideRef": 70,
+      "app": "mail"
+     },
+     {
+      "type": "number",
+      "unit": "$",
+      "answer": 23560,
+      "tol": 0,
+      "prompt": "For the evidence summary: the listing shows 1,240 units sold at $19.00. What gross sales figure does that represent?",
+      "explanation": "1,240 x $19.00 = $23,560.00. Record it as what the listing shows, next to the screenshot. What it means for damages is Atty. Raman's analysis.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "prompt": "Complete the evidence log header from Exhibit 6.",
+      "fields": [
+       {
+        "label": "Seller ID",
+        "re": "^pb ?- ?448120$",
+        "answer": "PB-448120"
+       },
+       {
+        "label": "Domain registered on",
+        "re": "^(0?8/0?22/(20)?26|(august|aug)\\.? 0?22,? 2026)$",
+        "answer": "08/22/2026"
+       }
+      ],
+      "explanation": "The seller ID ties the takedown to the right account, and the domain's registration date (08/22/2026, behind a WHOIS privacy service) belongs in the packet for any domain dispute Atty. Raman considers.",
+      "app": "docs"
+     },
+     {
+      "type": "fields",
+      "app": "time",
+      "prompt": "Record your time in Time & Billing. This work took you 15 minutes today, 12/03/2026. Bill in tenths of an hour, rounding up, with a past-tense narrative.",
+      "fields": [
+       {
+        "label": "Date",
+        "re": "^(0?12/0?3/(20)?26|(december|dec)\\.? 0?3,? 2026)$",
+        "answer": "12/03/2026"
+       },
+       {
+        "label": "Hours",
+        "re": "^0?\\.30?( ?(h|hr|hrs|hours?))?$",
+        "answer": "0.3"
+       },
+       {
+        "label": "Narrative",
+        "re": "^(?=.*(evidence|monitoring|listing))(?=.*(peakbargainz|tidewel|takedown|cease)).{10,}$",
+        "answer": "Organized the PeakBargainz evidence packet and outlined the cease-and-desist file for attorney review",
+        "long": true
+       }
+      ],
+      "explanation": "15 minutes is 0.3 hours: each tenth is 6 minutes, and a part-tenth rounds up. The narrative says what you did, specifically enough for the client's bill, with no legal conclusions."
      }
     ]
    }
@@ -1463,5 +1653,57 @@
    "note": "Not filed. Preliminary search packet is under review by Atty. Raman; she will choose the filing basis and approve the goods description before anything is submitted."
   }
  ],
- "icon": "™️"
+ "icon": "™️",
+ "trademarkRecords": [
+  {
+   "mark": "TIDEWELL",
+   "reg": "6312874",
+   "sn": "90166342",
+   "cls": "18",
+   "goods": "Backpacks; daypacks",
+   "owner": "Tidewell Outdoor Co., LLC",
+   "status": "LIVE",
+   "detail": "Registered 03/09/2021, Principal Register"
+  },
+  {
+   "mark": "TIDEWELL BASECAMP",
+   "reg": "",
+   "sn": "99358214",
+   "cls": "22",
+   "goods": "Tents",
+   "owner": "Tidewell Outdoor Co., LLC",
+   "status": "LIVE",
+   "detail": "Pending, Section 1(b): Notice of Allowance 09/15/2026"
+  },
+  {
+   "mark": "KESTREL",
+   "reg": "5877102",
+   "sn": "88512640",
+   "cls": "21",
+   "goods": "Drinkware; tumblers",
+   "owner": "Kestrel Housewares LLC",
+   "status": "LIVE",
+   "detail": "Registered"
+  },
+  {
+   "mark": "KESTRAL AVIATION",
+   "reg": "4102256",
+   "sn": "85277940",
+   "cls": "12",
+   "goods": "Aircraft parts",
+   "owner": "Kestral Aviation Inc.",
+   "status": "DEAD",
+   "detail": "Cancelled 2019"
+  },
+  {
+   "mark": "KESTRYLL",
+   "reg": "",
+   "sn": "98871350",
+   "cls": "21",
+   "goods": "Water bottles",
+   "owner": "Kestryll Goods Co.",
+   "status": "DEAD",
+   "detail": "Abandoned 08/2026"
+  }
+ ]
 }

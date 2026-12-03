@@ -2,5 +2,196 @@
  "reviewedOn": "December 3, 2026",
  "attorney": "Atty. Priya Raman",
  "attorneyShort": "Atty. Raman",
- "firm": "Raman IP Law Group"
+ "firm": "Raman IP Law Group",
+ "desk": {
+  "today": "12/03/2026",
+  "matters": {
+   "1": "RIP-26-0418",
+   "2": "RIP-26-0422",
+   "3": "RIP-26-0431",
+   "4": "RIP-26-0437",
+   "5": "RIP-26-0444"
+  },
+  "rates": {
+   "assistant": 150
+  },
+  "conventions": [
+   {
+    "id": "docs",
+    "title": "Doc Hub file names",
+    "rule": "Client_Document-Name_YYYY-MM-DD",
+    "detail": "Client is the client's short name, the first word of its name: Brightfern, Brightwater, Tidewell, Kestrel or Ostrander. The document name is words joined by hyphens. The date is the document's own date (received, signed, sent, issued or searched) in YYYY-MM-DD, so the folder sorts by date. Letters, digits, hyphens and underscores only: no spaces.",
+    "example": "Tidewell_TIDEWELL-Section-8-Specimen_2026-12-01"
+   },
+   {
+    "id": "mail",
+    "title": "E-mail subject lines",
+    "rule": "Client - Mark or Matter - Topic",
+    "detail": "Client short name first, then the mark, application or matter, then what the e-mail is. Neutral words: a subject reports, it never concludes ('Search Summary', not 'Mark Is Clear').",
+    "example": "Ostrander - TIDEGUARD SHIELD - Opposition Period Docketed"
+   },
+   {
+    "id": "notes",
+    "title": "Case Notes",
+    "rule": "MM/DD/YYYY - What you did - Next step - (initials)",
+    "detail": "Facts only: what came in, what you did and who has it next. No legal conclusions and no advice.",
+    "example": "12/02/2026 - Saved the TSDR status to the Doc Hub - Sent to Atty. Raman for review - (JD)"
+   },
+   {
+    "id": "calendar",
+    "title": "Calendar (docket)",
+    "rule": "MM/DD/YYYY + what is due + matter",
+    "detail": "Docket the real deadline as the target and any grace or extended date as a second entry, with reminders. Two systems every time: the firm calendar and the master spreadsheet, checked weekly.",
+    "example": "03/01/2027 - FERNLY (SN 99418273) office action response due"
+   },
+   {
+    "id": "time",
+    "title": "Time & Billing",
+    "rule": "Date · hours in tenths · narrative",
+    "detail": "Bill in tenths of an hour (0.1 = 6 minutes), rounding up: 1 to 6 minutes is 0.1, 7 to 12 is 0.2, 13 to 18 is 0.3. The narrative says what you did, in the past tense, with no legal conclusions.",
+    "example": "12/02/2026 · 0.3 · Prepared preliminary search worksheet for attorney review"
+   }
+  ]
+ },
+ "fees": {
+  "asOf": "December 3, 2026",
+  "note": "Simulated course snapshot of the published fee schedules. On a real filing, confirm the fee on the official schedule the day the filing goes out.",
+  "groups": [
+   {
+    "id": "tm",
+    "title": "Trademarks (per class, electronic)",
+    "cols": [
+     "Fee"
+    ],
+    "rows": [
+     [
+      "Base application",
+      350
+     ],
+     [
+      "Surcharge: insufficient information",
+      100
+     ],
+     [
+      "Surcharge: free-form goods/services text (not from the ID Manual)",
+      200
+     ],
+     [
+      "Surcharge: each additional 1,000 characters of free-form text",
+      200
+     ],
+     [
+      "Extension of time to respond to an office action on an application (3 months)",
+      125
+     ],
+     [
+      "Statement of Use",
+      150
+     ],
+     [
+      "Extension of time to file a Statement of Use",
+      125
+     ],
+     [
+      "Section 8 declaration of use",
+      325
+     ],
+     [
+      "Section 15 declaration of incontestability",
+      250
+     ],
+     [
+      "Section 9 renewal",
+      325
+     ]
+    ]
+   },
+   {
+    "id": "pat",
+    "title": "Patents",
+    "cols": [
+     "Undiscounted",
+     "Small entity",
+     "Micro entity"
+    ],
+    "rows": [
+     [
+      "Provisional application filing fee",
+      325,
+      130,
+      65
+     ],
+     [
+      "Utility basic filing fee (electronic)",
+      350,
+      140,
+      70
+     ],
+     [
+      "Utility search fee",
+      770,
+      308,
+      154
+     ],
+     [
+      "Utility examination fee",
+      880,
+      352,
+      176
+     ],
+     [
+      "Maintenance fee due at 3.5 years",
+      2150,
+      860,
+      430
+     ],
+     [
+      "Maintenance fee due at 7.5 years",
+      4040,
+      1616,
+      808
+     ],
+     [
+      "Maintenance fee due at 11.5 years",
+      8280,
+      3312,
+      1656
+     ],
+     [
+      "Recording an assignment, electronic (EPAS)",
+      0,
+      0,
+      0
+     ],
+     [
+      "Recording an assignment, on paper",
+      50,
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "cr",
+    "title": "Copyright (electronic registration)",
+    "cols": [
+     "Fee"
+    ],
+    "rows": [
+     [
+      "Single Application (one work, one author who is also the claimant, not a work made for hire)",
+      45
+     ],
+     [
+      "Standard Application",
+      65
+     ],
+     [
+      "Special handling (expedited)",
+      800
+     ]
+    ]
+   }
+  ]
+ }
 }
