@@ -1,0 +1,53 @@
+{
+ "day": 4,
+ "slides": [
+  {
+   "day": 4,
+   "n": 30,
+   "patches": [
+    {
+     "x": 744,
+     "y": 479,
+     "w": 1150,
+     "h": 120,
+     "bg": "#fff",
+     "cls": "",
+     "style": "color:#1e2230;font-size:55px;line-height:62px;letter-spacing:-0.2px;justify-content:flex-start;padding-top:0px;",
+     "html": "Electronically via Patent Center, the<br>USPTO&#8217;s only filing system."
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "n": 98,
+   "patches": [
+    {
+     "x": 783,
+     "y": 120,
+     "w": 327,
+     "h": 64,
+     "bg": "#fff",
+     "cls": "",
+     "style": "color:#1e2230;text-shadow:2px 2px 2px rgba(60,60,70,.35);font-size:27px;line-height:31px;",
+     "html": "USPTO Patent Public<br>Search"
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "n": 103,
+   "patches": [
+    {
+     "x": 875,
+     "y": 364,
+     "w": 425,
+     "h": 62,
+     "bg": "url(data:image/png;base64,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) 0 0/100% 100% no-repeat",
+     "cls": "",
+     "style": "",
+     "html": ""
+    }
+   ]
+  }
+ ]
+}

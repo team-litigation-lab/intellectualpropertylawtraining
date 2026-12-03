@@ -1,0 +1,1642 @@
+{
+ "day": 4,
+ "title": "U.S. Patent Law for Legal Assistants",
+ "subtitle": "How patents are created, examined, maintained and enforced, and how a legal VA supports the attorney at every step.",
+ "objective": "Legal VAs will learn about U.S. Patent Law, including patent types and requirements. They will support attorneys with applications, filings, deadlines, and patent maintenance, while distinguishing economic from moral rights. Trainees will also follow a comprehensive workflow to ensure accuracy and confidentiality.",
+ "learningOutcomes": [
+  "You will be able to explain what a patent protects, where U.S. patent law comes from, and which agencies and courts apply it.",
+  "You will be able to tell utility, design and plant patents apart and recall the term of each.",
+  "You will be able to identify the patentability requirements (novelty, non-obviousness, utility, eligible subject matter and adequate disclosure) and spot facts that raise them.",
+  "You will be able to walk through the application process, from documenting the invention to allowance, and calendar maintenance fees at 3.5, 7.5 and 11.5 years.",
+  "You will be able to distinguish economic rights from moral rights in patents and support correct inventorship, assignments and attribution clauses.",
+  "You will be able to support patent enforcement with monitoring, claim charts, evidence logs and docketing, while leaving strategy to the attorney."
+ ],
+ "sections": [
+  {
+   "title": "Overview",
+   "start": 1,
+   "end": 3,
+   "summary": "The deck opens with the Day 4 title, the objective and the patent agenda. The day covers patent basics, the legal framework, patent types and requirements, the application process, maintenance, economic and moral rights, enforcement and a VA workflow checklist.",
+   "keyPoints": [
+    "Day 4 focuses entirely on U.S. patent law.",
+    "Objective: support attorneys with applications, filings, deadlines and maintenance, and distinguish economic from moral rights.",
+    "Agenda: Introduction, Architecture of U.S. Patent Law, Types, Patentability Requirements, Application Process, Maintenance & Monitoring, Economic vs. Moral Rights, Enforcement Basics, Legal VA Workflow Checklist."
+   ]
+  },
+  {
+   "title": "Introduction to Patent",
+   "start": 4,
+   "end": 6,
+   "summary": "A patent is a government-granted right to stop others from making, using, selling or importing an invention, typically for 20 years. It protects specific inventions, not ideas, and the USPTO grants patents based on criteria such as novelty and usefulness.",
+   "keyPoints": [
+    "A patent excludes others from making, using, selling or importing the invention for a set period, typically 20 years.",
+    "Patents protect specific inventions, not ideas, and require a clear description and legal patentability.",
+    "Patents promote innovation by letting inventors profit before the invention enters the public domain.",
+    "Legal VAs need to know a patent's purpose, protections and how it is obtained."
+   ]
+  },
+  {
+   "title": "The Architecture of U.S. Patent Law",
+   "start": 7,
+   "end": 15,
+   "summary": "U.S. patent law starts with the Constitution, which lets Congress make patent laws, now found in Title 35 of the U.S. Code. The USPTO implements those rules and examines applications, while federal district courts, the Federal Circuit and the ITC handle enforcement.",
+   "keyPoints": [
+    "U.S. Constitution, Article I, Section 8, Clause 8 gives Congress authority over patents.",
+    "Title 35 of the U.S. Code covers patentable inventions, the application process and patent duration.",
+    "The USPTO oversees applications, issuance and records; its examiners apply novelty, non-obviousness, utility and eligibility standards.",
+    "Federal district courts hear infringement suits; the Federal Circuit is the specialized patent appeals court.",
+    "The International Trade Commission (ITC) can block imports of infringing products."
+   ]
+  },
+  {
+   "title": "Types of Patents",
+   "start": 16,
+   "end": 18,
+   "summary": "There are three patent types. Utility patents protect how things work and last 20 years from filing, design patents protect how an article looks and last 15 years from issuance, and plant patents protect new asexually reproduced plants for 20 years from filing.",
+   "keyPoints": [
+    "Utility: processes, machines, manufactures, compositions of matter or improvements; most common; 20 years from filing.",
+    "Design: new, original, ornamental designs for an article of manufacture; how it looks, not how it works; 15 years from issuance.",
+    "Plant: new, distinct, asexually reproduced plants; 20 years from filing.",
+    "Examples: software processes and mechanical devices (utility), bottle shapes and UI layouts (design), rose varieties (plant)."
+   ]
+  },
+  {
+   "title": "Patentability Requirements",
+   "start": 19,
+   "end": 23,
+   "summary": "An invention must be new, non-obvious, useful and within a statutory category, and the application must adequately disclose it. These are the standards examiners apply and the issues that appear in Office Actions.",
+   "keyPoints": [
+    "Novelty: no identical prior art anywhere before the filing date; the inventor's own disclosure counts unless within the 1-year U.S. grace period.",
+    "Non-obviousness: judged from a PHOSITA's view by combining prior art; the most litigated standard.",
+    "Utility: a specific, substantial and credible use; the invention must actually work.",
+    "Section 101 categories: process, machine, manufacture, composition of matter; laws of nature, natural phenomena and abstract ideas are excluded.",
+    "Section 112 disclosure: enablement, written description and best mode."
+   ]
+  },
+  {
+   "title": "Patent Application Process",
+   "start": 24,
+   "end": 33,
+   "summary": "The process runs from documenting the invention and searching prior art, through choosing the application type and drafting, to filing, examination, allowance and post-issuance maintenance. Each step creates documents and deadlines the VA organizes for the attorney.",
+   "keyPoints": [
+    "Document the invention and establish ownership and inventorship early.",
+    "Run a preliminary prior art search (USPTO databases, WIPO, Google Patents, scholarly journals).",
+    "A provisional application is a 12-month placeholder with no claims required; a non-provisional includes claims, drawings and a specification.",
+    "An application has a specification, claims, drawings and an abstract; claims define the legal scope.",
+    "File electronically, pay fees and save the filing receipt; respond to Office Actions on time.",
+    "After a Notice of Allowance, pay the issue fee; maintenance fees follow at 3.5, 7.5 and 11.5 years."
+   ]
+  },
+  {
+   "title": "Patent Maintenance & Monitoring",
+   "start": 34,
+   "end": 38,
+   "summary": "Utility patents stay in force only if maintenance fees are paid at 3.5, 7.5 and 11.5 years, and the term may change through PTA or PTE. VAs also monitor portfolios, keep audit-ready records and use Patent Center and IP management tools to track deadlines.",
+   "keyPoints": [
+    "Non-payment of maintenance fees means the patent expires and becomes unenforceable.",
+    "PTA can extend term for USPTO delays; PTE applies to pharmaceuticals and regulated products under Hatch-Waxman.",
+    "VA role: verify adjustments and update expiration dates in internal trackers.",
+    "Monitor competitors, expired patents and possible infringements.",
+    "Mark products with 'patent pending' or patent numbers to support enforcement.",
+    "Tools: USPTO Patent Center, CPA Global, Anaqua, PatSnap, IPfolio, internal calendars."
+   ]
+  },
+  {
+   "title": "Economic Rights in Patents",
+   "start": 39,
+   "end": 44,
+   "summary": "Economic rights are the core rights a patent grants: property-like market rights that let the owner commercially control the invention. They include the right to exclude, can be transferred and monetized, are enforced through civil litigation and last for a limited term.",
+   "keyPoints": [
+    "Right to exclude others from making, using, selling, offering to sell and importing.",
+    "Transferable: can be assigned, licensed or sold.",
+    "Enable the owner to monetize the invention.",
+    "Enforceable through infringement lawsuits; typically 20 years from filing for utility patents.",
+    "Purpose: market exclusivity in exchange for public disclosure."
+   ]
+  },
+  {
+   "title": "Moral Rights and Legal Mechanics",
+   "start": 45,
+   "end": 61,
+   "summary": "Moral rights come from copyright, not patent law, and the U.S. does not recognize them for patents. Inventorship is instead a statutory legal fact that affects validity, ownership and standing, while attribution or control after a transfer exists only if a contract creates it.",
+   "keyPoints": [
+    "Some EU countries recognize limited inventor rights such as attribution and objection to false designation.",
+    "U.S. patents carry no rights of integrity, control over alteration or perpetual attribution; moral rights apply to copyright and VARA.",
+    "Patent disputes focus on economic harm, market exclusion and damages.",
+    "Economic rights can be assigned, licensed, encumbered or sold under contracts.",
+    "Incorrect inventorship can be corrected in the Patent Office or by a court.",
+    "Paris Convention and TRIPS do not create moral-rights regimes for patents."
+   ]
+  },
+  {
+   "title": "Practical Implications for Legal Assistants",
+   "start": 62,
+   "end": 69,
+   "summary": "During intake, drafting and prosecution the VA confirms all inventors, collects dated evidence of conception and tracks employment and assignment status. In transactions and after grant the VA supports assignment terms, attribution clauses, inventorship corrections and press coordination.",
+   "keyPoints": [
+    "Get inventor statements and signed declarations early to avoid correction disputes.",
+    "Collect lab notes, dated emails and prototypes showing conception and reduction to practice.",
+    "Make sure records show executed assignments (signed, witnessed, dated) and file them promptly with the patent office.",
+    "In M&A and licensing, check assignment language, inventor acknowledgment and ownership warranties.",
+    "Attribution must be an express contract term; help prepare petitions to correct inventorship."
+   ]
+  },
+  {
+   "title": "Sample Contract Language & Checklist Items",
+   "start": 70,
+   "end": 72,
+   "summary": "The deck shows a sample inventor attribution clause and the key elements of a sound assignment. It closes the topic with an intake checklist legal assistants can use for every new invention.",
+   "keyPoints": [
+    "Attribution clauses can require crediting the inventor without giving ownership or veto rights.",
+    "Assignments need present transfer language ('hereby assigns') and a duty to cooperate with prosecution.",
+    "Intake: inventors' legal names and contacts, employment status at conception, signed disclosure and assignment, supporting documents, prior disclosures, and existing agreements."
+   ]
+  },
+  {
+   "title": "Hypotheticals",
+   "start": 73,
+   "end": 76,
+   "summary": "Three hypotheticals apply the material: an omitted co-inventor, a university claiming ownership of a researcher's invention, and an inventor demanding attribution after an assignment. Each points to evidence, contracts and correction procedures rather than moral rights.",
+   "keyPoints": [
+    "Hypo A: gather notebooks and emails; corrected inventorship and possibly a share of proceeds.",
+    "Hypo B: university IP policies, contract obligations and early publication affecting patentability.",
+    "Hypo C: separate contractual rights from moral claims and resolve through amendments or PR agreements."
+   ]
+  },
+  {
+   "title": "Patent Enforcement Basics",
+   "start": 77,
+   "end": 96,
+   "summary": "Enforcement protects the patentee's exclusive rights and the patent's economic value. The process moves from monitoring and claim-chart analysis to a cease-and-desist letter, negotiation and, if needed, litigation in district court or the ITC, with attorneys leading and VAs supporting.",
+   "keyPoints": [
+    "Owners, assignees and exclusive licensees with enforcement rights can enforce; attorneys lead strategy.",
+    "Direct infringement under 35 U.S.C. § 271(a); indirect infringement by inducement or contributory infringement.",
+    "Literal infringement meets every claim element; the doctrine of equivalents covers same function, way and result.",
+    "Claim charts: exact claim language, matching product feature, evidence, and 'Not Present' where nothing matches.",
+    "Litigation: pleadings, discovery, Markman hearing, trial and remedies including injunctions, damages and ITC exclusion orders.",
+    "Defenses: non-infringement, invalidity, unenforceability, exhaustion, experimental use."
+   ]
+  },
+  {
+   "title": "Legal VA Workflow Checklist",
+   "start": 97,
+   "end": 113,
+   "summary": "A ten-step checklist turns the day into daily practice: intake and file setup, prior art prep, application support, filing and docketing, IDS management, Office Action support, issuance, maintenance fees, enforcement support and recordkeeping.",
+   "keyPoints": [
+    "Intake: verify inventors, assignees and entity status; calendar provisional expiry, priority and PCT deadlines.",
+    "Prepare provisional, non-provisional (ADS, IDS worksheets, declarations) and PCT packets for attorney review.",
+    "Save filing receipts and update the docket with the filing date and confirmation number.",
+    "Track IDS references on PTO/SB/08 forms and categorize Office Actions with their deadlines.",
+    "Track 3.5, 7.5 and 11.5-year maintenance deadlines and verify entity status.",
+    "Log enforcement evidence with timestamps and keep clean, consistently named matter folders."
+   ]
+  },
+  {
+   "title": "Skill Builder: Patent Triage",
+   "start": 114,
+   "end": 120,
+   "summary": "The closing activity asks trainees to sort five client inquiries into patentable, risky, not patent subject matter, trade secret, or copyright/trademark, with a short reason. The deck ends with a thank-you slide.",
+   "keyPoints": [
+    "Magnetic-suspension toothbrush and pressure-sensing robotic gripper: patentable.",
+    "Points-for-emotional-engagement business model: abstract idea, likely fails § 101.",
+    "Handbag pattern: better for copyright or trademark.",
+    "Productivity-prediction software from chat logs: low patentability, § 101 risk."
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Patent",
+   "definition": "A government-granted right that prevents others from making, using, selling or importing an invention for a set period, typically 20 years."
+  },
+  {
+   "term": "USPTO",
+   "definition": "The United States Patent and Trademark Office, which implements Title 35 through regulations and procedures and oversees patent applications, issuance and records."
+  },
+  {
+   "term": "Utility patent",
+   "definition": "The most common patent type, covering new and useful processes, machines, manufactures, compositions of matter or improvements; 20 years from filing."
+  },
+  {
+   "term": "Design patent",
+   "definition": "A patent on a new, original and ornamental design for an article of manufacture (how it looks, not how it works); 15 years from issuance."
+  },
+  {
+   "term": "Prior art",
+   "definition": "Earlier patents, publications, public uses or sales that existed before the filing date and are used to judge novelty and non-obviousness."
+  },
+  {
+   "term": "PHOSITA",
+   "definition": "A Person Having Ordinary Skill in the Art, the viewpoint used to decide whether an invention would have been obvious."
+  },
+  {
+   "term": "Enablement",
+   "definition": "The Section 112 requirement that the application teach someone skilled in the field how to make and use the invention without undue experimentation."
+  },
+  {
+   "term": "Provisional Patent Application (PPA)",
+   "definition": "A cheaper, less formal 12-month placeholder that establishes an early filing date; no claims are required."
+  },
+  {
+   "term": "Office Action",
+   "definition": "A USPTO examiner's written action on an application, such as a rejection for prior art or clarity issues, which must be answered on time."
+  },
+  {
+   "term": "Notice of Allowance",
+   "definition": "The USPTO notice issued once the claims meet patentability standards; the issue fee is then paid and the patent is granted."
+  },
+  {
+   "term": "Maintenance fees",
+   "definition": "Periodic fees due at 3.5, 7.5 and 11.5 years to keep a utility patent in force; if unpaid, the patent expires."
+  },
+  {
+   "term": "Patent Term Adjustment (PTA)",
+   "definition": "An extension of patent term to make up for USPTO examination delays; VAs verify it and update expiration dates."
+  },
+  {
+   "term": "Moral rights",
+   "definition": "Personal creator rights such as attribution and integrity, rooted in copyright law (and VARA) and not recognized in U.S. patents."
+  },
+  {
+   "term": "Claim chart",
+   "definition": "A table comparing each patent claim limitation with the accused product's features, with evidence and analysis notes."
+  },
+  {
+   "term": "Doctrine of equivalents (DOE)",
+   "definition": "Infringement by a product that is not identical but performs substantially the same function, in substantially the same way, to achieve the same result."
+  },
+  {
+   "term": "Markman hearing",
+   "definition": "The stage of patent litigation where the court interprets the patent claims, which is critical to the outcome."
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "Intellectual Property Law - Training Day 4",
+   "text": "Title slide: 'Intellectual Property Law, Day 4' with the Legal Support Help logo, beside images of hands cradling a drawing of a brain and an 'Intellectual Property Rights' document under a gavel."
+  },
+  {
+   "n": 2,
+   "title": "Objective",
+   "text": "Objective: Legal VAs will learn about U.S. Patent Law, including patent types and requirements. They will support attorneys with applications, filings, deadlines, and patent maintenance, while distinguishing economic from moral rights. Trainees will also follow a comprehensive workflow to ensure accuracy and confidentiality."
+  },
+  {
+   "n": 3,
+   "title": "Training Agenda: Patent",
+   "text": "The Patent agenda: Introduction to Patent; The Architecture of U.S. Patent Law; Types of Patents; Patentability Requirements; Patent Application Process; Patent Maintenance & Monitoring; Economic Rights vs. Moral Rights in Patents; Patent Enforcement Basics; Legal VA Workflow Checklist."
+  },
+  {
+   "n": 4,
+   "title": "Introduction",
+   "text": "A patent is a government-granted right that prevents others from making, using, selling, or importing an invention for a set period, typically 20 years. It protects specific inventions, not ideas, and requires a clear description and legal patentability."
+  },
+  {
+   "n": 5,
+   "title": "Introduction",
+   "text": "Patents promote innovation by allowing inventors to profit from their creations before they enter the public domain. In the U.S., the USPTO grants patents based on criteria like novelty and usefulness."
+  },
+  {
+   "n": 6,
+   "title": "Introduction",
+   "text": "Legal VAs must understand patents' purpose, protections, and acquisition basics to assist attorneys and clients in the patent process."
+  },
+  {
+   "n": 7,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "U.S. patent law is a structured federal system designed to promote innovation and protect inventors' rights. It begins with the U.S. Constitution, which grants Congress the authority to create patent laws to encourage scientific and technological progress."
+  },
+  {
+   "n": 8,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "Congress regulates patents under Title 35 of the United States Code, which sets the rules for patentable inventions, the application process, and patent duration."
+  },
+  {
+   "n": 9,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "The United States Patent and Trademark Office (USPTO) implements these rules through regulations and procedures, overseeing patent applications, issuance, and record maintenance."
+  },
+  {
+   "n": 10,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "Within this framework, USPTO patent examiners apply legal standards to decide whether an invention meets the requirements of novelty, non-obviousness, utility, and subject-matter eligibility."
+  },
+  {
+   "n": 11,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "Once granted, patents become enforceable rights governed by federal courts. The U.S. Court of Appeals for the Federal Circuit is the specialized appellate court that ensures a consistent national interpretation of patent law."
+  },
+  {
+   "n": 12,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "Federal district courts handle infringement lawsuits, while the International Trade Commission (ITC) plays a role in blocking the importation of infringing products."
+  },
+  {
+   "n": 13,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "The combination of constitutional authority, federal laws, USPTO regulations, and judicial oversight forms a cohesive system for protecting inventions."
+  },
+  {
+   "n": 14,
+   "title": "The Architecture of U.S. Patent Law",
+   "text": "Legal VAs must understand this framework to grasp where patent rules come from, the roles of agencies and courts, and how the whole process, from application to enforcement, fits into the U.S. patent system."
+  },
+  {
+   "n": 15,
+   "title": "The Architecture of U.S. Patent Law (Diagram)",
+   "text": "Flowchart: U.S. Constitution (Article I, Sec. 8, Clause 8) leads to Congress and federal statutes (Title 35, U.S. Code), then to the USPTO, which handles patent examination and patent regulations and procedures. These lead to issued patents and records, then to the enforcement system: federal district courts (patent litigation) and the International Trade Commission (blocking importation)."
+  },
+  {
+   "n": 16,
+   "title": "Types of Patents: Utility Patents",
+   "text": "Utility patents protect new and useful processes, machines, manufactures, compositions of matter, or improvements of them. Examples: software processes, pharmaceuticals, mechanical devices, and chemical formulas. They are the most common type, last 20 years from filing, and require novelty, usefulness, and non-obviousness."
+  },
+  {
+   "n": 17,
+   "title": "Types of Patents: Design Patents",
+   "text": "Design patents protect new, original, and ornamental designs for an article of manufacture: how something looks, not how it works. Examples: product shapes such as a unique bottle design, icon graphics, and user interface layouts. They last 15 years from issuance and protect aesthetics, not function."
+  },
+  {
+   "n": 18,
+   "title": "Types of Patents: Plant Patents",
+   "text": "Plant patents protect new, distinct, and asexually reproduced plants. Examples: new rose varieties, unique fruit tree hybrids, and special ornamental plants. They last 20 years from filing and protect human-made or human-discovered asexual plant varieties."
+  },
+  {
+   "n": 19,
+   "title": "Patentability Requirements: Novelty",
+   "text": "Novelty (newness): the invention must be new, with no identical prior art. It cannot have been previously patented, publicly used, sold, or described anywhere in the world before the filing date. Even the inventor's own public disclosure can destroy novelty unless it falls within the 1-year U.S. grace period."
+  },
+  {
+   "n": 20,
+   "title": "Patentability Requirements: Non-Obviousness",
+   "text": "Non-obviousness: the invention must not be an obvious variation of what already exists. It is judged from the view of a Person Having Ordinary Skill in the Art (PHOSITA), combining prior art references to decide whether the improvement or combination would have been obvious. It is the most litigated standard in patent law."
+  },
+  {
+   "n": 21,
+   "title": "Patentability Requirements: Utility",
+   "text": "Utility (usefulness): the invention must have a specific, substantial, and credible use. It must actually work for its intended purpose; purely theoretical or speculative ideas do not qualify."
+  },
+  {
+   "n": 22,
+   "title": "Patentability Requirements: Patent-Eligible Subject Matter",
+   "text": "The invention must fall within a statutory category under 35 U.S.C. § 101: process, machine, manufacture, or composition of matter. Exclusions: laws of nature, natural phenomena, and abstract ideas (including many algorithms, mathematical concepts, and some software-related claims)."
+  },
+  {
+   "n": 23,
+   "title": "Patentability Requirements: Adequate Disclosure",
+   "text": "Under 35 U.S.C. § 112 the application must meet three disclosure rules. Enablement: teach someone skilled in the field how to make and use the invention without undue experimentation. Written description: show the inventor possessed the invention at filing. Best mode: disclose the inventor's preferred way of practicing the invention (no longer a ground for invalidity, but still required)."
+  },
+  {
+   "n": 24,
+   "title": "Patent Application Process: Invention Conception & Documentation",
+   "text": "Step-by-step overview for legal assistants and patent VAs. Invention conception and documentation: document the invention thoroughly (drawings, diagrams, descriptions); record dates, prototypes, and iterations in a lab notebook or secure digital log; and establish ownership and inventorship early."
+  },
+  {
+   "n": 25,
+   "title": "Patent Application Process: Patentability Assessment / Prior Art Search",
+   "text": "Conduct a preliminary patent search to determine novelty and non-obviousness. Search USPTO databases, WIPO, Google Patents, and scholarly journals. Evaluate the likelihood of success and the scope of claims."
+  },
+  {
+   "n": 26,
+   "title": "Patent Application Process: Determine Application Type (Provisional)",
+   "text": "Provisional Patent Application (PPA): a 12-month placeholder that establishes an early filing date. It is cheaper and less formal, and no claims are required."
+  },
+  {
+   "n": 27,
+   "title": "Patent Application Process: Determine Application Type (Non-Provisional)",
+   "text": "Non-provisional utility patent application: a formal application examined by the USPTO that includes claims, drawings, and a specification."
+  },
+  {
+   "n": 28,
+   "title": "Patent Application Process: Determine Application Type (Design or Plant)",
+   "text": "A design or plant patent application may be filed instead, if applicable."
+  },
+  {
+   "n": 29,
+   "title": "Patent Application Process: Drafting the Application",
+   "text": "Drafting the application. Specification: detailed description of the invention. Claims: define the legal scope of protection. Drawings: illustrate the invention clearly. Abstract: concise summary. Tip for VAs: organize and verify all attachments, inventor details, and declarations."
+  },
+  {
+   "n": 30,
+   "title": "Patent Application Process: Filing with the USPTO",
+   "text": "File electronically via Patent Center, the USPTO's only filing system. Pay the applicable filing, search, and examination fees. Receive a filing receipt with the application number and date."
+  },
+  {
+   "n": 31,
+   "title": "Patent Application Process: USPTO Examination",
+   "text": "The examiner reviews patentable subject matter, novelty, non-obviousness, and enablement and disclosure adequacy. Office Actions may be issued: rejections (most commonly prior art and clarity issues), and responses must be filed on time."
+  },
+  {
+   "n": 32,
+   "title": "Patent Application Process: Allowance & Issuance",
+   "text": "Once the claims meet patentability standards, the USPTO issues a Notice of Allowance. The issue fee is paid. The patent is granted and enforceable for 20 years from filing (utility) or 15 years (design)."
+  },
+  {
+   "n": 33,
+   "title": "Patent Application Process: Post-Issuance Maintenance",
+   "text": "Pay maintenance fees at 3.5, 7.5, and 11.5 years (utility patents). Monitor for potential infringement or licensing opportunities."
+  },
+  {
+   "n": 34,
+   "title": "Patent Maintenance & Monitoring: Maintenance Fees",
+   "text": "Maintenance fees (utility patents only) are periodic fees to keep a patent in force, due at 3.5, 7.5, and 11.5 years at small or large entity rates. If they are not paid, the patent expires and becomes unenforceable. Tip for VAs: track deadlines using the USPTO Patent Maintenance Fee system or internal calendars."
+  },
+  {
+   "n": 35,
+   "title": "Patent Maintenance & Monitoring (U.S.): PTA & Extensions",
+   "text": "Patent Term Adjustment (PTA) may extend the patent term to make up for USPTO examination delays. Patent Term Extension (PTE) is specific to pharmaceuticals or regulated products (under the Hatch-Waxman Act). VA role: verify adjustments and update expiration dates in internal tracking systems."
+  },
+  {
+   "n": 36,
+   "title": "Patent Maintenance & Monitoring: Portfolio Monitoring",
+   "text": "Monitor competitors: watch for new filings that may affect your patents. Track expired patents: identify technology that can now be used freely. Flag enforcement opportunities: detect potential infringements early."
+  },
+  {
+   "n": 37,
+   "title": "Patent Maintenance & Monitoring: Legal & Business Considerations",
+   "text": "Decide whether to abandon, license, or sell patents based on cost-benefit analysis. Maintain records for IP audits and due diligence in transactions. Ensure products are properly marked with 'patent pending' or patent numbers to support enforcement."
+  },
+  {
+   "n": 38,
+   "title": "Patent Maintenance & Monitoring: Tools & Systems for VAs",
+   "text": "USPTO Patent Center: fee payments, status monitoring, assignments. IP management software: CPA Global, Anaqua, PatSnap, IPfolio. Internal trackers and calendars: capture maintenance, licensing, and litigation deadlines."
+  },
+  {
+   "n": 39,
+   "title": "Economic Rights: Right to Exclude",
+   "text": "Economic rights are the core rights granted by a patent: property or market rights that let the owner commercially control the invention. Key feature: the right to exclude others from making, using, selling, offering to sell, and importing the patented invention."
+  },
+  {
+   "n": 40,
+   "title": "Economic Rights: Transferability",
+   "text": "Economic rights are property and market rights that let the patent owner commercially control the invention. Key feature: transferability. They can be assigned, licensed, or sold."
+  },
+  {
+   "n": 41,
+   "title": "Economic Rights: Transferability and Economic Benefit",
+   "text": "Key features of economic rights: transferability (they can be assigned, licensed, or sold) and economic benefit (they enable the patent owner to monetize the invention)."
+  },
+  {
+   "n": 42,
+   "title": "Economic Rights: Transferability and Economic Benefit",
+   "text": "Repeat of the previous slide: economic rights can be assigned, licensed, or sold, and they enable the patent owner to monetize the invention."
+  },
+  {
+   "n": 43,
+   "title": "Economic Rights: Enforcement and Duration",
+   "text": "Economic rights are enforceable through civil litigation (infringement lawsuits). They are duration-bound, typically 20 years from filing for utility patents."
+  },
+  {
+   "n": 44,
+   "title": "Economic Rights: Purpose",
+   "text": "The purpose of economic rights is to encourage innovation by granting inventors market exclusivity in exchange for public disclosure."
+  },
+  {
+   "n": 45,
+   "title": "Moral Rights (Not Recognized in U.S. Patents)",
+   "text": "Moral rights are rooted in author or creator personality rights and are common in copyright law, not patent law. Internationally, protection is limited: some jurisdictions (for example, certain EU countries) recognize a form of inventor moral rights, such as the right of attribution (being identified as the inventor) and the right to object to false designation of inventorship."
+  },
+  {
+   "n": 46,
+   "title": "Moral Rights: Where They Apply in U.S. IP",
+   "text": "U.S. patent law does not include moral rights such as integrity of the invention, control over alteration, or perpetual attribution. Once assigned, inventorship cannot be removed, but that is a statutory inventorship rule, not a moral right. In U.S. IP, moral rights apply to copyrights, visual arts (VARA), and creative expressive works, but not to patents."
+  },
+  {
+   "n": 47,
+   "title": "Why This Distinction Matters for Legal Assistants",
+   "text": "For workflow and production: focus on economic rights (licensing, assignments, enforcement), ensure correct inventorship during drafting, and understand there are no ongoing moral rights issues when inventions are commercialized or modified. For enforcement: patent disputes focus on economic harm, market exclusion, and damages (lost profits, royalty), not on 'integrity of invention' or personal creator protection."
+  },
+  {
+   "n": 48,
+   "title": "Big-Picture Framing: Why This Matters",
+   "text": "Economic rights are the functional rights that make patents useful in commerce (exclusion, licensing, transfer, and monetary remedies); they answer who can make money from the invention. Moral rights are personal rights tied to the creator's personality and reputation (attribution, integrity); they answer who gets credit and who controls how the work is represented."
+  },
+  {
+   "n": 49,
+   "title": "Big-Picture Framing: Why This Matters",
+   "text": "For patents, policy and practice overwhelmingly prioritize economic control (innovation incentives, commercialization). But personal attribution and reputation concerns still arise and must be managed, especially in multi-jurisdictional projects, academic collaborations, and employer-employee invention situations."
+  },
+  {
+   "n": 50,
+   "title": "Doctrinal Detail & Legal Mechanics: Foundation",
+   "text": "Foundation: a patent is a statutory grant conferring a time-limited monopoly (commonly 20 years from filing for utility patents) to exclude others from making, using, selling, or importing the invention."
+  },
+  {
+   "n": 51,
+   "title": "Doctrinal Detail & Legal Mechanics: Transfer & Separation",
+   "text": "These rights are property-like: they can be assigned, licensed (exclusive or non-exclusive), encumbered (for example, by security interests), or sold. Parties routinely structure these transfers by contract."
+  },
+  {
+   "n": 52,
+   "title": "Doctrinal Detail & Legal Mechanics: Enforcement",
+   "text": "Infringement claims seek injunctive relief, monetary damages (lost profits, reasonable royalties), and sometimes enhanced damages and attorneys' fees. Remedies and standards differ by jurisdiction."
+  },
+  {
+   "n": 53,
+   "title": "Doctrinal Detail & Legal Mechanics: Boundary Questions",
+   "text": "Claim drafting, prosecution history, claim construction, and validity challenges (prior art) all concern economic scope."
+  },
+  {
+   "n": 54,
+   "title": "Moral-Style Claims: Inventorship",
+   "text": "Inventorship is not a 'moral right' in the copyright sense, but it is a legal fact with consequences. Correct identification of inventors is central to patent validity and ownership, and incorrect inventorship can be challenged and corrected under statutory procedures or by court order. Inventorship affects who has standing to assert the patent and who must sign assignments or permissions."
+  },
+  {
+   "n": 55,
+   "title": "Moral-Style Claims: Attribution & False Designation",
+   "text": "Some countries recognize rights to be named or to prevent false naming, but these protections are usually statutory rather than part of patent law's private-law property bundle."
+  },
+  {
+   "n": 56,
+   "title": "Moral-Style Claims: Integrity / Control",
+   "text": "Unlike moral rights in copyright, which may restrict modification or mutilation, inventors generally have no continuing right to control later modifications, commercialization choices, or claims practice once they have transferred their rights. Any such control is created by contract."
+  },
+  {
+   "n": 57,
+   "title": "Jurisdictional Sketch (Practical, Not Exhaustive)",
+   "text": "United States: patent law centers on economic rights. Inventorship and ownership are statutory matters, and inventorship may be corrected in the Patent Office or by the courts. There is no general moral right in patents (no perpetual control over attribution or integrity like VARA in copyright)."
+  },
+  {
+   "n": 58,
+   "title": "Jurisdictional Sketch: United States",
+   "text": "Repeats the U.S. point under the heading 'United States': patent law centers on economic rights; inventorship and ownership are statutory and may be corrected in the Patent Office or by courts; and there is no general moral right in patents."
+  },
+  {
+   "n": 59,
+   "title": "Jurisdictional Sketch: Civil-Law Jurisdictions / Europe / Other States",
+   "text": "Some countries give inventors stronger personal or professional protections, for example formal attribution, reputational protections, or statutory labor-law protections for employee inventors. The scope and remedies vary widely."
+  },
+  {
+   "n": 60,
+   "title": "Jurisdictional Sketch: International Instruments",
+   "text": "Treaties such as the Paris Convention and TRIPS focus mainly on substantive patent standards, filing priorities, and national treatment. They do not create broad moral-rights regimes for patents comparable to copyright moral rights."
+  },
+  {
+   "n": 61,
+   "title": "Jurisdictional Sketch: International Instruments",
+   "text": "Repeat of the previous slide on the Paris Convention and TRIPS, which do not create broad moral-rights regimes for patents."
+  },
+  {
+   "n": 62,
+   "title": "Practical Implications: Confirm All Inventors Early",
+   "text": "During intake, drafting, and prosecution: confirm all inventors early. Get inventor statements and signed declarations (or equivalent forms) to avoid later correction disputes."
+  },
+  {
+   "n": 63,
+   "title": "Practical Implications: Document Conception",
+   "text": "Collect documentation showing conception and reduction to practice where relevant (lab notes, dated emails, prototypes). This evidence trail matters in inventorship disputes."
+  },
+  {
+   "n": 64,
+   "title": "Practical Implications: Track Employment/Contractual Status",
+   "text": "Employee inventorship rules and invention assignment agreements matter for ownership. Make sure client records show executed assignments (signed, witnessed, dated)."
+  },
+  {
+   "n": 65,
+   "title": "Practical Implications: File Assignment Records",
+   "text": "File assignment records promptly with the patent office where applicable."
+  },
+  {
+   "n": 66,
+   "title": "Practical Implications: In Transactions (M&A, Licensing)",
+   "text": "In transactions, ensure assignment language, inventor acknowledgment, and ownership warranties appear in sale, assignment, or asset purchase agreements."
+  },
+  {
+   "n": 67,
+   "title": "Practical Implications: Attribution Clauses",
+   "text": "If the buyer wants public recognition of inventors, include an express requirement in the agreement."
+  },
+  {
+   "n": 68,
+   "title": "Practical Implications: Correcting Inventorship / Enforcement",
+   "text": "Post-grant and enforcement: assist attorneys in preparing petitions to correct inventorship (for example, PTO forms or court pleadings) and collect sworn statements."
+  },
+  {
+   "n": 69,
+   "title": "Practical Implications: Publicity & Press",
+   "text": "Coordinate how inventors will be credited in press releases or technical publications. This is often negotiated alongside commercialization deals."
+  },
+  {
+   "n": 70,
+   "title": "Sample Contract Language: Inventor Attribution Clause",
+   "text": "Sample negotiable clause: 'The Assignor shall be acknowledged as an inventor in any public materials prepared by the Assignee concerning the Patent, and the Assignee will use reasonable efforts to include the Assignor's name in press releases and product literature for the first two (2) years following commercialization. This clause does not confer any ownership or veto rights over the Assignee's commercialization decisions.'"
+  },
+  {
+   "n": 71,
+   "title": "Sample Contract Language: Assignment + Covenant Not to Challenge",
+   "text": "Ensure the assignment includes clear present transfer language ('hereby assigns ...') and a clause requiring the inventor to cooperate with prosecution and to sign all documents reasonably necessary."
+  },
+  {
+   "n": 72,
+   "title": "Checklist Items: Intake Checklist for Legal Assistants",
+   "text": "Intake checklist: full legal names and contact details of all inventors; employment status at the date of conception (employee, contractor, consultant); signed invention disclosure form; signed assignment or worker-invention agreement (if employer-owned); supporting documentation (lab notebooks, timestamps, emails); prior publications or public disclosures (dates, URLs); and any existing confidentiality or collaboration agreements."
+  },
+  {
+   "n": 73,
+   "title": "Hypotheticals: Hypo A, The Missing Co-Inventor",
+   "text": "A junior engineer contributed an essential claim element, but only two senior engineers were listed on the original filing. Years later the patent is assigned and licensed, and the junior engineer sues to be named. Teaching points: how to gather evidence (notebooks, emails), procedures for correction, and remedies the omitted inventor can seek (corrected inventorship, possibly a share of proceeds depending on jurisdiction and agreements)."
+  },
+  {
+   "n": 74,
+   "title": "Hypotheticals: Hypo B, University vs. Industry",
+   "text": "An academic researcher publishes the idea and later signs an assignment to a startup. The university claims ownership under its IP policy. Teaching points: university IP policies, employment and contract obligations, timing of disclosures, impact on patentability (public disclosure issues), and negotiation strategies."
+  },
+  {
+   "n": 75,
+   "title": "Hypotheticals: Hypo B, University vs. Industry",
+   "text": "Repeat of the previous slide on the university versus startup ownership hypothetical."
+  },
+  {
+   "n": 76,
+   "title": "Hypotheticals: Hypo C, Attribution Demand",
+   "text": "An inventor demands public attribution and control over product labels, claiming moral harm if omitted; the company points to a prior assignment. Teaching points: separate contractual rights from moral claims, check local law for any statutory attribution rights, and resolve through a contract amendment or PR agreement where useful."
+  },
+  {
+   "n": 77,
+   "title": "Patent Enforcement Basics: What Is Patent Enforcement?",
+   "text": "Patent enforcement is the process of protecting a patentee's exclusive rights by stopping others from making, using, selling, or importing the patented invention without permission. Goal: prevent infringement and preserve the patent's economic value."
+  },
+  {
+   "n": 78,
+   "title": "Patent Enforcement Basics: Who Enforces Patents?",
+   "text": "Patent owners (individuals, companies, assignees) and exclusive licensees (if they have enforcement rights) enforce patents. Attorneys lead the strategy; legal assistants and VAs support case preparation, monitoring, and documentation."
+  },
+  {
+   "n": 79,
+   "title": "Two Key Rights in Enforcement: Economic Rights",
+   "text": "Economic rights are the right to monetize a patent. Enforcement protects royalties, licensing revenue, and market share."
+  },
+  {
+   "n": 80,
+   "title": "Two Key Rights in Enforcement: Moral Rights (Limited in Patents)",
+   "text": "Moral rights in patents are not as strong as in copyright. They relate to inventorship attribution and correcting inventorship errors, and enforcement includes preventing false claims of inventorship or ownership."
+  },
+  {
+   "n": 81,
+   "title": "What Counts as Patent Infringement? Direct Infringement",
+   "text": "Direct infringement occurs when someone makes, uses, sells, offers to sell, or imports the patented invention (35 U.S.C. § 271(a))."
+  },
+  {
+   "n": 82,
+   "title": "What Counts as Patent Infringement? Indirect Infringement",
+   "text": "Indirect infringement includes inducement (encouraging or instructing someone else to infringe) and contributory infringement (supplying a component specially made for infringement)."
+  },
+  {
+   "n": 83,
+   "title": "What Counts as Patent Infringement? Literal vs. Doctrine of Equivalents",
+   "text": "Literal infringement: the accused product meets every element of a claim. Doctrine of equivalents (DOE): even if not identical, the product performs substantially the same function, in substantially the same way, to achieve the same result."
+  },
+  {
+   "n": 84,
+   "title": "Enforcement Process Overview: Monitoring",
+   "text": "Monitoring: watch for competing products, new market entrants, or copied technology. Tools: PatentWatch, Google Patents alerts, and docketing software."
+  },
+  {
+   "n": 85,
+   "title": "Enforcement Process Overview: Preliminary Infringement Analysis",
+   "text": "Compare the accused product against the patent claims, often using a claim chart with columns for patent claim limitation, accused product feature, and analysis/notes (rows 1(a) to 1(d))."
+  },
+  {
+   "n": 86,
+   "title": "Enforcement Process Overview: Claim Chart Instructions",
+   "text": "Instructions for VAs on claim charts: copy the exact claim language word for word; identify the matching product feature from manuals, websites, datasheets, or inspections; add screenshots, URLs, or page citations as evidence; write a short analysis noting literal match vs. equivalent; and if no matching feature is found, mark it 'Not Present'."
+  },
+  {
+   "n": 87,
+   "title": "Enforcement Process Overview: Cease-and-Desist Letter",
+   "text": "The cease-and-desist letter is the first attempt to resolve without litigation. It identifies the patent, the infringing product, and the demanded action (stop, license, pay damages)."
+  },
+  {
+   "n": 88,
+   "title": "Enforcement Process Overview: Negotiation or Licensing",
+   "text": "Common outcomes of negotiation or licensing: a license agreement, royalty payments, or a redesign of the product."
+  },
+  {
+   "n": 89,
+   "title": "Enforcement Process Overview: Litigation (If Unresolved)",
+   "text": "If unresolved, litigation is filed in U.S. District Court or at the ITC (International Trade Commission) for import-related cases."
+  },
+  {
+   "n": 90,
+   "title": "Litigation Key Components: A. Pleadings",
+   "text": "Pleadings: a complaint alleging infringement, and an answer and counterclaims (often an invalidity defense)."
+  },
+  {
+   "n": 91,
+   "title": "Litigation Key Components: B. Discovery",
+   "text": "Discovery covers technical documents, source code, prototypes, and key witness interviews (engineers, designers)."
+  },
+  {
+   "n": 92,
+   "title": "Litigation Key Components: C. Markman Hearing",
+   "text": "At the Markman hearing the court interprets the patent claims, which is critical to the outcome."
+  },
+  {
+   "n": 93,
+   "title": "Litigation Key Components: D. Trial & Remedies",
+   "text": "Possible outcomes at trial: injunction (stop selling the product); damages (lost profits, reasonable royalty); treble damages for willful infringement; attorney's fees in exceptional cases; and an ITC exclusion order (bans imports)."
+  },
+  {
+   "n": 94,
+   "title": "Defenses to Patent Enforcement",
+   "text": "Defenses: non-infringement (the product does not meet all claim elements); invalidity (the patent should not have been granted); unenforceability (for example, inequitable conduct); patent exhaustion (rights end after an authorized sale); and experimental use (very narrow)."
+  },
+  {
+   "n": 95,
+   "title": "Role of Legal Assistants / VAs in Enforcement",
+   "text": "You support enforcement by conducting prior art and infringement research, drafting claim charts, maintaining evidence logs, tracking competitor products, managing deadlines and docketing, preparing exhibits for Markman, discovery, and trial, communicating with experts and vendors, and assisting attorneys with correspondence and filings."
+  },
+  {
+   "n": 96,
+   "title": "Red Flags a Legal VA Should Recognize",
+   "text": "Red flags: a competing product looks like or works like the client's invention; third parties use product names similar to patented features; the client discovers reverse-engineered products; importers sell knockoffs online (Amazon, Alibaba); and a sudden drop in sales of the patented product."
+  },
+  {
+   "n": 97,
+   "title": "Workflow Checklist 1: Patent Intake & File Setup",
+   "text": "Patents enforcement legal VA workflow checklist, step 1, shown as a cycle: collect inventor disclosures and invention intake forms; verify inventors, assignees, and entity status (micro/small/large); create the matter folder (provisional, non-provisional, PCT, national phase); save the engagement letter and confirmed deadlines; enter the matter into the docketing system (Patent Center, Anaqua, CPA Global); and calendar critical dates (provisional expiry, priority claims, PCT deadlines)."
+  },
+  {
+   "n": 98,
+   "title": "Workflow Checklist 2: Prior Art & Technical Background Prep",
+   "text": "Step 2: conduct preliminary prior art searches (USPTO Patent Public Search, Google Patents, Espacenet); export reference numbers and links for attorney review; organize inventor materials (sketches, notes, technical papers); and summarize similarities and differences against the closest prior art."
+  },
+  {
+   "n": 99,
+   "title": "Workflow Checklist 3: Application Preparation Support (Provisional)",
+   "text": "Step 3, provisional applications: organize the invention summary and technical descriptions; format and label drawings; confirm assignee and inventor details; and prepare the provisional application packet for attorney review."
+  },
+  {
+   "n": 100,
+   "title": "Workflow Checklist 3: Application Preparation Support (Provisional)",
+   "text": "Repeat of the provisional application checklist: invention summary, drawings, assignee and inventor details, and a packet for attorney review."
+  },
+  {
+   "n": 101,
+   "title": "Workflow Checklist 3: Application Preparation Support (Non-Provisional)",
+   "text": "Non-provisional applications: prepare specification components (title, background, brief summary, drawings list); organize claims received from the attorney; assist with figure numbering, reference characters, and formatting compliance; prepare IDS (Information Disclosure Statement) worksheets; prepare the application data sheet (ADS) draft; and verify inventor declarations and assignments."
+  },
+  {
+   "n": 102,
+   "title": "Workflow Checklist 3: Application Preparation Support (PCT)",
+   "text": "PCT applications: verify priority data and filing dates; prepare the PCT Request form worksheet; and organize drawings, abstract, and claims per PCT standards."
+  },
+  {
+   "n": 103,
+   "title": "Workflow Checklist 4: Filing & Docketing",
+   "text": "Step 4: file applications in Patent Center; save the filing receipt and application number; update the docket with the filing date, confirmation number, and foreign filing deadlines; send a confirmation email to the client and attorney; and upload the complete filing package to the matter folder."
+  },
+  {
+   "n": 104,
+   "title": "Workflow Checklist 5: IDS Management",
+   "text": "Step 5, Information Disclosure Statement management: track references (patents, publications, non-patent literature) cited by inventors or found in searches; maintain an IDS reference spreadsheet; prepare PTO/SB/08 forms; confirm no duplicates before filing; and calendar IDS deadlines (for example, the 3-month rule, before a final Office Action)."
+  },
+  {
+   "n": 105,
+   "title": "Workflow Checklist 6: Office Action Support",
+   "text": "Step 6: download the Office Action and categorize it (non-final rejection, final rejection, restriction/election requirement); calendar response deadlines (extendable vs. non-extendable); summarize issues (102 anticipation, 103 obviousness, 112 issues); prepare the response shell (headers, argument outline, claim amendments); collect needed evidence or declarations (for example, secondary considerations); and prepare clean and marked-up claim sets."
+  },
+  {
+   "n": 106,
+   "title": "Workflow Checklist 7: Patent Issuance & Post-Allowance",
+   "text": "Step 7: download the Notice of Allowance; prepare the issue fee payment worksheet; calendar the issue fee deadline; confirm drawings comply with requirements. After grant: save the issued patent, update the docket, notify the client, and confirm certificates and assignments are correct."
+  },
+  {
+   "n": 107,
+   "title": "Workflow Checklist 8: Patent Maintenance Fees",
+   "text": "Step 8: track the 3.5-year, 7.5-year, and 11.5-year deadlines; prepare payment authorization forms; verify entity status for the correct fee structure; update the docket after payment; and help with reminders to clients."
+  },
+  {
+   "n": 108,
+   "title": "Workflow Checklist 9: Enforcement Support (Monitoring & Evidence)",
+   "text": "Step 9, monitoring and evidence gathering: track competitor products and imports; monitor marketplaces (Amazon, Alibaba, eBay); gather product specs, manuals, and website screenshots; and log evidence with timestamps."
+  },
+  {
+   "n": 109,
+   "title": "Workflow Checklist 9: Enforcement Support (Infringement Analysis)",
+   "text": "Infringement analysis support: create preliminary claim charts; compare accused product features against each claim limitation; and organize technical documents, product samples, and engineer notes."
+  },
+  {
+   "n": 110,
+   "title": "Workflow Checklist 9: Enforcement Support (Cease-and-Desist & Negotiations)",
+   "text": "Cease-and-desist and negotiations: assist in drafting C&D letters, prepare evidence packages, and track communications with the infringer or its counsel."
+  },
+  {
+   "n": 111,
+   "title": "Workflow Checklist 9: Enforcement Support (Litigation Prep)",
+   "text": "Litigation prep (if escalated): manage document production; prepare exhibits and expert binder materials; assist with Markman hearing prep (claim construction documents); and maintain correspondence logs and deadlines."
+  },
+  {
+   "n": 112,
+   "title": "Workflow Checklist 10: Recordkeeping, Organization & QC",
+   "text": "Step 10: maintain consistent naming conventions; verify serial numbers, inventor names, and priority data; confirm attachments before filing; double-check all docket deadlines; and keep clean matter folders (application, OA, allowance, issuance, maintenance)."
+  },
+  {
+   "n": 113,
+   "title": "Workflow Checklist 10: Recordkeeping, Organization & QC",
+   "text": "Repeat of the recordkeeping and quality control checklist."
+  },
+  {
+   "n": 114,
+   "title": "Skill Builder: Patent Triage Instructions",
+   "text": "Patent triage activity: review 5 client inquiries, each describing an invention, idea, or creative asset. Assign each to one category (patentable; low patentability/risky; not patent subject matter; better for trade secret; better for copyright/trademark) and give a 1-2 sentence reason."
+  },
+  {
+   "n": 115,
+   "title": "Skill Builder: Inquiry 1",
+   "text": "'I created a new toothbrush that uses a magnetic suspension to clean teeth without physical bristles.' Answer: patentable, a novel physical device with a functional mechanism."
+  },
+  {
+   "n": 116,
+   "title": "Skill Builder: Inquiry 2",
+   "text": "'I developed a new business model where customers earn points based on emotional engagement tracked by an app.' Answer: not patent subject matter, an abstract idea plus algorithmic scoring that likely fails § 101."
+  },
+  {
+   "n": 117,
+   "title": "Skill Builder: Inquiry 3",
+   "text": "'I designed a unique new pattern for a luxury handbag line, inspired by sunsets and waves.' Answer: better for copyright/trademark, a creative visual design rather than a functional invention."
+  },
+  {
+   "n": 118,
+   "title": "Skill Builder: Inquiry 4",
+   "text": "'I invented a robotic gripper that adjusts its pressure automatically based on object weight using a new sensor arrangement.' Answer: patentable, a mechanical and technical improvement."
+  },
+  {
+   "n": 119,
+   "title": "Skill Builder: Inquiry 5",
+   "text": "'I built software that predicts employee productivity based on daily chat logs.' Answer: low patentability/risky, software tied to abstract data analysis with § 101 risk unless tied to a specific technical improvement."
+  },
+  {
+   "n": 120,
+   "title": "Thank You",
+   "text": "Closing slide: 'Thank You!!' with the Legal Support Help logo and a word cloud of IP terms such as Intellectual Property, Patents, Copyright, Trademarks, Trade Secret, Licensing, and Invention."
+  }
+ ],
+ "updates": [
+  {
+   "slides": [
+    30,
+    103
+   ],
+   "kind": "Outdated",
+   "title": "EFS-Web has been retired; file in Patent Center",
+   "text": "The USPTO retired EFS-Web and Private PAIR in November 2023. Patent Center is now the USPTO's only electronic system for filing patent applications and documents, paying fees and checking application status, so there is no 'EFS-Web legacy' option to use.",
+   "sources": [
+    {
+     "label": "USPTO: Patent Center",
+     "url": "https://www.uspto.gov/patents/apply/patent-center"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    98
+   ],
+   "kind": "Outdated",
+   "title": "PatFT has been replaced by Patent Public Search",
+   "text": "The USPTO retired its legacy full-text search tools, PatFT and AppFT, in September 2022. U.S. patents and published applications are now searched in the USPTO's Patent Public Search tool, alongside outside sources such as Google Patents and Espacenet.",
+   "sources": [
+    {
+     "label": "USPTO: Patent Public Search",
+     "url": "https://www.uspto.gov/patents/search/patent-public-search"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    33,
+    34,
+    107
+   ],
+   "kind": "Clarification",
+   "title": "Maintenance fee windows, grace period and current fee amounts",
+   "text": "Maintenance fees are counted from the grant date. Each fee can be paid without a surcharge in the window from 3 to 3.5, 7 to 7.5 and 11 to 11.5 years after grant, followed by a 6-month grace period with a surcharge. The patent expires only if the fee is still unpaid at the end of the grace period. USPTO patent fees, including maintenance fees, were raised effective January 19, 2025, so always check amounts against the current USPTO fee schedule.",
+   "sources": [
+    {
+     "label": "35 U.S.C. § 41 (Cornell LII)",
+     "url": "https://www.law.cornell.edu/uscode/text/35/41"
+    },
+    {
+     "label": "USPTO fee schedule",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
+    }
+   ]
+  },
+  {
+   "slides": [
+    55,
+    62,
+    72
+   ],
+   "kind": "Clarification",
+   "title": "Only natural persons can be named as inventors",
+   "text": "Under 35 U.S.C. § 100(f) an inventor is an individual, and the Federal Circuit held in Thaler v. Vidal (2022) that an AI system cannot be named as an inventor. When AI tools were used to develop an invention, inventorship still turns on each human's contribution, so intake should record who used which tools and what each person contributed. An incorrectly named inventor can be corrected under 35 U.S.C. § 256, and the attorney decides inventorship.",
+   "sources": [
+    {
+     "label": "35 U.S.C. § 100 (Cornell LII)",
+     "url": "https://www.law.cornell.edu/uscode/text/35/100"
+    },
+    {
+     "label": "35 U.S.C. § 256 (Cornell LII)",
+     "url": "https://www.law.cornell.edu/uscode/text/35/256"
+    }
+   ]
+  }
+ ],
+ "practiceLab": {
+  "title": "Practice Lab: The Kestrel Cycle Works File",
+  "role": "IP legal assistant at Raman IP Law Group",
+  "caseFile": {
+   "client": "Kestrel Cycle Works, Inc. (CEO Marisol Vega; senior engineer Theo Lindqvist)",
+   "matter": "Patent portfolio support: a new TrailLock invention intake, an Office Action on a pending utility application, maintenance of an issued patent, and enforcement against a knockoff importer",
+   "summary": "Kestrel Cycle Works, Inc. is a bicycle accessories maker in Bend, Oregon, run by CEO and engineer Marisol Vega. It owns U.S. Patent No. 11,786,514 for its SpokeGuard chain guard, has a pending utility application for a ventilated brake rotor hub, and has just brought Raman IP Law Group a new invention, the TrailLock rack lock, which was shown at a trade expo in October 2026. An outside contract designer contributed a key part of TrailLock, and no assignment from him is on file. At the same time, an importer has started selling a near copy of SpokeGuard online. Today, December 3, 2026, Atty. Priya Raman asks you to organize the intake, the Office Action, the maintenance docket and the enforcement evidence; she makes every legal call and you give the client no legal advice."
+  },
+  "activities": [
+   {
+    "id": "d4a1",
+    "title": "Opening the TrailLock Intake File",
+    "minutes": 12,
+    "slideRefs": [
+     19,
+     26,
+     72,
+     97
+    ],
+    "brief": "Kestrel Cycle Works wants to protect its new TrailLock rack lock. Atty. Raman asks you to set up the matter from the intake notes in Exhibit 1, flag anything that affects patentability or ownership, and list what is still missing. You are organizing facts and deadlines only. Whether to file, what to file and who is an inventor are Atty. Raman's decisions.",
+    "exhibits": [
+     {
+      "label": "Exhibit 1 - Invention intake notes",
+      "content": "RAMAN IP LAW GROUP - INVENTION INTAKE NOTES\nClient: Kestrel Cycle Works, Inc. (Bend, OR)\nMatter: TrailLock rack-lock mechanism (new invention)\nResponsible attorney: Atty. Priya Raman\nIntake call: 12/01/2026 with Marisol Vega (CEO)\n\nInvention: TrailLock, a bike-rack locking latch that clamps the frame with a spring-loaded cam lever and locks with a single key turn.\n\nPeople who worked on it:\n1. Marisol Vega - CEO and engineer, employee. Contact on file. Signed invention disclosure form 11/30/2026.\n2. Theo Lindqvist - senior engineer, employee. Contact on file. Signed invention disclosure form 11/30/2026.\n3. \"Sam\" Adeyemi - outside contract designer (Adeyemi Design Studio). Full legal name: TBD. Contact: TBD. Designed the cam-lever latch in August 2026. Invention disclosure form: NOT signed. Assignment: NONE on file.\n\nEmployment status at conception (July-August 2026): Vega and Lindqvist employees; Adeyemi independent contractor.\n\nSupporting documents received: Lindqvist lab notebook scans (07/08/2026 - 09/30/2026), CAD files with timestamps, prototype photos.\n\nPublic disclosures:\n- 10/17/2026: working prototype demonstrated at the Cascade Ride Expo, Booth 214.\n- 10/20/2026: demo video posted on the Kestrel company blog (URL saved to matter folder).\n\nExisting agreements: Design Services Agreement with Adeyemi Design Studio dated 06/15/2026 (copy requested).\n\nClient goal: \"Lock in our filing date fast and keep costs low for now.\"\nEngagement letter: signed 12/02/2026."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "The intake notes show TrailLock was demonstrated at the Cascade Ride Expo on 10/17/2026, before any application was filed. How should you treat this fact?",
+      "options": [
+       "Ignore it, because nothing was sold at the expo",
+       "Flag it as a public disclosure that can destroy novelty unless the application is filed within the 1-year U.S. grace period, and calendar 10/17/2027 for Atty. Raman",
+       "Tell the client the invention can no longer be patented anywhere",
+       "Treat it as relevant only if Kestrel later files a design patent"
+      ],
+      "answer": 1,
+      "explanation": "Novelty requires that the invention not be publicly used or described before the filing date, and even the inventor's own public disclosure can destroy novelty unless it falls within the 1-year U.S. grace period. You flag the date and the outside deadline; Atty. Raman decides what it means for the filing plan.",
+      "slideRef": 19
+     },
+     {
+      "type": "multi",
+      "prompt": "Compare Exhibit 1 with the intake checklist. Select ALL items that are still missing or incomplete.",
+      "options": [
+       "Full legal name and contact details for the contract designer, Sam Adeyemi",
+       "A signed invention disclosure form from Sam Adeyemi",
+       "Employment status of each contributor at the date of conception",
+       "Dates and URLs of prior public disclosures"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explanation": "The intake checklist asks for full legal names and contacts of all inventors and a signed invention disclosure form. Sam's name and contact are 'TBD' and his form is not signed. Employment status (employees vs. contractor) and the public disclosure dates and blog URL are already recorded.",
+      "slideRef": 72
+     },
+     {
+      "type": "mc",
+      "prompt": "Atty. Raman says she may start with a provisional application because the client wants to 'lock in' a filing date at low cost. Which description of a provisional application matches the training?",
+      "options": [
+       "A formal application examined by the USPTO that must include claims",
+       "An application that protects only how the product looks",
+       "A filing that issues as a patent after 12 months if no one objects",
+       "A cheaper, less formal 12-month placeholder that establishes an early filing date, with no claims required"
+      ],
+      "answer": 3,
+      "explanation": "A Provisional Patent Application is a 12-month placeholder that establishes an early filing date; it is cheaper and less formal, and no claims are required. The non-provisional is the formal, examined application with claims, drawings and a specification.",
+      "slideRef": 26
+     },
+     {
+      "type": "order",
+      "prompt": "Put the patent intake and file setup steps from the workflow checklist in the correct order for the TrailLock matter.",
+      "items": [
+       "Collect inventor disclosures and invention intake forms",
+       "Verify inventors, assignees and entity status (micro/small/large)",
+       "Create the matter folder (provisional, non-provisional, PCT, national phase)",
+       "Save the engagement letter and confirmed deadlines",
+       "Enter the matter into the docketing system",
+       "Calendar critical dates (provisional expiry, priority claims, PCT deadlines)"
+      ],
+      "explanation": "Step 1 of the Legal VA Workflow Checklist runs from collecting disclosures, to verifying inventors, assignees and entity status, creating the matter folder, saving the engagement letter and confirmed deadlines, entering the docket, and calendaring critical dates.",
+      "slideRef": 97
+     }
+    ]
+   },
+   {
+    "id": "d4a2",
+    "title": "Inventorship and Ownership: The Contractor Question",
+    "minutes": 12,
+    "slideRefs": [
+     46,
+     55,
+     64,
+     65,
+     71
+    ],
+    "brief": "Theo Lindqvist's email says the contract designer created the latch that makes TrailLock work, and the designer has now written in with his own demands. Atty. Raman wants the inventorship and ownership facts organized before she speaks to either of them. Read Exhibits 2 and 3. You do not decide who is an inventor or answer Sam's demands; you gather evidence, flag gaps and route every legal question to Atty. Raman.",
+    "exhibits": [
+     {
+      "label": "Exhibit 2 - Emails from Theo Lindqvist and Sam Adeyemi",
+      "content": "From: Theo Lindqvist <tlindqvist@kestrelcycle.example>\nTo: Intake Team, Raman IP Law Group\nDate: 12/02/2026 9:14 AM\nSubject: TrailLock - who did what\n\nHi,\nFor the record: Marisol came up with the rack-clamp concept and I built the frame clamp and key cylinder. The cam lever latch that actually holds the frame was Sam Adeyemi's design. Sam sent sketches on 08/11/2026 and the first CAD model on 08/19/2026. I have both emails. Without that latch the lock does not work.\nTheo\n\n---------------------------------------------\nFrom: Sam Adeyemi <sam@adeyemidesign.example>\nTo: Intake Team, Raman IP Law Group\nDate: 12/02/2026 4:40 PM\nSubject: My latch\n\nI hear Kestrel is patenting TrailLock. I want my name printed on every TrailLock package forever, and nobody should change my latch design without my approval. I have moral rights in it.\nSam"
+     },
+     {
+      "label": "Exhibit 3 - Design Services Agreement excerpt",
+      "content": "DESIGN SERVICES AGREEMENT (EXCERPT)\nBetween Kestrel Cycle Works, Inc. (\"Client\") and Adeyemi Design Studio (\"Contractor\")\nDated 06/15/2026\n\nSection 4. Fees. Client will pay Contractor $95 per hour...\n\nSection 7. Work Product. Contractor agrees to assign to Client any inventions arising from the Services upon Client's written request.\n\nSection 8. Confidentiality. Contractor will keep Client's technical information confidential.\n\n[No other intellectual property terms. No clause requiring Contractor to cooperate with patent prosecution or sign further documents.]\n\nSigned: Marisol Vega (Client)     Signed: Samuel O. Adeyemi (Contractor)\nWitness: none"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Theo says Sam designed the cam-lever latch, a feature the lock cannot work without. What is your correct next step?",
+      "options": [
+       "Leave Sam off the file because contractors cannot be inventors",
+       "Add Sam as an inventor on the draft application yourself",
+       "Collect the dated sketches, CAD files and emails showing Sam's contribution and flag the inventorship question for Atty. Raman",
+       "Wait until the patent issues and deal with inventorship then"
+      ],
+      "answer": 2,
+      "explanation": "Correct identification of inventors is central to validity and ownership, and the training says to confirm all inventors early and collect documentation of conception (dated emails, sketches, prototypes) because that evidence matters in inventorship disputes. Deciding inventorship is the attorney's call.",
+      "slideRef": 55
+     },
+     {
+      "type": "mc",
+      "prompt": "Section 7 of the Design Services Agreement says the contractor 'agrees to assign to Client any inventions ... upon Client's written request.' What should you flag for Atty. Raman?",
+      "options": [
+       "Nothing; Section 7 already transfers ownership to Kestrel",
+       "It lacks clear present transfer language ('hereby assigns') and has no clause requiring Sam to cooperate with prosecution and sign documents",
+       "Section 8 confidentiality makes Kestrel the owner automatically",
+       "The agreement must be filed with the court before the application"
+      ],
+      "answer": 1,
+      "explanation": "The training says an assignment should include clear present transfer language ('hereby assigns ...') and a clause requiring the inventor to cooperate with prosecution and execute necessary documents. Section 7 is only a promise to assign later, and the agreement is also unwitnessed. Atty. Raman decides how to fix it.",
+      "slideRef": 71
+     },
+     {
+      "type": "mc",
+      "prompt": "Sam claims 'moral rights' to have his name on every package forever and to approve any changes to the latch. Which statement reflects the training?",
+      "options": [
+       "Sam is right; U.S. patent law gives inventors a right of integrity",
+       "Sam's demand is binding as soon as he is named as an inventor",
+       "Sam can block commercialization because he designed the latch",
+       "U.S. patent law has no moral rights such as integrity or perpetual attribution; any credit would have to come from a negotiated contract term, so you route his message to Atty. Raman"
+      ],
+      "answer": 3,
+      "explanation": "U.S. patent law does not include moral rights like integrity of the invention, control over alteration or perpetual attribution; moral rights apply to copyrights and VARA. Inventors generally have no continuing control once rights are transferred unless a contract creates it, which is the attorney's matter to negotiate.",
+      "slideRef": 46
+     },
+     {
+      "type": "mc",
+      "prompt": "If Sam later signs a proper assignment to Kestrel, what does the training say to do with it?",
+      "options": [
+       "Make sure the client's records show the executed assignment (signed, witnessed, dated) and file the assignment record promptly with the patent office",
+       "Keep it in Sam's personal file only",
+       "Send it to the court that handles patent cases",
+       "Hold it until a competitor infringes"
+      ],
+      "answer": 0,
+      "explanation": "Client records should show executed assignments that are signed, witnessed and dated, and assignment records should be filed promptly with the patent office where applicable.",
+      "slideRef": 65
+     }
+    ]
+   },
+   {
+    "id": "d4a3",
+    "title": "Office Action on the Rotor Hub Application",
+    "minutes": 12,
+    "slideRefs": [
+     20,
+     31,
+     105,
+     106
+    ],
+    "brief": "The USPTO has issued an Office Action on Kestrel's Ventilated Brake Rotor Hub application. Atty. Raman will write the arguments and any claim amendments. She asks you to categorize the action, docket it, summarize the issues and handle the new reference Theo found. Read Exhibit 4. You do not decide how to respond to the examiner.",
+    "exhibits": [
+     {
+      "label": "Exhibit 4 - Office Action summary and internal note",
+      "content": "UNITED STATES PATENT AND TRADEMARK OFFICE\nOFFICE ACTION SUMMARY (EXCERPT)\n\nApplication No.: 18/642,317        Filing Date: 03/12/2026\nApplicant: Kestrel Cycle Works, Inc.\nTitle: Ventilated Brake Rotor Hub\nInventors: Marisol Vega; Theo Lindqvist\nPriority: U.S. Provisional Application filed 03/14/2025\nNotification Date: 11/05/2026\n\nStatus: This action is NON-FINAL.\nA SHORTENED STATUTORY PERIOD FOR REPLY IS SET TO EXPIRE 3 MONTHS FROM THE NOTIFICATION DATE. Extensions of time may be available under 37 CFR 1.136(a).\n\nDisposition of claims: Claims 1-9 are pending. Claims 1-9 are rejected.\n\nClaim Rejections - 35 U.S.C. 103\nClaims 1-8 are rejected as being unpatentable over Brandt (U.S. Pub. 2019/0xxxxxx) in view of Takeda (Japanese Pub. 2020-xxxxxx). Brandt teaches a rotor hub with radial cooling slots; Takeda teaches angled vents. A person having ordinary skill in the art would have found it obvious to combine the angled vents of Takeda with the hub of Brandt.\n\nClaim Rejections - 35 U.S.C. 112(b)\nClaim 9 is rejected as indefinite. The phrase \"substantially rapid airflow\" is unclear.\n\n---------------------------------------------\nInternal note added 11/20/2026: Theo Lindqvist forwarded a 2024 conference paper by another research group on vented hubs that he says he read last year. It is not on the IDS reference spreadsheet."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "How should you categorize this Office Action in the docket?",
+      "options": [
+       "Restriction/election requirement",
+       "Final rejection",
+       "Non-final rejection, with a 3-month shortened period for reply (02/05/2027) that may be extendable",
+       "Notice of Allowance"
+      ],
+      "answer": 2,
+      "explanation": "The Office Action support checklist says to download and categorize the action (non-final rejection, final rejection or restriction/election) and calendar response deadlines, noting whether they are extendable. Exhibit 4 states the action is non-final, sets 3 months from 11/05/2026, and mentions possible extensions.",
+      "slideRef": 106
+     },
+     {
+      "type": "mc",
+      "prompt": "Claims 1-8 are rejected under 35 U.S.C. 103 for combining Brandt with Takeda. Which patentability requirement is the examiner applying?",
+      "options": [
+       "Non-obviousness, judged from the view of a person having ordinary skill in the art who combines prior art references",
+       "Utility, because the hub does not work",
+       "Patent-eligible subject matter under § 101",
+       "Best mode under § 112"
+      ],
+      "answer": 0,
+      "explanation": "Non-obviousness asks whether the invention is an obvious variation of what exists, judged by a PHOSITA who combines prior art references. The checklist labels these as '103 obviousness' issues. Atty. Raman decides how to argue or amend.",
+      "slideRef": 20
+     },
+     {
+      "type": "mc",
+      "prompt": "Claim 9 is rejected under 35 U.S.C. 112(b) because 'substantially rapid airflow' is unclear. How do you list it on the issue summary?",
+      "options": [
+       "As a § 102 anticipation issue",
+       "As a § 101 abstract-idea issue",
+       "As a maintenance fee issue",
+       "As a § 112 issue (clarity), one of the most common kinds of rejection"
+      ],
+      "answer": 3,
+      "explanation": "The checklist tells VAs to summarize issues as 102 anticipation, 103 obviousness or 112 issues, and the examination slide notes that the most common rejections involve prior art and clarity. This is a § 112 clarity issue for Atty. Raman to address.",
+      "slideRef": 31
+     },
+     {
+      "type": "mc",
+      "prompt": "Theo forwarded a 2024 conference paper on vented hubs that is not on the IDS spreadsheet. What is your correct step?",
+      "options": [
+       "Ignore it, because the examiner already found Brandt and Takeda",
+       "Send the paper to the examiner yourself by email",
+       "Decide whether it is relevant and delete it if it is not",
+       "Add it to the IDS reference spreadsheet, confirm it is not a duplicate, prepare the PTO/SB/08 entry and flag the IDS deadline for Atty. Raman"
+      ],
+      "answer": 3,
+      "explanation": "IDS management means tracking references cited by inventors or found in searches, keeping the IDS spreadsheet, preparing PTO/SB/08 forms, confirming no duplicates and calendaring IDS deadlines. Whether and when to file it is the attorney's decision.",
+      "slideRef": 105
+     }
+    ]
+   },
+   {
+    "id": "d4a4",
+    "title": "Keeping SpokeGuard in Force: Maintenance and Term",
+    "minutes": 10,
+    "slideRefs": [
+     33,
+     34,
+     35,
+     107
+    ],
+    "brief": "Kestrel's SpokeGuard patent is its most valuable asset, and its maintenance fees have never been docketed. Atty. Raman asks you to set the deadlines, correct the expiration date and flag anything that affects the fee. Read Exhibit 5. You prepare and track; Atty. Raman confirms entity status and authorizes payment.",
+    "exhibits": [
+     {
+      "label": "Exhibit 5 - Patent docket sheet for U.S. Patent No. 11,786,514",
+      "content": "RAMAN IP LAW GROUP - PATENT DOCKET SHEET\nClient: Kestrel Cycle Works, Inc.\nU.S. Patent No. 11,786,514 - \"Chain Guard Assembly with Quick-Release Mount\" (sold as SpokeGuard)\nType: Utility\nInventors: Marisol Vega; Theo Lindqvist\nAssignee: Kestrel Cycle Works, Inc. (assignment recorded 07/2021)\nApplication filed: 06/03/2021\nIssue date: 08/22/2023\nPatent Term Adjustment shown on the patent: 112 days\nExpiration in tracker: 06/03/2041 (20 years from filing; PTA NOT yet applied)\n\nMaintenance fees:\n- 3.5-year fee: NOT YET DOCKETED\n- 7.5-year fee: NOT YET DOCKETED\n- 11.5-year fee: NOT YET DOCKETED\n\nEntity status on file: Small entity (verified 2021)\nNote from client email 11/18/2026: \"We signed an exclusive license for SpokeGuard with Northfork Components Corp. in July 2026.\" (Northfork has about 1,400 employees.)\n\nMarking: SpokeGuard packaging shows \"Pat. No. 11,786,514\"."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "The patent issued on 08/22/2023. Which date should you docket for the first maintenance fee?",
+      "options": [
+       "12/03/2024 (3.5 years from the filing date)",
+       "02/22/2027 (3.5 years from the issue date)",
+       "08/22/2026 (3 years from the issue date)",
+       "02/22/2031"
+      ],
+      "answer": 1,
+      "explanation": "Maintenance fees are post-issuance fees for utility patents, due at 3.5, 7.5 and 11.5 years. Counting 3.5 years from the 08/22/2023 grant gives 02/22/2027; the later fees fall on 02/22/2031 and 02/22/2035.",
+      "slideRef": 34
+     },
+     {
+      "type": "mc",
+      "prompt": "The patent shows 112 days of Patent Term Adjustment, but the tracker still shows expiration on 06/03/2041. What should you do?",
+      "options": [
+       "Leave the date alone, because PTA only applies to pharmaceuticals",
+       "Delete the expiration date until the patent is litigated",
+       "Update the tracker to 09/23/2041 (06/03/2041 plus 112 days) and ask Atty. Raman to confirm the adjusted date",
+       "Ask the client to calculate the new date"
+      ],
+      "answer": 2,
+      "explanation": "PTA may extend the term to make up for USPTO examination delays, and the VA's role is to verify adjustments and update expiration dates in internal trackers. PTE, not PTA, is the extension specific to pharmaceuticals under Hatch-Waxman.",
+      "slideRef": 35
+     },
+     {
+      "type": "mc",
+      "prompt": "The file says small entity status was verified in 2021, but Kestrel granted an exclusive license to a company with about 1,400 employees in July 2026. What is the right step before preparing the payment authorization?",
+      "options": [
+       "Flag the license and ask Atty. Raman to re-verify entity status before any fee is prepared",
+       "Pay at the small entity rate because that is what the file says",
+       "Pay at the micro entity rate to save the client money",
+       "Skip the fee until the client asks"
+      ],
+      "answer": 0,
+      "explanation": "The maintenance fee checklist says to verify entity status for the correct fee structure. A change such as a new license is exactly the kind of fact to flag; Atty. Raman determines the correct status.",
+      "slideRef": 107
+     },
+     {
+      "type": "order",
+      "prompt": "Atty. Raman wants a one-page timeline for the client showing how SpokeGuard got here. Put the stages in the correct order.",
+      "items": [
+       "Document the invention and record dates, prototypes and iterations",
+       "Run a preliminary prior art search",
+       "File the application with the USPTO and save the filing receipt",
+       "USPTO examination and responses to any Office Actions",
+       "Notice of Allowance and payment of the issue fee",
+       "Pay maintenance fees at 3.5, 7.5 and 11.5 years"
+      ],
+      "explanation": "The application process runs from conception and documentation, through the prior art search, filing, examination and Office Actions, to the Notice of Allowance and issue fee, and then post-issuance maintenance fees.",
+      "slideRef": 33
+     }
+    ]
+   },
+   {
+    "id": "d4a5",
+    "title": "Knockoff Chain Guards: Enforcement Support",
+    "minutes": 14,
+    "slideRefs": [
+     81,
+     83,
+     85,
+     89,
+     93,
+     96
+    ],
+    "brief": "Monitoring has turned up a chain guard sold online by an importer that looks almost identical to SpokeGuard. Atty. Raman will decide whether Kestrel has a claim and what to do about it. She asks you to finish the draft claim chart, list the red flags and map the enforcement path. Read Exhibit 6. Do not contact Ridgeline or tell the client whether it is infringing.",
+    "exhibits": [
+     {
+      "label": "Exhibit 6 - Monitoring report and draft claim chart",
+      "content": "RAMAN IP LAW GROUP - MONITORING REPORT AND DRAFT CLAIM CHART\nClient: Kestrel Cycle Works, Inc.     Patent: U.S. 11,786,514 (SpokeGuard)\nPrepared for: Atty. Priya Raman       Date: 12/03/2026\n\nMonitoring findings (evidence logged with timestamps):\n- 11/12/2026 10:02 AM: \"TrailGuard Pro\" chain guard listed on two online marketplaces by Ridgeline Outfitters LLC, an importer. Listing photos show a curved guard almost identical to SpokeGuard.\n- 11/12/2026 10:15 AM: Ridgeline listing states product is \"shipped direct from our overseas factory.\"\n- 11/20/2026: Client reports SpokeGuard online sales down about 30% since September 2026.\n- Ridgeline product datasheet (p. 2) saved to matter folder.\n\nDRAFT CLAIM CHART - Claim 1\nClaim 1: \"A chain guard assembly comprising: (a) a curved guard body; (b) a mounting bracket attachable to a bicycle frame; (c) a quick-release cam lever coupling the guard body to the mounting bracket; and (d) a resilient damping strip along an inner edge of the guard body.\"\n\n| Limitation | Accused feature (TrailGuard Pro) | Analysis / Notes |\n| 1(a) curved guard body | Curved polymer guard (listing photo 1) | Literal match |\n| 1(b) mounting bracket | Frame clamp bracket (datasheet p. 2) | Literal match |\n| 1(c) quick-release cam lever | \"Flip-lock quick release\" (listing photo 3) | Literal match |\n| 1(d) resilient damping strip | No separate strip. Datasheet p. 2: \"molded rubber-like ribs along the inner edge absorb chain slap\" | [TO COMPLETE] |"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Row 1(d) is incomplete. TrailGuard Pro has no separate damping strip, but its datasheet says molded ribs on the inner edge 'absorb chain slap.' How should you complete the row?",
+      "options": [
+       "Mark it 'Literal match' because the ribs do the same job",
+       "Delete row 1(d) so the chart looks stronger",
+       "Note that there is no literal match, cite datasheet p. 2, and note a possible equivalent (same function, way and result) for Atty. Raman to evaluate",
+       "Leave it blank"
+      ],
+      "answer": 2,
+      "explanation": "Claim chart instructions: copy the exact claim language, identify the matching feature with citations, and write a short note on literal match vs. equivalent, marking 'Not Present' only where no matching feature is found. Literal infringement needs every element; the doctrine of equivalents asks about substantially the same function, way and result. The legal conclusion is Atty. Raman's.",
+      "slideRef": 85
+     },
+     {
+      "type": "multi",
+      "prompt": "Select ALL facts in Exhibit 6 that are red flags a legal VA should recognize.",
+      "options": [
+       "A competing chain guard that looks almost identical to SpokeGuard",
+       "An importer selling the product on online marketplaces",
+       "SpokeGuard online sales down about 30% since September",
+       "SpokeGuard packaging marked with the patent number"
+      ],
+      "answer": [
+       0,
+       1,
+       2
+      ],
+      "explanation": "The red flags slide lists a competing product that looks or works like the client's invention, importers selling knockoffs online, and a sudden drop in sales of the patented product. Patent marking is something the client should do to support enforcement, not a red flag.",
+      "slideRef": 96
+     },
+     {
+      "type": "order",
+      "prompt": "Put the enforcement process stages in the order the training describes them.",
+      "items": [
+       "Monitoring for competing products and copied technology",
+       "Preliminary infringement analysis using a claim chart",
+       "Cease-and-desist letter",
+       "Negotiation or licensing",
+       "Litigation in district court or the ITC if unresolved"
+      ],
+      "explanation": "The enforcement process overview runs from monitoring, to preliminary infringement analysis, to a cease-and-desist letter as the first attempt to resolve without litigation, to negotiation or licensing, and finally litigation if unresolved.",
+      "slideRef": 89
+     },
+     {
+      "type": "mc",
+      "prompt": "Ridgeline says its product is 'shipped direct from our overseas factory.' If Atty. Raman decides to pursue the importer, which forum and remedy from the training target imports specifically?",
+      "options": [
+       "The USPTO, which can cancel Ridgeline's listings",
+       "The Federal Circuit, as the first court to hear the case",
+       "A copyright claim under VARA",
+       "The International Trade Commission, which can issue an exclusion order banning imports"
+      ],
+      "answer": 3,
+      "explanation": "Litigation is filed in U.S. District Court or at the ITC for import-related cases, and an ITC exclusion order bans imports. Importing is also one of the acts of direct infringement under 35 U.S.C. § 271(a). Choosing a forum is the attorney's decision.",
+      "slideRef": 93
+     }
+    ]
+   }
+  ]
+ },
+ "knowledgeCheck": [
+  {
+   "q": "A caller says, 'I have a great idea for an app. Can I patent the idea before I build anything?' Which statement from the training is accurate?",
+   "options": [
+    "Any idea can be patented if it is written down",
+    "Patents protect specific inventions, not ideas, and require a clear description and legal patentability",
+    "Ideas are protected automatically for 20 years",
+    "Only the Federal Circuit can decide whether an idea is patentable"
+   ],
+   "answer": 1,
+   "explanation": "A patent protects specific inventions, not ideas, and requires a clear description and legal patentability. The assistant shares this general information and routes the caller's question to the attorney.",
+   "slideRef": 4
+  },
+  {
+   "q": "Which court is described as the specialized appellate court that keeps the interpretation of patent law consistent nationwide?",
+   "options": [
+    "The International Trade Commission",
+    "A federal district court",
+    "The U.S. Court of Appeals for the Federal Circuit",
+    "The USPTO Board"
+   ],
+   "answer": 2,
+   "explanation": "Once granted, patents are enforced in federal courts, and the U.S. Court of Appeals for the Federal Circuit is the specialized appellate court that ensures consistent national interpretation.",
+   "slideRef": 11
+  },
+  {
+   "q": "A beverage client wants protection for the unusual shape of its new bottle, not for how the bottle works. Which patent type and term match?",
+   "options": [
+    "Utility patent, 20 years from filing",
+    "Plant patent, 20 years from filing",
+    "Design patent, 20 years from filing",
+    "Design patent, 15 years from issuance"
+   ],
+   "answer": 3,
+   "explanation": "Design patents protect new, original, ornamental designs for an article of manufacture, such as a unique bottle design, and last 15 years from issuance.",
+   "slideRef": 17
+  },
+  {
+   "q": "A nursery has bred a new rose variety that it reproduces by grafting (asexually). Which patent type fits?",
+   "options": [
+    "Plant patent",
+    "Design patent",
+    "Utility patent only",
+    "No patent; plants are natural phenomena"
+   ],
+   "answer": 0,
+   "explanation": "Plant patents protect new, distinct, asexually reproduced plants, and new rose varieties are given as an example. They last 20 years from filing.",
+   "slideRef": 18
+  },
+  {
+   "q": "An inventor posted a full description of her device online 8 months before the firm files her U.S. application. Under the training, what is the effect?",
+   "options": [
+    "Novelty is destroyed in the U.S. no matter what",
+    "It has no effect because she is the inventor",
+    "Her own public disclosure can destroy novelty, but it falls within the 1-year U.S. grace period, so the attorney should be alerted right away",
+    "It only affects design patents"
+   ],
+   "answer": 2,
+   "explanation": "Even the inventor's own public disclosure can destroy novelty unless it is within the 1-year U.S. grace period. Eight months is within that period, but the timing must be flagged for the attorney immediately.",
+   "slideRef": 19
+  },
+  {
+   "q": "An examiner says a skilled engineer would have combined two older references to reach the claimed invention. Whose viewpoint is the examiner using?",
+   "options": [
+    "The inventor's",
+    "A Person Having Ordinary Skill in the Art (PHOSITA)",
+    "The general public's",
+    "A federal judge's"
+   ],
+   "answer": 1,
+   "explanation": "Non-obviousness is evaluated from the perspective of a PHOSITA, combining prior art references to decide whether the improvement or combination would have been obvious.",
+   "slideRef": 20
+  },
+  {
+   "q": "A client's device is purely theoretical; he admits it has never worked and may not work. Which requirement is most at risk?",
+   "options": [
+    "Utility: the invention must actually work for its intended purpose",
+    "Best mode",
+    "Design ornamentality",
+    "Patent marking"
+   ],
+   "answer": 0,
+   "explanation": "Utility requires a specific, substantial and credible use. The invention must actually work for its intended purpose; purely theoretical or speculative ideas do not qualify.",
+   "slideRef": 21
+  },
+  {
+   "q": "Which of these is excluded from patent-eligible subject matter under 35 U.S.C. § 101?",
+   "options": [
+    "A new machine",
+    "A new chemical composition",
+    "A new manufacturing process",
+    "A mathematical concept on its own"
+   ],
+   "answer": 3,
+   "explanation": "The statutory categories are process, machine, manufacture and composition of matter. Laws of nature, natural phenomena and abstract ideas, including many algorithms and mathematical concepts, are excluded.",
+   "slideRef": 22
+  },
+  {
+   "q": "Under 35 U.S.C. § 112, which requirement means the application must teach someone skilled in the field how to make and use the invention without undue experimentation?",
+   "options": [
+    "Written description",
+    "Best mode",
+    "Enablement",
+    "Utility"
+   ],
+   "answer": 2,
+   "explanation": "Enablement is the duty to teach a skilled person how to make and use the invention without undue experimentation. Written description shows possession at filing; best mode discloses the preferred way of practicing it.",
+   "slideRef": 23
+  },
+  {
+   "q": "A start-up wants an early filing date now but cannot afford a full application with formal claims. What does the training say about the option that fits?",
+   "options": [
+    "A provisional application is a 12-month placeholder that sets an early filing date and does not require claims",
+    "A non-provisional application can be filed without claims",
+    "A design application replaces a utility application",
+    "Filing a press release secures the filing date"
+   ],
+   "answer": 0,
+   "explanation": "A Provisional Patent Application is a 12-month placeholder that establishes an early filing date; it is cheaper, less formal and requires no claims. Which application to file is the attorney's decision.",
+   "slideRef": 26
+  },
+  {
+   "q": "A client never paid the 7.5-year maintenance fee on its utility patent. According to the slides, what is the consequence?",
+   "options": [
+    "Nothing; maintenance fees are optional",
+    "The patent converts to a design patent",
+    "The patent expires and becomes unenforceable",
+    "Only the damages are reduced"
+   ],
+   "answer": 2,
+   "explanation": "Maintenance fees are periodic fees to keep a utility patent in force. The consequence of non-payment is that the patent expires and becomes unenforceable.",
+   "slideRef": 34
+  },
+  {
+   "q": "Which kind of term extension is specific to pharmaceuticals or regulated products under the Hatch-Waxman Act?",
+   "options": [
+    "Patent Term Adjustment (PTA)",
+    "The provisional 12-month period",
+    "The 1-year grace period",
+    "Patent Term Extension (PTE)"
+   ],
+   "answer": 3,
+   "explanation": "PTE is specific to pharmaceuticals or regulated products under Hatch-Waxman. PTA, by contrast, compensates for USPTO examination delays.",
+   "slideRef": 35
+  },
+  {
+   "q": "In U.S. intellectual property, where do moral rights apply?",
+   "options": [
+    "To patents and trade secrets",
+    "To copyrights, visual arts under VARA, and creative expressive works, but not to patents",
+    "To every type of IP equally",
+    "Only to plant patents"
+   ],
+   "answer": 1,
+   "explanation": "U.S. patent law does not include moral rights. In U.S. IP, moral rights apply to copyrights, visual arts (VARA) and creative expressive works, but not to patents.",
+   "slideRef": 46
+  },
+  {
+   "q": "An inventor assigned his patent rights to his employer and now objects to a redesign of the product. Under the training, what controls the situation?",
+   "options": [
+    "The inventor's moral right of integrity",
+    "The inventor can veto changes for 20 years",
+    "Inventors generally have no continuing control after transferring rights; any control must be created by contract",
+    "The USPTO must approve the redesign"
+   ],
+   "answer": 2,
+   "explanation": "Unlike copyright moral rights, inventors generally do not have a continuing right to control modifications or commercialization choices once they have transferred rights; such control is created contractually.",
+   "slideRef": 57
+  },
+  {
+   "q": "A company publishes detailed instructions telling customers how to assemble its parts into a setup covered by someone else's patent. What type of infringement does that describe?",
+   "options": [
+    "Inducement, a form of indirect infringement",
+    "Literal direct infringement by the customers' supplier only",
+    "Patent exhaustion",
+    "Experimental use"
+   ],
+   "answer": 0,
+   "explanation": "Indirect infringement includes inducement, which is encouraging or instructing someone else to infringe, and contributory infringement, which is supplying a component specially made for infringement.",
+   "slideRef": 82
+  },
+  {
+   "q": "An accused product is not identical to the claim but performs substantially the same function, in substantially the same way, to achieve the same result. Which theory applies?",
+   "options": [
+    "Literal infringement",
+    "Patent exhaustion",
+    "Best mode",
+    "The doctrine of equivalents"
+   ],
+   "answer": 3,
+   "explanation": "Literal infringement requires every claim element. The doctrine of equivalents covers a product that performs substantially the same function, in substantially the same way, to achieve the same result.",
+   "slideRef": 83
+  },
+  {
+   "q": "At which stage of patent litigation does the court interpret the patent claims, a step described as critical to the outcome?",
+   "options": [
+    "Pleadings",
+    "Discovery",
+    "The Markman hearing",
+    "The cease-and-desist letter"
+   ],
+   "answer": 2,
+   "explanation": "At the Markman hearing the court interprets the patent claims, which is critical to the outcome. VAs help prepare claim construction documents and exhibits.",
+   "slideRef": 92
+  },
+  {
+   "q": "A reseller bought authorized units from the patent owner and is reselling them. The patent owner wants to sue. Which defense from the training fits?",
+   "options": [
+    "Patent exhaustion: rights end after an authorized sale",
+    "Experimental use",
+    "Non-obviousness",
+    "Utility"
+   ],
+   "answer": 0,
+   "explanation": "Patent exhaustion means the patent rights ended after an authorized sale. Other defenses listed are non-infringement, invalidity, unenforceability and experimental use.",
+   "slideRef": 94
+  },
+  {
+   "q": "When preparing an Information Disclosure Statement, which form does the checklist tell you to prepare?",
+   "options": [
+    "The PCT Request form",
+    "PTO/SB/08",
+    "The Application Data Sheet only",
+    "A maintenance fee authorization"
+   ],
+   "answer": 1,
+   "explanation": "IDS management includes tracking references, maintaining an IDS spreadsheet, preparing PTO/SB/08 forms, confirming no duplicates and calendaring IDS deadlines.",
+   "slideRef": 105
+  },
+  {
+   "q": "In the patent triage exercise, a client built software that predicts employee productivity from daily chat logs. How was it classified?",
+   "options": [
+    "Patentable",
+    "Better for copyright/trademark",
+    "Not patent subject matter",
+    "Low patentability/risky: abstract data analysis with § 101 risk unless tied to a specific technical improvement"
+   ],
+   "answer": 3,
+   "explanation": "The Skill Builder classified it as low patentability/risky because it is software tied to abstract data analysis, with § 101 risk unless tied to a specific technical improvement.",
+   "slideRef": 119
+  }
+ ],
+ "takeaways": [
+  {
+   "prompt": "Sam Adeyemi, the TrailLock contract designer, calls you directly: 'Just tell me yes or no. Am I an inventor on TrailLock, and can Kestrel change my latch design without my permission?' Explain how you respond to Sam and what you send to Atty. Raman.",
+   "modelAnswer": "I would tell Sam politely that I cannot give legal advice or answer whether he is an inventor or what Kestrel may do with the design, and that I will pass his questions to Atty. Raman. I would not confirm or deny anything about the application. I would then send Atty. Raman a note with the facts: Theo's email says Sam designed the cam-lever latch (sketches dated 08/11/2026, CAD model 08/19/2026); Sam was an independent contractor; he has not signed an invention disclosure form; and Section 7 of the Design Services Agreement is only a promise to assign on request, with no 'hereby assigns' language and no cooperation clause. I would note that inventorship is a statutory legal fact that affects validity and ownership, that U.S. patents carry no moral rights such as integrity or perpetual attribution, and that any credit or control for Sam would have to come from a contract. I would ask how she wants to proceed and keep the dated evidence in the matter folder.",
+   "rubric": [
+    "Declines to give legal advice and routes Sam's questions to Atty. Raman without confirming or denying anything",
+    "Summarizes the key facts: Sam's latch contribution with dated evidence, contractor status, no signed disclosure, weak assignment clause",
+    "Correctly states that U.S. patent law has no moral rights and that attribution or control comes only from contract",
+    "Identifies inventorship and ownership as issues for the attorney and preserves the evidence"
+   ],
+   "slideRef": 57
+  },
+  {
+   "prompt": "Marisol Vega emails: 'Can you just pay the SpokeGuard maintenance fee at the small entity rate today so we save money? And we want to sue Ridgeline tomorrow. Do we win?' Write how you respond and what you do next.",
+   "modelAnswer": "I would reply that I have docketed the first maintenance fee for 02/22/2027 (3.5 years from the 08/22/2023 grant) and that Atty. Raman must confirm the entity status before any fee is prepared, because the July 2026 exclusive license with Northfork Components may affect it. I would not choose the fee rate myself. On Ridgeline, I would say that I cannot predict the outcome or give legal advice, and that Atty. Raman will discuss the options with her. Internally, I would flag the license and entity status question to Atty. Raman, send her the monitoring report and the draft claim chart with row 1(d) noted as no literal match and a possible equivalent, and keep logging marketplace evidence with timestamps. Strategy, including any cease-and-desist letter, ITC action or lawsuit, is her decision.",
+   "rubric": [
+    "Declines to predict the lawsuit outcome or give legal advice, and routes it to Atty. Raman",
+    "Gives the correct docketed date (02/22/2027, 3.5 years from grant) and does not pick the fee rate",
+    "Flags the exclusive license as a reason to re-verify entity status",
+    "Continues proper support work: claim chart, timestamped evidence log, and leaves enforcement strategy to the attorney"
+   ],
+   "slideRef": 107
+  }
+ ],
+ "statusRecords": [
+  {
+   "id": "18642317",
+   "office": "USPTO Patent Center",
+   "form": "Utility patent application (non-provisional), claiming priority to a provisional filed 03/14/2025",
+   "who": "Kestrel Cycle Works, Inc. (applicant); inventors Marisol Vega and Theo Lindqvist",
+   "status": "Non-Final Rejection mailed 11/05/2026",
+   "text": "A non-final Office Action was mailed on 11/05/2026 rejecting claims 1-9. A reply is due within the 3-month shortened statutory period, by 02/05/2027; extensions of time may be available. The application remains pending.",
+   "hist": [
+    [
+     "03/12/2026",
+     "Application filed electronically in Patent Center"
+    ],
+    [
+     "03/26/2026",
+     "Filing receipt issued"
+    ],
+    [
+     "04/09/2026",
+     "Information Disclosure Statement filed"
+    ],
+    [
+     "09/17/2026",
+     "Application published (pre-grant publication)"
+    ],
+    [
+     "11/05/2026",
+     "Non-Final Rejection mailed (35 U.S.C. 103 and 112(b))"
+    ]
+   ],
+   "tip": "Log the action as a non-final rejection, docket the 02/05/2027 reply date and note that it is extendable, save the Office Action to the matter folder, and send Atty. Raman an issue summary (claims 1-8 under 103, claim 9 under 112(b)) plus the new reference for the IDS. How to respond is her decision."
+  }
+ ],
+ "unfiled": [
+  {
+   "form": "Provisional patent application (TrailLock rack-lock mechanism)",
+   "who": "Kestrel Cycle Works, Inc.; inventorship to be confirmed by Atty. Raman (Vega, Lindqvist, and possibly contract designer Sam Adeyemi)",
+   "note": "Not yet filed. The prototype was publicly demonstrated on 10/17/2026 and a demo video was posted on 10/20/2026, so the 1-year U.S. grace period is docketed for Atty. Raman's review. Sam Adeyemi's disclosure form and a proper assignment are still outstanding."
+  }
+ ],
+ "icon": "⚙️"
+}

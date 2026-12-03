@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Intellectual Property Law Training</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: LSH course dashboard, the same system as the Case Management Training
+   IDEA the LSH course dashboard: navy hero panel with the LSH mark and gold completion seal, white day cards in the navy-to-gold frame
+   PICTURE the hero panel and the five day cards, with the stats band under them
+   COLOUR LSH navy #262B45/#1E2340, orange #DB8437, gold buttons, white cards over a soft office photo
+   TYPE League Spartan throughout (the LSH standard font)
+   LAYOUT top bar of pill buttons; hero; five cards across; stats band; stacked on phone */
+:root{color-scheme:light;
+  --navy:#262B45;--navy-deep:#1E2340;--navy-soft:#3C4268;--orange:#DB8437;--orange-deep:#B5651F;--kick:#9A3412;
+  --ink:#1B1E2E;--ink-soft:#4A4F66;--line:#DCE0EA;--tile:#F1F5F9;--tile-ink:#334155;--cream:#FFF7ED;--cream-line:#F3D3AE;
+  --page:#EEF0F6;--veil:rgba(238,240,246,.72);--foot:#1B1E2E;
+  --gold:linear-gradient(180deg,#fde7b0 0%,#f5c451 50%,#e0a43a 100%);--gold-h:linear-gradient(180deg,#ffefc4 0%,#f7cf6a 50%,#e8b04a 100%);
+  --frame:linear-gradient(180deg,#1E2340 0%,#2C3360 30%,#A8692F 78%,#DB8437 100%);
+  --hero:radial-gradient(900px 320px at 85% -20%,rgba(219,132,55,.28),transparent 60%),radial-gradient(600px 300px at -5% 120%,rgba(120,132,190,.25),transparent 60%),linear-gradient(135deg,#1F2440 0%,#2B3158 55%,#353C68 100%);
+  --g:#1F7A4D;--gf:#E3F4EA;--a:#8A5A00;--af:#FBF0D9;--r:#B83A30;--rf:#FBE6E3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#141728;--veil:rgba(20,23,40,.80);--foot:#E4E6F0}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#141728;--veil:rgba(20,23,40,.80);--foot:#E4E6F0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 "League Spartan",-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.015em;overflow-x:clip;position:relative}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(assets/bg-office.webp) right bottom/cover no-repeat}
+a{color:var(--orange-deep)}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+.wrap{max-width:1760px;margin:0 auto}
+.band{padding-block:clamp(12px,1.6vw,20px);padding-left:max(2.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.4vw,16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--ink-soft)}
+
+/* top bar */
+.bar{background:linear-gradient(135deg,#1E2340 0%,#262B45 55%,#3C4268 100%);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;box-shadow:inset 0 -1px 0 rgba(56,189,248,.38),0 2px 16px rgba(0,0,0,.18);padding:10px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1E2340;z-index:21}
+.bar .in{max-width:1760px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f5c451 75%,#e0a43a 100%);-webkit-background-clip:text;background-clip:text;color:#f5c451;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+/* Admin: CM's banner rows (navy, orange edge, white title, outlined button) */
+.adm-rows{display:flex;flex-direction:column;gap:12px}
+.kt-card{display:flex;align-items:center;gap:22px;padding:18px 28px;min-height:96px;border-radius:16px;background:linear-gradient(135deg,#1E2340 0%,#343C66 100%);border:1px solid #2C335A;border-left:7px solid #DB8437;box-shadow:0 10px 24px -16px rgba(38,43,69,.4);color:#fff}
+.kt-card .ic{font-size:40px;line-height:1;flex:none;width:52px;text-align:center}
+.kt-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.kt-card b{font-weight:800;font-size:23px;color:#fff}
+.kt-card small{font-size:15.5px;font-weight:600;line-height:1.45;color:#D9DCEA}
+.kt-card small b{font-size:inherit;color:#F6C08F}
+.kt-card .lk{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kt-card .lk a{color:#E3E7F1;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.kt-card .lk a:hover{background:rgba(255,255,255,.16);color:#fff}
+.kt-card .go{flex:none;min-width:150px;text-align:center;padding:12px 26px;font-family:inherit;font-weight:800;font-size:17px;border-radius:12px;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.75);text-decoration:none;cursor:pointer}
+.kt-card .go:hover{background:#fff;color:#1E2340}
+.kt-card .go.live{border-color:#4ADE80;color:#BBF7D0}.kt-card .go.off{border-color:#F6C08F;color:#F6C08F}
+@media(max-width:900px){.kt-card{flex-wrap:wrap;padding:16px 18px;gap:14px}.kt-card .tx{flex-basis:calc(100% - 70px)}.kt-card .lk{justify-content:flex-start;flex:1}.kt-card .go{min-width:0}}
+@media(max-width:600px){.kt-card .lk{flex-basis:100%}.kt-card .go{width:100%}}
+.brand img{width:62px;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+nav.days .navb{flex:none;font:inherit;color:#fff;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);cursor:pointer}
+nav.days .navb:hover{background:rgba(255,255,255,.13)}
+nav.days{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;align-items:center;justify-content:flex-end;padding:6px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+nav.days a{flex:none;color:#fff;text-decoration:none;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);display:inline-flex;gap:6px;align-items:center}
+nav.days a:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
+nav.days a[aria-current=page]{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep);font-weight:700;box-shadow:0 4px 14px -6px rgba(245,196,81,.8)}
+nav.days a.portal{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);font-weight:700}
+nav.days a .lk{width:12px;height:12px;opacity:.75}
+
+/* hero panel (dashboard banner) */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 30px;background:var(--hero);box-shadow:0 18px 40px -22px rgba(20,24,48,.65);color:#fff;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%,transparent 100%)}
+.hero>*{position:relative;z-index:1}
+.hero .logo{width:150px;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.hero .seal{width:66px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.eyebrow{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(219,132,55,.16);border:1px solid rgba(240,192,138,.45);color:#F5C99A;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.18;color:#fff}
+.hero h1 .spark{color:#F0C08A;font-size:.7em;vertical-align:.12em;margin:0 .25em}
+.hero p{margin:6px 0 0;color:#C9CDE3;font-size:15px;line-height:1.5}
+.hero .act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hero .act .btn{white-space:nowrap}
+
+/* banner card under the hero (Know Your Tools style) */
+.tools{position:relative;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:18px;padding:18px 30px;background:var(--hero);color:#fff;border-left:5px solid var(--orange);box-shadow:0 18px 40px -22px rgba(20,24,48,.65)}
+.tools .ic{font-size:36px;line-height:1}
+.tools .tx{flex:1 1 320px}
+.tools b{display:block;font-size:24px;font-weight:700}
+.tools span{display:block;color:#E4E6F0;font-size:15.5px;font-weight:500}
+.tools .btn{background:transparent;color:#fff;border:2px solid #fff;min-width:130px}
+.tools .btn:hover{background:rgba(255,255,255,.12)}
+.tools .btn.pri{background:linear-gradient(180deg,#FBD06B,#F0B43C);color:var(--navy-deep);border-color:#e0a43a}
+
+/* day cards (Case Flow card format) */
+.daygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.daygrid.adm{grid-template-columns:repeat(4,minmax(0,1fr))}
+span.main{display:block;text-align:center}
+button.main{border:0;width:100%;cursor:pointer;font-family:inherit}
+.dcard{display:flex;flex-direction:column;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:6px solid transparent;border-radius:22px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(30,35,64,.45),0 4px 10px -6px rgba(30,35,64,.2);transition:transform .16s ease,box-shadow .2s ease}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 22px 38px -18px rgba(30,35,64,.55),0 0 0 1px rgba(56,189,248,.38)}
+.dcard>.icon:first-child{margin-top:16px}
+.dcard .kick{padding:18px 12px 0;text-align:center;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
+.dcard .icon{display:block;text-align:center;font-size:30px;line-height:1;margin:22px 0 14px}
+.dcard .theme{margin:0 14px;padding:8px 10px;min-height:62px;display:grid;place-items:center;text-align:center;background:#E9EBEF;border:2px solid #0F2148;border-radius:10px;color:#0F2148;font-size:17px;font-weight:800;line-height:1.2}
+.dcard .kcl{padding:22px 14px 12px;font-size:14.5px;color:var(--navy-deep);flex:1;display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap}
+.dcard .kcl b{font-weight:800}
+.dcard .main{display:block;text-align:center;text-decoration:none;background:#0F2148;color:#FDBA74;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:13px 10px}
+.dcard .main:hover{background:#1E2F63;color:#FFD3A1}
+.dcard .main.off{background:#64748B;color:#E2E8F0;pointer-events:none}
+.dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.dcard .two a,.dcard .vid{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:var(--tile);color:var(--tile-ink);font-size:14px;font-weight:700;padding:10px 6px}
+.dcard .two a+a{box-shadow:inset 1px 0 0 #fff}
+.dcard .two a:hover{background:#E2E8F0;color:#0F2148}
+.dcard .vid{background:var(--cream);color:#0F2148;font-size:16px;font-weight:800;padding:12px 6px;border-top:1px solid #fff}
+.dcard .vid:hover{background:#FFEBD3}
+.dcard .off{color:#64748B;pointer-events:none}
+
+/* stats band */
+.statband{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-radius:16px;padding:12px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-soft) 100%);box-shadow:0 12px 30px -18px rgba(20,24,48,.6)}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:center}
+.st .num{font-size:22px;font-weight:700;line-height:1.1}
+.st .lbl{font-size:12px;font-weight:600;color:#C9CCDD;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.st .lbl em{display:block;font-style:normal;text-transform:none;letter-spacing:0;color:#9EA3BD;font-weight:500}
+.st.hot{background:linear-gradient(135deg,rgba(219,132,55,.28),rgba(255,255,255,.06));border-color:rgba(240,192,138,.5)}
+a.st:hover{border-color:#F0C08A}
+
+/* page shell for days and other pages */
+.lc{display:grid;gap:14px}
+.lc-h{position:relative;overflow:hidden;border-radius:20px;padding:20px 30px;background:var(--hero);color:#fff;box-shadow:0 18px 40px -22px rgba(20,24,48,.65);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.lc-h .logo{width:110px;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.lc-h .t{display:flex;flex-direction:column;align-items:flex-start}
+.lc-h .sub{order:-1}
+.lc-h h1,.lc-h h2{font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.01em;color:#fff}
+.lc-h .seal{width:62px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.lc-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(38,43,69,.35)}
+.lc-tabs a{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--tile-ink);text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
+.lc-tabs a:hover{background:#E2E8F0;color:#0F2148}
+.lc-tabs a[aria-current=page]{background:#0F2148;border-color:#0F2148;color:#FDBA74;font-weight:800;letter-spacing:.04em}
+.lc-tabs a em{font-style:normal;font-weight:600;opacity:.8;margin-left:5px}
+.lc-b{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 24px;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;box-shadow:0 12px 26px -18px rgba(30,35,64,.45)}
+.lc-b .x{flex:1 1 320px}
+.lc-b .x b{display:block;font-size:20px;font-weight:700;line-height:1.25;color:var(--navy-deep)}
+.lc-b .x span{display:block;margin-top:3px;font-size:15px;color:var(--ink-soft)}
+.lc-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
+.lc-body.wide{grid-template-columns:minmax(0,1fr)}
+.lc-body.r{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.col,.wp{background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;border-radius:18px;padding:16px 18px 18px;box-shadow:0 12px 26px -18px rgba(30,35,64,.45);display:flex;flex-direction:column;gap:9px;color:var(--ink)}
+.lc-body.wide>.stack>.wp,.stack>.wp{}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
+.lbl.k{color:var(--navy)}
+.wp ul,.wp ol{margin:4px 0 0;padding-left:20px;font-size:15px;line-height:1.45;color:var(--ink)}
+.wp li{margin:3px 0}
+.wp p{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+.wp hr{border:0;height:1px;background:var(--line);margin:2px 0}
+.focus{display:flex;gap:10px;align-items:flex-start;margin-top:5px}
+.focus::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;background:var(--orange);border-radius:2px}
+.focus span{font-size:17px;font-weight:700;line-height:1.3;color:var(--navy-deep)}
+.fbox,.note{background:var(--cream);border:1px solid var(--cream-line);border-radius:10px;padding:10px 13px;font-size:14.5px;line-height:1.45;color:#5c3d17}
+.note b,.fbox b,.fbox strong{color:var(--navy-deep)}
+.wp a{color:var(--orange-deep);font-weight:700}
+
+/* numbered rows */
+.row{background:var(--tile);border:1px solid #E2E8F0;border-radius:12px;padding:10px 13px;display:flex;gap:12px;align-items:center;color:var(--navy-deep);text-decoration:none}
+a.row:hover,button.row:hover{border-color:var(--orange);background:#fff}
+button.row{width:100%;text-align:left;font:inherit}
+.row .n{flex:none;font-size:18px;font-weight:800;color:var(--orange-deep);font-variant-numeric:tabular-nums;min-width:24px}
+.row .tt{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25}
+.row .tt small{display:block;font-weight:500;font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.row.on{border-color:var(--orange);background:var(--cream)}
+.pill{flex:none;display:inline-block;padding:5px 11px;border-radius:999px;background:#E9EBEF;border:1px solid #CBD2DC;color:#0F2148;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill.hot{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep)}
+.pill.lock{background:transparent;color:#64748B}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 20px;border-radius:10px;border:1px solid #CBD2DC;background:var(--tile);color:var(--tile-ink);font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{background:#E2E8F0;color:#0F2148}
+.btn.pri{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep);font-weight:800;box-shadow:0 4px 14px -8px rgba(224,164,58,.9)}
+.btn.pri:hover{background:var(--gold-h)}
+.btn.lt{background:#fff;color:var(--navy-deep);border-color:var(--line)}
+.btn.nv{background:#0F2148;border-color:#0F2148;color:#FDBA74;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.wp a.btn{color:var(--tile-ink)}.wp a.btn.pri{color:var(--navy-deep)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* score chips */
+.chip{display:inline-block;min-width:54px;text-align:center;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap;background:#E9EBEF;color:#64748B}
+.chip.t-g{background:var(--gf);color:var(--g)}.chip.t-a{background:var(--af);color:var(--a)}.chip.t-r{background:var(--rf);color:var(--r)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);border-bottom:1px dashed var(--line);padding:5px 0}
+.kv:last-child{border-bottom:0}
+
+/* slides */
+.deckw{display:grid;gap:10px;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;border-radius:18px;padding:12px;box-shadow:0 12px 26px -18px rgba(30,35,64,.45)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;background:#11141F;aspect-ratio:16/9;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.deck figure{flex:0 0 100%;margin:0;scroll-snap-align:start;display:grid;place-items:center}
+.deck img{width:100%;height:100%;object-fit:contain;display:block}
+.count{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--navy)}
+.ctl input[type=range]{flex:1;accent-color:var(--orange);min-width:120px}
+.deckw .wp{border-width:0;box-shadow:none;padding:6px 4px 0;background:#fff}
+.secs{max-height:640px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+
+/* lab + check */
+.dexh{background:var(--cream);border:1px solid var(--cream-line);border-radius:12px;padding:11px 14px}
+.dexh b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick);margin-bottom:5px}
+.dexh pre{margin:0;white-space:pre-wrap;font:15px/1.5 "League Spartan",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.brief{background:var(--tile);border:1px solid #E2E8F0;border-radius:12px;padding:11px 14px;font-size:15.5px;color:var(--navy-deep)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.q .qn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
+.q .p{font-weight:700;font-size:17.5px;margin:6px 0 10px;color:var(--navy-deep);line-height:1.3}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;cursor:pointer;color:var(--ink);font-size:16px;background:#fff}
+.opt:hover{border-color:var(--orange)}
+.opt input{margin-top:3px;accent-color:var(--orange-deep);width:18px;height:18px;flex:none}
+.opt.right{border-color:var(--g);background:var(--gf)}
+.opt.wrong{border-color:var(--r);background:var(--rf)}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--tile);font-size:15px;color:var(--ink)}
+.fb.ok{background:var(--gf)}.fb.no{background:var(--rf)}
+.ordl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ordl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:#fff;color:var(--ink);font-size:16px}
+.ordl li .ix{font-weight:800;color:var(--orange-deep);min-width:18px}
+.ordl li .mv{display:flex;gap:4px}
+.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#0F2148;border-radius:8px;width:44px;height:44px;font-size:17px}
+.ordl li.right{border-color:var(--g);background:var(--gf)}.ordl li.wrong{border-color:var(--r);background:var(--rf)}
+.ordl li small{display:block;color:var(--ink-soft);font-size:13px}
+textarea{width:100%;min-height:130px;font:16px/1.5 "League Spartan",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.rub label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:15px;color:var(--ink)}
+.rub input{accent-color:var(--g);width:18px;height:18px;margin-top:3px;flex:none}
+.big{font-size:clamp(46px,6vw,64px);font-weight:800;line-height:1;color:var(--orange-deep);font-variant-numeric:tabular-nums}
+.ladder{display:flex;flex-direction:column;gap:4px}
+.ladder .rung{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;border-radius:8px;background:var(--tile);border:1px solid #E2E8F0;font-size:13.5px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}
+.ladder .rung.cur{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.ladder .rung.ok{color:var(--g);background:var(--gf)}.ladder .rung.no{color:var(--r);background:var(--rf)}
+.ladder .gate{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);padding:4px 12px 0;border-bottom:2px dashed var(--orange);margin-bottom:2px}
+.prog{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--orange)}
+.lockc{max-width:900px}
+
+/* lesson deck (VA Essentials deck pattern): navy frame, title with progress rule, Classroom Activity band, slide stage, nav bar */
+.dk{position:relative;border-radius:22px;padding:16px 18px 18px;background:linear-gradient(160deg,#2B3158 0%,#262B45 60%,#2E3560 100%);box-shadow:0 22px 44px -24px rgba(20,24,48,.75);color:#fff}
+.dk::before,.dk::after{content:"";position:absolute;width:70px;height:46px;pointer-events:none;border-color:var(--orange);border-style:solid;opacity:.9}
+.dk::before{top:10px;right:10px;border-width:1px 1px 0 0;border-radius:0 6px 0 0}
+.dk::after{bottom:10px;left:10px;border-width:0 0 1px 1px;border-radius:0 0 0 6px}
+.dk-t{padding:2px 4px 10px}
+.dk-tr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dk-tr h1{flex:1 1 auto}
+.dk-tr .lc-tabs{padding:4px;gap:6px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+.dk-tr .lc-tabs a{padding:6px 12px;font-size:13.5px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#E4E6F0}
+.dk-tr .lc-tabs a:hover{background:rgba(255,255,255,.16);color:#fff}
+.dk-tr .lc-tabs a[aria-current=page]{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep)}
+.dk-t h1{font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 0 rgba(219,132,55,.35)}
+.dk-bar{margin-top:8px;height:4px;border-radius:3px;background:rgba(255,255,255,.18);position:relative}
+.dk-bar::before{content:"";position:absolute;left:0;top:-1px;height:6px;width:120px;border-radius:3px;background:var(--orange)}
+.dk-bar i{position:absolute;left:0;top:0;height:4px;border-radius:3px;background:#F0C08A;transition:width .25s}
+.dk-band{background:#3C4268;border-bottom:3px solid var(--orange);border-radius:10px 10px 4px 4px;padding:9px 14px;text-align:center;font-size:15.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-stage{margin-top:14px;outline:none}
+.dk-slide{margin:0;display:grid;place-items:center;background:#11141F;border-radius:12px;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.dk-slide img{display:block;width:100%;height:auto;max-height:calc(100vh - 360px);min-height:200px;object-fit:contain;aspect-ratio:16/9}
+.dk-lc{font-size:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25em;align-items:center;align-content:center;min-height:100%;background:rgba(20,24,48,.35);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:.85em 1em}
+.dk-seq{display:flex;flex-direction:column;gap:.36em}
+.dk-lbl{font-size:1.1em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E4E6F0;margin:0 0 .2em}
+.lr{display:flex;align-items:center;gap:.75em;padding:.42em .8em;border-radius:.75em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.lr:hover{border-color:#F0C08A;background:rgba(255,255,255,.11)}
+.lr .n{flex:none;font-size:1.4em;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums;min-width:1.3em}
+.lr .tt{flex:1;min-width:0;font-size:1.25em;font-weight:800;line-height:1.18;letter-spacing:.03em}
+.lr .lp{flex:none;padding:.4em .9em;border-radius:999px;background:#4A5170;color:#fff;font-size:.8em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lr .lp.as{background:#8A5A1F}
+.lr .chip{flex:none;font-size:.85em}
+.dk-focus{background:#fff;color:var(--ink);border-radius:1em;padding:1em 1.3em;display:flex;flex-direction:column;gap:.4em}
+.dk-focus .fl{font-size:.95em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-deep)}
+.dk-focus .fl.o{color:var(--orange-deep);margin-top:.25em}
+.dk-focus .focus::before{background:#2F5C92;width:.6em;height:.6em;margin-top:.45em}
+.dk-focus .focus span{font-size:1.35em;font-weight:800;line-height:1.2}
+.dk-focus hr{border:0;height:1px;background:var(--line);margin:.25em 0}
+.dk-focus .obj{margin:0;font-size:1.22em;font-weight:600;line-height:1.4;color:var(--ink)}
+.dk-focus .kt{margin:0;padding-left:1.25em;columns:2;column-gap:1.75em;font-size:1.1em;font-weight:700;color:var(--navy-deep)}
+.dk-focus .kt li{margin:0 0 .35em;break-inside:avoid}
+.dk-focus .fbox{font-size:.9em;padding:.5em .8em}
+.dk-nav{position:sticky;bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(30,35,64,.45)}
+.dk-nav .dots{display:flex;gap:5px;align-items:center;flex:1 1 120px}
+.dk-nav .dots i{width:8px;height:8px;border-radius:50%;background:#D6DAE4}
+.dk-nav .dots i.on{width:12px;height:12px;background:var(--orange)}
+.fdots a{width:10px;height:10px;border-radius:50%;background:#D6DAE4;flex:none}
+.fdots a.past{background:#9AA3B8}.fdots a.on{width:13px;height:13px;background:var(--orange)}.fdots a:hover{background:var(--navy)}
+.fb-nav{margin-top:12px}.btn.off{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.nph{display:none}}
+.kpl{display:inline-block;margin-top:.6em;font-weight:800;color:var(--navy-deep);text-decoration:none;border-bottom:2px solid var(--orange)}
+.nextup{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:340px;padding:5px 16px;border-radius:10px;background:#1E2340;border:2px solid var(--orange);color:#fff;text-align:center}
+.nextup small{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F0C08A}
+.nextup b{font-size:14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[hidden]{display:none!important}
+.rm{position:fixed;inset:0;z-index:50;background:rgba(20,24,48,.6);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px}
+.rm-c{width:min(1500px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:6px solid transparent;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.rm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--hero);color:#fff}
+.rm-h h2{font-size:26px;font-weight:800}
+.rm-b{flex:1;min-height:0;overflow:auto;padding:14px 16px 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.rm-d{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px;background:#fff}
+.rm-d.cur{border:2px solid var(--orange);background:var(--cream)}
+.rm-dh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.rm-dh b{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
+.rm-dh>span:last-child{flex-basis:100%;font-size:15px;font-weight:700;color:var(--navy-deep);line-height:1.2}
+.rm-i{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--navy-deep);font-size:13.5px;font-weight:600;line-height:1.25;background:var(--tile)}
+.rm-i:hover{background:#E2E8F0}
+.rm-i.on{background:#0F2148;color:#fff}
+.rm-i.on small{color:#C9CDE3}
+.rm-i .n{flex:none;min-width:20px;font-weight:800;color:var(--orange-deep)}
+.rm-i small{display:block;font-size:12px;font-weight:500;color:var(--ink-soft)}
+.rm-i.off{opacity:.5}
+@media(max-width:1100px){.rm-b{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.rm-b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.dk-lc{grid-template-columns:minmax(0,1fr)}.dk-slide img{max-height:none}}
+@media(max-width:600px){.dk{padding:12px 10px 14px}.dk::before,.dk::after{display:none}.dk-lc{padding:10px}.dk-focus .kt{columns:1}.dk-nav{flex-wrap:nowrap;gap:6px;padding:8px}.dk-nav .dots,.dk-nav .count,.nextup{display:none}.dk-nav .btn{flex:1;padding:9px 10px}.lr .lp{display:none}.dk-band{white-space:normal}}
+
+/* AI grader */
+.aig{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.aig-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aig-h b{font-size:17px;color:var(--navy)}
+.aig-h .pill{margin-left:auto}
+.aig textarea{min-height:150px}
+.aig textarea:disabled{background:var(--tile);color:var(--ink-soft)}
+.aig-r{border-radius:12px;background:var(--tile);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.aig-top{display:flex;align-items:center;gap:14px}
+.aig-top .big{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.aig-top .big.t-g{color:#15803D}.aig-top .big.t-a{color:#B45309}.aig-top .big.t-r{color:#B91C1C}
+.aig-top b{display:block;font-size:17px;color:var(--navy)}
+.aig-top span{font-size:14px;color:var(--ink-soft)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dim{font-size:13px;font-weight:700;color:var(--ink)}
+.dim i{display:block;height:7px;border-radius:9px;background:#E3E6EE;margin-top:4px;overflow:hidden}
+.dim i b{display:block;height:100%;background:var(--orange)}
+.aig-r ul{margin:4px 0 0;padding-left:20px}
+.gap{border-left:3px solid var(--orange);padding:4px 0 4px 10px;margin-top:6px;font-size:15px}
+.gap b{display:block;color:var(--navy)}
+.gap span{display:block;color:var(--ink)}
+.key{border-radius:12px;border:1px dashed var(--orange);padding:10px 14px}
+.key ol{margin:6px 0 0;padding-left:20px}
+.key li{margin:4px 0}
+.trv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}
+.trv input,.trv textarea{font:15px "League Spartan",sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;min-height:0;width:100%}
+.trv textarea{height:58px;grid-column:1/-1;resize:vertical}
+.res{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.lc-b .x span.res{display:inline-block;margin:0 0 0 8px;vertical-align:middle;font-size:12px}
+.res.ok{background:#DCFCE7;color:#166534}.res.mid{background:#FEF3C7;color:#92400E}.res.no{background:#E5E7EB;color:#374151}
+details.wk{margin-top:6px}details.wk summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
+/* scorecards */
+.systems{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;border-radius:16px;padding:12px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-soft) 100%)}
+.sys{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;color:#fff}
+.sys .k{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#C9CCDD}
+.sys .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.sys .v.t-g{color:#8FD6AA}.sys .v.t-a{color:#F2C46B}.sys .v.t-r{color:#F19A90}
+.sys small{font-size:12.5px;color:#9EA3BD}
+.sys.ov{background:linear-gradient(135deg,rgba(219,132,55,.35),rgba(255,255,255,.06));border-color:rgba(240,192,138,.55)}
+.sys.ov .v{color:#FFE3A3}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;color:var(--ink)}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{background:#0F2148;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FDBA74}
+.tbl th button{all:unset;cursor:pointer}
+.tbl td.c,.tbl th.c{text-align:center}
+.tbl tr.rw{cursor:pointer}
+.tbl tr.rw:hover td,.tbl tr.rw.on td{background:var(--cream)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar select,.toolbar input{font:inherit;font-size:15.5px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dd{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.dd h3{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:var(--kick)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink);align-items:center}
+
+/* revision log */
+.upd{border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink);background:#fff}
+.upd .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-deep);background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px}
+.upd .tag.err{background:var(--r);color:#fff}.upd .tag.note{background:#0F2148;color:#FDBA74}
+.upd b{font-size:17px;color:var(--navy-deep)}
+.upd p{margin:6px 0 4px;font-size:15px}
+.flash{animation:flash 1.6s ease-out 1}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--orange);border-radius:8px}100%{box-shadow:0 0 0 0 transparent}}
+.upd .src{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.upd .sl{font-size:14px;color:var(--ink-soft);margin-left:6px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ba figure{margin:0}
+.ba img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#11141F}
+.ba figcaption{font-size:13px;color:var(--ink-soft);margin-top:3px}
+dl.gl{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);margin:0}
+dl.gl dt,dl.gl dd{margin:0;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+dl.gl dt{font-weight:700;color:var(--navy-deep)}
+.stack{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* 🧰 Know Your Tools (CM's kt-page) */
+.kt-deck{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(135deg,#1F2440,#2B3158 60%,#353C68);border-radius:20px;padding:18px 22px;color:#fff}
+.kt-head h2{margin:0;font-size:30px;font-weight:800;color:#F6C08F}.kt-head p{margin:4px 0 14px;font-size:16px;font-weight:600;color:#E3E7F1}
+.kt-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:18px}
+.kt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.kt-list a{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:15.5px;text-decoration:none}
+.kt-list a>span{font-size:18px}.kt-list a.on{background:#F6C08F;color:#141A2E;border-color:#F6C08F}.kt-list em{font-style:normal;margin-left:auto}
+.kt-sheet{background:#fff;color:#141A2E;border-radius:16px;padding:20px 28px;overflow:auto;min-width:0}
+.kt-k{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A4470F}
+.kt-sheet h3{margin:6px 0 14px;font-size:30px;font-weight:800;color:#1E2340}
+.kt-sheet dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 20px;margin:0 0 16px}
+.kt-sheet dt{font-weight:800;font-size:17px;color:#1E2340}.kt-sheet dd{margin:0;font-weight:600;font-size:17px;line-height:1.5}
+.kt-tip{margin:0 0 16px;padding:12px 18px;border-left:5px solid #DB8437;background:#FFF4E6;border-radius:0 10px 10px 0;font-weight:700;font-size:16.5px}
+@media(max-width:900px){.kt-body{grid-template-columns:minmax(0,1fr)}.kt-sheet dl{grid-template-columns:minmax(0,1fr)}.kt-sheet{padding:16px}.kt-sheet h3{font-size:24px}}
+/* 🔎 Case Status Online simulator */
+.cs{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.cs-card,.cs-dir{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;min-width:0;overflow:auto;box-shadow:0 12px 30px -22px rgba(20,24,48,.5)}
+.cs-card h2{margin:0 0 6px;font-size:26px;font-weight:800;color:var(--navy-deep)}.cs-card p{margin:0 0 10px;font-size:15.5px;line-height:1.5}
+.cs-rule{font-style:italic;color:#333}.cs-card label{display:block;font-weight:700;margin:4px 0 6px}
+.cs-in{display:flex;gap:10px;flex-wrap:wrap}.cs-in input{flex:0 1 260px;min-width:0;font:600 17px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:11px 12px;border:1.5px solid #8a90a6;border-radius:8px;text-transform:uppercase}
+.cs-in .btn[disabled]{background:#cfd2da;border-color:#cfd2da;color:#4b5064;cursor:not-allowed;box-shadow:none}
+.cs-out{margin:14px 0 8px}.cs-err{padding:12px 16px;border-left:5px solid #B42318;background:#FEF3F2;border-radius:0 10px 10px 0;font-weight:600}
+.cs-res h3{margin:4px 0 8px;font-size:24px;font-weight:800;color:var(--navy-deep)}
+.cs-h{margin:10px 0 12px}.cs-h ol{list-style:none;margin:6px 0 0;padding:0;border-left:3px solid var(--orange)}.cs-h li{padding:4px 0 4px 14px;font-size:15px}.cs-h li span{display:inline-block;min-width:96px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy-deep)}
+.cs-note{font-size:13.5px!important;color:#555}
+.cs-dir{display:flex;flex-direction:column;gap:10px}.cs-dh b{display:block;font-size:18px;color:var(--navy-deep)}.cs-dh span{font-size:14px;color:#555}
+.cs-dir input{padding:10px 12px;border:1.5px solid #8a90a6;border-radius:10px;font-size:15px}
+.cs-list{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
+.cs-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#F7F8FB;font:inherit;color:inherit;cursor:pointer}
+.cs-row:hover{border-color:var(--orange);background:#FFF4E6}.cs-row.off{cursor:default;opacity:.75;background:#fff}.cs-row.off:hover{border-color:var(--line);background:#fff}
+.cs-rn{font:700 14px ui-monospace,Menlo,Consolas,monospace;color:var(--navy-deep);padding-top:2px}.cs-w{font-size:14.5px;line-height:1.4}.cs-w small{display:block;color:#A4470F;font-weight:700;margin-top:2px}
+.cs-none{color:#555}
+@media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}.cs-card,.cs-dir{padding:16px}.cs-row{grid-template-columns:minmax(0,1fr)}}
+.fnav:empty{display:none}
+.foot .fnav{margin-bottom:8px}
+.foot .dk-nav .btn{min-height:38px}
+.foot .dk-nav{position:static;margin:0;text-align:left;box-shadow:0 -10px 28px -18px rgba(0,0,0,.6);border:0}
+body.has-fnav .foot{padding-top:10px;padding-bottom:6px}
+@media(max-width:1000px){body.has-fnav .foot{position:sticky;bottom:0;z-index:15}body.has-fnav .foot>.wrap:last-child{font-size:11px;line-height:1.3}}
+.foot{background:#0B1730;border-top:3px solid var(--orange);color:#C9CEDD;font-size:13.5px;text-align:center;font-weight:600}.foot b{color:#fff}
+.track{display:inline-block;margin-bottom:6px;padding:3px 12px;border-radius:999px;border:1px solid rgba(246,192,143,.55);background:rgba(255,255,255,.06);color:#F6C08F;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.backp{align-self:flex-start;justify-self:start;width:max-content;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy-deep);font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -10px rgba(30,35,64,.5)}
+.backp:hover{background:#F1F4FA}
+/* Admin, as in CM / EA-PA: a white panel, Scorecard / Admin Master Control tabs, underline sub-tabs, a navy header and the Scores card */
+.adm{background:rgba(255,255,255,.96);border-radius:20px;padding:20px 24px 24px;box-shadow:0 18px 40px -28px rgba(30,35,64,.55);display:flex;flex-direction:column;gap:16px;min-width:0}
+.adm-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.adm-tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid #1E2340;color:#1E2340;background:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.adm-tabs a[aria-current=page]{background:#1E2340;color:#fff;box-shadow:0 4px 0 -1px var(--orange)}
+.adm-tabs a em{font-style:normal;font-size:12.5px;padding:1px 8px;border-radius:999px;background:rgba(30,35,64,.12)}.adm-tabs a[aria-current=page] em{background:rgba(255,255,255,.2)}
+.adm-sub{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.adm-sub a{padding:6px 2px 10px;color:#1E2340;font-weight:800;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.adm-sub a[aria-current=page]{border-bottom-color:var(--orange)}
+.adm-hd{background:linear-gradient(135deg,#1E2340,#2F3660);border-radius:16px;padding:18px 20px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
+.adm-hd .ey{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F6C08F}
+.adm-hd h2{font-size:28px;font-weight:800;color:#fff;margin:2px 0}.adm-hd .sb{color:#D9DCEA;font-weight:600}
+.adm-hd .pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.adm-hd .pills span{padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:800}
+.adm-hd .tb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
+.adm-hd .tb select,.adm-hd .tb button,.adm-hd .tb a{font:inherit;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#fff;color:#1E2340;cursor:pointer;text-decoration:none}
+.adm-hd .tb select{background:#EEF1F8}
+.adm-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;min-width:0}
+.adm-card>.h{background:#1E2340;color:#fff;padding:12px 18px;font-size:22px;font-weight:800;display:flex;align-items:baseline;gap:12px}.adm-card>.h small{font-size:13px;font-weight:600;color:#C9CEDD}
+.adm-card>.b{padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:700px){.adm{padding:14px}.adm-hd{grid-template-columns:minmax(0,1fr)}.adm-hd .pills{justify-content:flex-start}.adm-sub{gap:16px;flex-wrap:nowrap;overflow-x:auto}.adm-sub a{white-space:nowrap}}
+@media(max-width:1250px){.daygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.statband,.systems{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:auto minmax(0,1fr)}.hero .seal{display:none}.hero .act{grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:900px){.lc-body,.lc-body.r{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.daygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.secs{max-height:none}nav.days{margin-left:0;width:100%;justify-content:flex-start}}
+@media(max-width:600px){nav.days{overflow-x:auto;flex-wrap:nowrap}.hero,.lc-h{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:12px}.hero .logo{width:110px}.lc-h .logo,.lc-h .seal{display:none}.lc-b,.col,.wp{padding-left:14px;padding-right:14px}.lc-tabs{flex-wrap:nowrap;overflow-x:auto}.daygrid,.statband,.systems{grid-template-columns:minmax(0,1fr)}.tools{padding:16px}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border-bottom:0;padding-bottom:0}.ordl li{grid-template-columns:auto minmax(0,1fr)}.ordl li .mv{grid-column:1/-1;justify-content:flex-end}.ba{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dcard{transition:none}}
+/* BIG AND BOLD: the IP course reads larger and heavier than the base LSH sheet */
+body{font-weight:600;font-size:17.5px}
+.brand{font-size:19px}
+nav.days a{font-size:15.5px;font-weight:700}
+.hero h1{font-size:clamp(26px,2.7vw,42px);font-weight:900}
+.hero p{font-size:17px;font-weight:600}
+.lc-h h1,.lc-h h2{font-size:clamp(26px,2.6vw,38px);font-weight:900}
+.dk-t h1{font-size:clamp(26px,2.8vw,40px);font-weight:900}
+.dcard .theme{font-size:19px;font-weight:900}
+.dcard .main{font-size:17.5px;font-weight:900}
+.dcard .kcl{font-size:16px}
+.tools b{font-size:27px;font-weight:900}
+.st .num{font-size:26px;font-weight:900}
+.st .lbl{font-size:13px;font-weight:800}
+.lc-b .x b{font-size:23px;font-weight:900}
+.lc-b .x span{font-size:16.5px;font-weight:600}
+.wp p,.wp ul,.wp ol{font-size:17px;font-weight:600}
+.focus span{font-size:19px;font-weight:900}
+.lbl{font-size:13.5px;font-weight:900}
+.row .tt{font-size:17px;font-weight:800}
+.row .tt small{font-size:14.5px;font-weight:600}
+.brief{font-size:17px;font-weight:600}
+.dexh pre{font-size:16px;font-weight:600}
+.q .p{font-size:19.5px;font-weight:800}
+.opt{font-size:17px;font-weight:600}
+.fb{font-size:16px;font-weight:600}
+.btn{font-size:16.5px;font-weight:800}
+.kv{font-size:16px;font-weight:600}
+.tbl table{font-size:16px;font-weight:600}
+dl.gl dt,dl.gl dd{font-size:16.5px}
+dl.gl dt{font-weight:900}
+.sys .v{font-size:34px;font-weight:900}
+.kt-sheet dt,.kt-sheet dd{font-size:18px}
+.kt-sheet h3{font-size:34px;font-weight:900}
+.upd b{font-size:19px;font-weight:900}
+.upd p{font-size:16.5px;font-weight:600}
+.cs-card p{font-size:16.5px;font-weight:600}
+.cs-w{font-size:15.5px;font-weight:600}
+.dk-band{font-size:17px;font-weight:900}
+.dk-band .dk-un{margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--navy-deep);font-size:.8em;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.foot{font-size:14.5px;font-weight:700}
+/* ONE SCREEN FITS ALL (laptops and up, as on the LSH courses): the window never scrolls. The top bar and footer keep their
+   place and <main> takes the height between them. The dashboard and the lesson deck fit it exactly; longer pages scroll inside it. */
+@media(min-width:1001px) and (min-height:480px) and (max-height:740px){body.has-fnav main.fit .dcard .icon{display:none}}
+@media(min-width:1001px) and (min-height:480px) and (max-height:760px){body.has-fnav main.fit .hero p,body.has-fnav main.fit .tools .tx span,body.has-fnav .foot>.wrap:last-child{display:none}body.has-fnav main.fit .hero .logo{width:80px}}
+@media(min-width:1001px) and (min-height:480px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .bar{flex:none;position:relative;padding-top:8px;padding-bottom:8px}
+  main#app{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+  footer.foot{flex:none;padding-block:6px;font-size:12.5px}
+  main.fit{overflow:hidden;display:flex}
+  main.fit>section{flex:1;display:flex;min-height:0;padding-block:12px}
+  main.fit>section>.wrap{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+  /* dashboard */
+  main.fit .wrap.stack{gap:10px}
+  main.fit .hero{padding:10px 24px;gap:18px}
+  main.fit .hero .logo{width:min(120px,12vh)}
+  main.fit .hero .seal{width:min(56px,7vh)}
+  main.fit .hero h1{font-size:clamp(20px,3.1vh,30px)}
+  main.fit .hero p{font-size:clamp(13px,1.8vh,15px);margin-top:3px}
+  main.fit .eyebrow{margin-bottom:4px}
+  main.fit .tools{padding:8px 24px;gap:16px}
+  main.fit .lc-h{padding:10px 24px;gap:18px}
+  main.fit .lc-h .logo{width:min(110px,11vh)}
+  main.fit .lc-h .seal{width:min(52px,6.5vh)}
+  main.fit .lc-h h1{font-size:clamp(20px,3.1vh,30px)}
+  main.fit .tools .ic{font-size:clamp(22px,3.4vh,34px)}
+  main.fit .tools b{font-size:clamp(17px,2.4vh,23px)}
+  main.fit .tools span{font-size:clamp(13px,1.8vh,15px)}
+  main.fit .tools .btn{min-height:38px;padding:6px 18px}
+  main.fit .daygrid{flex:1;min-height:0}
+  main.fit .dcard{min-height:0}
+  main.fit .dcard .kick{padding-top:clamp(8px,1.6vh,18px)}
+  main.fit .dcard .icon{margin:clamp(6px,1.8vh,22px) 0 clamp(6px,1.4vh,14px);font-size:clamp(22px,3.2vh,30px)}
+  main.fit .dcard .theme{min-height:0;font-size:clamp(14px,2vh,17px);padding:6px 10px}
+  main.fit .dcard .kcl{padding:8px 14px}
+  main.fit .dcard .main{padding:clamp(8px,1.3vh,13px) 10px}
+  main.fit .dcard .two a{padding:clamp(6px,1vh,10px) 6px}
+  main.fit .dcard .vid{padding:clamp(7px,1.2vh,12px) 6px}
+  main.fit .statband{padding:8px;gap:10px}
+  main.fit .st{padding:7px 14px}
+  main.fit .st .num{font-size:clamp(17px,2.4vh,22px)}
+  main.fit .st .lbl em{display:none}
+  /* lesson deck */
+  main.fit .dk{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 16px 12px}
+  main.fit .dk-t{padding-bottom:6px}
+  main.fit .dk-t h1{font-size:clamp(20px,3vh,32px)}
+  main.fit .dk-stage{flex:1;min-height:0;margin-top:8px;overflow:auto}
+  main.fit .dk-slide{height:100%}
+  main.fit .dk-slide img{height:100%;max-height:none;min-height:0}
+  main.fit .dk-nav{position:static;margin-top:10px;padding:7px 10px}
+  main.fit .dk-nav .btn{min-height:38px}
+  main.fit .adm{flex:1;min-height:0;padding:14px 20px;gap:10px}
+  main.fit .adm .kt-card{min-height:0;padding:10px 24px}
+  main.fit .adm .kt-card .ic{font-size:34px}
+  main.fit .adm .statband{padding:6px}
+  body.has-fnav main.fit .wrap.stack{gap:8px}
+  body.has-fnav main.fit .hero{padding-block:6px}
+  body.has-fnav main.fit .tools{padding-block:6px}
+  body.has-fnav main.fit .statband{padding:6px;gap:8px}
+  body.has-fnav main.fit .st{padding:4px 12px}
+  body.has-fnav main.fit .st .num{font-size:clamp(15px,2.1vh,20px)}
+  body.has-fnav .foot .dk-nav{padding:6px 10px}
+  body.has-fnav .foot .dk-nav .btn{min-height:34px;padding-block:6px}
+  main.fit .dk-band{padding:6px 14px;font-size:clamp(13px,1.8vh,15.5px)}
+}
+
+</style>
+
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="#overview">IP Law Training</a>
+    <nav class="days" id="nav" aria-label="Course"></nav>
+  </div>
+</header>
+<main id="app"><section class="band"><div class="wrap"><p class="eyebrow">Loading course</p></div></section></main>
+<footer class="band foot"><div class="wrap fnav" id="fnav"></div><div class="wrap"><b>© 2026 Legal Support Help. All Rights Reserved.</b> · LSH Intellectual Property Law Training · Lab case files use fictional clients for practice.</div></footer>
+
+<script src="data/course.js"></script>
+<script src="grading.js"></script>
+<script>
+{
+const C = window.COURSE || {days: []};
+const D = C.days;
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two = n => String(n).padStart(2, '0');
+const img = (d, n) => D.find(x => x.day === d)?.slideUrls?.[n - 1] || `assets/slides/day${d}/${n}.webp`;
+const PASS = 70;
+const ATTY = C.attorney || 'Atty. Priya Raman', ATTY_SHORT = C.attorneyShort || 'Atty. Raman';
+const LOCK = '<svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
+
+/* ---------- state: this trainee's record ---------- */
+const KEY = 'lsh-ip-progress-v1';
+let P = null;
+try { P = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+if (!P || typeof P !== 'object') {
+  P = {rev: 0, batch: '', days: {}, final: null};
+}
+P.days ||= {};
+const dp = n => { const x = (P.days[n] ||= {}); x.seen ||= []; x.act ||= {}; x.tk ||= {}; return x; };
+let syncT = null;
+const save = () => { P.rev = (P.rev || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} clearTimeout(syncT); syncT = setTimeout(sync, 1200); };
+
+/* ---------- grading systems (same model as the Case Management training) ---------- */
+const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+const tint = v => v == null ? '' : v >= 85 ? 't-g' : v >= 70 ? 't-a' : 't-r';
+const chip = (v, txt) => `<span class="chip ${tint(v)}">${v == null ? '–' : esc(txt ?? v + '%')}</span>`;
+const fin = v => typeof v === 'number' && isFinite(v);
+const READY = 80, MAX_TRIES = 3;
+function systems(S, R) {
+  if (R === undefined && S === P) R = RT.myRev;
+  const days = D.map(d => S.days?.[d.day] || {});
+  const kc = days.map(x => x.kc?.best).filter(fin);
+  const tk = days.flatMap(x => Object.values(x.tk || {}).map(t => t.score)).filter(fin);
+  const act = days.flatMap(x => Object.values(x.act || {}).map(a => a.score)).filter(fin);
+  const aig = days.flatMap(x => Object.values(x.aig || {}).map(a => a.score)).filter(fin);
+  const tr = D.map(d => R?.days?.[d.day]?.score).filter(fin);
+  const s = {kc: avg(kc), tk: avg(tk), act: avg(act), aig: avg(aig), tr: avg(tr), final: fin(S.final?.best) ? S.final.best : null};
+  s.overall = avg(SYS.map(([k]) => s[k]).filter(fin));
+  s.passed = D.filter(d => (S.days?.[d.day]?.kc?.best ?? -1) >= PASS).length;
+  s.complete = s.passed === D.length;
+  s.result = s.overall == null ? 'Not started' : s.complete && s.overall >= READY ? 'Ready' : s.complete ? 'Below standard' : 'In progress';
+  return s;
+}
+const resChip = r => `<span class="res ${r === 'Ready' ? 'ok' : r === 'Below standard' ? 'mid' : 'no'}">${esc(r)}</span>`;
+const SYS = [
+  ['kc', 'Knowledge Checks', "Each day's 20-question check; 70% passes and opens the next day"],
+  ['tk', 'Takeaways', 'The written Knowledge Check answers, AI-graded against a rubric'],
+  ['act', 'Skill Activities', "Each activity's tasks on the day's case file, latest attempt"],
+  ['aig', 'AI Grader', "Each activity's written work note, graded against the case file; latest of 3 attempts"],
+  ['tr', 'Trainer Review', "Your trainer's score on each day's work, with their note"],
+  ['final', 'Final Assessment', 'Twenty-five questions across all five days, best attempt'],
+];
+
+/* ---------- runtime: identity, shared scorecards, AI grading ---------- */
+const RT = {user: null, db: null, uid: null, trainer: false, rows: [], names: {}, rev: {}, myRev: null};
+let chain = Promise.resolve();
+function sync() {
+  if (!RT.db || !RT.uid) return;
+  const s = systems(P);
+  const body = {rev: P.rev, batch: P.batch || '', state: JSON.parse(JSON.stringify(P)), summary: {...s, days: D.map(d => P.days[d.day]?.kc?.best ?? null)}, updatedAt: new Date().toISOString()};
+  chain = chain.then(() => RT.db.doc('scorecards/' + RT.uid).set(body)).catch(() => {});
+}
+async function boot() {
+  const cl = window.claude;
+  if (!cl?.use) return;
+  try {
+    RT.user = await cl.use('user');
+    if (RT.user) {
+      RT.trainer = !!((await RT.user.isOwner()) || (await RT.user.canEdit()));
+      RT.uid = await RT.user.id();
+    }
+    RT.db = await cl.use('db');
+    if (RT.db && RT.uid) {
+      const snap = await RT.db.doc('scorecards/' + RT.uid).get();
+      const r = snap.exists ? snap.data() : null;
+      if (r?.state && (r.rev || 0) > (P.rev || 0)) { P = JSON.parse(JSON.stringify(r.state)); P.days ||= {}; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+      else if (P.rev) sync();
+      await loadMyReview();
+    }
+    if (RT.db && RT.trainer) {
+      RT.db.collection('scorecards').onSnapshot(q => { RT.rows = q.docs.map(x => ({id: x.id, ...x.data()})); if (/^#admin(-rank)?$/.test(location.hash)) adminPage(); }, () => {});
+      RT.db.collection('reviews').onSnapshot(q => { RT.rev = {}; q.docs.forEach(x => RT.rev[x.id] = x.data()); if (/^#admin(-rank)?$/.test(location.hash) && !document.activeElement?.closest?.('.trv')) adminPage(); else if (location.hash === '#scorecards') scorecards(); }, () => {});
+    }
+  } catch (e) {}
+  route();
+}
+
+async function loadMyReview() {
+  if (!RT.db || !RT.uid) return;
+  try { const r = await RT.db.doc('reviews/' + RT.uid).get(); RT.myRev = r.exists ? r.data() : null; } catch (e) {}
+}
+
+/* ---------- gating ---------- */
+const unlocked = day => day === 1 || RT.trainer || (dp(day - 1).kc?.best ?? -1) >= PASS;
+const seenPct = d => Math.round(100 * dp(d.day).seen.length / d.slides.length);
+const labPct = d => avg(Object.values(dp(d.day).act).map(a => a.score));
+
+/* ---------- top bar: the LSH course pattern (logo and course name, then the course's sections) ---------- */
+const PORTAL_URL = 'https://cm-training-activity.pages.dev/programs.html';   // 🎓 the LSH Academy Index, last on the bar as in every LSH course
+function nav(h) {
+  const r = resumeTarget() || D[0];
+  const on = k => ({lessons: /^day-\d(-s\d+|-slides|-notes)?$/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), checks: h === 'checks' || h === 'final' || /^day-\d-quiz/.test(h), admin: /^(admin|updates)/.test(h), scorecards: h === 'scorecards'})[k] ?? h === k;
+  const items = [['overview', '📚 Dashboard', '#overview'], ['lessons', '📘 Lessons', '#day-' + r.day], ['practice', '🧪 Practice Lab', '#practice'], ['checks', '✅ Knowledge Checks', '#checks'], ['scorecards', '🏅 Scorecard', '#scorecards'], ['admin', '🛡 Admin', '#admin']];
+  document.getElementById('nav').innerHTML = items.map(([k, t, href]) => `<a href="${href}" ${on(k) ? 'aria-current="page"' : ''}>${t}</a>`).join('') +
+    `<a class="portal" href="${PORTAL_URL}">🎓 LSH Academy Index</a>`;
+}
+
+/* ---------- Admin: the trainer's tools in one place ---------- */
+async function graderStatus() {
+  try { const c = await window.claude?.use?.('sample'); if (c) return {on: true, txt: 'Claude grades inside this page'}; } catch (e) {}
+  if (!GRADER_URL) return {on: false, txt: 'No grader here: trainees self-assess'};
+  try { const j = await (await fetch(new URL('api/grade/status', location.href))).json(); return j.configured ? {on: true, txt: 'Claude is connected through the Worker'} : {on: false, txt: 'Add the ANTHROPIC_API_KEY Worker secret in Cloudflare'}; }
+  catch (e) { return {on: false, txt: 'The grader could not be reached'}; }
+}
+// where Admin's quick links land: the next open Skill Activity, or the Takeaways of the first day not yet passed
+function adminNext(kind) {
+  const d = resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0];
+  return kind === 'lab' ? `day-${d.day}-lab-${firstOpenAct(d) || 1}` : `day-${d.day}-quiz-tk`;
+}
+const backAdmin = '<a class="btn lt" href="#admin-control">← Admin</a>';
+/* Admin, laid out as in CM and EA-PA: 🏅 Scorecard (Scorecards · Rankings & Progress Report · Feedback Rubric) and 🛡 Admin Master Control */
+const SC_SUBS = [['admin', '🏅 Scorecards'], ['admin-rank', '🏆 Rankings & Progress Report'], ['admin-rubric', '📐 Feedback Rubric']];
+const scoredRows = () => RT.rows.filter(r => r.summary).map(r => ({...r, sys: systems(r.state || {days: {}}, RT.rev[r.id] || null)}));
+const trName = r => RT.names[r.id] || (r.id === RT.uid ? 'You' : 'Trainee ' + r.id.slice(-4));
+function adminShell(h, inner) {
+  const tab = h === 'admin-control' ? 'admin-control' : 'admin', sub = h.replace(/-(csv|review)$/, '');
+  return `<section class="band"><div class="wrap stack">${backPill()}<div class="adm">
+    <div class="adm-tabs" role="tablist"><a href="#admin" ${tab === 'admin' ? 'aria-current="page"' : ''}>🏅 Scorecard<em>${RT.trainer ? scoredRows().length : 0}</em></a><a href="#admin-control" ${tab !== 'admin' ? 'aria-current="page"' : ''}>🛡 Admin Master Control<em>4</em></a></div>
+    ${tab === 'admin' ? `<nav class="adm-sub" aria-label="Scorecard">${SC_SUBS.map(([k, t]) => `<a href="#${k}" ${k === sub ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>` : ''}
+    ${inner}</div></div></section>`;
+}
+const admHead = (title, subtitle, pills, tb) => `<div class="adm-hd"><div><div class="ey">Legal Support Help · Intellectual Property Law Training</div><h2>${title}</h2><div class="sb">${subtitle}</div></div><div class="pills">${pills}</div>${tb ? `<div class="tb">${tb}</div>` : ''}</div>`;
+const admCard = (title, small, body) => `<div class="adm-card"><div class="h">${title}<small>${small}</small></div><div class="b">${body}</div></div>`;
+const LEGEND = `<div class="legend"><span class="chip t-g">85%+</span><span class="chip t-a">70–84%</span><span class="chip t-r">Under 70%</span><span>The overall is the average of the grading systems that have a score, so each counts the same.</span></div>`;
+const trainersOnly = `<p style="margin:0">Trainers see every trainee here. Open the course with Editor access to see the sheet. Your own scores are on <a href="#scorecards">🏅 My Scorecard</a>.</p>`;
+async function adminPage() {
+  const h = location.hash.slice(1);
+  if (h === 'admin-control') return adminControl(h);
+  if (h === 'admin-rubric') return adminRubric(h);
+  if (!RT.trainer) { app.innerHTML = adminShell(h, admHead(h === 'admin-rank' ? '🏆 Rankings & Progress Report' : '🏅 Scorecards', 'Every trainee, every grading system', '') + admCard('🏅 Scores', '', trainersOnly)); return; }
+  const rows = scoredRows(), ids = rows.map(r => r.id).filter(id => !(id in RT.names));
+  if (ids.length && RT.user?.profiles) { try { const ps = await RT.user.profiles(ids); ids.forEach(id => RT.names[id] = ps[id]?.name || ''); } catch (e) {} }
+  if (location.hash.slice(1) !== h) return;
+  return h === 'admin-rank' ? adminRank(h, rows) : adminSheet(h, rows);
+}
+function adminControl(h) {
+  const nRows = scoredRows().length;
+  const row = (icon, title, sub, links, btn) => `<div class="kt-card"><span class="ic" aria-hidden="true">${icon}</span><div class="tx"><b>${title}</b><small>${sub}</small></div><div class="lk">${links}</div>${btn}</div>`;
+  app.innerHTML = adminShell(h, `
+    <div class="adm-rows">
+      ${row('🏅', 'Trainee Scorecards', RT.trainer ? `Every trainee in one sheet, with AI Grader, Trainer Review and Result · <b>${nRows}</b> so far` : 'Trainers see every trainee here: six grading systems, Trainer Review and the result.', RT.trainer ? `<a href="#admin-csv">⬇ Download .csv</a><a href="#admin-review">📐 Trainer Review</a>` : `<a href="#scorecards">🏅 My Scorecard</a>`, `<a class="go" href="#admin">Open</a>`)}
+      ${row('🤖', 'Autograders', `<span id="gstat">Checking the grader…</span>`, `<a href="#${adminNext('lab')}">🧪 Practice Lab</a><a href="#${adminNext('tk')}">✍ Takeaways</a>`, `<span class="go" id="gbtn">Checking…</span>`)}
+      ${row('📜', 'Revision Log', `<b>${nBa()}</b> slides revised and <b>${nRev() - nBa()}</b> more with a current-law note, each with its sources.`, `<a href="#updates-ba">Before / after</a><a href="#updates-sources">Sources</a>`, `<a class="go" href="#updates">Review</a>`)}
+      ${row('🗺', 'Roadmap', 'Every day\'s sections, Skill Activities and Knowledge Checks in one view.', `<a href="#overview">📊 Dashboard</a><a href="#final">🎓 Final</a>`, `<button type="button" class="go" id="admrm">Open</button>`)}
+    </div>
+    <div class="statband"><a class="st" href="#admin"><span class="num">${RT.trainer ? nRows : '–'}</span><span class="lbl">Trainees with scores</span></a><div class="st"><span class="num">6</span><span class="lbl">Grading systems</span></div><div class="st"><span class="num">${D.length * 5}</span><span class="lbl">AI-graded work notes</span></div><div class="st"><span class="num">${D.length * 2}</span><span class="lbl">AI-graded Takeaways</span></div><a class="st" href="#updates"><span class="num">${nBa()}</span><span class="lbl">Slides revised</span></a></div>
+`);
+  document.getElementById('admrm').onclick = () => openRoadmap(0, -1);
+  graderStatus().then(g => { const a = document.getElementById('gstat'), b = document.getElementById('gbtn'); if (!a) return; a.textContent = g.txt; b.textContent = g.on ? '● Live' : '○ Not connected'; b.classList.add(g.on ? 'live' : 'off'); });
+}
+function adminRubric(h) {
+  app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${SYS.length} systems</span><span>Ready at ${READY}%</span>`) +
+    admCard('🏅 Grading systems', 'what each counts', `<div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${LEGEND}<p style="margin:0">The overall is the average of the systems with a score; a trainee is <b>Ready</b> at ${READY}% or more with all five days passed.</p>`) +
+    admCard('🤖 AI Grader rubric', 'Skill Activity work notes', `<div class="tbl"><table><thead><tr><th>Dimension</th><th class="c">Weight</th><th>What it checks</th></tr></thead><tbody>${DIMS.map(([, l, w, x]) => `<tr><td><b>${l}</b></td><td class="c">${w}%</td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div><p style="margin:0">Takeaways are graded point by point against each question's rubric and model answer.</p>`));
+}
+function adminRank(h, rows) {
+  const list = rows.slice().sort((a, b) => (b.sys.overall ?? -1) - (a.sys.overall ?? -1) || b.sys.passed - a.sys.passed);
+  const done = d => rows.filter(r => (r.summary.days?.[d - 1] ?? -1) >= PASS).length;
+  app.innerHTML = adminShell(h, admHead('🏆 Rankings & Progress Report', 'Ranked by overall score', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${rows.filter(r => r.sys.result === 'Ready').length} ready</span>`) +
+    admCard('🏆 Rankings', `${list.length} trainees`, `<div class="tbl"><table><thead><tr><th class="c">#</th><th>Trainee</th><th>Batch</th><th class="c">Overall</th><th class="c">Days passed</th><th class="c">Result</th></tr></thead><tbody>${list.map((r, i) => `<tr><td class="c"><b>${i + 1}</b></td><td><b>${esc(trName(r))}</b></td><td>${esc(r.batch || '–')}</td><td class="c">${chip(r.sys.overall)}</td><td class="c">${r.sys.passed}/${D.length}</td><td class="c">${resChip(r.sys.result)}</td></tr>`).join('') || `<tr><td colspan="6">No trainee scores yet.</td></tr>`}</tbody></table></div>`) +
+    admCard('📈 Progress by day', 'trainees who passed each day', `<div class="tbl"><table><thead><tr>${D.map(d => `<th class="c">Day ${d.day}</th>`).join('')}</tr></thead><tbody><tr>${D.map(d => `<td class="c"><b>${done(d.day)}</b> / ${rows.length}</td>`).join('')}</tr></tbody></table></div>`));
+}
+/* ---------- section pages: Practice Lab and Knowledge Checks, as day cards ---------- */
+function hub(kind) {
+  const isLab = kind === 'practice';
+  const cards = D.map(d => { const p = dp(d.day), u = unlocked(d.day), L = d.practiceLab, kb = p.kc?.best, lp = labPct(d);
+    const done = isLab ? Object.keys(p.act).length : null;
+    return `<div class="dcard" aria-label="Day ${d.day}"><span class="icon" aria-hidden="true">${isLab ? '🧪' : '✅'}</span>
+      <div class="theme">${esc(isLab ? L.caseFile.client.split(' (')[0] + ' file' : d.title)}</div>
+      <div class="kcl">${!u ? `🔒 Pass the Day ${d.day - 1} Knowledge Check to open` : isLab ? `Skill Activities <b>${done}/5</b> done${lp != null ? ` · <b>${lp}%</b>` : ''}` : kb == null ? `20 questions · ${PASS}% to pass` : `Best <b>${kb}%</b> ${kb >= PASS ? '✓ passed' : `· ${PASS}% to pass`} · ${p.kc.attempts} attempt${p.kc.attempts > 1 ? 's' : ''}`}</div>
+      <a class="main ${u ? '' : 'off'}" href="#day-${d.day}-${isLab ? 'lab' : 'quiz'}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}>${!u ? 'Locked' : isLab ? (done ? 'Continue' : 'Start') : (kb == null ? 'Start' : kb >= PASS ? 'Review' : 'Retake')}</a>
+      <div class="two">${isLab ? `<a class="${u ? '' : 'off'}" href="#day-${d.day}-lab-1">01 First activity</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz">✅ Knowledge Check</a>` : `<a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz-tk">✍ Takeaways</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-lab">🧪 Practice Lab</a>`}</div>
+      <a class="vid ${u ? '' : 'off'}" href="#day-${d.day}">▶ Lesson Deck</a></div>`; }).join('');
+  const s = systems(P);
+  app.innerHTML = `<section class="band"><div class="wrap stack">
+    ${pageHead(isLab ? 'Practice Lab' : 'Knowledge Checks', isLab ? 'Skill Activities on a live client file · latest attempt counts' : `Twenty questions a day · ${PASS}% opens the next day`)}
+    <div class="daygrid">${cards}</div>
+    <div class="statband">${isLab
+      ? `<div class="st"><span class="num">${s.act ?? 0}%</span><span class="lbl">Skill Activities average</span></div><div class="st"><span class="num">${D.reduce((a, d) => a + Object.keys(dp(d.day).act).length, 0)} / 25</span><span class="lbl">Activities done</span></div><div class="st"><span class="num">5</span><span class="lbl">Client files</span></div>`
+      : `<div class="st"><span class="num">${s.kc ?? 0}%</span><span class="lbl">Knowledge Check average</span></div><div class="st"><span class="num">${s.passed} / ${D.length}</span><span class="lbl">Days passed</span></div><div class="st"><span class="num">${s.tk ?? 0}%</span><span class="lbl">Takeaways average</span></div><a class="st hot" href="#final"><span class="num">${P.final?.best ?? 0}%</span><span class="lbl">🎓 Final Assessment<em>25 questions · open it here</em></span></a>`}
+      <a class="st" href="#scorecards"><span class="num">${s.overall ?? 0}%</span><span class="lbl">My Score Card</span></a></div>
+    ${homeBar()}
+  </div></section>`;
+}
+
+/* ---------- shared pieces: logo, completion seal, page header ---------- */
+const LOGO = '<img class="logo" src="assets/lsh-logo.png" alt="Legal Support Help" width="260" height="160">';
+function seal() {
+  const s = systems(P), pct = Math.round(100 * s.passed / D.length);
+  const n = 14, r1 = 48, r2 = 41, cx = 60, cy = 52; let path = '';
+  for (let i = 0; i < n * 2; i++) { const a = Math.PI * 2 * i / (n * 2) - Math.PI / 2, r = i % 2 ? r2 : r1; path += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2) + ' '; }
+  return `<svg class="seal" viewBox="0 0 120 160" role="img" aria-label="${pct}% of the course complete">
+    <defs><linearGradient id="sgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E08A"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#A8841F"/></linearGradient>
+    <radialGradient id="sgF" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".55" stop-color="#E7C458"/><stop offset="1" stop-color="#B8911F"/></radialGradient></defs>
+    <path d="M38,82 L22,152 L40,140 L50,158 L62,92 Z" fill="#D9B748"/><path d="M82,82 L98,152 L80,140 L70,158 L58,92 Z" fill="#A8841F"/>
+    <path d="${path}Z" fill="url(#sgS)" stroke="#8A6A12" stroke-width="1.2"/><circle cx="60" cy="52" r="35" fill="url(#sgF)" stroke="#8A6A12"/>
+    <text x="60" y="56" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="800" font-size="${String(pct).length > 2 ? 20 : 24}" fill="#3A2A05">${pct}%</text>
+    <text x="60" y="68" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="700" font-size="7.5" letter-spacing=".6" fill="#3A2A05">${pct >= 100 ? 'DONE' : 'COMPLETE'}</text></svg>`;
+}
+function backTo() {   // "← Back to …" above every inner page, as in CM / EA-PA
+  const h = location.hash.slice(1), m = h.match(/^day-(\d)-/);
+  return m ? [`#day-${m[1]}`, `Back to Day ${m[1]}`] : /^updates/.test(h) ? ['#admin-control', 'Back to Admin'] : /^case-status/.test(h) ? ['#tools-2', 'Back to Know Your Tools'] : ['#overview', 'Back to Dashboard'];
+}
+// a day's own pages carry "Back to Day N" in their bottom card instead (see flowBar)
+const backPill = () => { if (/^#day-\d-/.test(location.hash)) return ''; const [href, t] = backTo(); return `<a class="backp" href="${href}">← ${t}</a>`; };
+const pageHead = (title, eyebrow) => `${backPill()}<div class="lc-h">${LOGO}<div class="t"><span class="track">${eyebrow ? eyebrow : 'LSH Intellectual Property Law Track'}</span><h1>${title}</h1></div>${seal()}</div>`;
+const ICON = Object.fromEntries(D.map(d => [d.day, d.icon || '📘']));
+
+/* ---------- dashboard ---------- */
+const nRev = () => D.reduce((a, d) => a + new Set((d.updates || []).flatMap(u => u.slides)).size, 0);
+const baSlides = u => u.ba === true ? u.slides : Array.isArray(u.ba) ? u.ba : [];
+const nBa = () => D.reduce((a, d) => a + new Set((d.updates || []).flatMap(baSlides)).size, 0);
+function resumeTarget() {
+  for (const d of D) { if (!unlocked(d.day)) break; const p = dp(d.day); if ((p.kc?.best ?? -1) < PASS) return d; }
+  return null;
+}
+// the footer card on the pages that show the day cards: 🗺 Roadmap and ▶ Start / Continue the day you're on
+function homeBar() {
+  const r = resumeTarget(), word = r ? (dp(r.day).seen.length || dp(r.day).kc ? 'Continue' : 'Start') : '';
+  const done = D.filter(d => (dp(d.day).kc?.best ?? -1) >= PASS).length;
+  return `<div class="dk-nav home-nav">
+    <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+    <a class="btn lt" href="#tools">🧰 Know Your Tools</a>
+    <div class="dots fdots">${D.map(d => `<a href="#day-${d.day}" class="${r && d.day === r.day ? 'on' : (dp(d.day).kc?.best ?? -1) >= PASS ? 'past' : ''}" title="Day ${d.day}: ${esc(d.title)}" aria-label="Day ${d.day}"></a>`).join('')}</div>
+    <span class="count">${done} of ${D.length} days passed</span>
+    <div class="nextup"><small>Next up</small><b>${r ? `Day ${r.day}: ${esc(r.title)}` : 'Final Assessment'}</b></div>
+    ${r ? `<a class="btn pri" href="#day-${r.day}">▶ ${word} Day ${r.day}</a>` : '<a class="btn pri" href="#final">🎓 Final Assessment</a>'}
+  </div>`;
+}
+function overview() {
+  const s = systems(P), pct = Math.round(100 * s.passed / D.length), r = resumeTarget();
+  const labAll = avg(D.map(labPct).filter(v => v != null));
+  app.innerHTML = `<section class="band"><div class="wrap stack">
+    <div class="hero">${LOGO}${seal()}
+      <div>
+      <span class="track">LSH Intellectual Property Law Track</span>
+      <h1><span class="spark" aria-hidden="true">✦</span>Intellectual Property Law Professional Training Workshop<span class="spark" aria-hidden="true">✦</span></h1>
+      <p>Five days for IP legal assistants: the lesson deck, a Practice Lab on a live client file, and a Knowledge Check that opens the next day.</p></div>
+    </div>
+    <div class="tools"><span class="ic" aria-hidden="true">🧰</span><div class="tx"><b>Know Your Tools</b><span>Every tool the course uses, and the four to open every time you log in.</span></div><a class="btn ${ktSeen() ? '' : 'pri'}" href="#tools">${ktSeen() ? 'Review' : 'Start'}</a></div>
+    <div class="daygrid">${D.map(d => { const p = dp(d.day), u = unlocked(d.day), kb = p.kc?.best, passed = kb != null && kb >= PASS;
+      const word = !u ? 'Locked' : passed ? 'Review' : p.seen.length || kb != null ? 'Continue' : 'Start';
+      return `<div class="dcard" aria-label="Day ${d.day}"><span class="icon" aria-hidden="true">${ICON[d.day] || '📘'}</span>
+        <div class="theme">${esc(d.title)}</div>
+        <div class="kcl">${!u ? `🔒 Pass the Day ${d.day - 1} Knowledge Check to open` : kb == null ? `Knowledge Check · ${PASS}% to pass` : `Knowledge Check <b>${kb}%</b> ${passed ? '✓ passed' : `· ${PASS}% to pass`}`}</div>
+        <a class="main ${u ? '' : 'off'}" href="#day-${d.day}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}>${word}</a>
+        <div class="two"><a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz">👁 Review Score</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-lab">🧪 Practice Lab</a></div>
+        <a class="vid ${u ? '' : 'off'}" href="#day-${d.day}-s1">▶ Lesson Deck</a></div>`; }).join('')}</div>
+    <div class="statband">
+      <div class="st"><span class="num">${pct}%</span><span class="lbl">Program complete</span></div>
+      <div class="st"><span class="num">${s.kc ?? 0}%</span><span class="lbl">Knowledge Check average</span></div>
+      <div class="st"><span class="num">${labAll ?? 0}%</span><span class="lbl">Skill Activities average</span></div>
+      <div class="st"><span class="num">${s.passed} / ${D.length}</span><span class="lbl">Days completed</span></div>
+      <div class="st"><span class="num">${P.final?.best ?? 0}%</span><span class="lbl">Final Assessment<em>Best attempt</em></span></div>
+      <a class="st hot" href="#scorecards"><span class="num">${s.overall ?? 0}%</span><span class="lbl">My Score Card<em>Your overall, the same one trainers see</em></span></a>
+    </div>
+    ${homeBar()}
+  </div></section>`;
+}
+
+/* ---------- the day's flow: one path through the day, as on the other LSH courses ----------
+   Lesson Deck → Skill Activities 01–05 → Knowledge Check → the next day. Every page of the day ends with the same bar
+   (Previous, Roadmap, the steps, NEXT UP, Next) in place of tabs, so Next always goes on to the next step; the deck's
+   last slide leads into the first activity and a passed check into the next day's deck. */
+const firstOpenAct = d => { const p = dp(d.day), i = d.practiceLab.activities.findIndex(a => !p.act[a.id]); return i < 0 ? null : i + 1; };
+function daySteps(d) {
+  const N = d.slides.length, st = [{h: `day-${d.day}-s${N}`, t: 'Lesson Deck', s: `${N} slides · ${seenPct(d)}% seen`}];
+  d.practiceLab.activities.forEach((a, i) => st.push({h: `day-${d.day}-lab-${i + 1}`, t: `Skill Activity ${two(i + 1)} · ${a.title}`, s: 'Practice Lab'}));
+  st.push({h: `day-${d.day}-quiz`, t: 'Knowledge Check', s: `20 questions · ${PASS}% opens the next day`});
+  const nx = D.find(x => x.day === d.day + 1);
+  st.push(nx ? {h: `day-${nx.day}`, t: `Day ${nx.day}: ${nx.title}`, s: 'Next day', lock: !unlocked(nx.day)} : {h: 'final', t: 'Final Assessment', s: '25 questions across all five days'});
+  return st;
+}
+function stepAt(d, h) {
+  const m = h.match(/-lab-(\d)$/);
+  if (m) return +m[1];
+  if (/-quiz(-tk)?$/.test(h)) return d.practiceLab.activities.length + 1;
+  return 0.5;   // Key Points or the Practice Lab overview: between the deck and the first activity
+}
+function flowBar(d) {
+  const st = daySteps(d), at = stepAt(d, location.hash.slice(1)), done = d.practiceLab.activities.length + 1;
+  const prev = st[Math.ceil(at) - 1], next = st[Math.floor(at) + 1];
+  const dots = st.slice(0, -1).map((x, i) => `<a href="#${x.h}" class="${i === at ? 'on' : i < at ? 'past' : ''}" title="${esc(x.t)}" aria-label="${esc(x.t)}"></a>`).join('');
+  return `<div class="dk-nav fb-nav">
+    <a class="btn lt" href="#${prev.h}">← ${at === 1 ? 'Lesson Deck' : 'Previous'}</a>
+    <a class="btn lt" href="#day-${d.day}">⌂ <span class="nph">Back to </span>Day ${d.day}</a>
+    <button class="btn lt" type="button" onclick="openRoadmap(${d.day}, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+    <div class="dots fdots">${dots}</div>
+    <span class="count">${at >= 1 ? `Step ${Math.round(at) + 1} of ${done + 1}` : `Day ${d.day}`}</span>
+    <div class="nextup"><small>Next up</small><b>${esc(next.t)}</b></div>
+    ${next.lock ? `<span class="btn pri off" aria-disabled="true" title="Pass this Knowledge Check at ${PASS}% to open">🔒 ${esc(next.t.split(':')[0])}</span>` : `<a class="btn pri" href="#${next.h}">${at === done ? (next.h === 'final' ? 'Final Assessment →' : `Day ${d.day + 1} →`) : 'Next →'}</a>`}
+  </div>`;
+}
+function dayShell(d, tab, bandHTML, bodyHTML, bodyClass = '') {
+  return `<section class="band"><div class="wrap"><div class="lc">
+    ${pageHead(esc(d.title), `IP Law Day ${d.day} · Intellectual Property Law`)}
+    ${bandHTML ? `<div class="lc-b">${bandHTML}</div>` : ''}
+    <div class="lc-body ${bodyClass}">${bodyHTML}</div>
+    ${flowBar(d)}
+  </div></div></section>`;
+}
+function lockedPage(d) {
+  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc lockc">
+    ${pageHead(esc(d.title), `IP Law Day ${d.day} · Locked`)}
+    <div class="wp"><div class="lbl">How to open this day</div><div class="focus"><span>Pass the Day ${d.day - 1} Knowledge Check at 70% or more.</span></div>
+    <p>Your best Day ${d.day - 1} score so far: ${dp(d.day - 1).kc?.best != null ? dp(d.day - 1).kc.best + '%' : 'not taken yet'}.</p>
+    <div class="ctl" style="margin-top:6px"><a class="btn pri" href="#day-${d.day - 1}-quiz">Day ${d.day - 1} Knowledge Check</a><a class="btn lt" href="#day-${d.day - 1}">Day ${d.day - 1} Lesson Deck</a></div></div></div></div></section>`;
+}
+
+/* ---------- the lesson deck: the Lesson Card, then the original (updated) slides, in one deck ---------- */
+function lessonCardSlide(d) {
+  const L = d.practiceLab, p = dp(d.day), next = d.day < D.length ? `Day ${d.day + 1}` : 'course completion';
+  const rows = [
+    ['s1', `Classroom Discussion: ${d.title}`, 'Classroom'],
+    ...L.activities.map((a, i) => [`lab-${i + 1}`, a.title, 'Read & Do', p.act[a.id]?.score]),
+    ['quiz', `Knowledge Check · 70% opens ${next}`, 'Assessment', p.kc?.best, 1],
+    ['quiz-tk', 'Process Questions: Submit', 'Assessment', avg(Object.values(p.tk).map(t => t.score)), 1],
+  ];
+  const keys = d.sections.map(s => s.title).filter(t => !/^(overview|wrap-?up)$/i.test(t.trim()));
+  return `<div class="dk-lc">
+    <div class="dk-seq"><div class="dk-lbl">Activity &amp; Task Sequence</div>
+      ${rows.map(([h, t, pl, sc, hot], i) => `<a class="lr" href="#day-${d.day}-${h}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(t)}</span>${sc != null ? chip(sc) : ''}<span class="lp ${hot ? 'as' : ''}">${pl}</span></a>`).join('')}
+    </div>
+    <div class="dk-focus">
+      <div class="fl">Today's Focus</div><div class="focus"><span>Focus on ${esc(d.title)}</span></div><hr>
+      <div class="fl o">🎯 Objective</div><p class="obj">${esc(d.objective)}</p>
+      <div class="fl o">Process Questions / Key Takeaways</div>
+      <ul class="kt">${keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
+      <a class="kpl" href="#day-${d.day}-notes">📝 Key Points and glossary →</a>
+    </div></div>`;
+}
+/* ---------- 🗺 Roadmap: a pop-up of every day's topics, as on the LSH courses ---------- */
+function openRoadmap(curDay, curSlide) {
+  closeRoadmap();
+  const back = document.activeElement;
+  const w = document.createElement('div'); w.id = 'rm'; w.className = 'rm';
+  w.innerHTML = `<div class="rm-c" role="dialog" aria-modal="true" aria-labelledby="rmh">
+    <div class="rm-h"><div><h2 id="rmh">🗺 Roadmap</h2></div><button class="btn lt" id="rmx">✕ Close</button></div>
+    <div class="rm-b">${D.map(d => { const u = unlocked(d.day), p = dp(d.day), kb = p.kc?.best;
+      const it = (h, n, t, sm, on) => u ? `<a class="rm-i ${on ? 'on' : ''}" href="#day-${d.day}${h}"><span class="n">${n}</span><span>${esc(t)}${sm ? `<small>${esc(sm)}</small>` : ''}</span></a>` : `<div class="rm-i off"><span class="n">${n}</span><span>${esc(t)}</span></div>`;
+      return `<div class="rm-d ${d.day === curDay ? 'cur' : ''}"><div class="rm-dh"><b>Day ${d.day}</b>${u ? (kb != null ? chip(kb) : '') : '<span class="pill lock">🔒 Locked</span>'}<span>${esc(d.title)}</span></div>
+        ${it('', '00', 'Lesson Card', 'Task sequence and focus', d.day === curDay && curSlide === 0)}
+        ${d.sections.map((x, i) => it('-s' + x.start, two(i + 1), x.title, `Slides ${x.start}–${x.end}`, d.day === curDay && curSlide >= x.start && curSlide <= x.end)).join('')}
+        ${it('-lab', '🧪', 'Practice Lab', '5 Skill Activities')}${it('-quiz', '✅', 'Knowledge Check', '20 questions · 70% to pass')}</div>`; }).join('')}</div></div>`;
+  document.body.appendChild(w);
+  const close = () => { closeRoadmap(); back?.focus?.(); };
+  w.querySelector('#rmx').onclick = close;
+  w.onclick = e => { if (e.target === w || e.target.closest('a.rm-i')) closeRoadmap(); };
+  w._key = e => { if (e.key === 'Escape') close(); };
+  addEventListener('keydown', w._key);
+  w.querySelector('#rmx').focus();
+  w.querySelector('.rm-d.cur')?.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+window.openRoadmap = openRoadmap;
+function closeRoadmap() { const w = document.getElementById('rm'); if (w) { removeEventListener('keydown', w._key); w.remove(); } }
+addEventListener('hashchange', closeRoadmap);
+
+function deckPage(d, start) {
+  const N = d.slides.length, secOf = n => d.sections.find(s => n >= s.start && n <= s.end);
+  const label = k => k === 0 ? 'Lesson Card' : `Slide ${k}: ${d.slides[k - 1].title}`;
+  app.innerHTML = `<section class="band"><div class="wrap lc">
+    <div class="dk" id="dk">
+      <div class="dk-t"><div class="dk-tr"><h1>${esc(d.title)}</h1></div><div class="dk-bar"><i id="dkbar"></i></div></div>
+      <div class="dk-band" id="dkband"></div>
+      <div class="dk-stage" id="dkstage" tabindex="-1"></div>
+    </div>
+    <div class="dk-nav">
+      <button class="btn lt" id="dkprev">← Previous</button>
+      <button class="btn lt" id="dkmap" aria-haspopup="dialog">🗺 Roadmap</button>
+      <div class="dots" id="dkdots" aria-hidden="true"></div>
+      <span class="count" id="dkcnt"></span>
+      <div class="nextup" id="dknu"><small>Next up</small><b></b></div>
+      <button class="btn pri" id="dknext">Next →</button>
+    </div>
+  </div></section>`;
+  const $ = id => document.getElementById(id);
+  let cur = 0;
+  const show = k => {
+    cur = k = Math.max(0, Math.min(N, k));
+    const p = dp(d.day);
+    if (k === 0) { $('dkband').textContent = 'Classroom Activity'; $('dkstage').innerHTML = lessonCardSlide(d); fitCard(); }
+    else {
+      const s = d.slides[k - 1];
+      const un = (d.updates || []).filter(u => u.slides.includes(k));
+      $('dkband').innerHTML = esc(secOf(k)?.title || 'Classroom Discussion') + (un.length ? ` <a class="dk-un" href="${un.some(u => baSlides(u).includes(k)) ? '#updates-ba' : '#updates'}" title="${esc(un.map(u => u.title).join(' · '))}">📜 ${un.some(u => baSlides(u).includes(k)) ? 'Revised slide' : 'Current-law note'}</a>` : '');
+      $('dkstage').innerHTML = `<figure class="dk-slide"><img src="${img(d.day, k)}" alt="${esc(s.title + '. ' + s.text)}" width="1920" height="1080"></figure>`;
+      [k + 1, k + 2].filter(x => x <= N).forEach(x => { const im = new Image(); im.src = img(d.day, x); });
+      if (!p.seen.includes(k)) { p.seen.push(k); save(); }
+    }
+    $('dkbar').style.width = Math.round(100 * k / N) + '%';
+    $('dkcnt').textContent = k === 0 ? `Lesson Card · ${N} slides` : `${k} / ${N}`;
+    $('dkprev').disabled = k === 0;
+    const fa = firstOpenAct(d) || 1;
+    $('dknext').textContent = k === N ? 'Practice Lab →' : 'Next →';
+    $('dknu').querySelector('b').textContent = k === N ? `Skill Activity ${two(fa)} · ${d.practiceLab.activities[fa - 1].title}` : label(k + 1);
+    const lo = Math.max(0, Math.min(k - 7, N - 14)), hi = Math.min(N, lo + 14);
+    $('dkdots').innerHTML = Array.from({length: hi - lo + 1}, (_, i) => `<i class="${lo + i === k ? 'on' : ''}"></i>`).join('');
+    try { history.replaceState(null, '', k === 0 ? `#day-${d.day}` : `#day-${d.day}-s${k}`); } catch (e) {}
+  };
+  /* the Lesson Card scales to fill the deck: the largest size at which it fits the stage (desktop) */
+  function fitCard() {
+    const st = $('dkstage'), lc = st.querySelector('.dk-lc'); if (!lc) return;
+    if (!app.classList.contains('fit') || innerWidth < 1001 || innerHeight < 480) { lc.style.fontSize = ''; return; }
+    let lo = 9.5, hi = 34;
+    for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; lc.style.fontSize = m + 'px'; if (st.scrollHeight <= st.clientHeight) lo = m; else hi = m; }
+    lc.style.fontSize = (lo - .15).toFixed(2) + 'px';
+  }
+  const ro = new ResizeObserver(() => { if (!document.getElementById('dk')) return ro.disconnect(); if (cur === 0) fitCard(); });
+  ro.observe($('dkstage'));
+  $('dkprev').onclick = () => show(cur - 1);
+  $('dknext').onclick = () => cur === N ? (location.hash = `day-${d.day}-lab-${firstOpenAct(d) || 1}`) : show(cur + 1);
+  $('dkmap').onclick = () => openRoadmap(d.day, cur);
+  const onKey = e => { if (!document.getElementById('dk')) return removeEventListener('keydown', onKey);
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (document.getElementById('rm')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); } };
+  addEventListener('keydown', onKey);
+  let x0 = null; const st = $('dkstage');
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60 && !st.querySelector('.dk-lc')) show(cur + (dx < 0 ? 1 : -1)); x0 = null; }, {passive: true});
+  window._go = show;
+  show(start);
+}
+
+/* ---------- key points ---------- */
+function notes(d) {
+  app.innerHTML = dayShell(d, 'notes', `<div class="x"><b>Key Points</b><span>Every section in brief, with the glossary for review.</span></div>`,
+    `<div class="stack"><div class="two">${d.sections.map((s, i) => `<div class="wp"><div class="lbl k">${two(i + 1)} · <a href="#day-${d.day}-s${s.start}">Slides ${s.start}–${s.end}</a></div><div class="focus"><span>${esc(s.title)}</span></div><p>${esc(s.summary)}</p><ul>${s.keyPoints.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="wp"><div class="lbl">Glossary</div><dl class="gl">${d.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.definition)}</dd>`).join('')}</dl></div></div>`, 'wide');
+}
+
+/* ---------- task widgets ---------- */
+const ref = (d, n) => n ? ` <a href="#day-${d}-s${n}">Review slide ${n}</a>` : '';
+const optList = (name, q, multi) => q.options.map((o, i) => `<label class="opt" data-i="${i}"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${i}"><span>${esc(o)}</span></label>`).join('');
+function shuffle(a, seed) { a = a.slice(); let s = seed || (Date.now() % 2147483646) + 1; for (let i = a.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function orderWidget(box, items, seed) {
+  let ord = items.map((_, i) => i); let tries = 0;
+  do { ord = shuffle(ord, seed + tries++); } while (ord.every((v, i) => v === i) && tries < 9);
+  const ul = box.querySelector('.ordl');
+  const draw = focus => { ul.innerHTML = ord.map((k, pos) => `<li data-k="${k}"><span class="ix">${pos + 1}</span><span>${esc(items[k])}</span><span class="mv"><button type="button" data-u="${pos}" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>&#8593;</button><button type="button" data-d="${pos}" aria-label="Move down" ${pos === ord.length - 1 ? 'disabled' : ''}>&#8595;</button></span></li>`).join(''); if (focus) ul.querySelector(focus)?.focus(); };
+  ul.onclick = e => { const b = e.target.closest('button'); if (!b || ul.dataset.done) return; const up = b.dataset.u != null; const i = +(up ? b.dataset.u : b.dataset.d), j = up ? i - 1 : i + 1; [ord[i], ord[j]] = [ord[j], ord[i]]; draw(`[data-${up ? 'u' : 'd'}="${j}"]:not([disabled])`); };
+  draw();
+  return () => { ul.dataset.done = 1; let right = 0; ul.querySelectorAll('li').forEach((li, pos) => { const ok = +li.dataset.k === pos; if (ok) right++; li.classList.add(ok ? 'right' : 'wrong'); if (!ok) li.children[1].insertAdjacentHTML('beforeend', `<small>Belongs in position ${+li.dataset.k + 1}</small>`); li.querySelectorAll('button').forEach(b => b.disabled = true); }); return right / items.length; };
+}
+function gradeChoice(box, q, multi) {
+  const picked = [...box.querySelectorAll('input:checked')].map(i => +i.value);
+  const ans = multi ? q.answer : [q.answer];
+  if (!picked.length) return null;
+  box.querySelectorAll('.opt').forEach(o => { const i = +o.dataset.i; o.classList.toggle('right', ans.includes(i)); o.classList.toggle('wrong', picked.includes(i) && !ans.includes(i)); });
+  box.querySelectorAll('input').forEach(i => i.disabled = true);
+  return picked.length === ans.length && ans.every(a => picked.includes(a)) ? 1 : 0;
+}
+
+/* ---------- practice lab ---------- */
+function labHome(d) {
+  const L = d.practiceLab, p = dp(d.day), lp = labPct(d);
+  app.innerHTML = dayShell(d, 'lab',
+    `<div class="x"><b>${esc(L.title)}</b><span>Five graded Skill Activities on one client file, each with an AI-graded work note. Latest attempt counts; all feed your Scorecard.</span></div>${lp == null ? '' : chip(lp, 'Lab ' + lp + '%')}`,
+    `<div class="col"><div class="lbl">Skill Activities</div>
+      ${L.activities.map((a, i) => { const r = p.act[a.id]; return `<a class="row" href="#day-${d.day}-lab-${i + 1}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(a.title)}<small>${a.minutes || 10} min · ${a.tasks.length} tasks${r ? ` · ${r.attempts} attempt${r.attempts > 1 ? 's' : ''}` : ''}${p.aig?.[a.id]?.score != null ? ` · AI Grader ${p.aig[a.id].score}%` : ''}</small></span>${r ? chip(r.score) : '<span class="pill">Skill Activity</span>'}</a>`; }).join('')}
+      <a class="row" href="#day-${d.day}-quiz"><span class="n">${two(L.activities.length + 1)}</span><span class="tt">Knowledge Check<small>20 questions · 70% to pass</small></span><span class="pill hot">Next</span></a></div>
+    <div class="wp"><div><div class="lbl k">Case File</div><div class="focus"><span>${esc(L.caseFile.client)}: ${esc(L.caseFile.matter)}</span></div></div><hr>
+      <div><div class="lbl">Situation</div><p>${esc(L.caseFile.summary)}</p></div>
+      <div><div class="lbl">Your Role</div><p>${esc(L.role)}. ${esc(ATTY)} supervises the file and makes every legal call.</p></div>
+      <div style="margin-top:auto"><div class="lbl">Scoring</div><ul><li>Each Skill Activity is scored on its latest attempt: the share of tasks you get right.</li><li>Then the AI Grader scores your written work note against the case file: accuracy, completeness, scope and writing. Three attempts; the latest counts.</li><li>Ordering tasks give partial credit for each step in the right place.</li><li>Scores are tinted green at 85% and up, amber 70 to 84%, red under 70%.</li></ul></div></div>`);
+}
+function activity(d, k) {
+  const L = d.practiceLab, a = L.activities[k - 1];
+  if (!a) return labHome(d);
+  const p = dp(d.day), r = p.act[a.id];
+  app.innerHTML = dayShell(d, 'lab',
+    `<div class="x"><b>Skill Activity ${two(k)} · ${esc(a.title)}</b><span>${esc(L.caseFile.client)} · ${esc(L.caseFile.matter)}</span></div><span class="pill">${a.minutes || 10} min</span>${r ? chip(r.score, 'Last ' + r.score + '%') : ''}`,
+    `<div class="col"><div class="lbl">Brief</div><div class="brief">${esc(a.brief)}</div>
+      ${(a.exhibits || []).map(x => `<div class="dexh"><b>${esc(x.label)}</b><pre>${esc(x.content)}</pre></div>`).join('')}
+      <div class="ctl"><a class="btn" href="#day-${d.day}-lab">All activities</a>${a.slideRefs?.length ? `<a class="btn" href="#day-${d.day}-s${a.slideRefs[0]}">Review slides</a>` : ''}</div></div>
+    <div class="wp" id="act"><div class="lbl k">Tasks · answer all, then submit</div>
+      ${a.tasks.map((t, i) => `<div class="q" data-i="${i}"><div class="qn"><span>Task ${i + 1} of ${a.tasks.length}</span><span>${t.type === 'multi' ? 'Select all that apply' : t.type === 'order' ? 'Put in order' : 'Choose one'}</span></div><div class="p">${esc(t.prompt)}</div>
+      ${t.type === 'order' ? '<ul class="ordl"></ul>' : optList(`t${i}`, t, t.type === 'multi')}<div class="out"></div></div>`).join('')}
+      <div class="ctl" id="actctl"><button class="btn pri" id="sub">Submit activity</button><span id="msg" style="color:var(--wlbl)"></span></div>
+      <div class="aig" id="aig"></div></div>`);
+  drawGrader(d, a);
+  const box = document.getElementById('act');
+  const graders = {};
+  a.tasks.forEach((t, i) => { if (t.type === 'order') graders[i] = orderWidget(box.querySelector(`.q[data-i="${i}"]`), t.items, 97 + i * 13 + k); });
+  document.getElementById('sub').onclick = () => {
+    const un = a.tasks.findIndex((t, i) => t.type !== 'order' && !box.querySelector(`.q[data-i="${i}"] input:checked`));
+    if (un >= 0) { document.getElementById('msg').textContent = `Answer task ${un + 1} first.`; box.querySelector(`.q[data-i="${un}"]`).scrollIntoView({block: 'center'}); return; }
+    let sum = 0;
+    a.tasks.forEach((t, i) => { const q = box.querySelector(`.q[data-i="${i}"]`); const v = t.type === 'order' ? graders[i]() : gradeChoice(q, t, t.type === 'multi'); sum += v;
+      q.querySelector('.out').innerHTML = `<div class="fb ${v === 1 ? 'ok' : 'no'}"><b>${v === 1 ? 'Correct.' : t.type === 'order' ? `${Math.round(v * 100)}% in the right place.` : 'Not quite.'}</b> ${esc(t.explanation)}${ref(d.day, t.slideRef)}</div>`; });
+    const sc = Math.round(100 * sum / a.tasks.length);
+    p.act[a.id] = {score: sc, attempts: (r?.attempts || 0) + 1, at: new Date().toISOString()}; save();
+    drawGrader(d, a);
+    const nx = k < L.activities.length ? `<a class="btn pri" href="#day-${d.day}-lab-${k + 1}">Next activity</a>` : `<a class="btn pri" href="#day-${d.day}-quiz">Knowledge Check</a>`;
+    document.getElementById('actctl').innerHTML = `<span class="chip ${tint(sc)}">${sc}%</span><button class="btn lt" id="again">Retry activity</button>${nx}<span style="color:var(--wlbl)">Saved to your Scorecard. Now write your work note for the AI Grader below.</span>`;
+    document.getElementById('again').onclick = () => { activity(d, k); window.scrollTo(0, 0); };
+  };
+}
+
+
+/* ---------- the autograders: one way in, whichever grader answers ----------
+   aiGrade(kind, d, id, answer) asks, in order: Claude inside the published course page (the sample capability), then
+   this site's Worker (POST /api/grade, worker/index.js), with the same prompts and rubrics (grading.js). It resolves
+   {ok: true, result} or {ok: false, code}: "unavailable" (no grader here at all: the trainee self-assesses) or "retry"
+   (the grader is busy or the answer came back incomplete: the work is kept as pending and graded automatically). */
+const GRADER_URL = /^https?:$/.test(location.protocol) ? new URL('api/grade', location.href).href : null;
+async function aiGrade(kind, d, id, answer) {
+  let sample = null; try { sample = await window.claude?.use?.('sample'); } catch (e) {}
+  if (sample?.json) {
+    const a = kind === 'note' && d.practiceLab.activities.find(x => x.id === id), t = kind === 'takeaway' && d.takeaways[id];
+    const prompt = a ? GR.notePrompt(d.practiceLab, a, answer, dp(d.day).act[id]?.score ?? null) : GR.takeawayPrompt(t, answer);
+    try {
+      const g = await sample.json(prompt + '\nReturn the JSON object only.', {modelTier: 'default', cache: false});
+      const r = kind === 'note' ? GR.cleanNote(g) : GR.cleanTakeaway(g);
+      return r ? {ok: true, result: r} : {ok: false, code: 'retry'};
+    } catch (e) { if (e?.code === 'not_granted') return {ok: false, code: 'unavailable'}; return {ok: false, code: 'retry'}; }
+  }
+  if (!GRADER_URL) return {ok: false, code: 'unavailable'};
+  try {
+    const res = await fetch(GRADER_URL, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({kind, day: d.day, id, answer, taskScore: kind === 'note' ? dp(d.day).act[id]?.score ?? null : undefined})});
+    const j = await res.json().catch(() => null);
+    if (j?.ok && j.result) return {ok: true, result: j.result};
+    if (!j || j.error === 'not_configured' || res.status === 404 || res.status === 405) return {ok: false, code: 'unavailable'};
+    return {ok: false, code: j.retry ? 'retry' : 'unavailable'};
+  } catch (e) { return {ok: false, code: 'retry'}; }
+}
+const applyNote = (rec, r) => { Object.assign(rec, r, {by: 'ai', tries: (rec.tries || 0) + 1, at: new Date().toISOString()}); delete rec.pending; save(); };
+const applyTk = (p, i, ans, r) => { p.tk[i] = {score: r.score, met: r.met, answer: ans, feedback: r.feedback, by: 'ai', at: new Date().toISOString()}; save(); };
+
+/* Auto-grade: work handed in whose grading didn't come back is sent again by itself, on the trainee's page: a while after
+   the course loads, when they come back to the tab and on a minute's tick, with backoff from the last failure (1 minute,
+   10 minutes, 1 hour, then every 6 hours) and at most 6 failed tries a day. A retry uses none of the trainee's attempts;
+   the grade that comes back is the attempt they handed in. */
+const BACKOFF = [1, 10, 60, 360].map(m => m * 60000), MAX_FAILS_DAY = 6;
+let autoBusy = false;
+function pendingItems() {
+  const out = [];
+  D.forEach(d => { const x = P.days[d.day]; if (!x) return;
+    Object.entries(x.aig || {}).forEach(([id, r]) => { if (r.pending && r.draft && !r.done && (r.tries || 0) < MAX_TRIES) out.push({kind: 'note', d, id, rec: r, answer: r.draft}); });
+    Object.entries(x.tk || {}).forEach(([i, r]) => { if (r.pending && r.answer) out.push({kind: 'takeaway', d, id: +i, rec: r, answer: r.answer}); }); });
+  return out;
+}
+async function autoGrade() {
+  if (autoBusy || RT.trainer || document.hidden) return;
+  const now = Date.now(), today = new Date().toDateString();
+  P.auto ||= {day: today, fails: 0}; if (P.auto.day !== today) P.auto = {day: today, fails: 0};
+  if (P.auto.fails >= MAX_FAILS_DAY) return;
+  const due = pendingItems().find(x => now - Date.parse(x.rec.pending.at || 0) >= BACKOFF[Math.min(x.rec.pending.n || 0, BACKOFF.length - 1)]);
+  if (!due) return;
+  autoBusy = true;
+  const g = await aiGrade(due.kind, due.d, due.id, due.answer);
+  autoBusy = false;
+  if (g.ok) {
+    if (due.kind === 'note') applyNote(due.rec, g.result); else applyTk(dp(due.d.day), due.id, due.answer, g.result);
+    const h = location.hash.slice(1);
+    if (due.kind === 'note' && document.getElementById('aig') && h === `day-${due.d.day}-lab-${due.d.practiceLab.activities.findIndex(a => a.id === due.id) + 1}`) drawGrader(due.d, due.d.practiceLab.activities.find(a => a.id === due.id));
+    else if (due.kind === 'takeaway' && /^day-\d-quiz/.test(h) && +h[4] === due.d.day) route();
+    setTimeout(autoGrade, 2000);
+  } else if (g.code === 'retry') { due.rec.pending = {at: new Date().toISOString(), n: (due.rec.pending.n || 0) + 1}; P.auto.fails++; save(); }
+}
+setTimeout(autoGrade, 8000); setInterval(autoGrade, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoGrade, 1500); });
+
+/* ---------- AI Grader: each Skill Activity's written work note ----------
+   The trainee writes the note they would leave on the file for the attorney. The grader is handed the activity's brief,
+   exhibits and every task's correct answer and explanation as its answer key, and scores four weighted dimensions;
+   the page works out the total. Three graded attempts, the latest counts. The answer key opens once no attempt is left
+   or the trainee chooses "I'm done", so it can't be copied into a resubmission. Saved on the trainee's record
+   (days[n].aig[activityId]) with their other scores, so the trainer sees it on the Scorecard. */
+const GR = window.LSH_GRADING, DIMS = GR.DIMS, keyAnswer = GR.keyAnswer;
+const tierOf = v => v >= 85 ? 'Strong work' : v >= 70 ? 'Meets the standard' : 'Needs another pass';
+const aigBusy = {};
+function answerKeyHTML(d, a) {
+  return `<div class="key"><div class="lbl k">Answer key</div><ol>${a.tasks.map(t => `<li><b>${esc(keyAnswer(t))}</b><br>${esc(t.explanation)}${ref(d.day, t.slideRef)}</li>`).join('')}</ol></div>`;
+}
+function resultHTML(r) {
+  if (r.by === 'self') return `<div class="aig-r"><div class="aig-top"><span class="big ${tint(r.score)}">${r.score}%</span><div><b>Self-assessed</b><span>${esc(r.summary || '')}</span></div></div></div>`;
+  return `<div class="aig-r"><div class="aig-top"><span class="big ${tint(r.score)}">${r.score}%</span><div><b>${tierOf(r.score)}</b><span>Attempt ${r.tries} of ${MAX_TRIES} · your latest attempt counts</span></div></div>
+    <div class="dims">${DIMS.map(([k, l, w]) => `<div class="dim">${l} · ${r.dims?.[k] ?? '–'}%<small style="font-weight:500;color:var(--ink-soft)"> (${w}%)</small><i><b style="width:${r.dims?.[k] || 0}%"></b></i></div>`).join('')}</div>
+    ${r.summary ? `<div><div class="lbl">Coach's note</div><p style="margin:2px 0 0">${esc(r.summary)}</p></div>` : ''}
+    <div class="two" style="gap:14px">${r.strengths?.length ? `<div><div class="lbl">What went well</div><ul>${r.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${r.gaps?.length ? `<div><div class="lbl">Challenges</div>${r.gaps.map(g => `<div class="gap"><b>${esc(g.what)}</b><span><i>Why it matters:</i> ${esc(g.why)}</span><span><i>How to fix it:</i> ${esc(g.fix)}</span></div>`).join('')}</div>` : ''}</div>
+    ${r.next ? `<div><div class="lbl">Next time</div><p style="margin:2px 0 0">${esc(r.next)}</p></div>` : ''}</div>`;
+}
+function drawGrader(d, a) {
+  const box = document.getElementById('aig'); if (!box) return;
+  const p = dp(d.day); p.aig ||= {};
+  const r = p.aig[a.id] || {tries: 0}, L = d.practiceLab;
+  const left = MAX_TRIES - (r.tries || 0), closed = r.done || left <= 0, taskDone = !!p.act[a.id];
+  box.innerHTML = `<div class="aig-h"><b>AI Grader · Work Note</b>${r.score != null ? chip(r.score) : ''}<span class="pill">${closed ? 'Closed' : `${left} of ${MAX_TRIES} attempts left`}</span></div>
+    <p style="margin:0">Write the note you would leave on the ${esc(L.caseFile.client)} file for ${esc(ATTY_SHORT)}: what you checked, what you found for each task, and what needs her decision. 4 to 10 sentences. The AI Grader scores it against the case file.${taskDone ? '' : ' Submit the tasks above first for the best result.'}</p>
+    <textarea id="aigta" aria-label="Your work note" placeholder="Work note: ..." ${closed || aigBusy[a.id] ? 'disabled' : ''}>${esc(r.draft || '')}</textarea>
+    <div class="ctl">${closed ? '' : `<button class="btn pri" id="aiggo" ${aigBusy[a.id] ? 'disabled' : ''}>${aigBusy[a.id] ? 'Grading…' : r.score != null ? `Resubmit to AI Grader` : 'Submit to AI Grader'}</button>${r.score != null ? `<button class="btn lt" id="aigdone">I'm done · show the answer key</button>` : ''}`}<span id="aigmsg" style="color:var(--ink-soft)">${r.pending && !aigBusy[a.id] ? 'Handed in. The grader is busy, so it will grade this automatically. No attempt is used until it does.' : ''}</span></div>
+    ${r.score != null ? resultHTML(r) : ''}${closed ? answerKeyHTML(d, a) : ''}`;
+  const ta = document.getElementById('aigta'); let t;
+  ta.oninput = () => { clearTimeout(t); t = setTimeout(() => { (p.aig[a.id] ||= {tries: 0}).draft = ta.value; save(); }, 700); };
+  const done = document.getElementById('aigdone');
+  if (done) done.onclick = () => { p.aig[a.id].done = true; save(); drawGrader(d, a); };
+  const go = document.getElementById('aiggo');
+  if (go) go.onclick = () => gradeNote(d, a, ta.value.trim());
+}
+async function gradeNote(d, a, note) {
+  const msg = document.getElementById('aigmsg'), p = dp(d.day);
+  if (note.split(/\s+/).length < 25) { msg.textContent = 'Write at least a few full sentences (25 words or more) first.'; return; }
+  const rec = (p.aig[a.id] ||= {tries: 0}); rec.draft = note; delete rec.pending; save();
+  aigBusy[a.id] = true; drawGrader(d, a);
+  const g = await aiGrade('note', d, a.id, note);
+  aigBusy[a.id] = false;
+  if (g.ok) { applyNote(rec, g.result); drawGrader(d, a); return; }
+  if (g.code === 'retry') { rec.pending = {at: new Date().toISOString(), n: 0}; save(); drawGrader(d, a); return; }
+  drawGrader(d, a);
+  // no AI grader here: mark the note against the answer key yourself
+  const box = document.getElementById('aig');
+  box.insertAdjacentHTML('beforeend', `<div class="fb"><b>AI grading isn't available here.</b> Mark your note against the answer key: tick each task your note gets right.<div class="rub">${a.tasks.map(t => `<label><input type="checkbox"> ${esc(keyAnswer(t))}</label>`).join('')}</div><button class="btn pri" style="margin-top:6px" id="aigself">Save my self-assessment</button></div>`);
+  document.getElementById('aigself').onclick = () => { const rb = [...box.querySelectorAll('.rub input')], n = rb.filter(x => x.checked).length;
+    Object.assign(rec, {score: Math.round(100 * n / rb.length), by: 'self', done: true, tries: (rec.tries || 0) + 1, summary: `${n} of ${rb.length} task results covered.`, at: new Date().toISOString()}); save(); drawGrader(d, a); };
+}
+
+/* ---------- knowledge check: one question at a time ---------- */
+function runCheck(o) {
+  const st = {i: 0, res: []};
+  const gateAt = Math.ceil(o.qs.length * PASS / 100);
+  const draw = () => {
+    const q = o.qs[st.i];
+    const ladder = o.qs.map((_, i) => { const r = st.res[i]; return `<div class="rung ${i === st.i ? 'cur' : r === 1 ? 'ok' : r === 0 ? 'no' : ''}" data-r="${i}"><span>Q${two(i + 1)}</span><span>${r === 1 ? 'Correct' : r === 0 ? 'Missed' : ''}</span></div>${i === gateAt - 1 ? `<div class="gate">${PASS}% pass line · ${gateAt} correct</div>` : ''}`; }).reverse().join('');
+    const right = st.res.filter(x => x === 1).length;
+    o.render(`<div class="x"><b>${esc(o.title)}</b><span>Question ${st.i + 1} of ${o.qs.length} · ${right} correct so far · ${PASS}% passes</span></div><div style="flex:0 1 240px" class="prog"><i style="width:${Math.round(100 * st.res.length / o.qs.length)}%"></i></div>`,
+      `<div class="col"><div class="lbl">Question Ladder</div><div class="ladder">${ladder}</div></div>
+      <div class="wp" id="kq"><div class="q" style="border:0;padding:0"><div class="qn"><span>Question ${st.i + 1}</span>${q.day ? `<span>Day ${q.day}</span>` : ''}</div><div class="p" style="font-size:19px">${esc(q.q)}</div>${optList('kq', q, false)}<div class="out"></div></div>
+      <div class="ctl"><button class="btn pri" id="lock">Lock in answer</button><span id="msg" style="color:var(--wlbl)"></span></div></div>`);
+    const box = document.getElementById('kq'), btn = document.getElementById('lock');
+    btn.onclick = () => {
+      if (st.res[st.i] == null) {
+        const v = gradeChoice(box, q, false);
+        if (v == null) { document.getElementById('msg').textContent = 'Choose an answer first.'; return; }
+        st.res[st.i] = v;
+        box.querySelector('.out').innerHTML = `<div class="fb ${v ? 'ok' : 'no'}"><b>${v ? 'Correct.' : 'Not this time.'}</b> ${esc(q.explanation)}${ref(q.day || o.day, q.slideRef)}</div>`;
+        btn.textContent = st.i === o.qs.length - 1 ? 'See my result' : 'Next question';
+        const rung = document.querySelector(`.rung[data-r="${st.i}"]`); if (rung) { rung.classList.remove('cur'); rung.classList.add(v ? 'ok' : 'no'); rung.lastElementChild.textContent = v ? 'Correct' : 'Missed'; }
+        btn.focus();
+      } else if (st.i < o.qs.length - 1) { st.i++; draw(); document.getElementById('kq').scrollIntoView({block: 'nearest'}); }
+      else { const r = st.res.filter(x => x === 1).length, s = Math.round(100 * r / o.qs.length); o.onDone(s, r); o.result(s, r, st.res); window.scrollTo(0, 0); }
+    };
+  };
+  draw();
+}
+function quizPage(d, focusTk) {
+  const p = dp(d.day);
+  const put = (band, body, cls) => { app.innerHTML = dayShell(d, 'quiz', band, body, cls); };
+  const run = () => runCheck({qs: d.knowledgeCheck, title: `Knowledge Check · Day ${d.day}`, day: d.day,
+    render: (b, x) => put(b, x),
+    onDone: s => { const k = p.kc || {best: 0, attempts: 0}; p.kc = {best: Math.max(k.best, s), last: s, attempts: k.attempts + 1, at: new Date().toISOString()}; save(); nav(location.hash.slice(1)); },
+    result: (s, right, res) => {
+      const pass = s >= PASS;
+      put(`<div class="x"><b>${pass ? 'Passed.' : 'Not yet passed.'} ${right} of ${d.knowledgeCheck.length} correct.</b><span>${pass ? (d.day < D.length ? `Day ${d.day + 1} is now open. Answer the two Takeaways below.` : 'All five days are done once each check is passed. Answer the two Takeaways below.') : `You need ${PASS}% to open the next day. Review the missed items and retake.`}</span></div><span class="big">${s}%</span>`,
+        `<div class="col"><div class="lbl">Missed Questions</div>${res.map((r, i) => r ? '' : `<a class="row" href="#day-${d.day}-s${d.knowledgeCheck[i].slideRef}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(d.knowledgeCheck[i].q)}<small>Answer: ${esc(d.knowledgeCheck[i].options[d.knowledgeCheck[i].answer])}</small></span><span class="pill">Slide ${d.knowledgeCheck[i].slideRef}</span></a>`).join('') || '<div class="note">None. Every question correct.</div>'}
+          <div class="ctl"><button class="btn" id="again">Retake</button>${pass && d.day < D.length ? `<a class="btn pri" href="#day-${d.day + 1}">Go to Day ${d.day + 1}</a>` : pass ? '<a class="btn pri" href="#final">Final Assessment</a>' : ''}</div></div>
+        <div class="wp" id="tkw">${takeawaysHTML(d)}</div>`);
+      document.getElementById('again').onclick = () => run();
+      wireTakeaways(d);
+    }});
+  const kb = p.kc?.best;
+  put(`<div class="x"><b>Knowledge Check · Day ${d.day}</b><span>Twenty questions, about 10 to 15 minutes. 70% or more ${d.day < D.length ? `opens Day ${d.day + 1}` : 'passes the final day'}. Then answer two written Takeaways.</span></div>${p.kc ? chip(kb, 'Best ' + kb + '%') : '<span class="pill hot">20 questions</span>'}`,
+    `<div class="col"><div class="lbl">Your Record</div>
+      <div class="row"><span class="n">01</span><span class="tt">Knowledge Check<small>${p.kc ? `${p.kc.attempts} attempt${p.kc.attempts > 1 ? 's' : ''} · last ${p.kc.last}%` : 'Not taken yet'}</small></span>${chip(kb ?? null)}</div>
+      <div class="row"><span class="n">02</span><span class="tt">Takeaways<small>${Object.keys(p.tk).length} of ${d.takeaways.length} graded</small></span>${chip(avg(Object.values(p.tk).map(t => t.score)))}</div>
+      <div class="note"><b>Pass rule:</b> ${PASS}% on the Knowledge Check opens the next day. Retakes are allowed; your best score counts.</div>
+      <div class="ctl"><button class="btn pri" id="start">${p.kc ? 'Retake the check' : 'Start the check'}</button></div></div>
+    <div class="wp" id="tkw">${takeawaysHTML(d)}</div>`);
+  document.getElementById('start').onclick = () => { run(); window.scrollTo(0, 0); };
+  wireTakeaways(d);
+  if (focusTk) document.getElementById('tkw').scrollIntoView();
+}
+
+/* ---------- takeaways: written answers, AI-graded ---------- */
+function takeawaysHTML(d) {
+  const p = dp(d.day);
+  return `<div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</p>` +
+    d.takeaways.map((t, i) => { const r = p.tk[i]; return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div><div class="p">${esc(t.prompt)}</div>
+      <textarea aria-label="Your answer to takeaway ${i + 1}" placeholder="Write your answer here.">${esc(r?.answer || '')}</textarea>
+      <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo">${r ? 'Re-grade my answer' : 'Submit for grading'}</button></div><div class="out">${r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>${r.by === 'ai' ? 'AI feedback' : 'Self-assessed'}:</b> ${esc(r.feedback)}</div>` : ''}</div></div>`; }).join('');
+}
+function wireTakeaways(d) {
+  const p = dp(d.day);
+  document.querySelectorAll('#tkw .q').forEach(box => {
+    const i = +box.dataset.t, t = d.takeaways[i], out = box.querySelector('.out'), btn = box.querySelector('.tkgo'), ta = box.querySelector('textarea');
+    btn.onclick = async () => {
+      const ans = ta.value.trim();
+      if (ans.length < 20) { out.innerHTML = '<div class="fb">Write at least a sentence or two first.</div>'; return; }
+      btn.disabled = true; out.innerHTML = '<div class="fb">Grading…</div>';
+      const g = await aiGrade('takeaway', d, i, ans);
+      if (g.ok) {
+        applyTk(p, i, ans, g.result); const sc = p.tk[i].score;
+        out.innerHTML = `<div class="fb ${sc >= 70 ? 'ok' : 'no'}"><b>AI feedback · ${sc}%:</b> ${esc(p.tk[i].feedback)}<div style="margin-top:6px"><b>Model answer:</b> ${esc(t.modelAnswer)}</div></div>`;
+        box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`;
+        btn.disabled = false; btn.textContent = 'Re-grade my answer';
+      } else if (g.code === 'retry') {
+        p.tk[i] = {...(p.tk[i] || {}), answer: ans, pending: {at: new Date().toISOString(), n: 0}}; save();
+        out.innerHTML = '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>'; btn.disabled = false;
+      } else {
+        out.innerHTML = `<div class="fb"><b>Model answer</b><p style="margin:4px 0 8px">${esc(t.modelAnswer)}</p><b>Tick each point your answer covers</b><div class="rub">${t.rubric.map(r => `<label><input type="checkbox"> ${esc(r)}</label>`).join('')}</div><button class="btn pri" style="margin-top:6px">Save my self-assessment</button></div>`;
+        out.querySelector('button').onclick = () => { const rb = [...out.querySelectorAll('.rub input')]; const n = rb.filter(x => x.checked).length, sc = Math.round(100 * n / rb.length); p.tk[i] = {score: sc, answer: ans, feedback: `${n} of ${rb.length} rubric points covered.`, by: 'self', at: new Date().toISOString()}; save(); box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`; out.innerHTML = `<div class="fb ${sc >= 70 ? 'ok' : 'no'}"><b>Self-assessed · ${sc}%</b></div>`; btn.disabled = false; };
+      }
+    };
+  });
+}
+
+/* ---------- final assessment ---------- */
+function finalPage() {
+  const pool = D.flatMap(d => d.knowledgeCheck.map(q => ({...q, day: d.day})));
+  const shell = (band, body, cls) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Final Assessment`, `All five days · 25 questions`)}<div class="lc-b">${band}</div><div class="lc-body ${cls || ''}">${body}</div></div></div></section>`; };
+  const f = P.final;
+  shell(`<div class="x"><b>Twenty-five questions drawn at random from all five Knowledge Checks.</b><span>${f ? `Best ${f.best}% · ${f.attempts} attempt${f.attempts > 1 ? 's' : ''}` : 'Pass all five days first for the best result.'}</span></div>${f ? chip(f.best, 'Best ' + f.best + '%') : '<span class="pill hot">25 questions</span>'}`,
+    `<div class="col"><div class="lbl">How it counts</div><div class="note">The Final Assessment is one of the four grading systems on your Scorecard. Your best attempt counts.</div><div class="ctl"><button class="btn pri" id="start">${f ? 'Retake' : 'Start'}</button></div></div>
+    <div class="wp"><div class="lbl k">Covers</div><ul>${D.map(d => `<li>Day ${d.day}: ${esc(d.title)}</li>`).join('')}</ul></div>`);
+  document.getElementById('start').onclick = () => runCheck({qs: shuffle(pool).slice(0, 25), title: 'Final Assessment',
+    render: (b, x) => shell(b, x),
+    onDone: s => { const k = P.final || {best: 0, attempts: 0}; P.final = {best: Math.max(k.best, s), last: s, attempts: k.attempts + 1, at: new Date().toISOString()}; save(); },
+    result: (s, right) => shell(`<div class="x"><b>${s >= PASS ? 'Passed.' : 'Not yet passed.'} ${right} of 25 correct.</b><span>Your best attempt counts on your Scorecard.</span></div><span class="big">${s}%</span>`, `<div class="col"><div class="ctl"><a class="btn pri" href="#scorecards">Open scorecard</a><button class="btn" id="back">Back</button></div></div><div></div>`) || (document.getElementById('back').onclick = finalPage)});
+}
+
+/* ---------- scorecards ---------- */
+let scSort = {k: 'batch', dir: 1}, scSel = null, scBatch = '';
+function personDetail(S, name, R, editId) {
+  if (R === undefined && S === P) R = RT.myRev;
+  const s = systems(S, R);
+  return `<div class="systems">${SYS.map(([k, t, x]) => `<div class="sys"><span class="k">${t}</span><span class="v ${tint(s[k])}">${s[k] == null ? '–' : s[k] + '%'}</span><small>${x}</small></div>`).join('')}<div class="sys ov"><span class="k">Overall · ${esc(s.result)}</span><span class="v">${s.overall == null ? '–' : s.overall + '%'}</span><small>Average of the grading systems that have a score · ${s.passed}/${D.length} days passed · Ready at ${READY}% with every day passed</small></div></div>
+  <div class="wp"><div class="lbl k">${esc(name)} · by day</div><div class="dgrid">${D.map(d => { const x = S.days?.[d.day] || {}, rv = R?.days?.[d.day];
+    return `<div class="dd"><h3>Day ${d.day}</h3><div class="kv">Knowledge Check ${chip(x.kc?.best ?? null)}</div><div class="kv">Attempts <span>${x.kc?.attempts || 0}</span></div>
+    ${d.practiceLab.activities.map((a, i) => `<div class="kv"><span>${two(i + 1)} ${esc(a.title)}</span><span style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">${chip(x.act?.[a.id]?.score ?? null, x.act?.[a.id] ? 'Tasks ' + x.act[a.id].score + '%' : null)}${chip(x.aig?.[a.id]?.score ?? null, x.aig?.[a.id] ? (x.aig[a.id].by === 'self' ? 'Self ' : 'AI ') + x.aig[a.id].score + '%' : null)}</span></div>`).join('')}
+    ${d.takeaways.map((t, i) => `<div class="kv"><span>Takeaway ${i + 1}${x.tk?.[i]?.by === 'self' ? ' (self)' : ''}</span>${chip(x.tk?.[i]?.score ?? null)}</div>`).join('')}
+    <div class="kv"><span>Trainer Review</span>${chip(rv?.score ?? null)}</div>${rv?.note && !editId ? `<p style="font-size:14px;margin:4px 0 0"><b>Trainer:</b> ${esc(rv.note)}</p>` : ''}
+    ${editId ? `<div class="trv" data-day="${d.day}"><input type="number" min="0" max="100" inputmode="numeric" aria-label="Day ${d.day} trainer score" placeholder="Score 0–100" value="${rv?.score ?? ''}"><button class="btn pri" type="button">Save</button><textarea aria-label="Day ${d.day} trainer note" placeholder="Note to the trainee">${esc(rv?.note || '')}</textarea></div>` : ''}
+    ${Object.keys(x.aig || {}).length ? `<details class="wk"><summary>Graded work notes</summary>${d.practiceLab.activities.filter(a => x.aig?.[a.id]?.draft).map(a => { const g = x.aig[a.id]; return `<p><b>${esc(a.title)} · ${g.score ?? '–'}%</b>${g.summary ? `\n${esc(g.summary)}` : ''}\n<i>${esc(g.draft)}</i></p>`; }).join('')}</details>` : ''}</div>`; }).join('')}</div></div>`;
+}
+function wireReviews(id) {
+  document.querySelectorAll('.trv').forEach(box => {
+    const day = +box.dataset.day, inp = box.querySelector('input'), ta = box.querySelector('textarea'), btn = box.querySelector('button');
+    btn.onclick = async () => {
+      const v = inp.value.trim() === '' ? null : Math.max(0, Math.min(100, Math.round(+inp.value)));
+      if (v != null && !fin(v)) { inp.focus(); return; }
+      const cur = JSON.parse(JSON.stringify(RT.rev[id] || {days: {}})); cur.days ||= {};
+      if (v == null && !ta.value.trim()) delete cur.days[day]; else cur.days[day] = {score: v, note: ta.value.trim().slice(0, 1000), at: new Date().toISOString()};
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try { await RT.db.doc('reviews/' + id).set(cur); RT.rev[id] = cur; btn.textContent = 'Saved'; setTimeout(() => scorecards(), 500); }
+      catch (e) { btn.disabled = false; btn.textContent = 'Not saved · retry'; }
+    };
+  });
+}
+async function scorecards() {
+  if (RT.db && RT.uid) await loadMyReview();
+  if (location.hash !== '#scorecards') return;
+  const head = (band, body) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Scorecards`, `Intellectual Property Law · grading systems`)}<div class="lc-b">${band}</div><div class="lc-body wide"><div class="stack">${body}</div></div></div></div></section>`; };
+  const legend = `<div class="legend"><span class="chip t-g">85%+</span><span class="chip t-a">70–84%</span><span class="chip t-r">Under 70%</span><span>The overall is the average of the grading systems that have a score, so each counts the same.</span></div>`;
+  const sysTable = `<div class="wp"><div class="lbl k">Grading systems and graders</div><p style="margin-top:0">Knowledge Checks and Skill Activity tasks are graded automatically. Takeaways and work notes are graded by the AI Grader against a rubric and the case file. Your trainer adds a Trainer Review for each day. The overall is the average of the systems with a score; you are <b>Ready</b> at ${READY}% or more with all five days passed.</p><div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${legend}</div>`;
+  {
+    const ms = systems(P);
+    head(`<div class="x"><b>Your Scorecard · ${ms.overall == null ? "–" : ms.overall + "%"}${resChip(ms.result)}</b><span>${RT.db && RT.uid ? 'Saved to the course and visible to your trainer.' : 'Saved in this browser. Open the course from its shared link to send scores to your trainer.'}</span></div>
+      <label class="toolbar" style="color:var(--navy);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Batch ID <input id="batch" value="${esc(P.batch || '')}" maxlength="24" placeholder="e.g. IP-2026-12"></label>`,
+      personDetail(P, 'Your scores') + sysTable);
+    const b = document.getElementById('batch'); let bt; b.oninput = () => { clearTimeout(bt); bt = setTimeout(() => { P.batch = b.value.trim(); save(); }, 600); };
+    return;
+  }
+}
+
+function adminSheet(h, rows) {
+  const nm = trName, legend = LEGEND;
+  const batches = [...new Set(rows.map(r => r.batch || ''))].sort();
+  const list = rows.filter(r => !scBatch || (r.batch || '') === scBatch);
+  const val = (r, k) => k === 'name' ? nm(r).toLowerCase() : k === 'batch' ? (r.batch || '~') : /^d\d$/.test(k) ? (r.summary.days?.[+k.slice(1) - 1] ?? -1) : k === 'result' ? r.sys.result : (r.sys[k] ?? -1);
+  list.sort((a, b) => { const x = val(a, scSort.k), y = val(b, scSort.k); return ((x > y ? 1 : x < y ? -1 : 0) * scSort.dir) || nm(a).localeCompare(nm(b)); });
+  const cols = [['name', 'Trainee'], ['batch', 'Batch'], ...D.map(d => ['d' + d.day, 'KC D' + d.day]), ['kc', 'Knowledge Checks'], ['tk', 'Takeaways'], ['act', 'Skill Activities'], ['aig', 'AI Grader'], ['tr', 'Trainer'], ['final', 'Final'], ['overall', 'Overall'], ['passed', 'Days passed'], ['result', 'Result']];
+  const sel = list.find(r => r.id === scSel);
+  const pass = rows.filter(r => r.sys.result === 'Ready').length;
+  app.innerHTML = adminShell(h, admHead('🏅 Scorecards', scBatch ? 'Batch ' + esc(scBatch) : 'All batches', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${pass} ready</span>`,
+    `Batch <select id="bsel" aria-label="Batch"><option value="">All batches</option>${batches.map(b => `<option value="${esc(b)}" ${b === scBatch ? 'selected' : ''}>${esc(b || 'No batch')}</option>`).join('')}</select><button type="button" id="csv">⬇ Download</button><button type="button" id="scref">↻ Refresh</button>`) +
+    admCard('🏅 Scores', `${list.length} row${list.length === 1 ? '' : 's'}`, `<p style="margin:0">Click a trainee for their card and Trainer Review. Updates live as they work.</p><div class="tbl"><table><thead><tr>${cols.map(([k, l]) => `<th class="${k === 'name' || k === 'batch' ? '' : 'c'}"><button data-k="${k}">${l}${scSort.k === k ? (scSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+    <tbody>${list.map(r => { const s = {...r.sys, days: r.summary.days}; return `<tr class="rw ${r.id === scSel ? 'on' : ''}" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td>${esc(r.batch || '–')}</td>${D.map((d, i) => `<td class="c">${chip(s.days?.[i] ?? null)}</td>`).join('')}<td class="c">${chip(s.kc)}</td><td class="c">${chip(s.tk)}</td><td class="c">${chip(s.act)}</td><td class="c">${chip(s.aig)}</td><td class="c">${chip(s.tr)}</td><td class="c">${chip(s.final)}</td><td class="c">${chip(s.overall)}</td><td class="c">${s.passed}/${D.length}</td><td class="c">${resChip(s.result)}</td></tr>`; }).join('') || `<tr><td colspan="${cols.length}" style="white-space:normal">No trainee scores yet. Trainees appear here once they open the course from its shared link and start working. Share it with them as Contributors so their scores can save.</td></tr>`}</tbody></table></div>${legend}`) +
+    (sel ? `<div class="wp"><div class="lbl k">Trainer Review · ${esc(nm(sel))}</div><p style="margin:0">Score each day's work 0–100 and leave a note. It counts as the Trainer Review grading system and the trainee sees it on their Scorecard.</p></div>` + personDetail(sel.state || {days: {}}, nm(sel), RT.rev[sel.id] || null, sel.id) : ''));
+  if (sel) wireReviews(sel.id);
+  document.querySelectorAll('.tbl th button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; scSort = {k, dir: scSort.k === k ? -scSort.dir : (k === 'name' || k === 'batch' ? 1 : -1)}; adminPage(); });
+  document.querySelectorAll('tr.rw').forEach(tr => { const f = () => { scSel = scSel === tr.dataset.id ? null : tr.dataset.id; adminPage(); }; tr.onclick = f; tr.onkeydown = e => { if (e.key === 'Enter') f(); }; });
+  document.getElementById('bsel').onchange = e => { scBatch = e.target.value; adminPage(); };
+  const sub = (h.match(/-(csv|review)$/) || [])[1];
+  document.getElementById('scref').onclick = () => adminPage();
+  if (sub) { history.replaceState(null, '', '#admin'); const cv = document.getElementById('csv');
+    if (sub === 'csv') { cv.focus(); setTimeout(() => cv.click(), 0); }
+    else if (sub === 'review' && !sel && list[0]) { scSel = list[0].id; adminPage(); setTimeout(() => document.querySelector('.trv')?.scrollIntoView({block: 'start'}), 50); return; }
+    else document.querySelector('.tbl')?.scrollIntoView({block: 'start'}); }
+  document.getElementById('csv').onclick = async () => {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [cols.map(c => q(c[1])).join(','), ...list.map(r => { const s = r.sys; return [nm(r), r.batch || '', ...D.map((d, i) => r.summary.days?.[i] ?? ''), s.kc ?? '', s.tk ?? '', s.act ?? '', s.aig ?? '', s.tr ?? '', s.final ?? '', s.overall ?? '', `${s.passed}/${D.length}`, s.result].map(q).join(','); })];
+    try { const dl = await window.claude?.use?.('downloads'); if (!dl) throw 0; await dl.save({filename: 'ip-law-training-scorecards.csv', data: lines.join('\n')}); } catch (e) { const b = document.getElementById('csv'); if (e === 0) { b.textContent = 'Download unavailable here'; b.disabled = true; } }
+  };
+}
+
+/* ---------- revision log ---------- */
+const tagOf = k => k === 'Slide error' ? 'err' : k === 'Clarification' ? 'note' : '';
+const kindLabel = k => ({'Outdated': 'Rule updated', 'Slide error': 'Error corrected', 'Clarification': 'Context added'})[k] || k;
+const baHTML = (d, u) => baSlides(u).map(n => `<div class="ba"><figure><img src="assets/slides/original/day${d.day}/${n}.webp" alt="Original slide ${n}" loading="lazy"><figcaption><b>Before</b> · original slide ${n}</figcaption></figure><figure><a href="#day-${d.day}-s${n}"><img src="${img(d.day, n)}" alt="Revised slide ${n}" loading="lazy"></a><figcaption><b>After</b> · revised slide ${n}</figcaption></figure></div>`).join('');
+function updatesPage() {
+  app.innerHTML = `<section class="band"><div class="wrap"><div class="lc">${pageHead(`Revision Log`, `Reviewed against current law · ${esc(C.reviewedOn || '')}`)}
+  <div class="lc-b"><div class="x"><b>${nBa()} slides revised in the original deck design</b><span>Only the wording changed; the originals are archived in the course files. ${nRev() - nBa()} more slides carry a current-law note beside them in the Lesson Deck. Re-check the linked sources before each new cohort.</span></div><div class="toolbar"><a class="btn lt" href="#updates-ba">Before / after</a><a class="btn lt" href="#updates-sources">Sources</a>${backAdmin}</div></div>
+  <div class="lc-body wide"><div class="stack">${D.map(d => `<div class="wp"><div class="lbl k">Day ${d.day} · ${esc(d.title)}</div>${(d.updates || []).map(u => `<div class="upd"><span class="tag ${tagOf(u.kind)}">${esc(kindLabel(u.kind))}</span><b>${esc(u.title)}</b><span class="sl">${u.slides.length > 1 ? 'Slides' : 'Slide'} ${u.slides.map(n => `<a href="#day-${d.day}-s${n}">${n}</a>`).join(', ')}</span><p>${esc(u.text)}</p>${baHTML(d, u)}${u.sources.length ? `<div class="src">Sources: ${u.sources.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>` : esc(x.label)).join('')}</div>` : ''}</div>`).join('') || '<p>No revisions.</p>'}</div>`).join('')}</div></div></div></div></section>`;
+}
+
+/* ---------- 🧰 Know Your Tools, as in CM: every tool the course uses, one at a time (#tools-1 … #tools-N) ---------- */
+const TOOLS = [
+  {icon: '📁', name: 'Client Matter File (Practice Lab)', daily: true, href: () => '#' + adminNext('lab'),
+    what: "Each day's client matter: the intake notes, search reports, office actions, emails and exhibits you work from in the five Skill Activities.",
+    where: '🧪 Practice Lab in the top bar, or Next from the last slide of the deck.', when: 'Every day, after the lesson deck: five Skill Activities on one client matter.',
+    tip: 'Quote the exhibit, never your memory.'},
+  {icon: '🔎', name: 'IP Status Lookup (practice)', daily: true, href: '#case-status',
+    what: 'Checks a trademark, patent or copyright matter by its serial, application or registration number, the way TSDR, Patent Center and the Copyright Office records show it.',
+    where: 'Here first: the simulator holds the Practice Lab’s fictional matters. On real files, use TSDR, Patent Center or Copyright Public Records.', when: 'Whenever a lab file has a filed matter: logging status and answering “where is my application?” calls.',
+    tip: 'Log the number, the status and the date you checked it on the file.'},
+  {icon: '🔤', name: 'USPTO Trademark Search', daily: true, href: 'https://tmsearch.uspto.gov/',
+    what: 'The USPTO’s search of registered and pending federal trademarks, by word mark, design code, owner or class.',
+    where: 'tmsearch.uspto.gov; save the search terms and the date with the results.', when: 'Clearance searches and intake on new brand names.',
+    tip: 'Report what the search shows; whether a mark is clear is the attorney’s call.'},
+  {icon: '📄', name: 'TSDR (Trademark Status & Document Retrieval)', href: 'https://tsdr.uspto.gov/',
+    what: 'The status, prosecution history and documents of every federal trademark application and registration.',
+    where: 'tsdr.uspto.gov, by serial or registration number.', when: 'Docketing office actions, publication, Statements of Use and maintenance deadlines.',
+    tip: 'Docket every response deadline the day the office action issues.'},
+  {icon: '⚙️', name: 'USPTO Patent Center', href: 'https://patentcenter.uspto.gov/',
+    what: 'The USPTO’s system for filing patent applications and viewing their status, documents and correspondence.',
+    where: 'patentcenter.uspto.gov, by application number.', when: 'Patent filings, office actions and status checks.',
+    tip: 'Filing deadlines in patents can be unforgiving: confirm each one with the attorney.'},
+  {icon: '🗂', name: 'Patent Public Search', href: 'https://ppubs.uspto.gov/pubwebapp/',
+    what: 'Full-text search of US patents and published applications for prior-art and freedom-to-operate research.',
+    where: 'ppubs.uspto.gov; keep the query string with the results.', when: 'Prior-art and patent background searches.',
+    tip: 'Hand the results to the attorney; never tell a client an invention is patentable.'},
+  {icon: '💵', name: 'USPTO Fee Schedule', daily: true, href: 'https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule',
+    what: 'The current USPTO fee for every trademark and patent filing, including entity-size discounts.',
+    where: 'uspto.gov → Fees and payment → USPTO fee schedule, checked on the day the filing goes out.', when: 'Preparing filings and cost estimates.',
+    tip: 'Fees change: check the schedule for every filing, never an old checklist.'},
+  {icon: '©️', name: 'U.S. Copyright Office (registration)', href: 'https://www.copyright.gov/registration/',
+    what: 'Copyright registration through the Copyright Office, plus its circulars on what can be registered and how.',
+    where: 'copyright.gov/registration; records at publicrecords.copyright.gov.', when: 'Copyright registration and ownership questions.',
+    tip: 'Collect the deposit copy and authorship facts first; the attorney decides what is claimed.'},
+  {icon: '🌐', name: 'WIPO Madrid Monitor', href: 'https://www.wipo.int/madrid/monitor/en/',
+    what: 'Status of international trademark registrations filed through the Madrid System.',
+    where: 'wipo.int → Madrid Monitor, by international registration number.', when: 'International filings and foreign protection questions.',
+    tip: 'Each designated country has its own deadlines: docket them separately.'},
+  {icon: '🤖', name: 'AI Grader', href: () => '#' + adminNext('lab'),
+    what: 'Grades your work notes and Takeaways against the answer key and rubric, with strengths, gaps and one thing to try next.',
+    where: 'At the end of each Skill Activity, and on the Knowledge Check’s Takeaways.', when: 'Every day.',
+    tip: 'Write the note for the attorney: facts, what you did, what needs a decision.'},
+  {icon: '🏅', name: 'Scorecard', href: '#scorecards',
+    what: 'Your scores across every grading system, the same overall your trainer sees.',
+    where: '🏅 Scorecard in the top bar.', when: 'Any time; Ready at 80% or more with all five days passed.',
+    tip: 'Retake the Knowledge Check: your best attempt counts.'},
+  {icon: '📜', name: 'Revision Log', href: '#updates',
+    what: 'Every slide flagged against current IP law, with the current rule and its sources.',
+    where: 'Admin → Admin Master Control → Revision Log, or the 📜 tag on a flagged slide.', when: 'Before each new cohort, and whenever a rule looks different from what you remember.',
+    tip: 'Re-check the linked source before relying on a fee or a rule.'},
+];
+const ktSeen = () => { try { return localStorage.getItem('ip_knowtools_done') === '1'; } catch (e) { return false; } };
+function toolsPage(n) {
+  const N = TOOLS.length, k = Math.max(1, Math.min(N, n || 1)), t = TOOLS[k - 1], href = typeof t.href === 'function' ? t.href() : t.href, ext = /^https:/.test(href);
+  if (k === N) { try { localStorage.setItem('ip_knowtools_done', '1'); } catch (e) {} }
+  app.innerHTML = `<section class="band"><div class="wrap stack">${backPill()}<div class="kt-deck">
+    <div class="kt-head"><h2>🧰 Know Your Tools</h2><p>Every tool the course uses, one at a time. Open each one as you go, and keep the four marked 🔔 open every time you log in.</p></div>
+    <div class="kt-body">
+      <ol class="kt-list">${TOOLS.map((x, i) => `<li><a href="#tools-${i + 1}" class="${i + 1 === k ? 'on' : ''}"><span>${x.icon}</span>${esc(x.name)}${x.daily ? ' <em title="Open it every time you log in">🔔</em>' : ''}</a></li>`).join('')}</ol>
+      <section class="kt-sheet">
+        <p class="kt-k">Tool ${k} of ${N}${t.daily ? ' · 🔔 open it every time you log in' : ''}</p>
+        <h3>${t.icon} ${esc(t.name)}</h3>
+        <dl><dt>What it is</dt><dd>${esc(t.what)}</dd><dt>Where to find it</dt><dd>${esc(t.where)}</dd><dt>When the course uses it</dt><dd>${esc(t.when)}</dd></dl>
+        <p class="kt-tip">💡 ${esc(t.tip)}</p>
+        <a class="btn pri" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}>Open ${esc(t.name.replace(/ \(.*\)$/, ''))}${ext ? ' ↗' : ' →'}</a>
+      </section>
+    </div></div>
+    <div class="dk-nav">
+      <a class="btn lt ${k === 1 ? 'off' : ''}" href="#tools-${Math.max(1, k - 1)}" ${k === 1 ? 'aria-disabled="true"' : ''}>← Previous</a>
+      <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+      <div class="dots fdots">${TOOLS.map((x, i) => `<a href="#tools-${i + 1}" class="${i + 1 === k ? 'on' : i + 1 < k ? 'past' : ''}" aria-label="${esc(x.name)}"></a>`).join('')}</div>
+      <span class="count">Tool ${k} of ${N}</span>
+      <div class="nextup"><small>Next up</small><b>${k < N ? esc(TOOLS[k].name) : 'Day 1: ' + esc(D[0].title)}</b></div>
+      ${k < N ? `<a class="btn pri" href="#tools-${k + 1}">Next tool →</a>` : `<a class="btn pri" href="#${(resumeTarget() || D[0]) ? 'day-' + (resumeTarget() || D[0]).day : 'overview'}">✅ Start the course →</a>`}
+    </div>
+  </div></section>`;
+}
+
+/* ---------- 🔎 Case Status Online, simulated: the Practice Lab's fictional cases, searchable by receipt number (#case-status, #case-status-RECEIPT) ---------- */
+const CASES = D.flatMap(d => (d.statusRecords || []).map(c => ({...c, r: String(c.id).toUpperCase().replace(/[\s\/,-]/g, ''), day: d.day})));
+const UNFILED = D.flatMap(d => (d.unfiled || []).map(u => ({...u, day: d.day})));
+function caseStatusPage(q) {
+  const row = c => `<button type="button" class="cs-row" data-r="${esc(c.r)}"><span class="cs-rn">${esc(c.r)}</span><span class="cs-w"><b>${esc(c.office)}</b> · ${esc(c.form)} · ${esc(c.who)}<small>Day ${c.day} · ${esc(c.status)}</small></span></button>`;
+  const un = u => `<div class="cs-row off"><span class="cs-rn">— not filed —</span><span class="cs-w"><b>${esc(u.form)}</b> · ${esc(u.who)}<small>Day ${u.day} · ${esc(u.note)}</small></span></div>`;
+  app.innerHTML = `<section class="band"><div class="wrap stack">${pageHead('IP Status Lookup', 'Practice simulator · the Practice Lab’s fictional matters')}
+    <div class="cs">
+      <div class="cs-card">
+        <h2>Check Application Status</h2>
+        <p>Track a trademark application in TSDR, a patent application in Patent Center, or a copyright registration in the Copyright Office's public records, the way you will on real files.</p>
+        <p class="cs-rule">Trademarks use an 8-digit <b>serial number</b>; patent applications an 8-digit <b>application number</b> (series code + 6 digits, entered without the slash or comma); copyright registrations a <b>registration number</b> such as VA0002412345. <b>When a number is entered, the “Check Status” button will be enabled.</b></p>
+        <form id="csf" autocomplete="off"><label for="csr">Enter a Serial, Application or Registration Number</label>
+          <div class="cs-in"><input id="csr" name="csr" maxlength="20" placeholder="${esc(CASES[0]?.r || '99123456')}" spellcheck="false"><button class="btn pri" id="csb" type="submit" disabled>Check Status</button></div></form>
+        <div id="csout" class="cs-out" aria-live="polite"></div>
+        <p class="cs-note">Practice only: these are the course’s fictional client files, not real USPTO or Copyright Office records. For a real matter, use <a href="https://tsdr.uspto.gov/" target="_blank" rel="noopener">TSDR ↗</a>, <a href="https://patentcenter.uspto.gov/" target="_blank" rel="noopener">Patent Center ↗</a> or <a href="https://publicrecords.copyright.gov/" target="_blank" rel="noopener">Copyright Public Records ↗</a>.</p>
+      </div>
+      <div class="cs-dir">
+        <div class="cs-dh"><b>Practice Lab case directory</b><span>Search by client, office, number or day; pick a matter to check it.</span></div>
+        <input id="csq" type="search" placeholder="Search: client, TSDR, patent, copyright, Day 4 …" aria-label="Search the practice matters">
+        <div class="cs-list" id="csl"></div>
+      </div>
+    </div></div></section>`;
+  const inp = document.getElementById('csr'), btn = document.getElementById('csb'), out = document.getElementById('csout'), list = document.getElementById('csl'), qi = document.getElementById('csq');
+  const show = raw => {
+    const v = raw.trim().toUpperCase(); let c;
+    const k = v.replace(/[\s\/,-]/g, '');
+    if (!/^([0-9]{8}|[A-Z]{2,3}[0-9]{7,10})$/.test(k)) out.innerHTML = `<div class="cs-err">That number is not in a valid format. Trademark serial and patent application numbers are 8 digits; copyright registration numbers are letters followed by digits (for example VA0002412345).</div>`;
+    else if (!(c = CASES.find(x => x.r === k))) out.innerHTML = `<div class="cs-err"><b>No record found for ${esc(v)}.</b> Check every digit against the filing receipt or registration certificate. A matter the firm has not filed yet has no number.</div>`;
+    else {
+      out.innerHTML = `<div class="cs-res"><p class="kt-k">${esc(c.office)} · ${esc(c.form)} · Day ${c.day}</p><h3>${esc(c.status)}</h3><p>${esc(c.text)}</p>
+        <div class="cs-h"><b>Case history</b><ol>${c.hist.map(([d, t]) => `<li><span>${d}</span>${esc(t)}</li>`).join('')}</ol></div>
+        <p class="kt-tip">💡 On the file: ${esc(c.tip)}</p></div>`;
+      history.replaceState(null, '', '#case-status-' + c.r);
+    }
+  };
+  const draw = () => { const t = qi.value.trim().toLowerCase(), hit = s => !t || s.toLowerCase().includes(t);
+    const a = CASES.filter(c => hit(`${c.r} ${c.form} ${c.who} ${c.status} day ${c.day}`)), b = UNFILED.filter(u => hit(`${u.form} ${u.who} ${u.note} day ${u.day}`));
+    list.innerHTML = a.map(row).join('') + b.map(un).join('') || '<p class="cs-none">No practice case matches that search.</p>'; };
+  inp.addEventListener('input', () => { btn.disabled = !inp.value.trim(); });
+  document.getElementById('csf').addEventListener('submit', e => { e.preventDefault(); show(inp.value); });
+  list.addEventListener('click', e => { const b = e.target.closest('.cs-row[data-r]'); if (!b) return; inp.value = b.dataset.r; btn.disabled = false; show(b.dataset.r); });
+  qi.addEventListener('input', draw); draw();
+  if (q) { inp.value = q; btn.disabled = false; show(q); }
+}
+
+/* ---------- router ---------- */
+function route() {
+  const h = (location.hash || '#overview').slice(1);
+  app.classList.toggle('fit', /^(overview|practice|checks|admin-control|tools(-\d+)?|case-status(-\w+)?|day-\d(-slides|-s\d+)?)$/.test(h) || !/^(day-|final|scorecards|updates|practice|checks|admin|tools)/.test(h));
+  nav(h);
+  const m = h.match(/^day-(\d)(?:-(slides|notes|lab|quiz|quiz-tk|s(\d+)|lab-(\d)))?$/);
+  const d = m && D.find(x => x.day === +m[1]);
+  if (d) {
+    if (!unlocked(d.day)) { lockedPage(d); app.dataset.day = ''; window.scrollTo(0, 0); return; }
+    const t = m[2];
+    if (!t || t === 'slides' || m[3]) { const k = m[3] ? +m[3] : t === 'slides' ? 1 : 0; if (window._go && document.getElementById('dk') && app.dataset.day == d.day) { window._go(k); return; } deckPage(d, k); app.dataset.day = d.day; window.scrollTo(0, 0); return; }
+    app.dataset.day = '';
+    if (t === 'notes') notes(d);
+    else if (t === 'lab') labHome(d);
+    else if (m[4]) activity(d, +m[4]);
+    else if (t === 'quiz') quizPage(d);
+    else if (t === 'quiz-tk') { quizPage(d, true); return; }
+  } else if (h === 'final') { finalPage(); app.dataset.day = ''; }
+  else if (/^scorecards-(csv|review)$/.test(h)) { location.replace('#admin-' + h.slice(11)); return; }
+  else if (h === 'scorecards') { scorecards(); app.dataset.day = ''; }
+  else if (/^updates(-ba|-sources)?$/.test(h)) { updatesPage(); app.dataset.day = ''; const t = h.endsWith('-ba') ? '.ba' : h.endsWith('-sources') ? '.src' : null;
+    if (t) { const el = document.querySelector(t); if (el) { el.scrollIntoView({block: 'center'}); el.classList.add('flash'); } return; } }
+  else if (/^case-status(-[A-Z0-9]+)?$/i.test(h)) { caseStatusPage(h.slice(12)); app.dataset.day = ''; }
+  else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
+  else if (/^admin(-csv|-review|-rank|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
+  else if (h === 'practice' || h === 'checks') { hub(h); app.dataset.day = ''; }
+  else { overview(); app.dataset.day = ''; }
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+// the day's Previous / Roadmap / Next bar lives in the footer card, as in CM / EA-PA: whatever page renders it, it moves there
+const fnav = document.getElementById('fnav');
+const footNav = () => { const n = app.querySelector('.dk-nav'); if (n) { fnav.replaceChildren(n); fnav.dataset.owner = location.hash; } else if (fnav.firstChild && fnav.dataset.owner !== location.hash && !app.querySelector('#dk')) fnav.replaceChildren(); document.body.classList.toggle('has-fnav', !!fnav.firstChild); };
+new MutationObserver(footNav).observe(app, {childList: true, subtree: true});
+route();
+if (window.claude?.use) boot(); else addEventListener('load', () => setTimeout(boot, 0));
+}
+</script>
+<!-- Opened from the LSH Training Portal: the Portal's one-time sign-in ticket isn't used by this course, so it comes out of the address -->
+<script>try{var u=new URL(location.href);if(u.searchParams.has("ticket")){u.searchParams.delete("ticket");history.replaceState(history.state,"",u.pathname+u.search+u.hash);}}catch(e){}</script>
+<!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
+<script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
+

@@ -1,0 +1,1436 @@
+{
+ "day": 1,
+ "title": "Introduction to Intellectual Property Law",
+ "subtitle": "Foundations of IP practice: what IP is, core terminology, the four main categories and how their rights arise, common practice issues, and how to work with IP clients.",
+ "objective": "To learn the major categories of Intellectual Property, understand their purposes and legal protections, and recognize common issues in IP practice. The session builds core knowledge of copyrights, trademarks, patents, and trade secrets to support deeper learning.",
+ "learningOutcomes": [
+  "You will be able to define intellectual property and explain why IP rights matter to creators and businesses.",
+  "You will be able to use core IP terms correctly, including infringement, use in commerce, novelty, prior art, office action, and work made for hire.",
+  "You will be able to distinguish copyrights, trademarks, patents, and trade secrets by what they protect, how long protection lasts, and how the rights arise.",
+  "You will be able to rank trademarks on the distinctiveness scale from generic and descriptive to suggestive, arbitrary, and fanciful.",
+  "You will be able to spot common issues in IP practice, such as ownership disputes, confusingly similar marks, missed deadlines, and public disclosure before filing.",
+  "You will be able to run a structured IP intake, track deadlines, and route every legal judgment to the supervising attorney."
+ ],
+ "sections": [
+  {
+   "title": "Overview",
+   "start": 1,
+   "end": 3,
+   "summary": "The deck opens with the Day 1 title, the training objective, and the agenda. The day moves from what IP is through terminology, categories, protections, how rights arise, common issues, and working with IP clients.",
+   "keyPoints": [
+    "Day 1 objective: learn the major categories of IP, their purposes and legal protections, and common issues in IP practice.",
+    "The session builds core knowledge of copyrights, trademarks, patents, and trade secrets.",
+    "Agenda: what IP is, common IP terms, the role of IP in business, categories, purpose and legal protections, how IP rights arise, common issues, working with IP clients, and the IP legal assistant's role."
+   ]
+  },
+  {
+   "title": "What IP Is and Why It Matters",
+   "start": 4,
+   "end": 5,
+   "summary": "Intellectual property is defined as creations of the mind that the law protects through specific rights. IP rights matter because they give creators and businesses legal control over their work.",
+   "keyPoints": [
+    "IP covers inventions, brand names, written works, designs, and confidential business information.",
+    "IP rights foster creativity and fair competition by granting legal control to creators and businesses.",
+    "Protection lets owners benefit from ideas, recover investments, and keep a competitive edge."
+   ]
+  },
+  {
+   "title": "Common IP Terms: Rights, Requirements and Marks",
+   "start": 6,
+   "end": 17,
+   "summary": "The first half of the glossary defines the four IP rights and the requirements behind them, such as originality, novelty, non-obviousness, and use in commerce. It also covers the trademark distinctiveness scale, registers, licensing, and USPTO terms like office action, specimen, and notice of allowance.",
+   "keyPoints": [
+    "Copyright requires originality; patents require novelty and non-obviousness; trademark rights are helped by use in commerce.",
+    "Mark strength runs from generic (cannot function as a mark) and descriptive (often needs acquired distinctiveness) to suggestive, arbitrary, and fanciful (the strongest).",
+    "Work made for hire: an employee's work, or certain commissioned works, belongs to the employer or commissioning party as legal author.",
+    "Prior art is information showing an invention was already known before a patent application was filed.",
+    "The Principal Register gives full legal benefits; the Supplemental Register holds marks not yet distinctive enough.",
+    "An office action is a formal USPTO communication explaining issues that must be addressed; maintenance filings (Sections 8 and 9) keep a registration active."
+   ]
+  },
+  {
+   "title": "Common IP Terms: Patents, Enforcement, Licensing and Treaties",
+   "start": 18,
+   "end": 30,
+   "summary": "The second half of the glossary covers patent filings and types, enforcement tools, contract terms, and international treaties. It explains the difference between provisional and non-provisional applications, and terms such as patent pending, freedom to operate, dilution, and genericide.",
+   "keyPoints": [
+    "Ideas are not protected by copyright; only the specific expression is (idea-expression dichotomy).",
+    "A provisional application secures an early filing date but does not become a patent unless followed by a non-provisional application.",
+    "Utility patents protect function, design patents protect ornamental design, and plant patents protect new asexually reproduced plant varieties.",
+    "Patent pending is the status after an application is filed but before it is granted.",
+    "Enforcement tools include cease and desist letters, takedown notices, injunctions, damages, and declaratory judgment actions.",
+    "An assignment transfers ownership; a license grants permission to use IP without transferring ownership.",
+    "International treaties: Berne Convention (copyright), Madrid Protocol (trademarks), and PCT (patents)."
+   ]
+  },
+  {
+   "title": "Role of IP in Business, Innovation, and Creative Industries",
+   "start": 31,
+   "end": 31,
+   "summary": "IP plays five roles for businesses and creators. It supports brand identity, protects technology and creative works, creates revenue, and prevents unfair competition.",
+   "keyPoints": [
+    "Branding and market identity: protecting names, logos, slogans, and brand elements.",
+    "Protection of innovations and technology through patents and related rights.",
+    "Safeguarding creative works such as music, art, writing, films, software, and digital content.",
+    "Revenue and business expansion through licensing, franchising, and collaboration.",
+    "Preventing misuse and unfair competition such as copying, imitation, or theft of ideas."
+   ]
+  },
+  {
+   "title": "Categories of Intellectual Property",
+   "start": 32,
+   "end": 35,
+   "summary": "The four main categories are copyright, trademark, patent, and trade secret. Each slide states what the category protects and what rights it gives.",
+   "keyPoints": [
+    "Copyright protects original works of authorship and gives rights to reproduce, distribute, display, perform, and create derivative works.",
+    "Trademark protects brand identifiers, including names, logos, slogans, colors, sounds, and designs, and helps prevent consumer confusion.",
+    "Patent protects inventions that are novel, useful, and non-obvious, with exclusive rights to make, use, and sell for a limited period.",
+    "Trade secret protects confidential business information that gives a competitive advantage, for as long as it stays secret and safeguarded."
+   ]
+  },
+  {
+   "title": "Purpose and Legal Protections",
+   "start": 36,
+   "end": 39,
+   "summary": "Each IP category has its own purpose and set of legal protections. The slides compare duration and formalities across copyright, trademark, patent, and trade secret.",
+   "keyPoints": [
+    "Copyright: automatic upon creation; generally lasts for the life of the author plus 70 years.",
+    "Trademark: exclusive right to use the mark in commerce; can last indefinitely with proper use and renewal.",
+    "Patent: exclusive rights to make, use, sell, and import; generally 20 years from filing for utility patents; requires formal application and approval.",
+    "Trade secret: protection against theft and misappropriation; no expiration while secrecy is maintained; no registration required."
+   ]
+  },
+  {
+   "title": "How IP Rights Arise",
+   "start": 40,
+   "end": 43,
+   "summary": "Each category's rights arise differently. Copyright arises on fixation, trademark through use in commerce, patents only through an approved application, and trade secrets through confidentiality and reasonable protective steps.",
+   "keyPoints": [
+    "Copyright arises automatically once an original work is fixed in a tangible medium; registration is optional but adds benefits such as statutory damages.",
+    "Trademark rights arise through use in commerce; USPTO registration strengthens rights and gives nationwide protection.",
+    "Patent rights arise only after filing and approval; the slide states no enforceable rights exist until the patent is granted.",
+    "Trade secret rights arise when information is kept confidential with reasonable steps such as NDAs, access controls, and internal policies."
+   ]
+  },
+  {
+   "title": "Common Issues in IP Practice",
+   "start": 44,
+   "end": 53,
+   "summary": "The deck lists ten recurring problems in IP practice, from infringement and misappropriation to missed deadlines and public disclosure. Assistants should recognize these issues so they can flag them early for the attorney.",
+   "keyPoints": [
+    "Infringement can lead to legal disputes, damages, or injunctions.",
+    "Trade secret misappropriation often occurs through employee departures, data breaches, or competitor actions.",
+    "Ownership disputes arise especially in work-for-hire situations, collaborations, and joint ventures.",
+    "Registration and maintenance errors include failing to file or renew trademarks or patents on time.",
+    "Similar names, logos, or works cause trademark conflicts and copyright disputes; IP laws and procedures differ across countries.",
+    "Disclosing an invention publicly before filing may destroy novelty and prevent patent rights."
+   ]
+  },
+  {
+   "title": "Working With IP Clients",
+   "start": 54,
+   "end": 61,
+   "summary": "Eight practices guide how assistants work with IP clients, from understanding needs and conducting intake to managing deadlines and following up. The focus is on complete information, confidentiality, clear explanations, and professional communication.",
+   "keyPoints": [
+    "Identify the type of IP the client needs and clarify goals: protection, enforcement, commercialization, or dispute resolution.",
+    "Strong intake asks structured questions, verifies ownership and contributors, collects samples, and checks for previous filings.",
+    "Manage expectations: patents take years, trademarks may face refusals or opposition, and some ideas cannot be protected.",
+    "Keep files secure, use NDAs, and never discuss client matters publicly or with unauthorized personnel.",
+    "Track priority dates, filing deadlines, renewal dates, and office action due dates.",
+    "Provide updates, follow up for missing documents, and stay professional in all communications."
+   ]
+  },
+  {
+   "title": "IP Intake Form",
+   "start": 62,
+   "end": 62,
+   "summary": "The deck shows a sample IP client intake form. Its eight sections capture who the client is, what they want to protect, how it was created and used, prior filings, problems, and available documents.",
+   "keyPoints": [
+    "Sections cover client information and the reason for the visit.",
+    "The checklist of assets includes names, logos, slogans, creative works, software, inventions, secret business information, and packaging.",
+    "It asks when the work was created or first used and whether anyone else helped create it.",
+    "It captures prior filings, current use, problems such as copying or legal letters, and documents the client can share."
+   ]
+  },
+  {
+   "title": "Skill Builder: Myth or Fact",
+   "start": 63,
+   "end": 67,
+   "summary": "Five myth-or-fact statements test common client misconceptions about IP. Each statement maps to a rule taught earlier in the day.",
+   "keyPoints": [
+    "'A logo is protected the moment you create it.'",
+    "'Two businesses can have the same name if they're in different industries.'",
+    "'You can patent an idea.'",
+    "'Using 10% of a song is always fair use.'",
+    "'Anything posted online is free to use.'"
+   ]
+  },
+  {
+   "title": "Skill Builder: Fix the Mistakes",
+   "start": 68,
+   "end": 73,
+   "summary": "A scenario about the startup GlowBerry Skincare asks learners to spot five IP mistakes made before launch. The mistakes touch copyright, trademark, trade secret, patent, and ownership issues.",
+   "keyPoints": [
+    "Using a Google Images photo as a label background because it is 'on the internet.'",
+    "Choosing the name 'PureGlow' without a search, despite an existing registered mark in the beauty industry.",
+    "Sharing a secret formula with friends before talking to a lawyer.",
+    "Claiming to 'have a patent' after posting the concept on social media.",
+    "Hiring a freelance logo designer without a contract and assuming automatic ownership."
+   ]
+  },
+  {
+   "title": "Closing",
+   "start": 74,
+   "end": 74,
+   "summary": "The deck closes with a thank-you slide. It shows the Legal Support Help logo and an IP word cloud.",
+   "keyPoints": [
+    "End of Day 1: Introduction to Intellectual Property Law.",
+    "Day 1 builds the foundation for deeper study of copyrights, trademarks, patents, and trade secrets.",
+    "The closing word cloud recaps the day's themes: copyright, trademarks, patents, trade secret, licensing, and innovation."
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Intellectual Property (IP)",
+   "definition": "Legal rights protecting creations of the mind, such as inventions, artistic works, brand names, and confidential information."
+  },
+  {
+   "term": "Copyright",
+   "definition": "Protection for original works of authorship such as books, music, art, film, and software; arises automatically when the work is fixed in a tangible medium."
+  },
+  {
+   "term": "Trademark",
+   "definition": "A word, logo, symbol, or design that identifies and distinguishes a brand's goods or services; rights arise through use in commerce."
+  },
+  {
+   "term": "Patent",
+   "definition": "A government-granted right giving an inventor exclusive control over a novel, useful, and non-obvious invention for a limited time."
+  },
+  {
+   "term": "Trade Secret",
+   "definition": "Confidential business information, such as formulas, processes, or customer lists, that gives a competitive advantage and is protected as long as it stays secret."
+  },
+  {
+   "term": "Use in Commerce",
+   "definition": "The actual sale or offering of goods or services under a mark, which helps establish trademark rights."
+  },
+  {
+   "term": "Work Made for Hire",
+   "definition": "A work produced by an employee during employment or certain commissioned works, where the employer or commissioning party is the legal author."
+  },
+  {
+   "term": "Prior Art",
+   "definition": "Any information or evidence showing an invention was already known before a patent application was filed."
+  },
+  {
+   "term": "Office Action",
+   "definition": "A formal written communication from the USPTO explaining issues with a trademark or patent application that must be addressed."
+  },
+  {
+   "term": "Specimen",
+   "definition": "A real-world example showing how a trademark is used in commerce, such as labels, packaging, or website pages."
+  },
+  {
+   "term": "Provisional Patent Application",
+   "definition": "A temporary filing that secures an early filing date but does not become a patent unless followed by a non-provisional application."
+  },
+  {
+   "term": "Patent Pending",
+   "definition": "The status of an invention after a patent application is filed but before it is granted."
+  },
+  {
+   "term": "Fanciful Mark",
+   "definition": "A completely invented term used as a trademark; the strongest category of mark."
+  },
+  {
+   "term": "Generic Mark",
+   "definition": "A term that cannot function as a trademark because it names a general category of goods or services (e.g., 'Soap' for soap)."
+  },
+  {
+   "term": "Misappropriation",
+   "definition": "Unauthorized use or theft of trade secrets or proprietary information."
+  },
+  {
+   "term": "Assignment",
+   "definition": "The transfer of ownership rights in IP from one party to another, usually by an assignment agreement and recorded with the USPTO or Copyright Office."
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "Intellectual Property Law - Day 1",
+   "text": "Title slide: 'Intellectual Property Law, Day 1' with the Legal Support Help logo, beside images of hands cupped around a drawing of a brain and an 'Intellectual Property Rights' document with a gavel."
+  },
+  {
+   "n": 2,
+   "title": "Objective",
+   "text": "Objective for Introduction to Intellectual Property Law: to learn the major categories of IP, understand their purposes and legal protections, and recognize common issues in IP practice. The session builds core knowledge of copyrights, trademarks, patents, and trade secrets to support deeper learning."
+  },
+  {
+   "n": 3,
+   "title": "Training Agenda",
+   "text": "Agenda: What IP is and why it matters; Common IP Terms; Role of IP in business, innovation, and creative industries; Categories of Intellectual Property; Purpose and Legal Protections; How IP Rights Arise; Common Issues in IP Practice; Working With IP Clients; Overview of the IP Legal Assistant's Role."
+  },
+  {
+   "n": 4,
+   "title": "What Is Intellectual Property",
+   "text": "Intellectual Property (IP) refers to creations of the mind, such as inventions, brand names, written works, designs, and confidential business information, that the law protects through specific rights."
+  },
+  {
+   "n": 5,
+   "title": "Why IP Matters",
+   "text": "IP rights foster creativity and fair competition by granting legal control to creators and businesses over their work. This protection allows them to benefit from ideas, recover investments, and maintain a competitive edge."
+  },
+  {
+   "n": 6,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Intellectual Property (IP): legal rights protecting creations of the mind, such as inventions, artistic works, brand names, and confidential information; Copyright: a form of protection for original creative works like literature, music, art, and software; Trademark: a word, logo, symbol, or design that identifies and distinguishes a brand's goods or services; Patent: a government-granted right to an inventor, giving exclusive control over a new invention for a limited time."
+  },
+  {
+   "n": 7,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Trade Secret: confidential business information that provides a competitive advantage, such as formulas, processes, customer lists, or strategies; Infringement: unauthorized use of someone's IP rights, such as copying, selling, or using protected material without permission; Originality: a requirement for copyright protection, meaning the work is independently created and shows minimal creativity; Use in Commerce: the actual sale or offering of goods or services under a mark, which helps establish trademark rights."
+  },
+  {
+   "n": 8,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Novelty: a patent requirement meaning the invention must be new and not previously disclosed; Non-Obviousness: a patent requirement meaning the invention must not be an obvious variation of existing technology; Licensing: a legal agreement allowing someone else to use IP in exchange for payment or under specific terms; Confidentiality Agreement (NDA): a contract requiring parties to keep certain information secret, commonly used to protect trade secrets."
+  },
+  {
+   "n": 9,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Public Domain: creative works not protected by copyright, often because protection expired or the creator intentionally released them; Fair Use: a legal doctrine allowing limited use of copyrighted material without permission for purposes such as education, commentary, or parody; Registration: the formal process of filing for legal recognition of IP (e.g., trademark or patent), providing stronger enforcement rights; Work Made for Hire: a work produced by an employee during employment or certain commissioned works, where the employer or commissioning party is the legal author."
+  },
+  {
+   "n": 10,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Public Disclosure: any form of making an invention or creative work available to the public; it can impact patent eligibility or affect trade secret protection; Derivative Work: a new, modified, or adapted version of a preexisting copyrighted work (e.g., a movie adaptation of a book); Generic Mark: a term that cannot function as a trademark because it refers to a general category of goods or services (e.g., 'Soap' for soap); Descriptive Mark: a mark that directly describes a feature or quality of the goods or services and often requires proof of acquired distinctiveness to gain protection."
+  },
+  {
+   "n": 11,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Suggestive Mark: a mark that hints at a quality of the goods or services without describing them directly; generally protectable without additional proof; Arbitrary Mark: a common word used in an unrelated way (e.g., 'Apple' for computers); strongly protectable; Fanciful Mark: a completely invented or made-up term (e.g., 'Kodak'); the strongest category of mark; Cease & Desist Letter: a formal demand to stop infringing activity or unauthorized IP use."
+  },
+  {
+   "n": 12,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Prior Art: any information or evidence showing an invention was already known before a patent application was filed; USPTO: the United States Patent and Trademark Office, the federal agency responsible for examining patent applications and registering trademarks; DMCA: the Digital Millennium Copyright Act, a U.S. law addressing digital copyright issues, including takedown procedures for online content; Passing Off: a trademark violation where a party misrepresents its goods or services as those of another brand."
+  },
+  {
+   "n": 13,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Misappropriation: unauthorized use or theft of trade secrets or proprietary information; Notice of Allowance: an official USPTO document indicating a trademark has been approved pending final requirements; Specimen: a real-world example showing how a trademark is used in commerce (labels, packaging, website pages, etc.); Assignment: the transfer of ownership rights in IP from one party to another."
+  },
+  {
+   "n": 14,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Exclusive License: a license that gives one party sole rights to use the IP under specific terms; Non-Exclusive License: allows multiple parties to use the IP simultaneously under separate agreements; Public Performance: a copyrighted work performed or displayed publicly (music, film, etc.), typically requiring permission unless an exception applies; Plagiarism: using someone else's work or ideas without proper attribution; not always the same as infringement but often related."
+  },
+  {
+   "n": 15,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Domain Name Disputes: conflicts over web domain ownership, often involving trademark claims; Trade Dress: the visual appearance or design of a product or its packaging that signifies its source; it can be protected under trademark law; Term of Protection: the duration for which IP rights remain in effect, which varies by category; Enforcement: legal actions taken to protect IP rights, including lawsuits, takedowns, and administrative filings."
+  },
+  {
+   "n": 16,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Intellectual Property Portfolio: a collection of a company's IP assets (copyrights, trademarks, patents, and trade secrets) managed strategically to support business goals; Prior Use: evidence that a trademark or invention was used before another party's filing or claim, sometimes giving priority or defense rights; Supplemental Register: a secondary U.S. trademark register for marks not yet distinctive enough for the Principal Register but that may gain distinctiveness over time; Principal Register: the primary U.S. trademark register, providing full legal benefits, including nationwide protection and stronger enforcement rights."
+  },
+  {
+   "n": 17,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Office Action: a formal written communication from the USPTO explaining issues with a trademark or patent application that must be addressed; Distinctiveness: a mark's ability to identify the source of goods or services; fanciful, arbitrary, and suggestive marks have high distinctiveness; Maintenance Filings: periodic filings required to keep a registered trademark active (e.g., Section 8 and Section 9 renewals); Spec Script / Deposit Copy: a sample of the creative work submitted during copyright registration."
+  },
+  {
+   "n": 18,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Idea-Expression Dichotomy: a copyright rule that ideas themselves are not protected, only the specific expression of those ideas; Functional Features: utilitarian rather than aesthetic elements of a product; they generally cannot be protected by trademark or trade dress; Patent Claims: the specific legal description in a patent that defines the scope of protection for the invention; Provisional Patent Application: a temporary filing that secures an early filing date but does not itself become a patent unless followed by a non-provisional application."
+  },
+  {
+   "n": 19,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Non-Provisional Patent Application: the formal application that undergoes complete examination before a patent is granted; Utility Patent: protects the functional aspects of an invention: new machines, processes, compositions, or improvements; Design Patent: protects the ornamental or aesthetic design of a functional item; Plant Patent: granted for new, distinct, asexually reproduced plant varieties."
+  },
+  {
+   "n": 20,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Trade Secret Audit: a review of a company's processes and information to identify which assets qualify as trade secrets and ensure they are properly protected; Reverse Engineering: legally analyzing a product to understand its design or functionality; generally allowed unless prohibited by agreement; Takedown Notice: a formal request under laws like the DMCA to remove infringing content from online platforms; Dilution: harm that occurs when a famous mark's distinctiveness is weakened, even without confusion (e.g., using 'Nike' for unrelated products)."
+  },
+  {
+   "n": 21,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Counterfeiting: producing and selling goods with identical or highly similar marks intending to deceive consumers; a severe trademark violation; Parody: commentary or humor using aspects of a copyrighted or trademarked work; may qualify as fair use depending on context; Creative Commons Licensing: a set of licenses allowing creators to permit certain uses of their work while retaining rights; Open Source License: a license that allows software to be freely used, modified, and shared under specific conditions."
+  },
+  {
+   "n": 22,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Attribution: credit given to the original creator when using their work; required under certain licenses or ethical guidelines; Non-Disclosure Clause: a confidentiality provision embedded in broader agreements to protect trade secrets; Declaratory Judgment: a legal action asking a court to declare rights, often used when someone accused of infringement seeks a ruling of non-infringement; Injunction: a court order stopping someone from continuing infringing activities."
+  },
+  {
+   "n": 23,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Damages: monetary compensation awarded for IP infringement, sometimes including statutory or enhanced damages; Assignment Recordation: filing documentation with the USPTO or Copyright Office to officially record a transfer of ownership; Incontestability: a status granted to a registered trademark after five years of continuous use, limiting challenges to the mark's validity; Cease and Desist: a formal demand to stop an alleged infringement, often the first step before litigation."
+  },
+  {
+   "n": 24,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Right of Publicity: protects an individual's name, image, or likeness from being used commercially without permission; Secondary Meaning: when a descriptive mark becomes associated with a particular source over time, gaining trademark protection; Assignment Agreement: a contract transferring ownership of IP from one party to another; Licensing Agreement: a contract granting permission to use IP under specific terms without transferring ownership."
+  },
+  {
+   "n": 25,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Non-Compete Clause: a contractual restriction preventing someone from competing or using proprietary knowledge after leaving a business; IP Audit: a systematic review of a company's IP assets to ensure proper protection, management, and enforcement; Freedom to Operate (FTO): an analysis to determine whether a product or process can be commercially developed without infringing third-party IP rights; Patent Pending: the status of an invention after a patent application is filed but before it is granted."
+  },
+  {
+   "n": 26,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Statutory Invention Registration: a public disclosure of an invention (historically used in the U.S.) that prevents others from patenting it; Prior Art Search: research to identify existing inventions or works that could impact patentability; Exclusivity Period: the timeframe during which the IP owner has exclusive rights to use or license the creation; Genericide: when a trademark becomes so commonly used that it loses protection (e.g., 'Aspirin' in the U.S.)."
+  },
+  {
+   "n": 27,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Licensing Fee / Royalty: payment made by a licensee to a licensor for the right to use its IP; Non-Disclosure Agreement (NDA): a legal contract that prevents parties from disclosing confidential information; Assignment Recordation: officially filing the transfer of IP ownership with the relevant government office; Provisional Rights: limited rights granted to a patent applicant that allow for potential compensation if the patent is granted."
+  },
+  {
+   "n": 28,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Trade Dress Infringement: unauthorized use of the distinctive visual appearance of a product or packaging; Domain Squatting: registering a domain name similar to a trademarked brand with the intent to profit or mislead; Anti-Cybersquatting Consumer Protection Act (ACPA): a U.S. law protecting trademark owners against bad-faith domain name registration; Licensing Territory: the geographic area in which a licensee is authorized to use the IP."
+  },
+  {
+   "n": 29,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Field of Use: the specific market or industry sector where a licensee is permitted to use the IP; Trade Secret Misappropriation: illegal acquisition or use of confidential business information; Berne Convention: an international treaty governing copyright protection across member countries; Madrid Protocol: an international treaty allowing trademark protection in multiple countries through a single application."
+  },
+  {
+   "n": 30,
+   "title": "Basic Terms",
+   "text": "Basic Terms card slide. Patent Cooperation Treaty (PCT): an international treaty simplifying the filing of patent applications in multiple countries; Digital Rights Management (DRM): technologies used to control access to and use of digital IP, such as software or media; Copyright Notice: a statement indicating ownership of a copyrighted work (e.g., '(c) 2025 Author Name'); Work-for-Hire Agreement: a contract defining that work created by an individual is legally owned by the employer or commissioning party."
+  },
+  {
+   "n": 31,
+   "title": "Role of IP in Business, Innovation, and Creative Industries",
+   "text": "Five roles of IP: (1) Branding and market identity, protecting names, logos, slogans, and brand elements; (2) Protection of innovations and technology through patents and related rights; (3) Safeguarding creative works such as music, art, writing, films, software, and digital content through copyright. (4) Revenue and business expansion through licensing, franchising, and collaboration; and (5) Preventing misuse and unfair competition, such as copying, imitation, or theft of ideas."
+  },
+  {
+   "n": 32,
+   "title": "Categories of IP: Copyright",
+   "text": "Copyright protects original works of authorship such as books, music, art, film, software, and other creative expressions. It gives the creator exclusive rights to reproduce, distribute, display, perform, and create derivative works."
+  },
+  {
+   "n": 33,
+   "title": "Categories of IP: Trademark",
+   "text": "Trademark protects brand identifiers (names, logos, slogans, colors, sounds, and designs) that distinguish goods or services in the marketplace. It helps prevent consumer confusion and protects brand reputation."
+  },
+  {
+   "n": 34,
+   "title": "Categories of IP: Patent",
+   "text": "Patents protect inventions, new processes, machines, designs, or improvements that are novel, useful, and non-obvious. A patent gives the inventor exclusive rights to make, use, and sell the invention for a limited period."
+  },
+  {
+   "n": 35,
+   "title": "Categories of IP: Trade Secret",
+   "text": "Trade secret law protects confidential business information that provides a competitive advantage, such as formulas, methods, processes, customer lists, and strategies. Protection lasts as long as the information remains secret and properly safeguarded."
+  },
+  {
+   "n": 36,
+   "title": "Purpose and Legal Protections: Copyright",
+   "text": "Purpose: to protect original creative works and encourage continued artistic and literary creation. Legal protections: automatic upon creation; the right to reproduce, distribute, perform, display, and create derivative works; protection generally lasts for the life of the author plus 70 years."
+  },
+  {
+   "n": 37,
+   "title": "Purpose and Legal Protections: Trademark",
+   "text": "Purpose: to protect brand identity and prevent consumer confusion in the marketplace. Legal protections: the exclusive right to use the mark in commerce, protection against confusingly similar marks, and protection that can last indefinitely with proper use and renewal."
+  },
+  {
+   "n": 38,
+   "title": "Purpose and Legal Protections: Patent",
+   "text": "Purpose: to protect new inventions and encourage technological advancement by granting temporary exclusive rights. Legal protections: exclusive rights to make, use, sell, and import the invention; generally 20 years from filing for utility patents; requires a formal application and approval."
+  },
+  {
+   "n": 39,
+   "title": "Purpose and Legal Protections: Trade Secret",
+   "text": "Purpose: to protect confidential business information that provides competitive value. Legal protections: protection against theft, misappropriation, or unauthorized disclosure; no expiration as long as secrecy is maintained; no registration required."
+  },
+  {
+   "n": 40,
+   "title": "How IP Rights Arise: Copyright",
+   "text": "Copyright protection arises automatically as soon as an original work is created and fixed in a tangible medium (e.g., writing, recording, digital file). Registration is optional but provides additional legal benefits, such as the ability to sue for statutory damages."
+  },
+  {
+   "n": 41,
+   "title": "How IP Rights Arise: Trademark",
+   "text": "Trademark rights arise through use in commerce, meaning the mark is actively used to identify goods or services. Registration with the USPTO or a local trademark office strengthens rights, provides nationwide protection, and simplifies enforcement."
+  },
+  {
+   "n": 42,
+   "title": "How IP Rights Arise: Patent",
+   "text": "Patent rights arise only after filing a patent application and receiving approval from the patent office. The invention must be novel, useful, and non-obvious, and no enforceable rights exist until the patent is officially granted."
+  },
+  {
+   "n": 43,
+   "title": "How IP Rights Arise: Trade Secret",
+   "text": "Trade secret rights arise when information is kept confidential and reasonable steps are taken to protect it (e.g., NDAs, access controls, internal policies). Protection lasts as long as secrecy is maintained, and no registration is required."
+  },
+  {
+   "n": 44,
+   "title": "Common Issues: Infringement",
+   "text": "Infringement is the unauthorized use, reproduction, or sale of protected IP (copyright, trademark, patent, or trade secret). It can lead to legal disputes, damages, or injunctions."
+  },
+  {
+   "n": 45,
+   "title": "Common Issues: Misappropriation of Trade Secrets",
+   "text": "Misappropriation is the theft or unauthorized disclosure of confidential business information. It often occurs through employee departures, data breaches, or competitor actions."
+  },
+  {
+   "n": 46,
+   "title": "Common Issues: Ownership Disputes",
+   "text": "Ownership disputes are conflicts over who owns the IP, especially in work-for-hire situations, collaborations, or joint ventures."
+  },
+  {
+   "n": 47,
+   "title": "Common Issues: Registration & Maintenance Errors",
+   "text": "Registration and maintenance errors include failing to file or renew trademarks or patents on time and improperly documenting copyrights or trade secrets."
+  },
+  {
+   "n": 48,
+   "title": "Common Issues: Inadequate IP Protection",
+   "text": "Inadequate IP protection includes not filing for patents, trademarks, or copyrights when appropriate, and poorly drafted agreements, NDAs, or licensing terms."
+  },
+  {
+   "n": 49,
+   "title": "Common Issues: Confusing Similar Marks or Works",
+   "text": "Trademark conflicts or copyright disputes can arise from similar names, logos, or creative works."
+  },
+  {
+   "n": 50,
+   "title": "Common Issues: International IP Challenges",
+   "text": "IP laws differ across countries, so what is protected in one jurisdiction may not be protected in another. Enforcement and registration processes also vary internationally."
+  },
+  {
+   "n": 51,
+   "title": "Common Issues: Licensing & Contractual Issues",
+   "text": "Ambiguous license terms or rights may lead to misuse or litigation. Failure to monitor licensee compliance is another common problem."
+  },
+  {
+   "n": 52,
+   "title": "Common Issues: Digital & Online Infringement",
+   "text": "Digital and online infringement includes unauthorized online distribution of copyrighted material and domain squatting or cybersquatting on trademarked names."
+  },
+  {
+   "n": 53,
+   "title": "Common Issues: Public Disclosure & Patentability Risks",
+   "text": "Disclosing inventions publicly before filing a patent application may destroy novelty and prevent patent rights."
+  },
+  {
+   "n": 54,
+   "title": "Working With IP Clients: Understanding Client Needs",
+   "text": "IP clients often come with creative, technical, or brand-related concerns. Effective assistants identify what type of IP the client actually needs (copyright, trademark, patent, trade secret), clarify the client's goals (protection, enforcement, commercialization, or dispute resolution), and gather complete information about the creation, invention, or brand."
+  },
+  {
+   "n": 55,
+   "title": "Working With IP Clients: Conducting Effective Intake",
+   "text": "Strong intake helps prevent confusion and errors. Key tasks: asking structured questions about the IP asset (creation date, use, description, originality); verifying ownership, contributors, and employment relationships; collecting samples, drawings, prototypes, or brand materials; and checking for previous registrations or filings."
+  },
+  {
+   "n": 56,
+   "title": "Working With IP Clients: Managing Client Expectations",
+   "text": "IP matters involve timelines and costs clients must understand: patents can take years to prosecute; trademarks may face refusals or opposition; copyright registration can be straightforward but enforcement requires evidence; and some ideas cannot be protected (e.g., abstract concepts, generic marks)."
+  },
+  {
+   "n": 57,
+   "title": "Working With IP Clients: Confidentiality & Security",
+   "text": "Clients trust you with sensitive business information. Keep documents and digital files secure, use NDAs and confidentiality practices, and avoid discussing client matters publicly or with unauthorized personnel."
+  },
+  {
+   "n": 58,
+   "title": "Working With IP Clients: Explaining Processes Clearly",
+   "text": "Clients may not understand IP terminology, so you must be able to simplify what each IP right does and does not cover, the steps in the registration process, expected timelines, required documents, and potential challenges or risks."
+  },
+  {
+   "n": 59,
+   "title": "Working With IP Clients: Managing Documentation & Deadlines",
+   "text": "IP filings are heavily deadline-driven. Assistants must track priority dates, filing deadlines, renewal dates, and office action due dates; maintain organized files and correspondence; and prepare accurate forms, declarations, and supporting documents."
+  },
+  {
+   "n": 60,
+   "title": "Working With IP Clients: Inventors, Creators, and Brand Owners",
+   "text": "Different client types require different approaches. Inventors may need help documenting prototypes or describing technical features; artists and creators often need help understanding what parts of their work are protected; business owners focus on brand identity, licensing, and competitive advantages."
+  },
+  {
+   "n": 61,
+   "title": "Working With IP Clients: Communication & Follow-Up",
+   "text": "Clear communication builds trust. Provide updates on filings, office actions, or required client tasks; follow up for missing documents or clarifications; and maintain professionalism in emails, calls, and written summaries."
+  },
+  {
+   "n": 62,
+   "title": "IP Intake Form",
+   "text": "A sample Intellectual Property Client Intake Form with eight sections: Your Information; What Brings You In Today; What Type of Idea, Work, or Brand You Want to Protect (business name or logo, slogan, creative work, software, product idea or invention, secret business information, packaging or design); Tell Us About Your Idea or Work (what it is, when created or first used, whether anyone else helped). It continues with Have You Filed Anything Before; How Are You Using This Idea or Work Now; Any Problems or Concerns (copying, received a legal letter, etc.); and Documents You Can Share (examples, logo files, contracts, proof of use, past applications, letters from others)."
+  },
+  {
+   "n": 63,
+   "title": "Skill Builder: Myth or Fact? Logos",
+   "text": "Myth or Fact exercise: 'A logo is protected the moment you create it.'"
+  },
+  {
+   "n": 64,
+   "title": "Skill Builder: Myth or Fact? Same Name",
+   "text": "Myth or Fact exercise: 'Two businesses can have the same name if they're in different industries.'"
+  },
+  {
+   "n": 65,
+   "title": "Skill Builder: Myth or Fact? Patenting Ideas",
+   "text": "Myth or Fact exercise: 'You can patent an idea.'"
+  },
+  {
+   "n": 66,
+   "title": "Skill Builder: Myth or Fact? Fair Use",
+   "text": "Myth or Fact exercise: 'Using 10% of a song is always fair use.'"
+  },
+  {
+   "n": 67,
+   "title": "Skill Builder: Myth or Fact? Online Content",
+   "text": "Myth or Fact exercise: 'Anything posted online is free to use.'"
+  },
+  {
+   "n": 68,
+   "title": "Skill Builder: Fix the Mistakes - Scenario",
+   "text": "Fix the Mistakes scenario: a startup called GlowBerry Skincare is preparing to launch its first product."
+  },
+  {
+   "n": 69,
+   "title": "Fix the Mistakes: Label Photo",
+   "text": "To build their brand quickly, GlowBerry downloaded a high-quality photo from Google Images to use as their product label background, assuming it was okay because the photo is 'on the internet.'"
+  },
+  {
+   "n": 70,
+   "title": "Fix the Mistakes: Product Name",
+   "text": "GlowBerry decided to name the product 'PureGlow' without checking whether anyone else was using that name. A quick search shows there is already a registered trademark for 'PureGlow' in the beauty industry."
+  },
+  {
+   "n": 71,
+   "title": "Fix the Mistakes: Shared Formula",
+   "text": "The founder says she invented a unique moisturizing formula, but before talking to a lawyer she shared the recipe with her friends to 'get feedback.'"
+  },
+  {
+   "n": 72,
+   "title": "Fix the Mistakes: Social Media Patent Claim",
+   "text": "GlowBerry claims they 'have a patent now' because they posted the formula concept on social media with a caption saying 'Our new invention!'"
+  },
+  {
+   "n": 73,
+   "title": "Fix the Mistakes: Freelance Logo",
+   "text": "GlowBerry hired a freelance graphic designer to create their logo but never signed a contract, assuming they automatically own the design."
+  },
+  {
+   "n": 74,
+   "title": "Thank You",
+   "text": "Closing slide: 'Thank You!!' with the Legal Support Help logo and an Intellectual Property word-cloud image (copyright, trademarks, patents, trade secret, licensing, innovation)."
+  }
+ ],
+ "updates": [
+  {
+   "slides": [
+    40,
+    36
+   ],
+   "kind": "Clarification",
+   "title": "Registration is still needed before most copyright lawsuits",
+   "text": "Copyright exists on fixation, but for U.S. works the Copyright Office must register (or refuse) the claim before the owner can file an infringement suit, as the Supreme Court held in Fourth Estate v. Wall-Street.com (2019). Statutory damages and attorney's fees are generally available only if the work was registered before the infringement began or within three months of first publication.",
+   "sources": [
+    {
+     "label": "17 U.S.C. 411 (registration and infringement actions)",
+     "url": "https://www.law.cornell.edu/uscode/text/17/411"
+    },
+    {
+     "label": "17 U.S.C. 412 (registration as prerequisite to certain remedies)",
+     "url": "https://www.law.cornell.edu/uscode/text/17/412"
+    }
+   ]
+  },
+  {
+   "slides": [
+    6,
+    7,
+    32
+   ],
+   "kind": "Clarification",
+   "title": "Copyright requires a human author, including for AI-assisted work",
+   "text": "The Copyright Office protects only works of human authorship. Its January 2025 report on copyrightability says material generated by AI without sufficient human control is not protectable, while human selection, arrangement, or modification can be. In March 2025 the D.C. Circuit in Thaler v. Perlmutter upheld the refusal to register a work listing an AI system as its sole author.",
+   "sources": [
+    {
+     "label": "U.S. Copyright Office: Copyright and Artificial Intelligence",
+     "url": "https://www.copyright.gov/ai/"
+    }
+   ]
+  },
+  {
+   "slides": [
+    23
+   ],
+   "kind": "Clarification",
+   "title": "Incontestability is not automatic after five years",
+   "text": "A mark on the Principal Register becomes incontestable only if it has been in continuous use for five consecutive years after registration and the owner files a Section 15 declaration. Even then, some challenges remain, such as genericness, functionality, abandonment, and fraud.",
+   "sources": [
+    {
+     "label": "15 U.S.C. 1065 (incontestability)",
+     "url": "https://www.law.cornell.edu/uscode/text/15/1065"
+    }
+   ]
+  },
+  {
+   "slides": [
+    13
+   ],
+   "kind": "Clarification",
+   "title": "A trademark Notice of Allowance applies to intent-to-use applications",
+   "text": "In trademark practice the USPTO issues a Notice of Allowance only for intent-to-use (Section 1(b)) applications, after the mark survives the opposition period. It is not a registration: the applicant must then file a Statement of Use showing use in commerce (or request an extension) within six months of the notice.",
+   "sources": [
+    {
+     "label": "15 U.S.C. 1063 (opposition; notice of allowance)",
+     "url": "https://www.law.cornell.edu/uscode/text/15/1063"
+    },
+    {
+     "label": "15 U.S.C. 1051 (application and statement of use)",
+     "url": "https://www.law.cornell.edu/uscode/text/15/1051"
+    }
+   ]
+  },
+  {
+   "slides": [
+    42,
+    27
+   ],
+   "kind": "Clarification",
+   "title": "Published applications can give provisional rights",
+   "text": "Slide 42 says no enforceable rights exist until grant. That is true for suing, but once a patent issues, the owner may recover a reasonable royalty for use that occurred after the application was published, if the infringer had actual notice and the issued claims are substantially identical to the published ones. These are the provisional rights described on slide 27.",
+   "sources": [
+    {
+     "label": "35 U.S.C. 154(d) (provisional rights)",
+     "url": "https://www.law.cornell.edu/uscode/text/35/154"
+    }
+   ]
+  }
+ ],
+ "practiceLab": {
+  "title": "Practice Lab: The Brightfern Botanics File",
+  "role": "IP legal assistant at Raman IP Law Group",
+  "caseFile": {
+   "client": "Brightfern Botanics LLC (founder and CEO Leila Marchetti)",
+   "matter": "New-client IP intake: FERNLY trademark application, logo ownership, formula confidentiality, and an unfiled tablet invention",
+   "summary": "Brightfern Botanics LLC is a Portland, Oregon startup that makes plant-based cleaning tablets under the FERNLY brand and plans a national launch in March 2027. Founder Leila Marchetti filed a trademark application for FERNLY herself in May 2026 and has just received a USPTO office action. A freelance designer created the logo without a written contract, the secret formula has been shared with several people, and the company showed its new two-layer tablet at a trade expo before filing anything. Atty. Priya Raman is handling the matter. Today, December 3, 2026, the intake form, a clearance search, client e-mails, and the office action are on your desk. Your job is to organize the file, docket deadlines, and flag issues; every legal judgment goes to Atty. Raman."
+  },
+  "activities": [
+   {
+    "id": "d1a1",
+    "title": "Screening the Intake and Sorting the IP Assets",
+    "minutes": 10,
+    "slideRefs": [
+     15,
+     32,
+     33,
+     34,
+     35,
+     54,
+     62
+    ],
+    "brief": "Atty. Raman meets Leila Marchetti of Brightfern Botanics on Monday and wants the intake form sorted by IP category before then. Read Exhibit 1 and match each asset to the category the training describes. You are only organizing the file. Atty. Raman decides what to file and how to protect each asset.",
+    "exhibits": [
+     {
+      "label": "Exhibit 1 - Completed IP client intake form",
+      "content": "RAMAN IP LAW GROUP - INTELLECTUAL PROPERTY CLIENT INTAKE FORM\nDate received: 11/30/2026\nResponsible attorney: Atty. Priya Raman\n\n1. YOUR INFORMATION\nName / Business Name: Brightfern Botanics LLC\nBest Contact Person: Leila Marchetti, Founder and CEO\nAddress: 418 Alder Street, Suite 2, Portland, OR 97205\nWebsite / Social Media: brightfernbotanics.com; @brightfernhome\n\n2. WHAT BRINGS YOU IN TODAY?\n\"We launch our first national product line in March 2027 and want everything protected before we go big.\"\n\n3. WHAT DO YOU WANT TO PROTECT?\n[x] Business name or logo: FERNLY name and fern-leaf logo\n[x] Slogan or tagline: \"Clean Like the Forest Floor\"\n[x] Creative work: label artwork and product photos\n[x] Product idea or invention: self-dissolving cleaning tablet with a two-layer core\n[x] Secret business information: plant-enzyme formula and supplier list\n[x] Product packaging or design: refill tin shaped like a fern frond\n\n4. TELL US ABOUT YOUR IDEA OR WORK\nWhat is it? Plant-based cleaning tablets that dissolve in water to make spray cleaner.\nWhen created / first used? Formula finished 02/2026. FERNLY used on test sales at farmers markets since 06/2026.\nDid anyone else help create it? [x] Yes: logo and label artwork by freelance designer Tomas Reyes (no written contract). Tablet design developed with engineer Dana Whitfield (employee since 01/2026).\n\n5. HAVE YOU FILED ANYTHING BEFORE?\n[x] Trademark: FERNLY, filed online by Leila on 05/12/2026\n\n6. HOW ARE YOU USING THIS NOW?\n[x] Selling it (small batches)  [x] Publishing online\n\n7. ANY PROBLEMS OR CONCERNS?\n[x] Someone is copying my work/brand: a seller called \"Fernlea Home\" sells laundry pods\n[x] Received a legal letter: an e-mail from the USPTO about our trademark application\n\n8. DOCUMENTS YOU CAN SHARE\n[x] Logo files  [x] Proof of use  [x] Past applications"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Which IP category best fits Brightfern's plant-enzyme formula and supplier list?",
+      "options": [
+       "Copyright",
+       "Trademark",
+       "Trade secret",
+       "Design patent"
+      ],
+      "answer": 2,
+      "explanation": "Trade secret law protects confidential business information that provides a competitive advantage, such as formulas, methods, processes, customer lists, and strategies.",
+      "slideRef": 35
+     },
+     {
+      "type": "multi",
+      "prompt": "Select ALL items from Section 3 of the intake that fall under trademark law as brand identifiers or trade dress.",
+      "options": [
+       "FERNLY name and fern-leaf logo",
+       "Tagline 'Clean Like the Forest Floor'",
+       "Plant-enzyme formula",
+       "Fern-frond shape of the refill tin",
+       "Two-layer self-dissolving tablet mechanism"
+      ],
+      "answer": [
+       0,
+       1,
+       3
+      ],
+      "explanation": "Trademark protects names, logos, slogans, colors, sounds, and designs that distinguish goods. Trade dress (the visual appearance of a product or its packaging that signifies source) can also be protected under trademark law. The formula is a trade secret and the tablet mechanism is a potential invention.",
+      "slideRef": 33
+     },
+     {
+      "type": "mc",
+      "prompt": "How should you label the two-layer self-dissolving tablet on your category sheet?",
+      "options": [
+       "Copyright: an original work of authorship",
+       "Possible utility patent subject matter: a functional invention",
+       "Trademark: a brand identifier",
+       "Public domain: it is already on sale"
+      ],
+      "answer": 1,
+      "explanation": "Utility patents protect the functional aspects of an invention, such as new machines, processes, compositions, or improvements. Patents require the invention to be novel, useful, and non-obvious, which Atty. Raman will assess.",
+      "slideRef": 34
+     },
+     {
+      "type": "mc",
+      "prompt": "Section 7 says a seller called 'Fernlea Home' sells laundry pods. Besides protection, which client goal from the training should you note for Atty. Raman?",
+      "options": [
+       "Commercialization",
+       "Enforcement or dispute resolution",
+       "Genericide",
+       "Public performance"
+      ],
+      "answer": 1,
+      "explanation": "Assistants clarify the client's goals: protection, enforcement, commercialization, or dispute resolution. A concern about someone copying the brand points to enforcement or dispute resolution, which Atty. Raman will evaluate.",
+      "slideRef": 54
+     }
+    ]
+   },
+   {
+    "id": "d1a2",
+    "title": "Reading the Clearance Search",
+    "minutes": 12,
+    "slideRefs": [
+     10,
+     11,
+     49,
+     55,
+     64,
+     70
+    ],
+    "brief": "The knockout search for FERNLY is back (Exhibit 2), and Leila has sent questions (Exhibit 3). Atty. Raman wants a neutral summary of the results and a note of what Leila is asking. Do not tell Leila whether any name is available or safe. Conflict analysis is Atty. Raman's call.",
+    "exhibits": [
+     {
+      "label": "Exhibit 2 - Clearance search summary",
+      "content": "CLEARANCE SEARCH SUMMARY (KNOCKOUT SEARCH)\nClient: Brightfern Botanics LLC     Mark searched: FERNLY\nPrepared for: Atty. Priya Raman     Date: 12/02/2026\n\nRESULTS\n1. FERNLEA HOME - Reg. No. 7,412,309 - Class 3 - Laundry detergent pods; household cleaning preparations\n   Owner: Fernlea Home Goods Inc. - Status: LIVE, registered 03/2025\n2. FERNLY - Reg. No. 6,980,155 - Class 44 - Landscape gardening services\n   Owner: Fernly Gardens LLC - Status: LIVE, registered 2023\n3. FERNLY - Serial No. 99418273 - Class 3 - Cleaning preparations\n   Owner: Brightfern Botanics LLC - Status: PENDING (client's own application)\n4. FERN & FIELD - Class 3 - Hand soap\n   Status: DEAD (abandoned 2021)\n\nNote: This summary lists search results only. Atty. Raman will assess any conflict."
+     },
+     {
+      "label": "Exhibit 3 - E-mail from Leila Marchetti",
+      "content": "FROM: Leila Marchetti <leila@brightfernbotanics.com>\nTO: Raman IP Law Group intake team\nDATE: 12/02/2026 4:18 PM\nSUBJECT: Quick questions on names\n\nHi team,\nTwo things before my call with Atty. Raman:\n1) For our refill line I want to call the product CLEANING TABLETS so customers know exactly what it is. Can we trademark that too?\n2) My cousin says the FERNLY landscaping company doesn't matter since they're in a totally different industry. Can you just confirm we're fine?\nThanks!\nLeila"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Leila wants to call a refill line of cleaning tablets 'CLEANING TABLETS.' Under the training's definitions, which category does that name most resemble?",
+      "options": [
+       "Fanciful mark",
+       "Suggestive mark",
+       "Arbitrary mark",
+       "Generic term"
+      ],
+      "answer": 3,
+      "explanation": "A generic term cannot function as a trademark because it names a general category of goods or services, like 'Soap' for soap. 'Cleaning Tablets' for cleaning tablets names the product itself. Atty. Raman will advise Leila.",
+      "slideRef": 10
+     },
+     {
+      "type": "mc",
+      "prompt": "Which issue from the 'Common Issues in IP Practice' slides does result 1 (FERNLEA HOME, Class 3, cleaning preparations) raise?",
+      "options": [
+       "International IP challenges",
+       "Confusingly similar marks",
+       "Trade secret misappropriation",
+       "Digital and online infringement"
+      ],
+      "answer": 1,
+      "explanation": "Trademark conflicts can arise from similar names or logos. A live registration for a similar name on related goods is exactly what Atty. Raman needs to see first.",
+      "slideRef": 49
+     },
+     {
+      "type": "mc",
+      "prompt": "How do you respond to Leila's question 2, asking you to confirm the landscaping company 'doesn't matter'?",
+      "options": [
+       "Confirm she is fine because the industries are different",
+       "Tell her to rebrand immediately",
+       "Thank her, explain that you cannot give legal advice, note the Class 44 FERNLY registration in your summary, and pass her question to Atty. Raman",
+       "Ignore the question because it is not about her application"
+      ],
+      "answer": 2,
+      "explanation": "Whether two businesses can share a name in different industries is a myth-or-fact question from the training, and the answer depends on legal analysis. The assistant records the facts and routes the question to Atty. Raman.",
+      "slideRef": 64
+     },
+     {
+      "type": "order",
+      "prompt": "Put these clearance steps in the correct order.",
+      "items": [
+       "Collect the brand materials and first-use dates from the client",
+       "Check for the client's own previous filings (Serial No. 99418273)",
+       "Review the search results for similar marks such as FERNLEA HOME",
+       "Prepare a neutral summary of the results for Atty. Raman",
+       "Atty. Raman advises Leila on risk and next steps"
+      ],
+      "explanation": "Strong intake comes first: collect brand materials and check for previous registrations or filings. Then the results are reviewed and summarized for the attorney, who gives the legal advice. GlowBerry's 'PureGlow' mistake shows what happens when the search step is skipped.",
+      "slideRef": 55
+     }
+    ]
+   },
+   {
+    "id": "d1a3",
+    "title": "Ownership and Confidentiality Red Flags",
+    "minutes": 12,
+    "slideRefs": [
+     9,
+     24,
+     27,
+     30,
+     43,
+     46,
+     57,
+     73
+    ],
+    "brief": "Atty. Raman asked you to review the designer e-mail (Exhibit 4) and Leila's formula security notes (Exhibit 5) and flag anything that could affect ownership or trade secret protection. You are flagging facts only. Atty. Raman will decide who owns what and what agreements are needed.",
+    "exhibits": [
+     {
+      "label": "Exhibit 4 - E-mail from freelance designer Tomas Reyes",
+      "content": "FROM: Tomas Reyes <tomas@reyesdesignstudio.com>\nTO: Leila Marchetti\nCC: Raman IP Law Group intake team\nDATE: 11/28/2026\nSUBJECT: RE: FERNLY logo files\n\nHi Leila,\nGlad you love the fern-leaf logo and the label art! Attached are the final files.\nJust so you know, I usually keep the rights to my designs and give clients a license to use them. We never put anything in writing, so let me know if you want to talk about a buyout.\nBest,\nTomas\n\n---- Earlier message ----\nFROM: Leila Marchetti\nDATE: 04/03/2026\nTomas, here's the $1,200 payment for the logo and label. Excited to see it on the shelves!"
+     },
+     {
+      "label": "Exhibit 5 - Formula security notes",
+      "content": "BRIGHTFERN BOTANICS - FORMULA SECURITY NOTES (prepared by Leila Marchetti, 11/30/2026)\n- Full plant-enzyme formula is saved in a shared cloud folder called \"Recipes.\" All 6 staff members and 2 seasonal interns can open it. No password on the folder.\n- Co-packer Northgate Fillers received the full formula by e-mail on 08/14/2026. No NDA was signed.\n- Engineer Dana Whitfield signed an employment agreement with a confidentiality clause on 01/05/2026.\n- In 04/2026 I e-mailed the recipe to three friends to \"get feedback\" before launch.\n- Supplier list is kept in a locked filing cabinet in my office."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Based on the training, how should you describe the logo issue in your memo to Atty. Raman?",
+      "options": [
+       "Brightfern owns the logo automatically because it paid $1,200",
+       "The logo is in the public domain because it was published",
+       "The logo is a trade secret",
+       "Possible ownership dispute: a freelancer created it with no written work-for-hire or assignment agreement"
+      ],
+      "answer": 3,
+      "explanation": "Ownership disputes often arise in work-for-hire situations. GlowBerry made the same mistake by hiring a freelance designer without a contract and assuming automatic ownership. Atty. Raman will determine who owns the logo.",
+      "slideRef": 46
+     },
+     {
+      "type": "multi",
+      "prompt": "Select ALL facts in Exhibit 5 that may weaken trade secret protection for the formula.",
+      "options": [
+       "Formula saved in an unprotected folder that all staff and interns can open",
+       "Formula e-mailed to the co-packer with no NDA",
+       "Dana Whitfield signed an employment agreement with a confidentiality clause",
+       "Recipe e-mailed to three friends for feedback",
+       "Supplier list kept in a locked filing cabinet"
+      ],
+      "answer": [
+       0,
+       1,
+       3
+      ],
+      "explanation": "Trade secret rights arise when information is kept confidential and reasonable steps are taken to protect it, such as NDAs, access controls, and internal policies. The confidentiality clause and the locked cabinet are protective steps.",
+      "slideRef": 43
+     },
+     {
+      "type": "mc",
+      "prompt": "Which type of agreement from the training is designed to require the co-packer to keep the formula secret?",
+      "options": [
+       "Non-disclosure agreement (NDA)",
+       "Licensing agreement",
+       "Assignment agreement",
+       "Open source license"
+      ],
+      "answer": 0,
+      "explanation": "An NDA is a contract that prevents parties from disclosing confidential information and is commonly used to protect trade secrets. Atty. Raman decides whether and how to put one in place.",
+      "slideRef": 27
+     },
+     {
+      "type": "mc",
+      "prompt": "Tomas calls and asks you, 'Can you just tell me whether I own the logo or Leila does?' What do you do?",
+      "options": [
+       "Tell him Leila owns it because she paid",
+       "Tell him he owns it because there is no contract",
+       "Discuss Leila's formula notes to explain the bigger picture",
+       "Explain that you cannot give legal advice or discuss the client's matter, take his message, and pass it to Atty. Raman"
+      ],
+      "answer": 3,
+      "explanation": "Assistants never make legal calls and must avoid discussing client matters with unauthorized people. Tomas is a third party, so you take a message and route it to Atty. Raman.",
+      "slideRef": 57
+     }
+    ]
+   },
+   {
+    "id": "d1a4",
+    "title": "The Tablet Invention and Public Disclosure",
+    "minutes": 12,
+    "slideRefs": [
+     18,
+     25,
+     26,
+     42,
+     53,
+     71,
+     72
+    ],
+    "brief": "Atty. Raman wants the invention events in date order with every public disclosure flagged (Exhibits 6 and 7). She has asked you not to tell Leila whether a patent can still be filed. You prepare the timeline; Atty. Raman makes every legal judgment.",
+    "exhibits": [
+     {
+      "label": "Exhibit 6 - Invention timeline notes",
+      "content": "INVENTION TIMELINE NOTES - FERNLY TWO-LAYER TABLET\nPrepared from client interview with Leila Marchetti and Dana Whitfield, 12/01/2026\n\n02/2026 - Plant-enzyme formula finished.\n07/2026 - Dana completes working prototype of the two-layer self-dissolving tablet (tested in company's locked workshop).\n10/17/2026 - Leila demonstrates the tablet at the Pacific Home & Garden Expo and hands out flyers showing a cross-section diagram of the two layers.\n10/18/2026 - Instagram post @brightfernhome shows the same diagram with the caption \"Our new invention!\"\n11/30/2026 - Client intake at Raman IP Law Group.\n\nOther notes:\n- Website footer currently reads: \"Patented FERNLY tablet technology.\"\n- No patent application of any kind has been filed.\n- No prior art search has been done."
+     },
+     {
+      "label": "Exhibit 7 - Instructions from Atty. Raman",
+      "content": "FROM: Atty. Priya Raman\nTO: IP legal assistant\nDATE: 12/02/2026\nSUBJECT: Brightfern - tablet invention\n\nPlease put the invention events in date order for my review and flag every public disclosure. Do not tell Leila whether a patent can still be filed or what she should change on the website. I will analyze that and talk to her myself. You can let her know we received her materials and that I will call her this week.\n- PR"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "order",
+      "prompt": "Put the tablet events in chronological order for Atty. Raman's timeline.",
+      "items": [
+       "Plant-enzyme formula finished",
+       "Working prototype completed in the locked workshop",
+       "Tablet demonstrated with cross-section flyers at the Pacific Home & Garden Expo",
+       "Instagram post of the diagram captioned 'Our new invention!'",
+       "Client intake at Raman IP Law Group"
+      ],
+      "explanation": "IP work is deadline-driven, and assistants track dates carefully. Ordering the events lets Atty. Raman see which disclosures came before any filing.",
+      "slideRef": 59
+     },
+     {
+      "type": "multi",
+      "prompt": "Select ALL events from Exhibit 6 that you should flag as public disclosures.",
+      "options": [
+       "Expo demonstration with flyers showing the cross-section diagram",
+       "Instagram post showing the diagram",
+       "Prototype testing in the company's locked workshop",
+       "Leila's intake meeting with the firm"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explanation": "Public disclosure is any form of making an invention available to the public, and disclosing an invention before filing may destroy novelty. Internal testing in a locked workshop and a confidential attorney meeting are not public.",
+      "slideRef": 53
+     },
+     {
+      "type": "mc",
+      "prompt": "The website footer says 'Patented FERNLY tablet technology,' but nothing has been filed. What does the training say about the tablet's status?",
+      "options": [
+       "It is patented because it was posted publicly",
+       "It is patent pending because the client intends to file",
+       "It is neither patented nor patent pending; patent rights arise only after an application is filed and approved",
+       "It is protected by copyright, which is the same as a patent"
+      ],
+      "answer": 2,
+      "explanation": "Patent pending is the status after an application is filed but before it is granted, and patent rights arise only after filing and approval. GlowBerry's 'we have a patent now' claim made the same mistake. Flag the footer for Atty. Raman; she decides what Leila should change.",
+      "slideRef": 42
+     },
+     {
+      "type": "mc",
+      "prompt": "Leila asks about 'something quick to lock in an early filing date.' Which filing does the training describe that way, so you can note her question accurately for Atty. Raman?",
+      "options": [
+       "Provisional patent application",
+       "Statutory invention registration",
+       "Copyright notice",
+       "Section 8 declaration"
+      ],
+      "answer": 0,
+      "explanation": "A provisional patent application secures an early filing date but does not become a patent unless followed by a non-provisional application. Whether to file one is Atty. Raman's decision.",
+      "slideRef": 18
+     }
+    ]
+   },
+   {
+    "id": "d1a5",
+    "title": "Docketing the Office Action and Updating the Client",
+    "minutes": 12,
+    "slideRefs": [
+     17,
+     56,
+     59,
+     61,
+     67,
+     69
+    ],
+    "brief": "An office action has issued on the FERNLY application (Exhibit 8), and Leila has e-mailed in a panic (Exhibit 9). Atty. Raman wants the deadline docketed and a calm, accurate holding reply to Leila. Do not predict the outcome or tell Leila to change the name. Atty. Raman will review the office action and advise her.",
+    "exhibits": [
+     {
+      "label": "Exhibit 8 - TSDR status and office action summary",
+      "content": "USPTO TRADEMARK STATUS AND OFFICE ACTION SUMMARY\nU.S. Serial No.: 99418273     Mark: FERNLY (standard characters)\nApplicant: Brightfern Botanics LLC\nFiling basis: Section 1(b), intent to use     Class: 3\nFiled: 05/12/2026\n\nNONFINAL OFFICE ACTION\nIssue date: 12/01/2026\nResponse deadline: 03/01/2027\nIssues raised by the examining attorney:\n1. The identification of goods \"cleaning stuff and related items\" is indefinite and must be clarified.\n2. Likelihood of confusion with U.S. Reg. No. 7,412,309 (FERNLEA HOME, Class 3).\n\nThe applicant must respond to all issues by the response deadline. If no response is received, the application will be abandoned."
+     },
+     {
+      "label": "Exhibit 9 - E-mail from Leila Marchetti",
+      "content": "FROM: Leila Marchetti\nTO: Raman IP Law Group intake team\nDATE: 12/03/2026 8:02 AM\nSUBJECT: Scary USPTO email!!\n\nI got an e-mail from the USPTO saying there is an \"office action\" on FERNLY. Is my trademark dead? Should I just change the name?\nAlso, the printer needs the label files by Friday. The background on our label is a forest photo I found on Google Images. That's fine since it's online, right?\nLeila"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Which date do you docket as the response deadline for the FERNLY office action?",
+      "options": [
+       "05/12/2026",
+       "12/01/2026",
+       "03/01/2027",
+       "06/01/2027"
+      ],
+      "answer": 2,
+      "explanation": "Assistants track office action due dates. Exhibit 8 states the response deadline is 03/01/2027. 05/12/2026 is the filing date and 12/01/2026 is the issue date.",
+      "slideRef": 59
+     },
+     {
+      "type": "order",
+      "prompt": "Put these steps for handling the new office action in the correct order.",
+      "items": [
+       "Save the office action to the client file",
+       "Docket the 03/01/2027 response deadline with reminders",
+       "Send the office action and a short summary to Atty. Raman",
+       "After Atty. Raman's review, update Leila on the issues and what is needed from her",
+       "Follow up with Leila for any missing documents or clarifications"
+      ],
+      "explanation": "Keep organized files, track the deadline, and get the document to the attorney first. Client updates on office actions and follow-up for missing documents come after the attorney has reviewed it.",
+      "slideRef": 61
+     },
+     {
+      "type": "mc",
+      "prompt": "How do you answer Leila's question 'Is my trademark dead?'",
+      "options": [
+       "'Yes, an office action means the application was refused for good.'",
+       "'No, it will definitely register once we reply.'",
+       "'An office action is a formal USPTO letter listing issues that must be addressed. Atty. Raman is reviewing it and will call you about next steps. Please don't change the name before you speak with her.'",
+       "'Just change the name to avoid the problem.'"
+      ],
+      "answer": 2,
+      "explanation": "An office action is a formal written communication explaining issues with an application that must be addressed. Trademarks may face refusals, so you explain the process clearly without predicting the outcome and route the advice to Atty. Raman.",
+      "slideRef": 17
+     },
+     {
+      "type": "mc",
+      "prompt": "What do you flag to Atty. Raman about the label background photo?",
+      "options": [
+       "Nothing; images online are free to use",
+       "It is fair use because it is only a background",
+       "It is a trade secret issue",
+       "It may be someone else's copyrighted photo used without permission, the same mistake GlowBerry made; the attorney should review before the files go to the printer"
+      ],
+      "answer": 3,
+      "explanation": "'Anything posted online is free to use' is one of the training's myths, and the GlowBerry scenario shows the risk of using a Google Images photo on a label. You flag the facts; Atty. Raman decides.",
+      "slideRef": 69
+     }
+    ]
+   }
+  ]
+ },
+ "knowledgeCheck": [
+  {
+   "q": "A client says, 'Our recipe is our edge, and nobody else knows it.' Which IP category does this information fit, according to the training?",
+   "options": [
+    "Copyright",
+    "Trade secret",
+    "Plant patent",
+    "Trademark"
+   ],
+   "answer": 1,
+   "explanation": "Trade secrets are confidential business information that provides a competitive advantage, such as formulas, processes, and customer lists.",
+   "slideRef": 7
+  },
+  {
+   "q": "A songwriter finished recording a demo last night and has not registered anything. When did copyright protection arise?",
+   "options": [
+    "Only after Copyright Office registration",
+    "Only after the song is sold",
+    "When the original work was fixed in a tangible medium (the recording)",
+    "Only after a copyright notice is added"
+   ],
+   "answer": 2,
+   "explanation": "Copyright protection arises automatically as soon as an original work is created and fixed in a tangible medium, such as a writing, recording, or digital file.",
+   "slideRef": 40
+  },
+  {
+   "q": "Which mark is the strongest category of trademark, according to the training?",
+   "options": [
+    "A descriptive mark",
+    "A suggestive mark",
+    "A generic term",
+    "A fanciful (invented) mark"
+   ],
+   "answer": 3,
+   "explanation": "A fanciful mark is a completely invented term (e.g., 'Kodak') and is described as the strongest category of mark.",
+   "slideRef": 11
+  },
+  {
+   "q": "A coffee company wants to register 'Apple' for its espresso machines. How does the training classify a common word used in an unrelated way?",
+   "options": [
+    "Arbitrary mark",
+    "Descriptive mark",
+    "Generic mark",
+    "Passing off"
+   ],
+   "answer": 0,
+   "explanation": "An arbitrary mark is a common word used in an unrelated way (e.g., 'Apple' for computers) and is strongly protectable.",
+   "slideRef": 11
+  },
+  {
+   "q": "A client's mark directly describes a feature of its goods. What does the training say it often needs to gain protection?",
+   "options": [
+    "A design patent",
+    "Proof of acquired distinctiveness (secondary meaning)",
+    "A copyright notice",
+    "A Madrid Protocol filing"
+   ],
+   "answer": 1,
+   "explanation": "Descriptive marks often require proof of acquired distinctiveness. Secondary meaning is when a descriptive mark becomes associated with a particular source over time.",
+   "slideRef": 10
+  },
+  {
+   "q": "Under the training, how long does copyright protection generally last?",
+   "options": [
+    "20 years from filing",
+    "10 years, renewable",
+    "As long as the work is kept secret",
+    "The life of the author plus 70 years"
+   ],
+   "answer": 3,
+   "explanation": "Copyright protection generally lasts for the life of the author plus 70 years.",
+   "slideRef": 36
+  },
+  {
+   "q": "A utility patent application was filed in 2026. What is the general term of protection stated in the training?",
+   "options": [
+    "20 years from filing",
+    "Life of the inventor plus 70 years",
+    "Indefinitely with renewals",
+    "5 years from grant"
+   ],
+   "answer": 0,
+   "explanation": "Utility patents generally last 20 years from filing.",
+   "slideRef": 38
+  },
+  {
+   "q": "Which IP right can last indefinitely with proper use and renewal?",
+   "options": [
+    "Utility patent",
+    "Design patent",
+    "Trademark",
+    "Provisional patent application"
+   ],
+   "answer": 2,
+   "explanation": "Trademark protection can last indefinitely with proper use and renewal.",
+   "slideRef": 37
+  },
+  {
+   "q": "An inventor posts detailed photos of a new device on social media before talking to the firm. What risk does the training identify?",
+   "options": [
+    "The post automatically creates patent pending status",
+    "Public disclosure before filing may destroy novelty and prevent patent rights",
+    "The post registers the invention with the USPTO",
+    "There is no risk because social media is private"
+   ],
+   "answer": 1,
+   "explanation": "Disclosing inventions publicly before filing a patent application may destroy novelty and prevent patent rights.",
+   "slideRef": 53
+  },
+  {
+   "q": "A client files a provisional patent application and never files anything else. What happens, according to the training?",
+   "options": [
+    "It becomes a patent automatically after one year",
+    "It becomes a design patent",
+    "It converts into a trademark",
+    "It does not itself become a patent unless followed by a non-provisional application"
+   ],
+   "answer": 3,
+   "explanation": "A provisional application secures an early filing date but does not itself become a patent unless followed by a non-provisional application.",
+   "slideRef": 18
+  },
+  {
+   "q": "Which USPTO document explains issues with a trademark or patent application that must be addressed?",
+   "options": [
+    "Office action",
+    "Specimen",
+    "Notice of allowance",
+    "Deposit copy"
+   ],
+   "answer": 0,
+   "explanation": "An office action is a formal written communication from the USPTO explaining issues with an application that must be addressed.",
+   "slideRef": 17
+  },
+  {
+   "q": "A trademark client sends product labels and a screenshot of a web page showing the mark on goods for sale. What does the training call this kind of evidence?",
+   "options": [
+    "Deposit copy",
+    "Prior art",
+    "Specimen",
+    "Assignment"
+   ],
+   "answer": 2,
+   "explanation": "A specimen is a real-world example showing how a trademark is used in commerce, such as labels, packaging, or website pages.",
+   "slideRef": 13
+  },
+  {
+   "q": "A company paid a freelance illustrator for artwork but signed nothing. Which common issue in IP practice does this raise?",
+   "options": [
+    "International IP challenges",
+    "Ownership dispute",
+    "Genericide",
+    "Dilution"
+   ],
+   "answer": 1,
+   "explanation": "Ownership disputes are conflicts over who owns the IP, especially in work-for-hire situations, collaborations, or joint ventures. The GlowBerry logo scenario shows the same mistake.",
+   "slideRef": 46
+  },
+  {
+   "q": "A former employee leaves and takes the company's customer list to a competitor. Which issue does this describe?",
+   "options": [
+    "Trade secret misappropriation",
+    "Passing off",
+    "Fair use",
+    "Public performance"
+   ],
+   "answer": 0,
+   "explanation": "Misappropriation is the theft or unauthorized disclosure of confidential business information and often occurs through employee departures.",
+   "slideRef": 45
+  },
+  {
+   "q": "Which of these is a 'reasonable step' the training lists for creating and keeping trade secret rights?",
+   "options": [
+    "Posting the formula on the company website",
+    "Filing the formula with the USPTO",
+    "Registering the formula with the Copyright Office",
+    "Using NDAs, access controls, and internal policies"
+   ],
+   "answer": 3,
+   "explanation": "Trade secret rights arise when information is kept confidential and reasonable steps are taken to protect it, such as NDAs, access controls, and internal policies. No registration is required.",
+   "slideRef": 43
+  },
+  {
+   "q": "During intake, a client says a coworker helped design the product. Which intake task from the training does this trigger?",
+   "options": [
+    "Filing a cease and desist letter",
+    "Verifying ownership, contributors, and employment relationships",
+    "Recording an assignment immediately",
+    "Sending a takedown notice"
+   ],
+   "answer": 1,
+   "explanation": "Strong intake includes verifying ownership, contributors, and employment relationships, along with collecting samples and checking prior filings.",
+   "slideRef": 55
+  },
+  {
+   "q": "A client asks, 'Can I patent my idea for a better app?' Which statement from the training should guide how the attorney's answer is framed?",
+   "options": [
+    "Ideas can always be patented once written down",
+    "Patents protect ideas but copyrights do not",
+    "Some ideas cannot be protected (e.g., abstract concepts), and patents protect inventions that are novel, useful, and non-obvious",
+    "Any idea is a trade secret automatically"
+   ],
+   "answer": 2,
+   "explanation": "'You can patent an idea' is one of the myth-or-fact statements. The training notes that some ideas cannot be protected, such as abstract concepts, and patents protect inventions meeting novelty, usefulness, and non-obviousness.",
+   "slideRef": 56
+  },
+  {
+   "q": "A client's video uses 10% of a popular song and the client says that is 'always fair use.' How should the assistant treat this?",
+   "options": [
+    "Confirm it is fair use because it is under 10%",
+    "Tell the client to delete the video",
+    "Say fair use never applies to music",
+    "Treat it as a myth: fair use allows limited use for purposes such as education, commentary, or parody, and whether it applies is a question for the attorney"
+   ],
+   "answer": 3,
+   "explanation": "'Using 10% of a song is always fair use' is a myth-or-fact statement. Fair use is a legal doctrine for limited use for purposes like education, commentary, or parody; it is not a fixed percentage rule, and the attorney decides.",
+   "slideRef": 66
+  },
+  {
+   "q": "Which of these is an assistant duty listed under 'Managing Documentation & Deadlines'?",
+   "options": [
+    "Tracking priority dates, filing deadlines, renewal dates, and office action due dates",
+    "Deciding whether to respond to an office action",
+    "Choosing which claims to include in a patent",
+    "Advising clients whether a mark is confusingly similar"
+   ],
+   "answer": 0,
+   "explanation": "IP filings are heavily deadline-driven, and assistants must track priority dates, filing deadlines, renewal dates, and office action due dates.",
+   "slideRef": 59
+  },
+  {
+   "q": "Someone registers a domain name nearly identical to a client's famous brand and offers to sell it back at a high price. Which U.S. law does the training name for this problem?",
+   "options": [
+    "The Berne Convention",
+    "The Patent Cooperation Treaty",
+    "The Anti-Cybersquatting Consumer Protection Act (ACPA)",
+    "The Madrid Protocol"
+   ],
+   "answer": 2,
+   "explanation": "The ACPA is the U.S. law protecting trademark owners against bad-faith domain name registration. Domain squatting is registering a domain similar to a trademarked brand with intent to profit or mislead.",
+   "slideRef": 28
+  }
+ ],
+ "takeaways": [
+  {
+   "prompt": "Leila Marchetti calls the office: 'My friend says we can keep saying our tablet is patented on the website because we posted it on Instagram as our invention. Can you confirm that so I don't have to redo the site before launch?' Explain how you respond to Leila and what you send to Atty. Raman, using the correct terms from the training.",
+   "modelAnswer": "I would thank Leila and tell her politely that I cannot give legal advice or confirm what the website should say, and that Atty. Raman is reviewing the tablet invention and will call her this week. I would not say whether a patent can still be filed. I would then send Atty. Raman a short note with the facts: no patent application of any kind has been filed, the website footer says 'Patented FERNLY tablet technology,' and the tablet was shown publicly at the Pacific Home & Garden Expo on 10/17/2026 and on Instagram on 10/18/2026. I would note that under the training, patent rights arise only after an application is filed and approved, 'patent pending' applies only after filing, and public disclosure before filing may affect novelty. I would ask how she wants to proceed.",
+   "rubric": [
+    "Declines to confirm or give legal advice and routes the question to Atty. Raman",
+    "Correctly states that no application has been filed, so the tablet is neither patented nor patent pending",
+    "Identifies the expo demonstration and Instagram post as public disclosures that may affect novelty, for the attorney to assess",
+    "Includes the key facts and dates (website footer wording, 10/17/2026 expo, 10/18/2026 post) in the note to the attorney"
+   ],
+   "slideRef": 72
+  },
+  {
+   "prompt": "Leila e-mails: 'Tomas the designer says he owns our logo, but I paid him $1,200. Just tell me I own it so I can file a trademark for the logo today.' Explain how you respond to Leila and what you send to Atty. Raman.",
+   "modelAnswer": "I would reply that I understand her concern, but I cannot give legal advice about who owns the logo, and that Atty. Raman will review the situation and contact her before anything is filed. I would ask her to send any invoices, messages, or other documents about her arrangement with Tomas. To Atty. Raman I would send a note flagging a possible ownership dispute: Tomas Reyes, a freelance designer, created the logo and label artwork, Leila paid $1,200 on 04/03/2026, there is no written contract, work-for-hire agreement, or assignment, and Tomas's 11/28/2026 e-mail says he usually keeps the rights and licenses them to clients and offered to discuss a buyout. I would note that this matches the work-for-hire issue in the training and ask how she wants to proceed.",
+   "rubric": [
+    "Does not tell Leila she owns the logo and routes the ownership question to Atty. Raman",
+    "Identifies the issue as a possible ownership dispute involving a freelancer and no written work-for-hire or assignment agreement",
+    "Asks the client for supporting documents (invoices, messages) as follow-up",
+    "Gives the attorney the key facts: payment date and amount, no contract, and Tomas's claim and buyout offer"
+   ],
+   "slideRef": 46
+  }
+ ],
+ "statusRecords": [
+  {
+   "id": "99418273",
+   "office": "USPTO Trademarks (TSDR)",
+   "form": "Trademark application, Section 1(b), Class 3",
+   "who": "Brightfern Botanics LLC (mark: FERNLY)",
+   "status": "Non-final Office Action e-mailed; response due 03/01/2027",
+   "text": "A non-final Office Action was sent (issued) to the applicant on 12/01/2026. The examining attorney requires clarification of the identification of goods and has raised a likelihood of confusion with U.S. Registration No. 7412309. The applicant must respond to all issues by the deadline shown or the application will be abandoned.",
+   "hist": [
+    [
+     "05/12/2026",
+     "New application filed (Section 1(b), intent to use)"
+    ],
+    [
+     "05/16/2026",
+     "New application office supplied data entered"
+    ],
+    [
+     "11/23/2026",
+     "Assigned to examining attorney"
+    ],
+    [
+     "12/01/2026",
+     "Non-final action written"
+    ],
+    [
+     "12/01/2026",
+     "Notification of non-final action e-mailed"
+    ]
+   ],
+   "tip": "Save the Office Action to the client file, docket the 03/01/2027 response deadline with reminders, and send the action with a short summary to Atty. Raman. Do not tell Leila whether the refusal can be overcome or whether to change the name; Atty. Raman will advise her."
+  }
+ ],
+ "unfiled": [
+  {
+   "form": "Patent application (provisional or non-provisional) for the FERNLY two-layer dissolving tablet",
+   "who": "Brightfern Botanics LLC (contributors named at intake: Leila Marchetti and Dana Whitfield)",
+   "note": "Nothing filed. The tablet was shown at the Pacific Home & Garden Expo on 10/17/2026 and on Instagram on 10/18/2026, and the website calls it 'patented.' Atty. Raman is reviewing the timeline before any filing decision."
+  }
+ ],
+ "icon": "💡"
+}

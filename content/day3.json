@@ -1,0 +1,1467 @@
+{
+ "day": 3,
+ "title": "Trademarks",
+ "subtitle": "What a trademark protects, the three levels of U.S. trademark law, the distinctiveness spectrum, clearance searches, the application process, maintenance and docketing, economic and moral-like rights, and enforcement support.",
+ "objective": "To be able to identify what a Trademark protects, differentiate trademarks from other intellectual property rights, and apply basic trademark concepts when assisting attorneys with brand-related client tasks such as preliminary searches, docketing deadlines, and preparing filing documents.",
+ "learningOutcomes": [
+  "You will be able to explain what a trademark is, its four core functions, and how common-law, state, and federal (Lanham Act) protection fit together.",
+  "You will be able to place a proposed mark on the distinctiveness spectrum (fanciful, arbitrary, suggestive, descriptive, generic) and explain why that matters for registration.",
+  "You will be able to run a knockout and basic similarity search, spot red flags, and assemble a search packet for attorney review without giving legal conclusions.",
+  "You will be able to gather the materials for a trademark application, including the filing basis (Section 1(a), 1(b), 44(d)/(e)), goods/services and classes, and required owner and mark information.",
+  "You will be able to docket post-registration filings (Section 8, Section 15, Sections 8 and 9 renewals) and maintain monitoring and brand compliance records.",
+  "You will be able to support enforcement by classifying infringement types, collecting evidence, and preparing takedown, cease-and-desist, and domain packages under attorney direction."
+ ],
+ "sections": [
+  {
+   "title": "Overview",
+   "start": 1,
+   "end": 3,
+   "summary": "The deck opens with the Day 3 title, the objective, and the trademark agenda. The day focuses entirely on trademarks and the Legal VA's supporting role in searches, filings, docketing, and enforcement.",
+   "keyPoints": [
+    "Objective: identify what a trademark protects, differentiate it from other IP rights, and apply basic trademark concepts when assisting attorneys.",
+    "Typical VA tasks named in the objective: preliminary searches, docketing deadlines, and preparing filing documents.",
+    "Agenda: Introduction, Architecture of U.S. Trademark Law, Distinctiveness Spectrum, Clearance & Search, Application Process, Maintenance & Monitoring, Economic vs. Moral Rights, Enforcement Basics, VA Workflow Checklist."
+   ]
+  },
+  {
+   "title": "Introduction to Trademarks",
+   "start": 4,
+   "end": 10,
+   "summary": "A trademark is a distinctive word, name, slogan, symbol, logo, sound, or design that identifies the source of goods or services. Rights come from common law, state registration, or federal registration, and a trademark serves four core functions.",
+   "keyPoints": [
+    "A trademark identifies the source of goods or services and prevents competitors from creating similar branding.",
+    "Rights can arise through common law, state registration, or federal registration with the USPTO.",
+    "Legal VAs assist with searches, filings, monitoring, and managing deadlines.",
+    "Core function 1: identifies the source (the Nike swoosh).",
+    "Core function 2: ensures consistent quality (the Starbucks logo).",
+    "Core function 3: distinguishes products from competitors (Coca-Cola vs. Pepsi).",
+    "Core function 4: protects reputation and goodwill (a luxury brand's logo)."
+   ]
+  },
+  {
+   "title": "The Architecture of U.S. Trademark Law",
+   "start": 11,
+   "end": 15,
+   "summary": "U.S. trademark protection works on three levels: common law, state law, and federal law under the Lanham Act. Each level adds reach, and federal registration gives the strongest, nationwide protection.",
+   "keyPoints": [
+    "Common law: rights arise from use in commerce, limited to the geographic area of use; TM (goods) or SM (services).",
+    "State registration: filed with the Secretary of State or equivalent; protection limited to the state's borders.",
+    "Federal registration (Lanham Act, 15 U.S.C.): nationwide protection, presumption of ownership, federal lawsuits, the ® symbol, and border protection through U.S. Customs.",
+    "Federal registration is needed for businesses planning to grow beyond one state.",
+    "A business may start with common-law rights and add state or federal registration; federal law overrides conflicts."
+   ]
+  },
+  {
+   "title": "Trademark Distinctiveness Spectrum",
+   "start": 16,
+   "end": 21,
+   "summary": "The distinctiveness spectrum measures how strong or weak a mark is; the more distinctive, the easier to protect and register. Marks range from fanciful (strongest) to generic (not protectable).",
+   "keyPoints": [
+    "Fanciful: invented words with no other meaning (Kodak, Xerox, Pepsi); highly protectable.",
+    "Arbitrary: real words unrelated to the product (Apple for computers, Camel for cigarettes); very strong.",
+    "Suggestive: hints at the product and needs mental effort (Netflix, Jaguar for cars); protectable without secondary meaning.",
+    "Descriptive: directly describes a feature or quality (Cold & Creamy, Quick Print); registrable only with proof of secondary meaning.",
+    "Generic: the common name of the product (Coffee for coffee); cannot be registered under any circumstances."
+   ]
+  },
+  {
+   "title": "Clearance & Search Basics for Legal VAs",
+   "start": 22,
+   "end": 29,
+   "summary": "A clearance search helps find identical or confusingly similar marks, infringement risks, and likely USPTO conflicts. The VA runs knockout and similarity searches, flags red flags, and builds an organized search packet, but never makes legal conclusions.",
+   "keyPoints": [
+    "Knockout search: quick check of exact or near-exact wording in the USPTO database, search engines, social media, Secretary of State records, and domain registrars.",
+    "Similarity search: spelling variations, phonetic equivalents, translations, plurals or shortened forms, and opposite word pairs.",
+    "Review each USPTO result for similar wording, similar appearance, overlapping goods/services, and live or dead status.",
+    "Red flags: identical or near-identical marks, same or related class, famous brands, LIVE registrations, active online use, recently abandoned marks, and similar competitors.",
+    "Search packet: summary page, search results, VA notes (non-legal observations only), and clean folder organization.",
+    "Never decide registrability, give legal conclusions about risk, or tell the client a mark is 'safe' or 'clear'."
+   ]
+  },
+  {
+   "title": "Moral Rights",
+   "start": 30,
+   "end": 32,
+   "summary": "Moral rights are personal, non-economic rights that protect a creator's reputation, identity, and the integrity of the work. The deck lists four moral rights and notes that U.S. protection under VARA is limited to certain visual works.",
+   "keyPoints": [
+    "Moral rights are about the creator's connection to the work, not money.",
+    "Right of attribution, right of integrity, right to disclaim authorship, and right of disclosure.",
+    "VARA gives limited moral rights to paintings, drawings, sculptures, and certain photographs.",
+    "Music, film, and literature have minimal moral rights protection in the U.S."
+   ]
+  },
+  {
+   "title": "Trademark Application Process",
+   "start": 33,
+   "end": 39,
+   "summary": "The application process runs from confirming availability, to choosing a filing basis, to describing goods and services by class, to gathering the required information. The VA prepares documents and organizes information; the attorney chooses the basis and approves the content.",
+   "keyPoints": [
+    "Pre-filing: knockout search, collect business info, goods/services, and specimens, flag conflicts, organize results for attorney review.",
+    "Section 1(a) Use in Commerce: mark already in use; requires dates of first use plus specimens.",
+    "Section 1(b) Intent to Use: mark not yet used; requires a later Statement of Use.",
+    "Section 44(d) or 44(e) Foreign Basis: applicant filed or registered in another country.",
+    "Goods and services are described with the USPTO ID Manual and classified under the Nice system (Classes 1 to 45).",
+    "Required information: owner, attorney of record, mark format, specimen (use-based), mark description, translation or transliteration."
+   ]
+  },
+  {
+   "title": "Trademark Maintenance & Monitoring",
+   "start": 40,
+   "end": 51,
+   "summary": "Registered marks must be maintained, renewed, and properly used or the registration is cancelled. The VA calendars the post-registration filings, monitors for misuse and infringement, logs USPTO notices, and keeps an accurate, duplicated docket.",
+   "keyPoints": [
+    "Rights can last forever if the owner files required documents, pays renewal fees, keeps using the mark, and watches for infringement.",
+    "Section 8 Declaration (Years 5 to 6): confirms continued use with a specimen; applies to Principal and Supplemental Registers.",
+    "Section 15 Declaration: incontestability; only for Principal Register marks after 5+ years of continuous use.",
+    "Sections 8 and 9 are filed together every 10 years to renew.",
+    "Monitor for incorrect branding (spelling, logo format, TM/SM/®) and for confusingly similar marks and new USPTO filings.",
+    "Docket 5 to 6 year filings, 10-year renewals, opposition periods, Statement of Use and extension deadlines, and abandonment notices.",
+    "Docketing must be accurate, duplicated, and updated weekly."
+   ]
+  },
+  {
+   "title": "Economic Rights vs. Moral Rights in Trademarks",
+   "start": 52,
+   "end": 60,
+   "summary": "Trademarks carry economic rights that let the owner control and profit from the brand. They have no traditional moral rights, but protection against tarnishment, dilution, and misuse works like moral rights in practice.",
+   "keyPoints": [
+    "Economic rights: exclusive use for specific goods/services, licensing, preventing confusingly similar marks, selling or assigning, and expanding into new markets.",
+    "A strong trademark can generate licensing income, increase business valuation, build loyalty, and provide leverage.",
+    "Moral-like interests: protecting reputation, preventing tarnishment and dilution, and ensuring correct use.",
+    "VA responsibilities include monitoring, correct symbol use, maintenance, licensing or assignment paperwork, and organizing evidence of misuse."
+   ]
+  },
+  {
+   "title": "Enforcement Basics",
+   "start": 61,
+   "end": 71,
+   "summary": "Enforcement protects the owner's exclusive rights and prevents consumer confusion. The slides cover infringement types, the legal standards, the main enforcement tools, monitoring services, and VA best practices.",
+   "keyPoints": [
+    "Types: direct infringement, counterfeiting, dilution (blurring and tarnishment), and cybersquatting.",
+    "Likelihood of confusion is the core standard; bad-faith intent applies to cybersquatting under the ACPA; fame applies to dilution.",
+    "Tools: cease and desist letters, takedown notices, USPTO actions (Letter of Protest, opposition, petition to cancel), and federal litigation.",
+    "Monitoring: watch services, domain monitoring, social media monitoring, and marketplace surveillance.",
+    "Always document date, URL, and screenshots; never send enforcement communications without attorney authorization."
+   ]
+  },
+  {
+   "title": "Legal VA Workflow Checklist",
+   "start": 72,
+   "end": 81,
+   "summary": "A step-by-step enforcement checklist runs from intake and evidence collection, through legal analysis support under attorney direction, to pathway preparation, tracking, archiving, and ongoing monitoring.",
+   "keyPoints": [
+    "Intake: confirm the client's marks, gather specimens, confirm goods/services, verify status in USPTO TSDR, identify enforcement goals.",
+    "Evidence: full URLs, seller IDs, WHOIS data, timestamped screenshots, commercial extent, archived materials, and infringement type.",
+    "Analysis support: compare marks on likelihood of confusion factors and flag bad-faith indicators for attorney review.",
+    "Pathways: marketplace takedowns, social media removal, cease and desist prep, and domain/UDRP packages.",
+    "Tracking and archiving: enforcement tracker, logged actions and deadlines, chronological enforcement file, preserved timestamps."
+   ]
+  },
+  {
+   "title": "Skill Builder",
+   "start": 82,
+   "end": 86,
+   "summary": "Two practice exercises apply the day's skills: preparing a marketplace takedown for a registered activewear mark and sorting clearance search results into red flags and low concerns. The deck closes with a thank-you slide.",
+   "keyPoints": [
+    "Takedown prep: full URL, screenshots, capture timestamp, seller information, ownership proof, description of infringing behavior, and confusion indicators.",
+    "Clearance red flags: similar sound or appearance in the same class, the same mark in use for the same products, and nearly identical marks in direct conflict.",
+    "Low concern: different goods or a different root word and impression."
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Trademark",
+   "definition": "A distinctive word, name, slogan, symbol, logo, sound, or design that identifies the source of goods or services."
+  },
+  {
+   "term": "Common-law rights",
+   "definition": "Trademark rights that arise simply from using a mark in commerce, without registration, limited to the geographic area where the mark is used."
+  },
+  {
+   "term": "Lanham Act",
+   "definition": "The federal trademark law (15 U.S.C.) under which USPTO registration grants nationwide protection, a presumption of ownership, federal lawsuits, use of ®, and border protection."
+  },
+  {
+   "term": "Distinctiveness spectrum",
+   "definition": "The scale used to judge how strong a mark is, from fanciful, arbitrary, and suggestive (strong) to descriptive (weak) and generic (not protectable)."
+  },
+  {
+   "term": "Secondary meaning",
+   "definition": "Long-term, exclusive use that makes consumers associate a descriptive term with one brand; required before a descriptive mark can be registered."
+  },
+  {
+   "term": "Knockout search",
+   "definition": "A quick check to see whether the exact or near-exact wording is already in use, to eliminate marks that are clearly not available."
+  },
+  {
+   "term": "Likelihood of confusion",
+   "definition": "The core enforcement standard, looking at similarity of marks and goods/services, channels of trade, consumer sophistication, and actual confusion."
+  },
+  {
+   "term": "Section 1(b) Intent to Use",
+   "definition": "A filing basis for a mark the client has not yet used but plans to; it requires a later Statement of Use."
+  },
+  {
+   "term": "Specimen",
+   "definition": "Evidence showing how the mark is used in commerce, required for use-based filings and for Section 8 declarations."
+  },
+  {
+   "term": "Nice Classification",
+   "definition": "The international system of Classes 1 to 45 used to classify goods and services in a trademark application."
+  },
+  {
+   "term": "Section 8 Declaration",
+   "definition": "A post-registration filing, due in years 5 to 6 and with each 10-year renewal, confirming the mark is still in use in commerce."
+  },
+  {
+   "term": "Section 15 Declaration",
+   "definition": "A declaration of incontestability for Principal Register marks in continuous use for 5+ years; it strengthens the registration and limits certain challenges."
+  },
+  {
+   "term": "Dilution",
+   "definition": "Harm to a famous mark through blurring (weakening distinctiveness) or tarnishment (harming reputation)."
+  },
+  {
+   "term": "Cybersquatting",
+   "definition": "Bad-faith registration of domain names similar to a trademark, addressed under the ACPA and through UDRP complaints."
+  },
+  {
+   "term": "Counterfeiting",
+   "definition": "Fake goods that intentionally copy an existing brand."
+  },
+  {
+   "term": "Moral rights",
+   "definition": "Personal rights of creators (attribution, integrity, disclaiming authorship, disclosure) that protect reputation and the integrity of a work; limited in the U.S. to certain visual works under VARA."
+  }
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "Intellectual Property Law - Day 3",
+   "text": "Title slide: 'Intellectual Property Law, Day 3' with the Legal Support Help logo, beside images of hands cupped around a brain icon and an 'Intellectual Property Rights' document with a gavel."
+  },
+  {
+   "n": 2,
+   "title": "Objective",
+   "text": "Objective: to be able to identify what a trademark protects, differentiate trademarks from other intellectual property rights, and apply basic trademark concepts when assisting attorneys with brand-related client tasks such as preliminary searches, docketing deadlines, and preparing filing documents."
+  },
+  {
+   "n": 3,
+   "title": "Training Agenda: Trademark",
+   "text": "Training Agenda (Trademark): Introduction to Trademarks; The Architecture of U.S. Trademark Law; Trademark Distinctiveness Spectrum; Clearance & Search Basics for Legal VAs; Trademark Application Process; Trademark Maintenance & Monitoring; Economic Rights vs. Moral Rights in Trademarks; Enforcement Basics; Legal VA Workflow Checklist."
+  },
+  {
+   "n": 4,
+   "title": "Introduction",
+   "text": "A trademark is a distinctive word, name, slogan, symbol, logo, sound, or design that identifies the source of goods or services. Its main purpose is to protect brands, helping consumers recognize sellers and preventing competitors from creating similar branding. Shown beside a grid of well-known brand logos."
+  },
+  {
+   "n": 5,
+   "title": "Introduction",
+   "text": "Trademarks serve as source identifiers, ensuring consistency, trust, and reputation. Companies gain rights to a mark through common law, state registration, or federal registration with the USPTO."
+  },
+  {
+   "n": 6,
+   "title": "Introduction",
+   "text": "For a Legal VA, understanding trademarks is crucial for brand protection. You may assist with searches, filings, monitoring, and managing deadlines, which requires knowledge of what a trademark is, its protections, and maintenance."
+  },
+  {
+   "n": 7,
+   "title": "Core Functions of a Trademark: Identifies the Source",
+   "text": "Core function: identifies the source of goods or services. A trademark tells consumers who is behind a product or service; for example, seeing the Nike swoosh instantly identifies Nike as the source."
+  },
+  {
+   "n": 8,
+   "title": "Core Functions of a Trademark: Ensures Consistent Quality",
+   "text": "Core function: ensures consistent quality. Trademarks symbolize reliability, assuring consumers of consistent quality; for example, the Starbucks logo indicates a specific standard for coffee, service, and overall experience."
+  },
+  {
+   "n": 9,
+   "title": "Core Functions of a Trademark: Distinguishes Products",
+   "text": "Core function: distinguishes products from competitors. A trademark helps a brand stand out in the marketplace by preventing confusion between different companies' products; for example, the Coca-Cola and Pepsi names and logos distinguish two competing soda brands."
+  },
+  {
+   "n": 10,
+   "title": "Core Functions of a Trademark: Protects Reputation and Goodwill",
+   "text": "Core function: protects the reputation and goodwill of the business. A trademark represents a company's brand value, reputation, and customer trust; for example, damage to a luxury brand's logo (such as Louis Vuitton) affects its entire reputation."
+  },
+  {
+   "n": 11,
+   "title": "The Architecture of U.S. Trademark Law",
+   "text": "U.S. trademark protection is built on a three-level legal structure that works together to protect brands in commerce: Common Law, State Law, and Federal Law."
+  },
+  {
+   "n": 12,
+   "title": "Common Law",
+   "text": "Common law (slide headed 'The Architecture of US Trademark Law'): rights arise simply by using a mark in commerce, with no registration required. Protection is limited to the geographic area where the mark is used, the symbols TM (goods) or SM (services) are often used, and it is useful for small or local businesses. Example: a bakery using a unique name locally automatically gains common-law rights."
+  },
+  {
+   "n": 13,
+   "title": "State Trademark Law",
+   "text": "State trademark law (slide headed 'The Architecture of US Trademark Law'): businesses can register trademarks at the state level for added recognition and proof of ownership, but protection is still limited to the state's borders. Filing is done through the state's Secretary of State or equivalent agency. Example: a regional restaurant can register its brand with the state to expand protection beyond a single town."
+  },
+  {
+   "n": 14,
+   "title": "Federal Trademark Law (Lanham Act)",
+   "text": "Federal trademark law (slide headed 'The Architecture of US Trademark Law') is the strongest level of protection, governed by the Lanham Act (15 U.S.C.). USPTO registration grants nationwide protection, a presumption of ownership, the ability to bring federal lawsuits, use of the ® symbol, and border protection through U.S. Customs, and it is required for businesses planning to grow beyond one state. Example: a tech company planning nationwide expansion files for federal registration to secure exclusive nationwide rights."
+  },
+  {
+   "n": 15,
+   "title": "How These Levels Work Together",
+   "text": "A business may start with common-law rights through use. As it grows, it may add state or federal registration for stronger protection. Federal law overrides conflicts, but all three layers remain part of the trademark landscape."
+  },
+  {
+   "n": 16,
+   "title": "Trademark Distinctiveness Spectrum",
+   "text": "The distinctiveness spectrum is the scale the USPTO uses to determine how strong or weak a trademark is; the more distinctive a mark, the easier it is to protect and register. A chart ranks generic (not eligible on its own), descriptive (sometimes registerable but risky), and suggestive, arbitrary, and fanciful/coined marks (where you want your mark to be)."
+  },
+  {
+   "n": 17,
+   "title": "Fanciful Marks",
+   "text": "Fanciful marks are completely made-up or invented words with no meaning outside the brand. They are highly protectable and easy to register. Examples: Kodak, Xerox, Pepsi."
+  },
+  {
+   "n": 18,
+   "title": "Arbitrary Marks",
+   "text": "Arbitrary marks are real words used in a way unrelated to their common meaning. Protection is very strong. Examples: Apple (for computers), Camel (for cigarettes)."
+  },
+  {
+   "n": 19,
+   "title": "Suggestive Marks",
+   "text": "Suggestive marks hint at or suggest something about the product but still require mental effort to connect the meaning. They are protectable without proving secondary meaning. Examples: Netflix, Jaguar (for cars)."
+  },
+  {
+   "n": 20,
+   "title": "Descriptive Marks",
+   "text": "Descriptive marks directly describe a feature, purpose, ingredient, or quality of the product. Protection is weak: they are only registrable if the owner proves secondary meaning (long-term, exclusive use that makes consumers associate the term with one brand). Examples: Cold & Creamy (ice cream), Quick Print (printing services)."
+  },
+  {
+   "n": 21,
+   "title": "Generic Terms (Not Protectable)",
+   "text": "Generic terms are the common name for a product or service. They have no protection and cannot be registered under any circumstances. Examples: 'Coffee' for coffee, 'Bicycle' for bicycles, 'Laptop' for computers."
+  },
+  {
+   "n": 22,
+   "title": "Clearance & Search Basics: What a Search Identifies",
+   "text": "A clearance search helps identify existing marks that are identical or confusingly similar, potential infringement risks, conflicts that may cause USPTO refusal, and whether the client's chosen brand is strong or weak. Your job is not to make legal conclusions but to provide organized search data for attorney review."
+  },
+  {
+   "n": 23,
+   "title": "Knockout Search",
+   "text": "A knockout search is a quick check to see if the exact or near-exact wording is already in use. Where to check: USPTO Trademark Search (federal trademark database), Google or Bing, social media platforms (Facebook, Instagram, TikTok), business registries (Secretary of State databases), and domain name availability (GoDaddy, Namecheap). This helps eliminate marks that are clearly not available."
+  },
+  {
+   "n": 24,
+   "title": "Basic Similarity Search",
+   "text": "A basic similarity search looks for marks that are not identical but sound, look, or feel similar: spelling variations ('Kwik' vs. 'Quick'), phonetic equivalents ('Bee' vs. 'B'), translations ('Luna' vs. 'Moon'), plurals or shortened versions, and opposite word pairs ('Big' vs. 'Small' can still conflict). The goal is to flag anything that might cause a likelihood of confusion."
+  },
+  {
+   "n": 25,
+   "title": "Using USPTO Trademark Search",
+   "text": "Using USPTO Trademark Search: (1) go to USPTO Trademark Search; (2) enter the mark, exact spelling first; (3) run additional searches using variations; (4) review each result for similar wording, similar appearance, overlapping goods/services, and status (live or dead); (5) export or screenshot relevant results; (6) organize findings in a simple report for the attorney."
+  },
+  {
+   "n": 26,
+   "title": "Red Flags to Watch For",
+   "text": "Flag anything that is identical or nearly identical to the client's proposed mark, in the same or related class of goods/services, suggestively similar ('Blu Star' vs. 'Blue Star'), a famous brand (even in a different class), registered and LIVE, or actively used online. Also flag marks that appear recently abandoned (they may still pose risk) and competitors with similar branding."
+  },
+  {
+   "n": 27,
+   "title": "Deliverables: Summary Page and Search Results",
+   "text": "A professional search packet typically includes (A) a summary page with the proposed mark, date of search, and classes/goods/services involved, and (B) search results: USPTO Trademark Search hits, website/domain/social media findings, and state business database matches."
+  },
+  {
+   "n": 28,
+   "title": "Deliverables: VA Notes and Folder Organization",
+   "text": "The search packet also includes (C) VA notes with non-legal observations only, such as 'domain name not available' or 'strong competitor using similar slogan', and (D) clean folder organization so the attorney can review the work quickly and decide next steps."
+  },
+  {
+   "n": 29,
+   "title": "What a VA Should Not Do",
+   "text": "A VA should not decide whether the mark can be registered, should not provide legal conclusions about risk, and should not tell the client the mark is 'safe' or 'clear'. You support the attorney by gathering data, not making legal determinations."
+  },
+  {
+   "n": 30,
+   "title": "Moral Rights",
+   "text": "Moral rights are personal rights granted to creators that protect their reputation, identity, and the integrity of their work. Unlike economic rights, moral rights are not about money; they are about preserving the creator's connection to their creation."
+  },
+  {
+   "n": 31,
+   "title": "Why Moral Rights Matter",
+   "text": "Moral rights matter because they protect the creator's reputation, ensure proper credit and recognition, preserve the integrity of creative works, maintain the personal connection between the creator and their work, promote cultural respect and long-term preservation, and fill gaps that economic rights can't cover."
+  },
+  {
+   "n": 32,
+   "title": "Moral Rights in Intellectual Property",
+   "text": "Four moral rights: (1) attribution, to be recognized as author and prevent false attribution; (2) integrity, against distorting, altering, or mutilating the work or using it in a way that harms the author's reputation; (3) the right to disclaim authorship of a work changed in a way the creator disagrees with; and (4) disclosure, the creator decides when and if the work is made public. In the U.S., VARA gives limited moral rights to paintings, drawings, sculptures, and certain photographs; other works (music, film, literature) have minimal moral rights protection."
+  },
+  {
+   "n": 33,
+   "title": "Trademark Application Process",
+   "text": "The trademark application process involves several steps, from confirming the mark's availability to filing the correct forms with the USPTO and tracking deadlines. As a Legal VA, you support the attorney by preparing documents, organizing information, and managing filings."
+  },
+  {
+   "n": 34,
+   "title": "Confirm Mark Availability (Pre-Filing)",
+   "text": "Before an application is filed: conduct a knockout search; collect business info, goods/services, and specimens; flag similar or conflicting marks; and organize search results for attorney review. VA role: gather and prepare all preliminary information."
+  },
+  {
+   "n": 35,
+   "title": "Determine Filing Basis: Section 1(a)",
+   "text": "U.S. trademark applications must state why the applicant is filing. Section 1(a), Use in Commerce, is used when the mark is already being used in the marketplace and requires dates of first use plus specimens."
+  },
+  {
+   "n": 36,
+   "title": "Determine Filing Basis: Section 1(b)",
+   "text": "Section 1(b), Intent to Use, is used when the client has not yet used the mark but plans to. It requires additional filings later (Statement of Use)."
+  },
+  {
+   "n": 37,
+   "title": "Determine Filing Basis: Section 44(d) or 44(e)",
+   "text": "Section 44(d) or 44(e), Foreign Basis, is used when the applicant filed or registered in another country. VA role: gather documentation so the attorney can choose the correct basis."
+  },
+  {
+   "n": 38,
+   "title": "Select Goods/Services & Classes",
+   "text": "Goods and services must be described using the USPTO's ID Manual and classified under the Nice Classification system (Classes 1 to 45). VA role: draft initial descriptions, match them with correct classes, and prepare clean lists for attorney approval."
+  },
+  {
+   "n": 39,
+   "title": "Gather Required Information",
+   "text": "A complete application needs owner information (entity, address), the attorney of record, the mark format (word or logo), a specimen (for use-based filings), a description of the mark (if needed), and a translation or transliteration (if foreign words are used). VA role: collect, label, and organize all required materials."
+  },
+  {
+   "n": 40,
+   "title": "Trademark Maintenance & Monitoring",
+   "text": "Once a trademark is registered, the work doesn't stop. Trademarks must be monitored, renewed, and properly used to keep their protections alive, and Legal VAs play a critical role in ensuring clients remain compliant and avoid losing their rights."
+  },
+  {
+   "n": 41,
+   "title": "Why Maintenance Matters",
+   "text": "Trademark rights can last forever, but only if the owner files required documents, pays renewal fees, continues using the mark in commerce, and watches for infringement. Failure to maintain means cancellation of the registration."
+  },
+  {
+   "n": 42,
+   "title": "Key Post-Registration Filings",
+   "text": "The USPTO requires filings at specific intervals to keep the mark active. Legal VAs must calendar these deadlines and prepare materials for the attorney."
+  },
+  {
+   "n": 43,
+   "title": "Section 8 Declaration (Years 5-6)",
+   "text": "The Section 8 Declaration (Years 5 to 6) confirms the mark is still in use in commerce, requires a specimen showing current use, and applies to both the Principal and Supplemental Registers. VA role: request updated specimens from the client, prepare owner info and usage details, and calendar the filing window and reminders."
+  },
+  {
+   "n": 44,
+   "title": "Section 15 Declaration: Incontestability",
+   "text": "The Section 15 Declaration (incontestability) strengthens the registration, limits certain challenges, and is only for Principal Register marks. VA role: confirm the mark has been in continuous use for 5+ years, gather declaration information, and prepare materials for attorney review."
+  },
+  {
+   "n": 45,
+   "title": "Renewal: Sections 8 & 9 (Every 10 Years)",
+   "text": "Renewal: Section 8 is the use declaration and Section 9 is the renewal application; they are filed together every 10 years. A missed deadline leaves a six-month grace period (with a surcharge), after which the registration is cancelled. VA role: calendar the 10-year window, collect specimens, prepare owner/mark details, and organize renewal documentation."
+  },
+  {
+   "n": 46,
+   "title": "Ongoing Monitoring Responsibilities",
+   "text": "Maintaining a trademark also involves watching the marketplace and reporting potential issues."
+  },
+  {
+   "n": 47,
+   "title": "Monitor for Misuse or Incorrect Branding",
+   "text": "Ensure the client is using the mark correctly: correct spelling, correct logo format, and correct trademark symbols (TM, SM, ®). VA role: report inconsistencies and maintain a brand compliance folder."
+  },
+  {
+   "n": 48,
+   "title": "Monitor Competitors and Infringement",
+   "text": "Regular checks identify marks that are identical or confusingly similar, used in the same industry, or recently filed in the USPTO. VA role: flag suspicious uses and document them for attorney review."
+  },
+  {
+   "n": 49,
+   "title": "Review USPTO Notifications",
+   "text": "The USPTO may send updates on office actions, oppositions, maintenance requirements, and upcoming deadlines. VA role: log all notices, notify the attorney, and update the docket."
+  },
+  {
+   "n": 50,
+   "title": "Docketing: A Legal VA's Most Critical Role",
+   "text": "Create a tracking system that includes 5 to 6 year filings, 10-year renewals, opposition periods, Statement of Use deadlines (if applicable), extension deadlines, and notifications of abandoned filings. Your docketing must be accurate, duplicated (for example, digital plus spreadsheet), and updated weekly."
+  },
+  {
+   "n": 51,
+   "title": "Best Practices for Legal VAs",
+   "text": "Best practices: maintain a Trademark Master Spreadsheet, create a folder for each client's trademarks, save all USPTO receipts and filings, keep copies of specimens and branding assets, monitor the weekly USPTO Gazette for similar marks, educate clients about correct trademark usage, and schedule multiple reminders before each deadline."
+  },
+  {
+   "n": 52,
+   "title": "Economic Rights vs. Moral Rights in Trademarks",
+   "text": "Moral rights are mainly linked to copyright, but trademarks also involve economic and reputational interests. Legal VAs should understand this distinction to assist attorneys in brand protection and enforcement."
+  },
+  {
+   "n": 53,
+   "title": "Economic Rights in Trademarks",
+   "text": "Economic rights give the brand owner the ability to control commercial use of the trademark and profit from the brand."
+  },
+  {
+   "n": 54,
+   "title": "Key Economic Rights",
+   "text": "Key economic rights: the exclusive right to use the mark in connection with specific goods/services; the right to license the mark to third parties (franchises, collaborations, co-branding); the right to prevent others from using confusingly similar marks; the right to sell or assign the trademark; and the right to expand into new markets or product lines."
+  },
+  {
+   "n": 55,
+   "title": "Why These Matter for Businesses",
+   "text": "Trademarks are commercial assets. A strong trademark can generate income through licensing, increase business valuation, build customer recognition and loyalty, and provide leverage in disputes or negotiations."
+  },
+  {
+   "n": 56,
+   "title": "Economic Rights: Legal VA Responsibilities",
+   "text": "Legal VA responsibilities for economic rights: monitoring for infringements, ensuring correct use of ®, TM, and SM, helping maintain trademark registrations, assisting in licensing or assignment paperwork, and tracking deadlines and renewal filings."
+  },
+  {
+   "n": 57,
+   "title": "Moral Rights in Trademarks (Brand Reputation & Integrity)",
+   "text": "Trademarks do not have traditional moral rights like authorship or integrity in copyright. However, trademark law protects brand integrity, which functions like moral rights in practice."
+  },
+  {
+   "n": 58,
+   "title": "Moral-Like Interests in Trademarks",
+   "text": "Moral-like interests in trademarks include protecting the reputation associated with the mark, preventing tarnishment or damage to the brand, preventing dilution (blurring or weakening of a famous mark), and ensuring the mark is used correctly to avoid brand confusion. These rights protect the brand's identity, meaning, and public perception."
+  },
+  {
+   "n": 59,
+   "title": "Moral Rights in Trademarks: Examples",
+   "text": "Examples: a luxury brand stopping someone from using a similar mark for low-quality goods; a famous brand enforcing its mark against parodies that tarnish its reputation; and preventing improper or distorted use of a logo that harms brand integrity. While these aren't moral rights in the copyright sense, they serve the same purpose of protecting the creator's or owner's connection to the identity of the brand."
+  },
+  {
+   "n": 60,
+   "title": "Moral Rights in Trademarks: Legal VA Responsibilities",
+   "text": "Legal VA responsibilities: ensuring that clients use the mark consistently and correctly; flagging any misuse internally (wrong logo, wrong colors, distorted design); monitoring competitors or online platforms for 'brand-tarnishing' uses; and organizing evidence of misuse or confusion for attorney review."
+  },
+  {
+   "n": 61,
+   "title": "Enforcement Basics",
+   "text": "Trademark enforcement protects a brand owner's exclusive rights and prevents consumer confusion. A Legal VA often supports the monitoring, documentation, and communication steps in the enforcement workflow."
+  },
+  {
+   "n": 62,
+   "title": "Common Types of Infringement: Direct and Counterfeiting",
+   "text": "Common types of trademark infringement: direct infringement, where someone uses a confusingly similar mark for related goods/services; and counterfeiting, fake goods intentionally copying an existing brand."
+  },
+  {
+   "n": 63,
+   "title": "Common Types of Infringement: Dilution and Cybersquatting",
+   "text": "Dilution includes blurring, which weakens distinctiveness, and tarnishment, which harms brand reputation. Cybersquatting is the bad-faith registration of domain names similar to a trademark."
+  },
+  {
+   "n": 64,
+   "title": "Legal Standards Used in Enforcement",
+   "text": "Legal standards: the likelihood of confusion test is the core standard, with courts and the USPTO looking at similarity of marks, similarity of goods/services, channels of trade, consumer sophistication, evidence of actual confusion, and other factors. Bad-faith intent applies to cybersquatting under the ACPA, and fame of the mark applies to dilution claims."
+  },
+  {
+   "n": 65,
+   "title": "Enforcement Tools: Cease & Desist Letters",
+   "text": "Cease and desist letters are often the first enforcement step. A Legal VA may draft supporting evidence packets (screenshots, URLs, dates), prepare template letters for attorney review, and maintain correspondence logs."
+  },
+  {
+   "n": 66,
+   "title": "Enforcement Tools: Takedown Notices",
+   "text": "Takedown notices are used on Amazon, Etsy, Shopify, social media platforms, and domain registrars. A Legal VA may submit notices with attorney direction."
+  },
+  {
+   "n": 67,
+   "title": "Enforcement Tools: USPTO Actions",
+   "text": "USPTO actions: file a Letter of Protest, oppose a trademark application, or petition to cancel a registered mark."
+  },
+  {
+   "n": 68,
+   "title": "Enforcement Tools: Litigation",
+   "text": "Litigation means trademark infringement lawsuits filed in federal court. Legal VA role: organize exhibits, timeline summaries, and discovery documents."
+  },
+  {
+   "n": 69,
+   "title": "Monitoring & Watch Services",
+   "text": "Monitoring is an essential part of enforcement: trademark watch services, domain monitoring, social media brand monitoring, and marketplace surveillance."
+  },
+  {
+   "n": 70,
+   "title": "Monitoring & Watch Services: Legal VA Tasks",
+   "text": "Legal VA monitoring tasks: weekly or monthly reports, flagging suspicious uses, and preparing evidence folders."
+  },
+  {
+   "n": 71,
+   "title": "Enforcement: Best Practices for Legal VAs",
+   "text": "Best practices: always document the date, URL, and screenshots of infringing use; maintain an organized infringement tracker spreadsheet; use attorney-approved templates; never send enforcement communications without attorney authorization; verify registrations, classes, and ownership before drafting materials; and maintain chain-of-custody notes for evidence used in litigation."
+  },
+  {
+   "n": 72,
+   "title": "Workflow Checklist: 1. Intake & Initial Review",
+   "text": "Trademark Enforcement Legal VA Workflow Checklist, step 1 (Intake & Initial Review): confirm the client's trademarks (registered, pending, or common-law); gather specimens of use (screenshots, packaging, ads, URLs); confirm the goods/services tied to the mark to assess scope of protection; verify ownership details and registration status in USPTO TSDR; and identify enforcement goals (takedown, cease-and-desist, monitoring, escalation)."
+  },
+  {
+   "n": 73,
+   "title": "Workflow Checklist: Infringement Identification & Evidence Collection",
+   "text": "Infringement identification and evidence collection: capture full URLs, seller IDs, domain WHOIS info, and platform links; take timestamped screenshots of the infringing use; note the location of goods/services and commercial extent (sales volume, ads, reach); download or archive materials (ads, product listings, copies of packaging); and classify the type of infringement (counterfeit, confusing similarity, dilution, cybersquatting, social media impersonation)."
+  },
+  {
+   "n": 74,
+   "title": "Workflow Checklist: Legal Analysis Support (Under Attorney Direction)",
+   "text": "Legal analysis support under attorney direction: compare marks using the likelihood of confusion factors; note differences in spelling, design, sound, and commercial impression; identify overlap in goods/services or trade channels; flag bad-faith indicators (identical logos, fake reviews, identical product images); and prepare a summary chart with supporting evidence for attorney review."
+  },
+  {
+   "n": 75,
+   "title": "Enforcement Pathway: Online Marketplace Takedowns",
+   "text": "Enforcement pathway preparation for online marketplace takedowns (Amazon, eBay, Etsy, Shopee, etc.): complete platform-specific IP report forms, upload proof of ownership (registration certificates, screenshots, CIPO/USPTO/TSDR links), and track submission dates and case/ticket numbers."
+  },
+  {
+   "n": 76,
+   "title": "Enforcement Pathway: Social Media Impersonation/Content Removal",
+   "text": "For social media impersonation or content removal: prepare links to infringing accounts, posts, stories, and bios; submit IP takedown forms (Meta, TikTok, X/Twitter, YouTube); and collect platform acknowledgments."
+  },
+  {
+   "n": 77,
+   "title": "Enforcement Pathway: Cease & Desist Letter Prep",
+   "text": "Cease and desist letter prep: draft the factual background for attorney approval; insert trademark details (registration numbers, classes, dates); summarize infringing activity with evidence attachments; include requested compliance actions and deadlines (take down, destroy goods, financial accounting); and send via attorney instructions (email, certified mail, platform messaging)."
+  },
+  {
+   "n": 78,
+   "title": "Enforcement Pathway: Domain & Website Enforcement",
+   "text": "Domain and website enforcement: check WHOIS information, document hosting provider and registrar contacts, and prepare a UDRP complaint evidence package (if escalated)."
+  },
+  {
+   "n": 79,
+   "title": "Enforcement Pathway: Tracking & Follow-Up",
+   "text": "Tracking and follow-up: maintain a Trademark Enforcement Tracker (Excel/Sheets); log each action (takedown submissions, C&D sent, responses, deadlines); follow up on deadlines for compliance or settlement negotiations; and notify the attorney of non-responsive parties or repeated infringers."
+  },
+  {
+   "n": 80,
+   "title": "Enforcement Pathway: Documentation & Archiving",
+   "text": "Documentation and archiving: save all screenshots, letters, submissions, and correspondence in the client's matter folder; ensure dates, timestamps, and version numbers are preserved; and maintain a chronological enforcement file for potential litigation."
+  },
+  {
+   "n": 81,
+   "title": "Enforcement Pathway: Ongoing Monitoring",
+   "text": "Ongoing monitoring: set alerts (Google Alerts, marketplace watch tools), conduct monthly or quarterly sweep searches for brand misuse, and update the brand's monitoring log and escalate new issues promptly."
+  },
+  {
+   "n": 82,
+   "title": "Skill Builder: Enforcement Takedown Prep",
+   "text": "Skill Builder (Enforcement Takedown Prep): you are assisting an attorney with an infringement issue involving the registered mark STELLARFIT (Reg. No. 6213459) for activewear. List at least five elements to gather before filing a marketplace takedown, based on a mock listing: seller FastroSports, product 'Stellar Fit High-Performance Leggings', URL www.shopee.com/fastrosportsstellarfit, 16 photos using the brand name, and 225 customer reviews."
+  },
+  {
+   "n": 83,
+   "title": "Skill Builder: Takedown Prep Answer",
+   "text": "Answer: VAs should gather the full URL of the infringing listing; screenshots of the listing (product name, images using the mark, seller info, price, variants); a timestamp of evidence capture; seller/storefront information (FastroSports profile link); trademark ownership proof (registration certificate or USPTO TSDR link); a description of the infringing behavior (identical name, same product category); and any consumer confusion indicators (reviews mentioning the mark), downloading images if needed for documentation."
+  },
+  {
+   "n": 84,
+   "title": "Skill Builder: Trademark Clearance Red Flags",
+   "text": "Skill Builder (Trademark Clearance Red Flags): identify which mock search results present red flags for the proposed mark MOONLITE for skin-care products: A. 'MOONLIGHT GLOW' registered for cosmetics; B. 'MOONLITE CANDLE CO.' unregistered website; C. 'MOONLITE BEAUTY' Instagram shop selling lotions; D. 'SUNLITE SKINCARE' registered for soaps; E. 'MOONLIT SKIN' Amazon seller offering face creams."
+  },
+  {
+   "n": 85,
+   "title": "Skill Builder: Clearance Red Flags Rationale",
+   "text": "Rationale: A is a red flag (similar sound/appearance and identical class, cosmetics); C is a red flag (same mark and same product category, lotions, unregistered but in use); E is a major red flag (nearly identical, MOONLIT vs. MOONLITE, and a direct conflict in skincare). B is low concern (different goods, candles, reduced overlap) and D is low concern (different root word, SUN, and different impression)."
+  },
+  {
+   "n": 86,
+   "title": "Thank You",
+   "text": "Closing slide: 'Thank You!!' with the Legal Support Help logo and a word cloud of intellectual property terms such as copyright, patents, trademarks, licensing, and trade secret."
+  }
+ ],
+ "updates": [
+  {
+   "slides": [
+    23,
+    25,
+    27
+   ],
+   "kind": "Outdated",
+   "title": "TESS has been retired; use USPTO Trademark Search",
+   "text": "The USPTO retired TESS on November 30, 2023 and replaced it with its cloud-based Trademark Search system. The search steps on the slides still apply (exact spelling first, then variations, then review wording, appearance, goods/services, and live or dead status), but they are run in Trademark Search, and status and documents are checked in TSDR.",
+   "sources": [
+    {
+     "label": "USPTO: Search our trademark database",
+     "url": "https://www.uspto.gov/trademarks/search"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    45
+   ],
+   "kind": "Slide error",
+   "title": "Sections 8 and 9 renewals have a six-month grace period",
+   "text": "The statute gives a six-month grace period after the end of each Section 8 and Section 9 filing window, with an extra grace period surcharge. The registration is cancelled only if nothing acceptable is filed by the end of the grace period. Docket both the regular deadline and the grace period end date, and treat the regular deadline as the target.",
+   "sources": [
+    {
+     "label": "15 U.S.C. 1058 (Section 8)",
+     "url": "https://www.law.cornell.edu/uscode/text/15/1058"
+    },
+    {
+     "label": "15 U.S.C. 1059 (Section 9)",
+     "url": "https://www.law.cornell.edu/uscode/text/15/1059"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    12,
+    13,
+    14
+   ],
+   "kind": "Slide error",
+   "title": "These slides describe trademark law, not copyright law",
+   "text": "Slides 12 to 14 are headed 'The Architecture of US Copyright Law', but their content (common-law use, state trademark registration, and the Lanham Act) is about trademark law. Copyright is a separate federal right under Title 17 and is registered with the U.S. Copyright Office, not the USPTO.",
+   "sources": [
+    {
+     "label": "U.S. Copyright Office: What is copyright?",
+     "url": "https://www.copyright.gov/what-is-copyright/"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    37,
+    38
+   ],
+   "kind": "Clarification",
+   "title": "Trademark fees changed on January 18, 2025",
+   "text": "Since January 18, 2025 the USPTO uses a single base application fee of $350 per class, replacing the TEAS Plus and TEAS Standard options. Surcharges apply for missing required information ($100 per class), for free-form goods and services text instead of ID Manual entries ($200 per class), and for each additional 1,000 characters of free-form text ($200 per class). Using ID Manual descriptions, as the slides recommend, avoids the free-form surcharges.",
+   "sources": [
+    {
+     "label": "USPTO fee schedule",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
+    }
+   ]
+  },
+  {
+   "slides": [
+    50,
+    67
+   ],
+   "kind": "Clarification",
+   "title": "Trademark Modernization Act: shorter response periods and new USPTO proceedings",
+   "text": "Under the Trademark Modernization Act of 2020, most office actions issued since December 3, 2022 must be answered within three months, with one three-month extension available for a fee, so docket the shorter deadline. The Act also created expungement and reexamination proceedings to challenge registrations for marks that were never used or not used as of the relevant date, in addition to the Letter of Protest, opposition, and cancellation tools on slide 67.",
+   "sources": [
+    {
+     "label": "USPTO: Trademark Modernization Act",
+     "url": "https://www.uspto.gov/trademarks/laws/2020-modernization-act"
+    }
+   ]
+  }
+ ],
+ "practiceLab": {
+  "title": "Practice Lab: The Tidewell Outdoor File",
+  "role": "IP legal assistant at Raman IP Law Group",
+  "caseFile": {
+   "client": "Tidewell Outdoor Co., LLC (Jonah Pruitt, founder)",
+   "matter": "Trademark portfolio: clearance and application for KESTRYL, maintenance of TIDEWELL, and enforcement against an online seller",
+   "summary": "Tidewell Outdoor Co., LLC is an Oregon outdoor gear company founded by Jonah Pruitt. It owns a federal registration for TIDEWELL for backpacks, registered 03/09/2021, and has a pending intent-to-use application for TIDEWELL BASECAMP for tents. Jonah now wants to launch insulated water bottles under KESTRYL, a word he invented, in April 2027. At the same time, a weekly sweep found an online seller offering $19 TIDEWEL backpacks with the client's logo, linked to a newly registered look-alike domain. Atty. Priya Raman is handling the matter, and today, December 3, 2026, the intake notes, search worksheet, docket, and monitoring report are on your desk. Your job is to search, organize, docket, and document; every legal judgment goes to Atty. Raman."
+  },
+  "activities": [
+   {
+    "id": "d3a1",
+    "title": "Sorting the Tidewell Brands",
+    "minutes": 12,
+    "slideRefs": [
+     5,
+     12,
+     14,
+     17,
+     20,
+     21
+    ],
+    "brief": "Atty. Raman is meeting Jonah Pruitt next week and wants a one-page brand overview first. Read the intake notes in Exhibit 1 and sort each brand by its level of protection and where it falls on the distinctiveness spectrum. You are organizing facts for the attorney; whether any mark can be registered is her call, not yours.",
+    "exhibits": [
+     {
+      "label": "Exhibit 1 - Client intake notes",
+      "content": "RAMAN IP LAW GROUP - CLIENT INTAKE NOTES\nClient: Tidewell Outdoor Co., LLC (Oregon limited liability company)\nContact: Jonah Pruitt, founder and managing member\nAddress: 2140 Riverbend Ave, Bend, OR 97701\nResponsible attorney: Atty. Priya Raman\nIntake date: 11/30/2026\n\nBrands discussed:\n1. TIDEWELL (word mark) - backpacks and daypacks. Federally registered on the Principal Register, Reg. No. 6312874, registered 03/09/2021. In continuous use since 2019.\n2. TIDEWELL BASECAMP - tents. Intent-to-use application filed 02/10/2026 (Serial No. 99358214). Product not yet on sale.\n3. KESTRYL - an invented word Jonah created for a new line of insulated water bottles. Not used yet. Launch planned for April 2027.\n4. \"TRAIL READY PACKS\" - tagline Jonah wants to register for backpacks.\n5. Pine-tree logo - used only on a food truck Jonah runs at trailheads around Bend, Oregon. Never registered anywhere.\n\nOther notes:\n- Jonah says a customer emailed photos of \"TIDEWEL\" backpacks bought online for $19 (our price: $129).\n- Jonah asked: \"Can you just tell me KESTRYL is safe so I can order bottles?\"\n- Jonah wants to send a warning letter to the online seller himself this week."
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Where does KESTRYL, a word Jonah invented with no other meaning, fall on the distinctiveness spectrum?",
+      "options": [
+       "Descriptive",
+       "Suggestive",
+       "Arbitrary",
+       "Fanciful (coined)"
+      ],
+      "answer": 3,
+      "explanation": "Fanciful marks are completely made-up or invented words with no meaning outside the brand, like Kodak or Xerox. They are highly protectable and easy to register.",
+      "slideRef": 17
+     },
+     {
+      "type": "mc",
+      "prompt": "Jonah wants to register \"TRAIL READY PACKS\" for backpacks. How would the slides classify this wording?",
+      "options": [
+       "Descriptive: it directly describes a feature or purpose, so it is registrable only with proof of secondary meaning",
+       "Arbitrary: real words used in an unrelated way, so protection is very strong",
+       "Fanciful: invented words, so it is easy to register",
+       "Suggestive: it is protectable without proving secondary meaning"
+      ],
+      "answer": 0,
+      "explanation": "Descriptive marks directly describe a feature, purpose, or quality of the product, like Quick Print for printing. They are weak and registrable only if the owner proves secondary meaning. Whether to file is for Atty. Raman to decide.",
+      "slideRef": 20
+     },
+     {
+      "type": "mc",
+      "prompt": "The pine-tree logo is used only on Jonah's food truck around Bend, Oregon, and was never registered. What protection does it have, based on the slides?",
+      "options": [
+       "Nationwide protection, because the logo is used in commerce",
+       "Common-law rights limited to the geographic area where it is used",
+       "State protection across all of Oregon, because Jonah is an Oregon business",
+       "No protection at all until it is registered with the USPTO"
+      ],
+      "answer": 1,
+      "explanation": "Common-law rights arise simply by using a mark in commerce, with no registration required, but protection is limited to the geographic area where the mark is used, like the local bakery example.",
+      "slideRef": 12
+     },
+     {
+      "type": "multi",
+      "prompt": "TIDEWELL is registered with the USPTO on the Principal Register. Select ALL benefits the slides list for federal registration.",
+      "options": [
+       "Nationwide protection and a presumption of ownership",
+       "Ability to bring federal lawsuits and use the ® symbol",
+       "Protection limited to the state's borders",
+       "Border protection through U.S. Customs"
+      ],
+      "answer": [
+       0,
+       1,
+       3
+      ],
+      "explanation": "USPTO registration under the Lanham Act grants nationwide protection, a presumption of ownership, the ability to bring federal lawsuits, use of the ® symbol, and border protection through U.S. Customs. Protection limited to state borders describes state registration.",
+      "slideRef": 14
+     }
+    ]
+   },
+   {
+    "id": "d3a2",
+    "title": "Clearance Search for KESTRYL",
+    "minutes": 14,
+    "slideRefs": [
+     22,
+     24,
+     25,
+     26,
+     28,
+     29
+    ],
+    "brief": "Atty. Raman asked for a preliminary search on KESTRYL for insulated water bottles. Your draft worksheet is in Exhibit 2. Flag the results that need her attention and get the packet ready for review. You do not decide whether KESTRYL is available or tell Jonah it is safe.",
+    "exhibits": [
+     {
+      "label": "Exhibit 2 - Preliminary search worksheet",
+      "content": "RAMAN IP LAW GROUP - PRELIMINARY SEARCH WORKSHEET (DRAFT)\nProposed mark: KESTRYL\nGoods: insulated water bottles; drinking bottles for sports (Class 21)\nPrepared by: Legal assistant   Date of search: 12/02/2026\n\nUSPTO trademark database hits:\nA. KESTREL - Reg. No. 5877102 - Class 21 (drinkware, tumblers) - LIVE - registered\nB. KESTRAL AVIATION - Class 12 (aircraft parts) - DEAD - cancelled 2019\nC. KESTRYLL - Class 21 (water bottles) - DEAD - abandoned 08/2026\n\nWeb / social / marketplace findings:\nD. \"KESTRYL HOME\" - unregistered Etsy shop selling scented candles\nE. \"KESTRIL HYDRATION\" - Instagram shop (14k followers) selling water bottles, active posts this week\n\nDomain: kestryl.com - registered to an unrelated party, parked page (not available)\nSecretary of State (Oregon): no business entity named KESTRYL"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "multi",
+      "prompt": "Select ALL results in Exhibit 2 that you should flag as red flags for Atty. Raman.",
+      "options": [
+       "A. KESTREL - registered and LIVE in Class 21 drinkware",
+       "B. KESTRAL AVIATION - dead registration for aircraft parts",
+       "C. KESTRYLL - water bottles, abandoned 08/2026",
+       "E. KESTRIL HYDRATION - active Instagram shop selling water bottles"
+      ],
+      "answer": [
+       0,
+       2,
+       3
+      ],
+      "explanation": "Flag marks that are nearly identical, in the same or related class, registered and LIVE, actively used online, and marks that appear recently abandoned, which may still pose risk. KESTRAL AVIATION is dead, long cancelled, and for unrelated goods, like the low-concern items in the MOONLITE exercise.",
+      "slideRef": 26
+     },
+     {
+      "type": "order",
+      "prompt": "Put the steps for searching KESTRYL in the USPTO database in the order shown on the slides.",
+      "items": [
+       "Open the USPTO word mark search",
+       "Enter the mark with the exact spelling first",
+       "Run additional searches using variations such as KESTREL and KESTRIL",
+       "Review each result for wording, appearance, overlapping goods/services, and live or dead status",
+       "Export or screenshot the relevant results",
+       "Organize the findings in a simple report for Atty. Raman"
+      ],
+      "explanation": "The slides list six steps: go to the word mark search, enter the exact spelling first, run variations, review each result, export or screenshot, and organize the findings in a report for the attorney. (The slides now use USPTO Trademark Search, which replaced TESS.)",
+      "slideRef": 25
+     },
+     {
+      "type": "mc",
+      "prompt": "Which note belongs in the 'VA Notes' section of the search packet?",
+      "options": [
+       "KESTRYL is clear to register in Class 21.",
+       "Risk of refusal is low because KESTREL is spelled differently.",
+       "kestryl.com is registered to an unrelated party and is not available.",
+       "Recommend filing under Section 1(b) right away."
+      ],
+      "answer": 2,
+      "explanation": "VA notes are non-legal observations only, such as 'domain name not available' or 'strong competitor using similar slogan'. Statements about registrability, risk, or filing strategy are legal conclusions for the attorney.",
+      "slideRef": 28
+     },
+     {
+      "type": "mc",
+      "prompt": "Jonah emails: \"Can you just tell me KESTRYL is safe so I can order bottles?\" What is the correct response?",
+      "options": [
+       "Tell him it is safe, because no one has registered the exact spelling KESTRYL",
+       "Tell him it is not safe, because KESTREL is registered",
+       "Explain that you cannot say whether the mark is safe or clear, and that Atty. Raman will review the search results and follow up with him",
+       "Send him the raw worksheet so he can decide himself"
+      ],
+      "answer": 2,
+      "explanation": "A VA must not tell the client the mark is 'safe' or 'clear', give legal conclusions about risk, or decide whether it can be registered. You support the attorney by gathering data, and she advises the client.",
+      "slideRef": 29
+     }
+    ]
+   },
+   {
+    "id": "d3a3",
+    "title": "Building the KESTRYL Application File",
+    "minutes": 12,
+    "slideRefs": [
+     34,
+     36,
+     37,
+     38
+    ],
+    "brief": "Atty. Raman wants the KESTRYL application folder ready for her review (Exhibit 3). Collect and organize what the application needs. She chooses the filing basis and approves the goods description; you only prepare the materials.",
+    "exhibits": [
+     {
+      "label": "Exhibit 3 - Email from Atty. Raman",
+      "content": "From: Atty. Priya Raman\nTo: Legal assistant\nDate: 12/03/2026\nSubject: KESTRYL - prep the application file\n\nJonah's bottles won't be on sale until April 2027. Please start the application folder for KESTRYL so I can review it. I will choose the filing basis and approve the ID once I've seen everything. Pull together:\n- owner details exactly as they appear on the LLC filing,\n- a draft goods description for the bottles, matched to the class,\n- the mark format (word mark, standard characters),\n- anything else the application needs.\nJonah also wants to add the Spanish tagline \"AGUA FRIA SIEMPRE\" on the bottles later. Flag what we would need for that.\nDo not contact the USPTO or the client about strategy. - PR"
+     },
+     {
+      "label": "Exhibit 1 (excerpt) - KESTRYL intake facts",
+      "content": "KESTRYL - invented word for insulated water bottles. Not used yet. Launch planned for April 2027.\nOwner: Tidewell Outdoor Co., LLC (Oregon limited liability company), 2140 Riverbend Ave, Bend, OR 97701"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "KESTRYL bottles will not be sold until April 2027. Which filing basis on the slides matches these facts, for Atty. Raman to confirm?",
+      "options": [
+       "Section 1(a) - Use in Commerce",
+       "Section 1(b) - Intent to Use",
+       "Section 44(d) - Foreign Basis",
+       "Section 44(e) - Foreign Basis"
+      ],
+      "answer": 1,
+      "explanation": "Section 1(b) is used when the client has not yet used the mark but plans to. Section 1(a) needs current use with dates of first use and specimens, and Section 44 requires a filing or registration in another country. The attorney makes the final choice.",
+      "slideRef": 36
+     },
+     {
+      "type": "mc",
+      "prompt": "If the application is filed under Section 1(b), what will the slides tell you to expect later?",
+      "options": [
+       "Nothing further; the mark registers automatically after filing",
+       "A Section 15 Declaration within the first year",
+       "An additional filing later: the Statement of Use",
+       "A foreign registration certificate"
+      ],
+      "answer": 2,
+      "explanation": "A Section 1(b) Intent to Use application requires additional filings later (Statement of Use), so the deadline must be docketed.",
+      "slideRef": 36
+     },
+     {
+      "type": "mc",
+      "prompt": "Which item on the slides' list of required information is NOT needed yet for KESTRYL, given the bottles are not on sale?",
+      "options": [
+       "Owner information (entity, address)",
+       "Attorney of record",
+       "Specimen showing the mark in use",
+       "Mark format (word or logo)"
+      ],
+      "answer": 2,
+      "explanation": "A specimen is listed 'for use-based filings'. KESTRYL is not in use yet, so there is no specimen to collect now; owner information, attorney of record, and mark format are needed for any application.",
+      "slideRef": 38
+     },
+     {
+      "type": "mc",
+      "prompt": "Jonah may add the Spanish tagline \"AGUA FRIA SIEMPRE\". What should you flag for Atty. Raman?",
+      "options": [
+       "Nothing; foreign words never need any extra information",
+       "That an English translation would be needed, since the application needs a translation or transliteration when foreign words are used",
+       "That Spanish words must be filed under Section 44(e)",
+       "That the tagline is generic and cannot be registered"
+      ],
+      "answer": 1,
+      "explanation": "The required-information slide lists 'translation or transliteration (if foreign words used)'. Section 44 is for foreign filings, not foreign words, and judging registrability is the attorney's role.",
+      "slideRef": 38
+     }
+    ]
+   },
+   {
+    "id": "d3a4",
+    "title": "Docketing TIDEWELL Maintenance",
+    "minutes": 13,
+    "slideRefs": [
+     43,
+     44,
+     45,
+     47,
+     50,
+     51
+    ],
+    "brief": "During the docket review, Atty. Raman noticed the Tidewell entries are incomplete (Exhibit 4), and Jonah sent new photos and a branding question (Exhibit 5). Update the docket and list what she needs to review. She decides what gets filed and what to tell Jonah.",
+    "exhibits": [
+     {
+      "label": "Exhibit 4 - Trademark docket excerpt",
+      "content": "RAMAN IP LAW GROUP - TRADEMARK DOCKET (excerpt) - Client: Tidewell Outdoor Co., LLC\nPrinted: 12/03/2026\n\nMark: TIDEWELL | Reg. No. 6312874 | Principal Register | Class 18 (backpacks, daypacks)\nRegistration date: 03/09/2021 | First use: 2019 (continuous per client)\nDocket entries:\n - Section 8 Declaration of Use: window 03/09/2026 to 03/09/2027 - NOT FILED\n - Section 15 Declaration: eligible once 5 years of continuous use after registration - NOT FILED\n - Combined Sections 8 & 9 renewal: [blank - not yet calendared]\n\nMark: TIDEWELL BASECAMP | Serial No. 99358214 | Section 1(b) | Class 22 (tents)\n - Notice of Allowance issued 09/15/2026\n - Statement of Use (or extension request) due 03/15/2027\n\nNotes: docket kept in firm software only; last updated 10/02/2026."
+     },
+     {
+      "label": "Exhibit 5 - Client email with photos",
+      "content": "EMAIL FROM CLIENT - 12/01/2026\nFrom: Jonah Pruitt\nTo: Raman IP Law Group\nSubject: Photos for the TIDEWELL paperwork\n\nHi, attached are photos for whatever you need. One is our newest pack with the TIDEWELL tag sewn on (taken this week). The other is our 2019 catalog cover. Our marketing team has also started printing \"TIDEWELL(R)\" on some hang tags and \"Tidewel\" on a few social posts to keep it short. Let me know if that's okay.\nJonah"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "Today is 12/03/2026. Which TIDEWELL filing is currently in its window and should be raised with Atty. Raman first?",
+      "options": [
+       "Section 8 Declaration of Use (Years 5 to 6), window 03/09/2026 to 03/09/2027",
+       "Combined Sections 8 and 9 renewal",
+       "Statement of Use",
+       "Letter of Protest"
+      ],
+      "answer": 0,
+      "explanation": "The Section 8 Declaration is due in years 5 to 6 after registration and confirms the mark is still in use. TIDEWELL registered 03/09/2021, so the window runs to 03/09/2027. The Sections 8 and 9 renewal comes at 10 years, and a Statement of Use belongs to the 1(b) BASECAMP application.",
+      "slideRef": 43
+     },
+     {
+      "type": "mc",
+      "prompt": "For the Section 8 filing, which of Jonah's photos is the better candidate to send Atty. Raman as the specimen?",
+      "options": [
+       "The 2019 catalog cover, because it shows the earliest use",
+       "The new pack with the TIDEWELL tag sewn on, taken this week",
+       "A social post using \"Tidewel\"",
+       "None; Section 8 does not use a specimen"
+      ],
+      "answer": 1,
+      "explanation": "The Section 8 Declaration requires a specimen showing current use, and the VA role is to request updated specimens from the client. The 2019 catalog is old, and 'Tidewel' is not the registered spelling. The attorney approves the specimen.",
+      "slideRef": 43
+     },
+     {
+      "type": "order",
+      "prompt": "Put the TIDEWELL post-registration milestones in date order for the docket.",
+      "items": [
+       "Registration issued 03/09/2021",
+       "Section 8 Declaration window (between the 5th and 6th year after registration)",
+       "First combined Sections 8 and 9 renewal (10-year mark, 2031)",
+       "Second combined Sections 8 and 9 renewal (20-year mark, 2041)"
+      ],
+      "explanation": "The Section 8 Declaration falls in years 5 to 6, and Sections 8 and 9 are filed together every 10 years after registration. Calendar each window with multiple reminders.",
+      "slideRef": 44
+     },
+     {
+      "type": "mc",
+      "prompt": "Exhibit 4 says the docket is kept in firm software only and was last updated 10/02/2026. What do the slides require?",
+      "options": [
+       "Docketing only needs to be updated when a USPTO notice arrives",
+       "One system is enough if it is the firm's official software",
+       "Docketing must be accurate, duplicated (for example digital plus spreadsheet), and updated weekly",
+       "Docketing is the attorney's job, not the VA's"
+      ],
+      "answer": 2,
+      "explanation": "The slides call docketing a Legal VA's most critical role and say it must be accurate, duplicated (for example digital plus spreadsheet), and updated weekly, with multiple reminders before each deadline.",
+      "slideRef": 50
+     }
+    ]
+   },
+   {
+    "id": "d3a5",
+    "title": "Enforcement Packet: PeakBargainz",
+    "minutes": 15,
+    "slideRefs": [
+     62,
+     63,
+     70,
+     72,
+     73,
+     77,
+     83
+    ],
+    "brief": "The weekly sweep found the listing and domain in Exhibit 6. Atty. Raman wants an evidence packet and a cease-and-desist draft outline for her review. She decides whether and how to enforce; you document, organize, and send nothing without her authorization.",
+    "exhibits": [
+     {
+      "label": "Exhibit 6 - Weekly monitoring report",
+      "content": "RAMAN IP LAW GROUP - MONITORING REPORT (weekly sweep)\nClient: Tidewell Outdoor Co., LLC   Mark: TIDEWELL (Reg. No. 6312874, Class 18)\nSweep date: 12/02/2026, 10:14 AM PT\n\nFinding 1 - Online marketplace listing\n Seller name: PeakBargainz   Seller ID: PB-448120\n Listing title: \"TIDEWEL Trail Pack 30L - Official\"\n URL: www.trailmart-marketplace.com/listing/peakbargainz-tidewel-30l\n Photos: 9 images; images 2-5 show the TIDEWELL logo copied exactly from the client's website\n Price: $19.00 (client retail: $129.00)   Units sold shown: 1,240\n Reviews: 3 reviews say \"not the real Tidewell, zipper broke in a week\"\n\nFinding 2 - Domain\n Domain: tidewell-outlet.com   Registered: 08/22/2026 (WHOIS privacy service)\n Content: page redirects to the PeakBargainz listing above\n Registrar: listed in WHOIS record\n\nScreenshots saved: /Tidewell/Enforcement/2026-12-02/ (timestamped)"
+     }
+    ],
+    "tasks": [
+     {
+      "type": "mc",
+      "prompt": "How should Finding 1 be classified in your evidence log, for the attorney to confirm?",
+      "options": [
+       "Counterfeiting: fake goods intentionally copying an existing brand, with the logo copied exactly",
+       "Dilution by blurring only",
+       "Cybersquatting",
+       "Not infringement, because the spelling is different"
+      ],
+      "answer": 0,
+      "explanation": "Counterfeiting is fake goods intentionally copying an existing brand. The copied logo, the 'Official' claim, the much lower price, and reviews saying 'not the real Tidewell' are the kinds of bad-faith indicators the checklist says to flag for attorney review.",
+      "slideRef": 62
+     },
+     {
+      "type": "multi",
+      "prompt": "Before Atty. Raman authorizes a marketplace takedown, select ALL items you should gather, based on the Skill Builder.",
+      "options": [
+       "Full URL of the listing and the seller's storefront information (PeakBargainz, PB-448120)",
+       "Timestamped screenshots showing the product name, images using the mark, seller info, and price",
+       "Proof of ownership such as the registration certificate or TSDR link for Reg. No. 6312874",
+       "Reviews mentioning the mark that show consumer confusion"
+      ],
+      "answer": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "explanation": "The takedown prep list includes the full URL, screenshots (product name, images, seller info, price), the capture timestamp, seller/storefront information, trademark ownership proof, a description of the infringing behavior, and consumer confusion indicators such as reviews.",
+      "slideRef": 83
+     },
+     {
+      "type": "order",
+      "prompt": "Atty. Raman asked you to prepare the cease-and-desist file. Put the preparation steps in the order shown on the slides.",
+      "items": [
+       "Draft the factual background for attorney approval",
+       "Insert trademark details: registration number, class, and dates",
+       "Summarize the infringing activity with evidence attachments",
+       "Include the requested compliance actions and deadlines",
+       "Send only as Atty. Raman instructs (email, certified mail, or platform messaging)"
+      ],
+      "explanation": "Cease-and-desist prep runs from the factual background, to trademark details, to the evidence summary, to compliance actions and deadlines, and finally sending via attorney instructions.",
+      "slideRef": 77
+     },
+     {
+      "type": "mc",
+      "prompt": "Jonah says he wants to send his own warning letter to PeakBargainz this week. What should you do?",
+      "options": [
+       "Help Jonah draft the letter so it goes out faster",
+       "Send the firm's template letter to the seller yourself",
+       "Tell Jonah you will pass his request to Atty. Raman, and notify her; no enforcement communication goes out without her authorization",
+       "File a takedown notice immediately to get ahead of the seller"
+      ],
+      "answer": 2,
+      "explanation": "Best practice: use attorney-approved templates and never send enforcement communications without attorney authorization. Takedowns are submitted only with attorney direction. Enforcement strategy is Atty. Raman's decision.",
+      "slideRef": 70
+     }
+    ]
+   }
+  ]
+ },
+ "knowledgeCheck": [
+  {
+   "q": "A client asks what a trademark actually does. Which description matches the slides?",
+   "options": [
+    "It protects the creator's personal connection to an artwork",
+    "It identifies the source of goods or services and helps consumers recognize the seller",
+    "It protects a new invention for 20 years",
+    "It keeps confidential business information secret"
+   ],
+   "answer": 1,
+   "explanation": "A trademark is a distinctive word, name, slogan, symbol, logo, sound, or design that identifies the source of goods or services, helping consumers recognize sellers.",
+   "slideRef": 4
+  },
+  {
+   "q": "Seeing a familiar logo, a shopper knows exactly which company made the shoes. Which core trademark function is this?",
+   "options": [
+    "Ensures consistent quality",
+    "Protects reputation and goodwill",
+    "Identifies the source of goods or services",
+    "Distinguishes products from competitors"
+   ],
+   "answer": 2,
+   "explanation": "The slides' example is the Nike swoosh, which instantly identifies Nike as the source. Identifying who is behind a product is the source function.",
+   "slideRef": 7
+  },
+  {
+   "q": "A small bakery has used a unique name in one town for three years without registering it. What rights does it have?",
+   "options": [
+    "None, because it never registered",
+    "Nationwide rights under the Lanham Act",
+    "Statewide rights through the Secretary of State",
+    "Common-law rights limited to the area where the name is used"
+   ],
+   "answer": 3,
+   "explanation": "Common-law rights arise simply by using a mark in commerce, with no registration, but protection is limited to the geographic area where the mark is used.",
+   "slideRef": 12
+  },
+  {
+   "q": "A regional restaurant registers its brand with its state's Secretary of State. How far does that protection reach?",
+   "options": [
+    "Within the state's borders",
+    "Nationwide",
+    "Worldwide",
+    "Only the town where it opened"
+   ],
+   "answer": 0,
+   "explanation": "State registration adds recognition and proof of ownership, but protection is still limited to the state's borders.",
+   "slideRef": 13
+  },
+  {
+   "q": "A tech startup plans to sell across the country. Which level of protection do the slides say it needs?",
+   "options": [
+    "Common-law rights only",
+    "State registration in its home state",
+    "Federal registration with the USPTO under the Lanham Act",
+    "No protection until it is famous"
+   ],
+   "answer": 2,
+   "explanation": "Federal registration is the strongest level and is required for businesses planning to grow beyond one state; it secures exclusive nationwide rights.",
+   "slideRef": 14
+  },
+  {
+   "q": "Which proposed mark is arbitrary?",
+   "options": [
+    "ZORVEX, an invented word, for software",
+    "GLACIER for laptop computers",
+    "COLD & CREAMY for ice cream",
+    "BICYCLE for bicycles"
+   ],
+   "answer": 1,
+   "explanation": "Arbitrary marks are real words used in a way unrelated to their common meaning, like Apple for computers. ZORVEX is fanciful, COLD & CREAMY is descriptive, and BICYCLE for bicycles is generic.",
+   "slideRef": 18
+  },
+  {
+   "q": "A client wants to register QUICK PRINT for printing services. What do the slides say about this kind of mark?",
+   "options": [
+    "It is fanciful and easy to register",
+    "It can never be registered",
+    "It is suggestive and needs no further proof",
+    "It is descriptive and registrable only with proof of secondary meaning"
+   ],
+   "answer": 3,
+   "explanation": "Descriptive marks directly describe a feature or quality. They are weak and registrable only if the owner proves secondary meaning through long-term, exclusive use.",
+   "slideRef": 20
+  },
+  {
+   "q": "Which statement about generic terms is correct, according to the slides?",
+   "options": [
+    "They are protectable after five years of use",
+    "They need secondary meaning",
+    "They cannot be registered under any circumstances",
+    "They are the strongest type of mark"
+   ],
+   "answer": 2,
+   "explanation": "Generic terms are the common name for a product or service, like 'Coffee' for coffee, and have no protection; they cannot be registered under any circumstances.",
+   "slideRef": 21
+  },
+  {
+   "q": "NETFLIX hints at what the service offers but takes a little thought to connect. How is it classified, and does it need secondary meaning?",
+   "options": [
+    "Suggestive; protectable without proving secondary meaning",
+    "Descriptive; needs secondary meaning",
+    "Generic; not protectable",
+    "Arbitrary; needs secondary meaning"
+   ],
+   "answer": 0,
+   "explanation": "Suggestive marks hint at the product but still require mental effort to connect the meaning, and they are protectable without proving secondary meaning.",
+   "slideRef": 19
+  },
+  {
+   "q": "During a similarity search for LUNA BREW, which result is an example of a translation the slides tell you to search for?",
+   "options": [
+    "LUNAS BREW",
+    "LOONA BREW",
+    "MOON BREW",
+    "SUN BREW"
+   ],
+   "answer": 2,
+   "explanation": "Similarity searches cover spelling variations, phonetic equivalents, translations ('Luna' vs. 'Moon'), plurals, and opposite word pairs. MOON is the translation of LUNA.",
+   "slideRef": 24
+  },
+  {
+   "q": "Your search turns up a registration that is DEAD, abandoned last month, for identical goods. What should you do?",
+   "options": [
+    "Ignore it, because dead marks are never a concern",
+    "Delete it from the packet to keep the report short",
+    "Tell the client the mark is now clear",
+    "Flag it, because marks that appear recently abandoned may still pose risk"
+   ],
+   "answer": 3,
+   "explanation": "The red-flag slide says to also flag marks that appear abandoned recently, because they may still pose risk. The attorney decides what it means.",
+   "slideRef": 26
+  },
+  {
+   "q": "What belongs on the summary page of a professional search packet?",
+   "options": [
+    "The proposed mark, the date of search, and the classes/goods/services involved",
+    "The attorney's opinion on registrability",
+    "A recommendation to file under Section 1(a)",
+    "The client's billing information"
+   ],
+   "answer": 0,
+   "explanation": "Section A of the search packet is a summary page with the proposed mark, the date of search, and the classes/goods/services involved.",
+   "slideRef": 27
+  },
+  {
+   "q": "A client already sells products under its mark and wants to file. Which basis and supporting items do the slides describe?",
+   "options": [
+    "Section 1(b); a later Statement of Use only",
+    "Section 1(a); dates of first use plus specimens",
+    "Section 44(e); a foreign registration",
+    "Section 15; proof of incontestability"
+   ],
+   "answer": 1,
+   "explanation": "Section 1(a) Use in Commerce is used when the mark is already in use in the marketplace and requires dates of first use plus specimens.",
+   "slideRef": 35
+  },
+  {
+   "q": "You are drafting goods and services descriptions for an application. Which tools do the slides name?",
+   "options": [
+    "The Official Gazette and TSDR",
+    "Secretary of State records",
+    "The USPTO ID Manual and the Nice Classification system (Classes 1 to 45)",
+    "The Copyright Office catalog"
+   ],
+   "answer": 2,
+   "explanation": "Goods and services must be described using the USPTO's ID Manual and classified under the Nice Classification system (Classes 1 to 45). The VA drafts descriptions and prepares clean lists for attorney approval.",
+   "slideRef": 37
+  },
+  {
+   "q": "A mark registered on the Supplemental Register reaches year 5. Which post-registration filing applies to it?",
+   "options": [
+    "Section 15 Declaration only",
+    "Neither filing",
+    "Both Section 8 and Section 15",
+    "Section 8 Declaration"
+   ],
+   "answer": 3,
+   "explanation": "The Section 8 Declaration applies to both the Principal and Supplemental Registers. The Section 15 Declaration is only for Principal Register marks.",
+   "slideRef": 43
+  },
+  {
+   "q": "How often are Sections 8 and 9 filed together to renew a registration?",
+   "options": [
+    "Every year",
+    "Every 5 years",
+    "Every 10 years",
+    "Only once, at year 6"
+   ],
+   "answer": 2,
+   "explanation": "Renewal requires the Section 8 use declaration and the Section 9 renewal application, filed together every 10 years.",
+   "slideRef": 45
+  },
+  {
+   "q": "The USPTO issues an office action on a client's application. What is the VA's role, according to the slides?",
+   "options": [
+    "Log the notice, notify the attorney, and update the docket",
+    "Draft and file a response without telling the attorney",
+    "Ignore it until the attorney asks",
+    "Call the examiner to argue the refusal"
+   ],
+   "answer": 0,
+   "explanation": "The USPTO may send updates on office actions, oppositions, maintenance requirements, and deadlines. The VA's role is to log all notices, notify the attorney, and update the docket.",
+   "slideRef": 49
+  },
+  {
+   "q": "Someone registered a domain nearly identical to a client's mark and is offering to sell it back at a high price. Which infringement type and standard apply?",
+   "options": [
+    "Dilution; fame of the mark",
+    "Counterfeiting; likelihood of confusion only",
+    "Direct infringement; consumer sophistication",
+    "Cybersquatting; bad-faith intent under the ACPA"
+   ],
+   "answer": 3,
+   "explanation": "Cybersquatting is the bad-faith registration of domain names similar to a trademark, and the slides list bad-faith intent as the standard for cybersquatting under the ACPA.",
+   "slideRef": 64
+  },
+  {
+   "q": "Which of these is a USPTO action listed among the enforcement tools?",
+   "options": [
+    "Filing a UDRP complaint",
+    "Petitioning to cancel a registered mark",
+    "Sending a cease and desist letter",
+    "Submitting a marketplace takedown"
+   ],
+   "answer": 1,
+   "explanation": "The USPTO actions on the slides are filing a Letter of Protest, opposing a trademark application, and petitioning to cancel a registered mark.",
+   "slideRef": 67
+  },
+  {
+   "q": "While collecting evidence of an infringing listing, which practice do the slides require?",
+   "options": [
+    "Save only the seller's name to save time",
+    "Ask the seller for permission to screenshot",
+    "Document the date, URL, and screenshots, and keep chain-of-custody notes for litigation evidence",
+    "Wait for the attorney to collect evidence herself"
+   ],
+   "answer": 2,
+   "explanation": "Best practices: always document the date, URL, and screenshots of infringing use, maintain an infringement tracker, and keep chain-of-custody notes for evidence used in litigation.",
+   "slideRef": 71
+  }
+ ],
+ "takeaways": [
+  {
+   "prompt": "Jonah Pruitt calls you directly: \"Your search found KESTREL for drinkware. Is that going to block KESTRYL or not? I need a yes or no today so I can order 5,000 bottles.\" Explain how you respond to Jonah and what you send to Atty. Raman.",
+   "modelAnswer": "I would tell Jonah politely that I cannot say whether KESTRYL is safe, clear, or blocked, because that is a legal judgment, and that Atty. Raman will review the search results and call him. I would suggest he check with her before placing the bottle order. I would then send Atty. Raman a note with the facts: Jonah wants an answer today because he plans to order 5,000 bottles; the search packet shows KESTREL, Reg. No. 5877102, LIVE in Class 21 for drinkware, KESTRYLL abandoned in 08/2026 for water bottles, and KESTRIL HYDRATION actively selling water bottles on Instagram, with kestryl.com not available. I would attach the organized packet so she can review it quickly.",
+   "rubric": [
+    "Does not say the mark is safe, clear, or blocked, and gives no legal conclusion about risk",
+    "Routes the question to Atty. Raman and tells the client she will follow up",
+    "Summarizes the relevant red flags factually (LIVE KESTREL in the same class, recent abandonment, active online seller)",
+    "Notes the client's time pressure (bottle order) and attaches an organized search packet"
+   ],
+   "slideRef": 29
+  },
+  {
+   "prompt": "A Tidewell customer service rep forwards a screenshot of the PeakBargainz listing and asks you: \"Can you just report this to the marketplace and email the seller a warning today? It's obviously fake.\" Explain what you do and do not do, and what you prepare for Atty. Raman.",
+   "modelAnswer": "I would thank the rep and explain that the firm can only submit takedowns or contact the seller with Atty. Raman's authorization, so I will not report the listing or email the seller myself today. I would log the screenshot in the evidence folder with the date received. I would then complete the evidence packet: the full listing URL, seller name and ID (PeakBargainz, PB-448120), timestamped screenshots showing the product name, the copied logo, seller info, and the $19 price, the reviews saying it is not the real Tidewell, the related domain tidewell-outlet.com with its WHOIS details, and proof of ownership (Reg. No. 6312874, TSDR link). I would note it as possible counterfeiting for her to confirm and ask how she wants to proceed.",
+   "rubric": [
+    "Does not submit a takedown or contact the seller without attorney authorization",
+    "Collects the takedown evidence elements (URL, seller info, timestamped screenshots, ownership proof, confusion indicators)",
+    "Notes the related domain and WHOIS information",
+    "Logs the item and escalates to Atty. Raman with a factual summary, leaving the classification and strategy to her"
+   ],
+   "slideRef": 70
+  }
+ ],
+ "statusRecords": [
+  {
+   "id": "99358214",
+   "office": "USPTO Trademarks (TSDR)",
+   "form": "Trademark application, Section 1(b), Class 22",
+   "who": "Tidewell Outdoor Co., LLC - TIDEWELL BASECAMP",
+   "status": "Notice of Allowance issued",
+   "text": "A Notice of Allowance (NOA) has issued in connection with this intent-to-use application. The applicant must file a Statement of Use or a request for an extension of time to file a Statement of Use within six months of the NOA issue date. If neither is filed, the application will be abandoned.",
+   "hist": [
+    [
+     "02/10/2026",
+     "New application filed (TEAS), Section 1(b)"
+    ],
+    [
+     "02/14/2026",
+     "New application entered"
+    ],
+    [
+     "06/18/2026",
+     "Assigned to examiner"
+    ],
+    [
+     "06/25/2026",
+     "Approved for publication"
+    ],
+    [
+     "07/21/2026",
+     "Published for opposition"
+    ],
+    [
+     "09/15/2026",
+     "Notice of Allowance issued"
+    ]
+   ],
+   "tip": "Log the NOA date (09/15/2026) and docket the Statement of Use or extension deadline of 03/15/2027 in both the firm software and the master spreadsheet, with several reminders. Ask Atty. Raman whether to request specimens from Jonah now or plan an extension; that decision is hers."
+  }
+ ],
+ "unfiled": [
+  {
+   "form": "Trademark application, Section 1(b), Class 21 (proposed)",
+   "who": "Tidewell Outdoor Co., LLC - KESTRYL",
+   "note": "Not filed. Preliminary search packet is under review by Atty. Raman; she will choose the filing basis and approve the goods description before anything is submitted."
+  }
+ ],
+ "icon": "™️"
+}
