@@ -592,6 +592,8 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .wn b{display:block;color:var(--navy-deep);font-size:16px}
 .wn p{margin:4px 0 0;white-space:pre-wrap}
 .wn i{display:block;margin-top:6px;padding:8px 12px;border-left:3px solid var(--orange);background:var(--tile);border-radius:0 8px 8px 0;white-space:pre-wrap}
+.pd-tbl{background:#fff}
+.pd-day .kv>span:first-child{flex:1;min-width:0}
 .pd-tbl tr{cursor:pointer}
 .up1 .lbl{margin-bottom:6px}
 .up1 .sl{margin-left:0}
@@ -600,6 +602,16 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .src-all .sr b{display:block;font-size:16.5px;color:var(--navy-deep)}
 .src-all .src{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .cs-back{display:none}
+.adm-hd>.tb{flex-direction:row;font-size:inherit;min-height:auto}   /* a global .tb elsewhere must not restyle the admin toolbar */
+.sc-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.cg-tog{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
+.cg-tog button{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;padding:5px 12px;border-radius:999px;border:1.5px solid #1E2340;background:#fff;color:#1E2340;cursor:pointer}
+.cg-tog button[aria-pressed=true]{background:#1E2340;color:#fff}
+.tbl.cols-s .cg-d,.tbl.cols-d .cg-s{display:none}
+.rk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+.rk-grid td:first-child{white-space:normal}
+@media(max-width:1000px){.rk-grid{grid-template-columns:minmax(0,1fr)}}
+.adm-card>.h .btn{min-height:34px;padding:4px 12px;font-size:14px;margin-right:4px;align-self:center}
 .tkp{margin-top:6px}
 .tko{display:flex;flex-direction:column;gap:8px}
 .tko .fb{margin-top:0}
@@ -652,6 +664,7 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .pd-day .dd{overflow:hidden;min-height:0}
   main.fit .pd-day .dd>.pgr{flex:1;min-height:0}
   main.fit .sys{padding:9px 12px}
+  main.fit .pd .systems{grid-template-columns:repeat(7,minmax(0,1fr))}
   main.fit .pd-tbl td,main.fit .pd-tbl th{padding:6px 10px}
   /* Revision Log: one update per page, its before / after slides fitted beside it */
   main.fit .up1{height:100%;display:flex;flex-direction:column;gap:6px}
@@ -692,6 +705,16 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .adm .tbl th,main.fit .adm .tbl td{padding:7px 8px}
   main.fit .adm .tbl .chip{min-width:46px;padding:3px 7px}
   main.fit .adm-hd{padding:12px 18px}
+  main.fit .adm-b:has(#pd)>.adm-hd{display:none}
+  main.fit .adm-b>.rk-grid{flex:1;min-height:0;align-items:stretch}
+  main.fit .rk-grid>.adm-card{display:flex;flex-direction:column;min-height:0}
+  main.fit .rk-grid>.adm-card.grow>.b{display:flex;flex-direction:column}
+  main.fit .adm-card.grow>.b{display:flex;flex-direction:column}
+  main.fit .adm-card.grow>.b>.pgr{flex:1;min-height:0}
+  main.fit .adm .statband{grid-template-columns:repeat(5,minmax(0,1fr))}
+  main.fit .adm-card .tbl{overflow:hidden}
+  main.fit .adm-card>.h .btn{white-space:nowrap}
+  main.fit .adm .tbl th{letter-spacing:.05em}
 }
 /* the narrower laptops: smaller pills so the bar keeps to one row (two on the narrowest), the footer bar to one row */
 @media(min-width:1001px) and (max-width:1439px) and (min-height:480px){
@@ -708,6 +731,11 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   .foot .dk-nav .dots{flex:1 1 40px;overflow:hidden}
   main.fit .adm .tbl th{white-space:normal;line-height:1.15}
   main.fit .lc.pf>.lc-body:not(.wide):not(.r){grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+  main.fit .adm{column-gap:16px}
+  main.fit .adm-tabs{gap:8px}
+  main.fit .adm-tabs a{padding:5px 12px;font-size:14px}
+  main.fit .adm-sub{gap:16px;flex-wrap:nowrap}
+  main.fit .adm-sub a{font-size:14.5px;white-space:nowrap}
 }
 /* shorter screens: a slimmer page header and admin header, so the cards keep the room */
 @media(min-width:1001px) and (min-height:480px) and (max-height:820px){
@@ -721,8 +749,15 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .adm-tabs a{padding:6px 16px}
   main.fit .adm-sub a{padding:2px 2px 6px}
   main.fit .adm-hd{padding:8px 16px}
-  main.fit .adm-hd .ey{display:none}
-  main.fit .adm-hd h2{font-size:22px}
+  main.fit .adm-hd .ey,main.fit .adm-hd .sb{display:none}
+  main.fit .adm-hd{align-items:center;gap:8px 16px}
+  main.fit .adm-hd h2{font-size:22px;margin:0}
+  main.fit .adm{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:center;column-gap:24px}
+  main.fit .adm>.adm-b{grid-column:1/-1;align-self:stretch}
+  main.fit .adm-sub{border-bottom:0}
+  main.fit .adm-card>.h{padding:6px 16px;font-size:19px}
+  main.fit .adm-card>.b{padding:10px 14px;gap:8px}
+  main.fit .adm .tbl th,main.fit .adm .tbl td{padding:5px 8px}
   main.fit .sys small{display:none}
   main.fit .kt-head p{display:none}
   main.fit .ladder .rung{padding:2px 10px}
@@ -738,8 +773,13 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .lc.pf,main.fit .adm-b{gap:10px}
   main.fit>section{padding-block:10px}
   main.fit .lc.pf:has(>.lc-b)>.lc-h{display:none}
+  main.fit .wrap.stack:has(>.adm)>.backp{display:none}
+  main.fit .adm-hd{display:flex;flex-wrap:wrap;align-items:center}
+  main.fit .adm-hd>div:first-child{margin-right:auto}
+  main.fit .adm-hd .tb{order:3}
+  main.fit .sc-top>p,main.fit .adm-card.grow .legend,main.fit .adm-card>.h small{display:none}
 }
-@media(min-width:1001px) and (min-height:480px) and (max-height:620px){main.fit .lc.pf>.lc-b .x span{display:none}}
+@media(min-width:1001px) and (min-height:480px) and (max-height:620px){main.fit .lc.pf>.lc-b .x>span{display:none}}
 
 </style>
 
@@ -927,9 +967,10 @@ function adminRank(h, rows) {
   const list = rows.slice().sort((a, b) => (b.sys.overall ?? -1) - (a.sys.overall ?? -1) || b.sys.passed - a.sys.passed);
   const done = d => rows.filter(r => (r.summary.days?.[d - 1] ?? -1) >= PASS).length;
   app.innerHTML = adminShell(h, admHead('🏆 Rankings & Progress Report', 'Ranked by overall score', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${rows.filter(r => r.sys.result === 'Ready').length} ready</span>`) +
-    admCard('🏆 Rankings', `${list.length} trainees`, pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr><th class="c">#</th><th>Trainee</th><th>Batch</th><th class="c">Overall</th><th class="c">Days passed</th><th class="c">Result</th></tr></thead><tbody class="pg-items">${list.map((r, i) => `<tr><td class="c"><b>${i + 1}</b></td><td><b>${esc(trName(r))}</b></td><td>${esc(r.batch || '–')}</td><td class="c">${chip(r.sys.overall)}</td><td class="c">${r.sys.passed}/${D.length}</td><td class="c">${resChip(r.sys.result)}</td></tr>`).join('') || `<tr><td colspan="6">No trainee scores yet.</td></tr>`}</tbody></table></div></div>`, 'mini', 'rkp'), 'grow') +
-    admCard('📈 Progress by day', 'trainees who passed each day', `<div class="tbl"><table><thead><tr>${D.map(d => `<th class="c">Day ${d.day}</th>`).join('')}</tr></thead><tbody><tr>${D.map(d => `<td class="c"><b>${done(d.day)}</b> / ${rows.length}</td>`).join('')}</tr></tbody></table></div>`));
-  pager(document.getElementById('rkp'), {mini: true, hideSingle: true});
+    '<div class="rk-grid">' + admCard('🏆 Rankings', `${list.length} trainees`, pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr><th class="c">#</th><th>Trainee</th><th>Batch</th><th class="c">Overall</th><th class="c">Days passed</th><th class="c">Result</th></tr></thead><tbody class="pg-items">${list.map((r, i) => `<tr><td class="c"><b>${i + 1}</b></td><td><b>${esc(trName(r))}</b></td><td>${esc(r.batch || '–')}</td><td class="c">${chip(r.sys.overall)}</td><td class="c">${r.sys.passed}/${D.length}</td><td class="c">${resChip(r.sys.result)}</td></tr>`).join('') || `<tr><td colspan="6">No trainee scores yet.</td></tr>`}</tbody></table></div></div>`, 'mini', 'rkp'), 'grow') +
+    admCard('📈 Progress by day', 'trainees who passed each day', `<div class="tbl"><table><thead><tr><th>Day</th><th class="c">Passed</th></tr></thead><tbody>${D.map(d => `<tr><td><b>Day ${d.day}</b> · ${esc(d.title)}</td><td class="c"><b>${done(d.day)}</b> / ${rows.length}</td></tr>`).join('')}</tbody></table></div>`) + '</div>');
+  pager(document.getElementById('rkp'), {mini: true, hideSingle: true, prep: () => fitW(app.querySelector('#rkp .tbl'))});
+  fitInside(app.querySelector('.rk-grid>.adm-card:last-child>.b'));
 }
 /* ---------- section pages: Practice Lab and Knowledge Checks, as day cards ---------- */
 function hub(kind) {
@@ -1499,7 +1540,7 @@ function finalPage() {
 }
 
 /* ---------- scorecards ---------- */
-let scSort = {k: 'batch', dir: 1}, scSel = null, scBatch = '', scPg = 0;
+let scSort = {k: 'batch', dir: 1}, scSel = null, scBatch = '', scPg = 0, scCols = 's';
 function personDetail(S, name, R, editId, extra = '') {
   if (R === undefined && S === P) R = RT.myRev;
   const s = systems(S, R);
@@ -1547,7 +1588,7 @@ async function scorecards() {
   if (location.hash !== '#scorecards') return;
   const head = (band, body) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Scorecards`, `Intellectual Property Law · grading systems`)}<div class="lc-b">${band}</div><div class="lc-body wide">${body}</div></div></div></section>`; };
   const legend = `<div class="legend"><span class="chip t-g">85%+</span><span class="chip t-a">70–84%</span><span class="chip t-r">Under 70%</span><span>The overall is the average of the grading systems that have a score, so each counts the same.</span></div>`;
-  const sysTable = `<div class="pg" data-chip="How it's graded" data-title="Grading systems and graders"><div class="wp"><div class="lbl k">Grading systems and graders</div><p style="margin-top:0">Knowledge Checks and Skill Activity tasks are graded automatically. Takeaways and work notes are graded by the AI Grader against a rubric and the case file. Your trainer adds a Trainer Review for each day. The overall is the average of the systems with a score; you are <b>Ready</b> at ${READY}% or more with all five days passed.</p><div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${legend}</div></div>`;
+  const sysTable = `<div class="pg" data-chip="How it's graded" data-title="Grading systems and graders"><div class="wp"><div class="lbl k">Grading systems and graders</div><p style="margin-top:0">Knowledge Checks and Skill Activity tasks are graded automatically. Takeaways and work notes are graded by the AI Grader against a rubric and the case file. Your trainer adds a Trainer Review for each day. The overall is the average of the systems with a score; you are <b>Ready</b> at ${READY}% or more with all five days passed.</p><div class="tbl pg-room"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody class="pg-items">${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${legend}</div></div>`;
   {
     const ms = systems(P);
     head(`<div class="x"><b>Your Scorecard · ${ms.overall == null ? "–" : ms.overall + "%"}${resChip(ms.result)}</b><span>${RT.db && RT.uid ? 'Saved to the course and visible to your trainer.' : 'Saved in this browser. Open the course from its shared link to send scores to your trainer.'}</span></div>
@@ -1568,13 +1609,23 @@ function adminSheet(h, rows) {
   const cols = [['name', 'Trainee'], ['batch', 'Batch'], ...D.map(d => ['d' + d.day, 'KC D' + d.day]), ['kc', 'Knowledge Checks'], ['tk', 'Takeaways'], ['act', 'Skill Activities'], ['aig', 'AI Grader'], ['tr', 'Trainer'], ['final', 'Final'], ['overall', 'Overall'], ['passed', 'Days passed'], ['result', 'Result']];
   const sel = list.find(r => r.id === scSel);
   const pass = rows.filter(r => r.sys.result === 'Ready').length;
+  // where the sheet is too wide for the screen, it shows one group of columns at a time: the grading systems, or each day's Knowledge Check
+  const cg = k => /^d\d$|^passed$/.test(k) ? 'cg-d' : /^(kc|tk|act|aig|tr|final|overall)$/.test(k) ? 'cg-s' : '';
   app.innerHTML = adminShell(h, admHead('🏅 Scorecards', scBatch ? 'Batch ' + esc(scBatch) : 'All batches', `<span>${rows.length} trainee${rows.length === 1 ? '' : 's'}</span><span>${pass} ready</span>`,
-    `${sel ? '<button type="button" id="scback">← All trainees</button>' : ''}Batch <select id="bsel" aria-label="Batch"><option value="">All batches</option>${batches.map(b => `<option value="${esc(b)}" ${b === scBatch ? 'selected' : ''}>${esc(b || 'No batch')}</option>`).join('')}</select><button type="button" id="csv">⬇ Download</button><button type="button" id="scref">↻ Refresh</button>`) +
-    (sel ? admCard(`🧑‍🎓 ${esc(nm(sel))}`, "Trainer Review: score each day's work 0–100 and leave a note; it counts as the Trainer Review grading system and the trainee sees it on their Scorecard.", personDetail(sel.state || {days: {}}, nm(sel), RT.rev[sel.id] || null, sel.id), 'grow') :
-    admCard('🏅 Scores', `${list.length} row${list.length === 1 ? '' : 's'}`, `<p style="margin:0">Click a trainee for their card and Trainer Review. Updates live as they work.</p>${pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr>${cols.map(([k, l]) => `<th class="${k === 'name' || k === 'batch' ? '' : 'c'}"><button data-k="${k}">${l}${scSort.k === k ? (scSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-    <tbody class="pg-items">${list.map(r => { const s = {...r.sys, days: r.summary.days}; return `<tr class="rw ${r.id === scSel ? 'on' : ''}" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td>${esc(r.batch || '–')}</td>${D.map((d, i) => `<td class="c">${chip(s.days?.[i] ?? null)}</td>`).join('')}<td class="c">${chip(s.kc)}</td><td class="c">${chip(s.tk)}</td><td class="c">${chip(s.act)}</td><td class="c">${chip(s.aig)}</td><td class="c">${chip(s.tr)}</td><td class="c">${chip(s.final)}</td><td class="c">${chip(s.overall)}</td><td class="c">${s.passed}/${D.length}</td><td class="c">${resChip(s.result)}</td></tr>`; }).join('') || `<tr><td colspan="${cols.length}" style="white-space:normal">No trainee scores yet. Trainees appear here once they open the course from its shared link and start working. Share it with them as Contributors so their scores can save.</td></tr>`}</tbody></table></div>${legend}</div>`, 'mini', 'scp')}`, 'grow')));
+    `Batch <select id="bsel" aria-label="Batch"><option value="">All batches</option>${batches.map(b => `<option value="${esc(b)}" ${b === scBatch ? 'selected' : ''}>${esc(b || 'No batch')}</option>`).join('')}</select><button type="button" id="csv">⬇ Download</button><button type="button" id="scref">↻ Refresh</button>`) +
+    (sel ? admCard(`<button type="button" class="btn lt" id="scback">← All trainees</button>🧑‍🎓 ${esc(nm(sel))}`, "Trainer Review: score each day's work 0–100 with a note; the trainee sees it on their Scorecard", personDetail(sel.state || {days: {}}, nm(sel), RT.rev[sel.id] || null, sel.id), 'grow') :
+    admCard('🏅 Scores', `${list.length} row${list.length === 1 ? '' : 's'}`, `<div class="sc-top"><p style="margin:0">Click a trainee for their card and Trainer Review. Updates live as they work.</p><div class="cg-tog" role="group" aria-label="Columns shown">Columns <button type="button" data-cg="s">Grading systems</button><button type="button" data-cg="d">Knowledge Check by day</button></div></div>${pagerHTML(`<div class="pg"><div class="tbl pg-room"><table><thead><tr>${cols.map(([k, l]) => `<th class="${k === 'name' || k === 'batch' ? '' : 'c'} ${cg(k)}"><button data-k="${k}">${l}${scSort.k === k ? (scSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+    <tbody class="pg-items">${list.map(r => { const s = {...r.sys, days: r.summary.days}; return `<tr class="rw ${r.id === scSel ? 'on' : ''}" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td>${esc(r.batch || '–')}</td>${D.map((d, i) => `<td class="c cg-d">${chip(s.days?.[i] ?? null)}</td>`).join('')}${['kc', 'tk', 'act', 'aig', 'tr', 'final', 'overall'].map(k => `<td class="c cg-s">${chip(s[k])}</td>`).join('')}<td class="c cg-d">${s.passed}/${D.length}</td><td class="c">${resChip(s.result)}</td></tr>`; }).join('') || `<tr><td colspan="${cols.length}" style="white-space:normal">No trainee scores yet. Trainees appear here once they open the course from its shared link and start working. Share it with them as Contributors so their scores can save.</td></tr>`}</tbody></table></div>${legend}</div>`, 'mini', 'scp')}`, 'grow')));
   if (sel) { wireReviews(sel.id); wirePerson(sel.id); document.getElementById('scback').onclick = () => { scSel = null; adminPage(); }; }
-  else pager(document.getElementById('scp'), {mini: true, hideSingle: true, at: scPg, onShow: (v, k) => { scPg = k; }});
+  else {
+    const tb = app.querySelector('#scp .tbl'), tog = app.querySelector('.cg-tog');
+    const cols = () => { tb.classList.remove('cols-s', 'cols-d'); tog.hidden = true; if (fitMode() && tb.scrollWidth > tb.clientWidth + 1) { tb.classList.add('cols-' + scCols); tog.hidden = false; tog.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cg === scCols)); } };
+    cols();
+    tog.onclick = e => { const b = e.target.closest('button[data-cg]'); if (b) { scCols = b.dataset.cg; scPg = 0; adminPage(); } };
+    const pg = pager(document.getElementById('scp'), {mini: true, hideSingle: true, at: scPg, onShow: (v, k) => { scPg = k; }, prep: () => fitW(tb)});
+    let w = innerWidth; const onRs = () => { if (!tb.isConnected) return removeEventListener('resize', onRs); if (innerWidth !== w) { w = innerWidth; cols(); pg.refresh(); } };
+    addEventListener('resize', onRs);
+  }
   document.querySelectorAll('.tbl th button[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; scSort = {k, dir: scSort.k === k ? -scSort.dir : (k === 'name' || k === 'batch' ? 1 : -1)}; scPg = 0; adminPage(); });
   document.querySelectorAll('tr.rw').forEach(tr => { const f = () => { scSel = scSel === tr.dataset.id ? null : tr.dataset.id; adminPage(); }; tr.onclick = f; tr.onkeydown = e => { if (e.key === 'Enter') f(); }; });
   document.getElementById('bsel').onchange = e => { scBatch = e.target.value; scPg = 0; adminPage(); };
@@ -1764,7 +1815,7 @@ function fitCards(scope = app) {
 /* A pager: one page at a time, with ← Previous, a page strip and Next →. Each child .pg of its .pg-view is a page; a page
    holding a .pg-items list is split into as many pages as its items need, the items per page worked out from the room
    (on laptops and up). o: at (the page to open, or a function of the pages), onShow(v, k, V), mini (a smaller bar),
-   prev / next (button words), min (zoom floor). Returns {show, refresh}. */
+   prev / next (button words), min (zoom floor), prep (run before the room is measured). Returns {show, refresh}. */
 function pager(root, o = {}) {
   if (!root) return null;
   const view = root.querySelector(':scope>.pg-view'), bar = root.querySelector(':scope>.pg-bar'), pgs = [...view.children];
@@ -1775,6 +1826,7 @@ function pager(root, o = {}) {
   const split = () => {
     const keep = V[cur], keepItem = keep?.items?.[0];
     V = [];
+    o.prep?.();
     pgs.forEach(pg => pg.hidden = true);
     for (const pg of pgs) {
       const list = listOf(pg), items = list ? [...list.children] : [];
@@ -1827,6 +1879,8 @@ function pager(root, o = {}) {
   ro.observe(view);
   return root._pg = {show, refresh, get cur() { return cur; }, get V() { return V; }};
 }
+// a table a little wider than its room is zoomed to its width (to 80% at the least)
+const fitW = tb => { const t = tb?.querySelector('table'); if (!t) return; t.style.zoom = ''; if (fitMode() && tb.scrollWidth > tb.clientWidth + 1) t.style.zoom = Math.max(.8, Math.floor(tb.clientWidth / tb.scrollWidth * 1000) / 1000); };
 const pagerHTML = (pages, cls = '', id = '') => `<div class="pgr ${cls}" ${id ? `id="${id}"` : ''}><div class="pg-view">${pages}</div><div class="pg-bar"></div></div>`;
 
 /* ---------- router ---------- */

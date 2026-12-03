@@ -184,8 +184,10 @@
     };
     let pages = 1;
     const fsz = fitMode() ? [17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5] : [16];
-    for (const f of fsz) { cols.style.fontSize = f + "px"; cols.scrollLeft = 0; pages = lay(); if (pages === 1) break; }
-    if (pages > 1 && fitMode()) { cols.style.fontSize = "15px"; pages = lay(); }
+    // the largest type that fits on one page; failing that, on two; failing that, 14px over as many pages as it takes
+    const sizes = {};
+    for (const f of fsz) { cols.style.fontSize = f + "px"; sizes[f] = pages = lay(); if (pages === 1) break; }
+    if (pages > 1 && fitMode()) { const two = fsz.find((f) => sizes[f] <= 2); cols.style.fontSize = (two || 14) + "px"; pages = lay(); }
     if (!fitMode()) { cols.style.columnWidth = ""; cols.style.columnCount = ""; pages = 1; }
     let at = Math.min(+view.dataset.page || 0, pages - 1);
     const go = (p) => { at = Math.max(0, Math.min(pages - 1, p)); view.dataset.page = at; cols.scrollLeft = 0; cols.style.transform = pages > 1 ? `translateX(${-at * (cols.clientWidth + gap)}px)` : ""; onPage && onPage(at, pages); };

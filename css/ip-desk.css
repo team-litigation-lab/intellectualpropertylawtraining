@@ -273,6 +273,7 @@
   .rl-g{padding-top:clamp(2px,.6vh,8px);font-size:clamp(10.5px,1.3vh,12px)}
   .ipd-win{min-height:0}
   .aw-main{flex:1;min-height:0;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+  .ipd-win.app-docs .aw-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
   .ipd-win.wide .aw-main{grid-template-columns:minmax(0,1fr)}
   .aw-pane,.aw-work{min-height:0;overflow:clip}
   .aw-work{border-top:0;border-left:1px solid var(--line)}
@@ -319,3 +320,10 @@
   .cal-i{grid-template-columns:minmax(0,1fr) auto}.cal-i .cal-t{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.pv-cols{transition:none}}
+/* the self-assessment fallback and the grader's result scale with the panel too */
+.ipd .aig .rub label{margin:calc(var(--k)*4px) 0;font-size:calc(var(--k)*15.5px)}
+.ipd .aig .rub input{width:calc(var(--k)*16px + 2px);height:calc(var(--k)*16px + 2px)}
+.ipd .aig .btn{min-height:calc(var(--k)*40px + 4px);padding-block:calc(var(--k)*8px)}
+.ipd .aig>.fb{margin:0;font-size:calc(var(--k)*15.5px)}
+.ipd .aig .aig-h b{font-size:calc(var(--k)*17px)}
+@media(min-width:1001px) and (min-height:480px) and (max-height:800px){.cm-h{padding-bottom:4px;gap:2px 14px}.cm-tabs button{min-height:30px;padding:3px 11px;font-size:13.5px}}
