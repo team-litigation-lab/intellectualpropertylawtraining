@@ -1049,8 +1049,8 @@ function hub(kind) {
 
 /* ---------- shared pieces: logo, completion seal, page header ---------- */
 const MONO = '<img class="mono" src="assets/lsh-monogram.png" alt="Legal Support Help" width="64" height="64">';
-// the LSH Nexus status pills on the lesson cards: AVAILABLE, COMPLETED, COMING SOON (locked until the day before is passed)
-const statusPill = (u, done) => `<span class="spill ${!u ? 'soon' : done ? 'done' : 'av'}">${!u ? 'Coming soon' : done ? '✓ Completed' : 'Available'}</span>`;
+// the LSH Nexus status pills on the lesson cards: AVAILABLE, COMPLETED, LOCKED (until the day before is passed; COMING SOON's grey style)
+const statusPill = (u, done) => `<span class="spill ${!u ? 'soon' : done ? 'done' : 'av'}">${!u ? '🔒 Locked' : done ? '✓ Completed' : 'Available'}</span>`;
 function seal() {
   const s = systems(P), pct = Math.round(100 * s.passed / D.length);
   const n = 14, r1 = 48, r2 = 41, cx = 60, cy = 52; let path = '';
