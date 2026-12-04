@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 135" width="90" height="135" role="img" aria-label="LSH facilitator">
+  <!-- PLACEHOLDER ARTWORK. There is no official LSH instructor cutout in any repository yet: this is a simple drawn
+       stand-in (navy blazer, LSH lanyard, a gold-and-blue stylus orb). Replace this file with the official LSH
+       facilitator cutout (same name, transparent background, about 2:3) when the brand team supplies it. -->
+  <defs>
+    <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3654"/><stop offset="1" stop-color="#1A2238"/></linearGradient>
+    <radialGradient id="orb" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".45" stop-color="#E8B84B"/><stop offset="1" stop-color="#2F6FB2"/></radialGradient>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B993"/><stop offset="1" stop-color="#D49C74"/></linearGradient>
+  </defs>
+  <ellipse cx="45" cy="132" rx="34" ry="3" fill="#1A2238" opacity=".18"/>
+  <!-- legs and shoes -->
+  <path d="M33 100 L31 128 L41 128 L44 100 Z M47 100 L49 128 L59 128 L57 100 Z" fill="#253052"/>
+  <path d="M28 127 h14 v4 h-15 z M48 127 h14 v4 h-14 z" fill="#111827"/>
+  <!-- blazer -->
+  <path d="M22 52 Q24 44 34 41 L45 47 L56 41 Q66 44 68 52 L71 101 L19 101 Z" fill="url(#bl)"/>
+  <path d="M38 43 L45 62 L52 43 L45 47 Z" fill="#F8FAFC"/>
+  <path d="M34 41 L45 62 L40 66 L30 47 Z M56 41 L45 62 L50 66 L60 47 Z" fill="#1E2742"/>
+  <!-- lanyard and badge -->
+  <path d="M39 44 L45 70 L51 44" fill="none" stroke="#D97724" stroke-width="2.2"/>
+  <rect x="40.5" y="69" width="9" height="12" rx="1.6" fill="#FFFFFF" stroke="#E5A93B" stroke-width="1"/>
+  <rect x="42" y="71" width="6" height="3" rx=".6" fill="#1A2238"/><rect x="42" y="75.5" width="6" height="1.2" fill="#D97724"/><rect x="42" y="77.6" width="4" height="1" fill="#94A3B8"/>
+  <!-- arms: left at the side, right raised with the stylus orb -->
+  <path d="M22 52 L15 88 Q15 92 19 92 L23 91 L28 60 Z" fill="#1E2742"/>
+  <circle cx="20" cy="93" r="4" fill="url(#sk)"/>
+  <path d="M68 52 L76 70 L67 76 L62 60 Z" fill="#1E2742"/>
+  <path d="M67 76 L76 70 L72 62 Z" fill="#1E2742"/>
+  <circle cx="70" cy="73" r="4.2" fill="url(#sk)"/>
+  <line x1="70" y1="72" x2="77" y2="58" stroke="#E5A93B" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="78.5" cy="55" r="6.2" fill="url(#orb)"/>
+  <circle cx="76.6" cy="53" r="1.7" fill="#fff" opacity=".85"/>
+  <circle cx="78.5" cy="55" r="9" fill="none" stroke="#E8B84B" stroke-width=".8" opacity=".55"/>
+  <!-- neck and head -->
+  <rect x="41" y="34" width="8" height="9" rx="3" fill="url(#sk)"/>
+  <ellipse cx="45" cy="24" rx="11" ry="12.5" fill="url(#sk)"/>
+  <path d="M33.6 23 Q33 10 45 9.5 Q57.5 10 56.6 23 Q54 15.5 45 15.5 Q37 15.5 33.6 23 Z" fill="#2A1E17"/>
+  <path d="M41 28.5 Q45 31.5 49 28.5" fill="none" stroke="#9A5B43" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="40.8" cy="23.5" r="1.1" fill="#1A2238"/><circle cx="49.2" cy="23.5" r="1.1" fill="#1A2238"/>
+</svg>

@@ -8,28 +8,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ip-desk.css">
 <script src="js/ip-desk.js"></script>
 <style>
 /* VOICE work: LSH course dashboard, the same system as the Case Management Training
    IDEA the LSH course dashboard: navy hero panel with the LSH mark and gold completion seal, white day cards in the navy-to-gold frame
    PICTURE the hero panel and the five day cards, with the stats band under them
-   COLOUR LSH navy #262B45/#1E2340, orange #DB8437, gold buttons, white cards over a soft office photo
+   COLOUR LSH navy #262B45/#1A2238, orange #DB8437, gold buttons, white cards over a soft office photo
    TYPE League Spartan throughout (the LSH standard font)
    LAYOUT top bar of pill buttons; hero; five cards across; stats band; stacked on phone */
 :root{color-scheme:light;
-  --navy:#262B45;--navy-deep:#1E2340;--navy-soft:#3C4268;--orange:#DB8437;--orange-deep:#B5651F;--kick:#9A3412;
-  --ink:#1B1E2E;--ink-soft:#4A4F66;--line:#DCE0EA;--tile:#F1F5F9;--tile-ink:#334155;--cream:#FFF7ED;--cream-line:#F3D3AE;
-  --page:#F6F7FB;--veil:rgba(246,247,251,.12);--foot:#1B1E2E;
-  --gold:linear-gradient(180deg,#fde7b0 0%,#f5c451 50%,#e0a43a 100%);--gold-h:linear-gradient(180deg,#ffefc4 0%,#f7cf6a 50%,#e8b04a 100%);
-  --frame:linear-gradient(180deg,#1E2340 0%,#2C3360 30%,#A8692F 78%,#DB8437 100%);
-  --hero:radial-gradient(900px 320px at 85% -20%,rgba(219,132,55,.28),transparent 60%),radial-gradient(600px 300px at -5% 120%,rgba(120,132,190,.25),transparent 60%),linear-gradient(135deg,#1F2440 0%,#2B3158 55%,#353C68 100%);
-  --g:#1F7A4D;--gf:#E3F4EA;--a:#8A5A00;--af:#FBF0D9;--r:#B83A30;--rf:#FBE6E3}
+  --ff:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--fs:Merriweather,Georgia,"Times New Roman",serif;
+  --navy:#1A2238;--navy-deep:#1A2238;--navy-2:#1E2742;--navy-soft:#2B3654;--slate:#253052;--orange:#E5A93B;--orange-deep:#B45309;--ember:#D97724;--kick:#B45309;--goldt:#E8B84B;
+  --ink:#1E293B;--ink-soft:#64748B;--body:#334155;--line:#E2E8F0;--tile:#F8FAFC;--tile-ink:#1A2238;--cream:#FFFBEB;--cream-line:#FDE68A;--info:#EFF6FF;--info-line:#BFDBFE;
+  --page:#F4F6F9;--veil:rgba(244,246,249,.86);--foot:#1A2238;
+  --gold:linear-gradient(135deg,#E8B84B 0%,#D49A2A 100%);--gold-h:linear-gradient(135deg,#F0C665 0%,#DCA437 100%);
+  --frame:linear-gradient(#E2E8F0,#E2E8F0);
+  --hero:radial-gradient(460px 300px at 104% 50%,rgba(217,119,36,.30),rgba(217,119,36,.08) 45%,transparent 72%),linear-gradient(135deg,#1A2238 0%,#1E2742 100%);
+  --g:#15803D;--gf:#DCFCE7;--a:#B45309;--af:#FEF3C7;--r:#B91C1C;--rf:#FEE2E2}
 /* the page stays light in every theme: a soft American flag behind the course (assets/bg-flag.webp) */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 "League Spartan",-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.015em;overflow-x:clip;position:relative}
+body{margin:0;background:var(--page);color:var(--ink);font:500 16px/1.5 var(--ff);letter-spacing:.015em;overflow-x:clip;position:relative}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(assets/bg-flag.webp) right center/cover no-repeat}
 a{color:var(--orange-deep)}
 button,input,select,textarea{font-family:inherit}
@@ -40,14 +42,14 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
 .muted{color:var(--ink-soft)}
 
 /* top bar */
-.bar{background:linear-gradient(135deg,#1E2340 0%,#262B45 55%,#3C4268 100%);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;box-shadow:inset 0 -1px 0 rgba(56,189,248,.38),0 2px 16px rgba(0,0,0,.18);padding:10px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1E2340;z-index:21}
+.bar{background:linear-gradient(135deg,#1A2238 0%,#262B45 55%,#3C4268 100%);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;box-shadow:inset 0 -1px 0 rgba(56,189,248,.38),0 2px 16px rgba(0,0,0,.18);padding:10px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1A2238;z-index:21}
 .bar .in{max-width:1760px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
 .brand{font-weight:900;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f5c451 75%,#e0a43a 100%);-webkit-background-clip:text;background-clip:text;color:#f5c451;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 /* Admin: CM's banner rows (navy, orange edge, white title, outlined button) */
 .adm-rows{display:flex;flex-direction:column;gap:12px}
-.kt-card{display:flex;align-items:center;gap:22px;padding:18px 28px;min-height:96px;border-radius:16px;background:linear-gradient(135deg,#1E2340 0%,#343C66 100%);border:1px solid #2C335A;border-left:7px solid #DB8437;box-shadow:0 10px 24px -16px rgba(38,43,69,.4);color:#fff}
+.kt-card{display:flex;align-items:center;gap:22px;padding:18px 28px;min-height:96px;border-radius:16px;background:linear-gradient(135deg,#1A2238 0%,#343C66 100%);border:1px solid #2C335A;border-left:7px solid #DB8437;box-shadow:0 10px 24px -16px rgba(38,43,69,.4);color:#fff}
 .kt-card .ic{font-size:40px;line-height:1;flex:none;width:52px;text-align:center}
 .kt-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .kt-card b{font-weight:800;font-size:23px;color:#fff}
@@ -57,7 +59,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .kt-card .lk a{color:#E3E7F1;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
 .kt-card .lk a:hover{background:rgba(255,255,255,.16);color:#fff}
 .kt-card .go{flex:none;min-width:150px;text-align:center;padding:12px 26px;font-family:inherit;font-weight:800;font-size:17px;border-radius:12px;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.75);text-decoration:none;cursor:pointer}
-.kt-card .go:hover{background:#fff;color:#1E2340}
+.kt-card .go:hover{background:#fff;color:#1A2238}
 .kt-card .go.live{border-color:#4ADE80;color:#BBF7D0}.kt-card .go.off{border-color:#F6C08F;color:#F6C08F}
 @media(max-width:900px){.kt-card{flex-wrap:wrap;padding:16px 18px;gap:14px}.kt-card .tx{flex-basis:calc(100% - 70px)}.kt-card .lk{justify-content:flex-start;flex:1}.kt-card .go{min-width:0}}
 @media(max-width:600px){.kt-card .lk{flex-basis:100%}.kt-card .go{width:100%}}
@@ -104,17 +106,17 @@ button.main{border:0;width:100%;cursor:pointer;font-family:inherit}
 .dcard>.icon:first-child{margin-top:16px}
 .dcard .kick{padding:18px 12px 0;text-align:center;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
 .dcard .icon{display:block;text-align:center;font-size:30px;line-height:1;margin:22px 0 14px}
-.dcard .theme{margin:0 14px;padding:8px 10px;min-height:62px;display:grid;place-items:center;text-align:center;background:#E9EBEF;border:2px solid #0F2148;border-radius:10px;color:#0F2148;font-size:17px;font-weight:800;line-height:1.2}
+.dcard .theme{margin:0 14px;padding:8px 10px;min-height:62px;display:grid;place-items:center;text-align:center;background:#E9EBEF;border:2px solid #1A2238;border-radius:10px;color:#1A2238;font-size:17px;font-weight:800;line-height:1.2}
 .dcard .kcl{padding:22px 14px 12px;font-size:14.5px;color:var(--navy-deep);flex:1;display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap}
 .dcard .kcl b{font-weight:800}
-.dcard .main{display:block;text-align:center;text-decoration:none;background:#0F2148;color:#FDBA74;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:13px 10px}
-.dcard .main:hover{background:#1E2F63;color:#FFD3A1}
+.dcard .main{display:block;text-align:center;text-decoration:none;background:#1A2238;color:#E8B84B;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:13px 10px}
+.dcard .main:hover{background:#2B3654;color:#FFD3A1}
 .dcard .main.off{background:#64748B;color:#E2E8F0;pointer-events:none}
 .dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .dcard .two a,.dcard .vid{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:var(--tile);color:var(--tile-ink);font-size:14px;font-weight:700;padding:10px 6px}
 .dcard .two a+a{box-shadow:inset 1px 0 0 #fff}
-.dcard .two a:hover{background:#E2E8F0;color:#0F2148}
-.dcard .vid{background:var(--cream);color:#0F2148;font-size:16px;font-weight:800;padding:12px 6px;border-top:1px solid #fff}
+.dcard .two a:hover{background:#E2E8F0;color:#1A2238}
+.dcard .vid{background:var(--cream);color:#1A2238;font-size:16px;font-weight:800;padding:12px 6px;border-top:1px solid #fff}
 .dcard .vid:hover{background:#FFEBD3}
 .dcard .off{color:#64748B;pointer-events:none}
 
@@ -137,8 +139,8 @@ a.st:hover{border-color:#F0C08A}
 .lc-h .seal{width:62px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
 .lc-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(38,43,69,.35)}
 .lc-tabs a{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--tile-ink);text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
-.lc-tabs a:hover{background:#E2E8F0;color:#0F2148}
-.lc-tabs a[aria-current=page]{background:#0F2148;border-color:#0F2148;color:#FDBA74;font-weight:800;letter-spacing:.04em}
+.lc-tabs a:hover{background:#E2E8F0;color:#1A2238}
+.lc-tabs a[aria-current=page]{background:#1A2238;border-color:#1A2238;color:#E8B84B;font-weight:800;letter-spacing:.04em}
 .lc-tabs a em{font-style:normal;font-weight:600;opacity:.8;margin-left:5px}
 .lc-b{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 24px;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;box-shadow:0 12px 26px -18px rgba(30,35,64,.45)}
 .lc-b .x{flex:1 1 320px}
@@ -170,17 +172,17 @@ button.row{width:100%;text-align:left;font:inherit}
 .row .tt{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25}
 .row .tt small{display:block;font-weight:500;font-size:13.5px;color:var(--ink-soft);margin-top:2px}
 .row.on{border-color:var(--orange);background:var(--cream)}
-.pill{flex:none;display:inline-block;padding:5px 11px;border-radius:999px;background:#E9EBEF;border:1px solid #CBD2DC;color:#0F2148;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill{flex:none;display:inline-block;padding:5px 11px;border-radius:999px;background:#E9EBEF;border:1px solid #CBD2DC;color:#1A2238;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .pill.hot{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep)}
 .pill.lock{background:transparent;color:#64748B}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 20px;border-radius:10px;border:1px solid #CBD2DC;background:var(--tile);color:var(--tile-ink);font-weight:700;font-size:15px;text-decoration:none}
-.btn:hover{background:#E2E8F0;color:#0F2148}
+.btn:hover{background:#E2E8F0;color:#1A2238}
 .btn.pri{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep);font-weight:800;box-shadow:0 4px 14px -8px rgba(224,164,58,.9)}
 .btn.pri:hover{background:var(--gold-h)}
 .btn.lt{background:#fff;color:var(--navy-deep);border-color:var(--line)}
-.btn.nv{background:#0F2148;border-color:#0F2148;color:#FDBA74;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.btn.nv{background:#1A2238;border-color:#1A2238;color:#E8B84B;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .wp a.btn{color:var(--tile-ink)}.wp a.btn.pri{color:var(--navy-deep)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -206,7 +208,7 @@ button.row{width:100%;text-align:left;font:inherit}
 /* lab + check */
 .dexh{background:var(--cream);border:1px solid var(--cream-line);border-radius:12px;padding:11px 14px}
 .dexh b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick);margin-bottom:5px}
-.dexh pre{margin:0;white-space:pre-wrap;font:15px/1.5 "League Spartan",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.dexh pre{margin:0;white-space:pre-wrap;font:15px/1.5 var(--ff);color:var(--ink);overflow-wrap:anywhere}
 .brief{background:var(--tile);border:1px solid #E2E8F0;border-radius:12px;padding:11px 14px;font-size:15.5px;color:var(--navy-deep)}
 .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
 .q .qn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
@@ -222,16 +224,16 @@ button.row{width:100%;text-align:left;font:inherit}
 .ordl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:#fff;color:var(--ink);font-size:16px}
 .ordl li .ix{font-weight:800;color:var(--orange-deep);min-width:18px}
 .ordl li .mv{display:flex;gap:4px}
-.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#0F2148;border-radius:8px;width:44px;height:44px;font-size:17px}
+.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#1A2238;border-radius:8px;width:44px;height:44px;font-size:17px}
 .ordl li.right{border-color:var(--g);background:var(--gf)}.ordl li.wrong{border-color:var(--r);background:var(--rf)}
 .ordl li small{display:block;color:var(--ink-soft);font-size:13px}
-textarea{width:100%;min-height:130px;font:16px/1.5 "League Spartan",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .rub label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:15px;color:var(--ink)}
 .rub input{accent-color:var(--g);width:18px;height:18px;margin-top:3px;flex:none}
 .big{font-size:clamp(46px,6vw,64px);font-weight:800;line-height:1;color:var(--orange-deep);font-variant-numeric:tabular-nums}
 .ladder{display:flex;flex-direction:column;gap:4px}
 .ladder .rung{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;border-radius:8px;background:var(--tile);border:1px solid #E2E8F0;font-size:13.5px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}
-.ladder .rung.cur{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.ladder .rung.cur{background:#1A2238;border-color:#1A2238;color:#E8B84B}
 .ladder .rung.ok{color:var(--g);background:var(--gf)}.ladder .rung.no{color:var(--r);background:var(--rf)}
 .ladder .gate{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);padding:4px 12px 0;border-bottom:2px dashed var(--orange);margin-bottom:2px}
 .prog{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden}
@@ -287,7 +289,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 "League Spartan",sans-serif;p
 .fb-nav{margin-top:12px}.btn.off{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.nph{display:none}}
 .kpl{display:inline-block;margin-top:.6em;font-weight:800;color:var(--navy-deep);text-decoration:none;border-bottom:2px solid var(--orange)}
-.nextup{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:340px;padding:5px 16px;border-radius:10px;background:#1E2340;border:2px solid var(--orange);color:#fff;text-align:center}
+.nextup{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:340px;padding:5px 16px;border-radius:10px;background:#1A2238;border:2px solid var(--orange);color:#fff;text-align:center}
 .nextup small{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F0C08A}
 .nextup b{font-size:14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [hidden]{display:none!important}
@@ -303,7 +305,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 "League Spartan",sans-serif;p
 .rm-dh>span:last-child{flex-basis:100%;font-size:15px;font-weight:700;color:var(--navy-deep);line-height:1.2}
 .rm-i{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--navy-deep);font-size:13.5px;font-weight:600;line-height:1.25;background:var(--tile)}
 .rm-i:hover{background:#E2E8F0}
-.rm-i.on{background:#0F2148;color:#fff}
+.rm-i.on{background:#1A2238;color:#fff}
 .rm-i.on small{color:#C9CDE3}
 .rm-i .n{flex:none;min-width:20px;font-weight:800;color:var(--orange-deep)}
 .rm-i small{display:block;font-size:12px;font-weight:500;color:var(--ink-soft)}
@@ -338,7 +340,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 "League Spartan",sans-serif;p
 .key ol{margin:6px 0 0;padding-left:20px}
 .key li{margin:4px 0}
 .trv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}
-.trv input,.trv textarea{font:15px "League Spartan",sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;min-height:0;width:100%}
+.trv input,.trv textarea{font:15px var(--ff);padding:7px 9px;border:1px solid var(--line);border-radius:8px;min-height:0;width:100%}
 .trv textarea{height:58px;grid-column:1/-1;resize:vertical}
 .res{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .lc-b .x span.res{display:inline-block;margin:0 0 0 8px;vertical-align:middle;font-size:12px}
@@ -357,7 +359,7 @@ details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px;color:var(--ink)}
 .tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-.tbl th{background:#0F2148;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FDBA74}
+.tbl th{background:#1A2238;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E8B84B}
 .tbl th button{all:unset;cursor:pointer}
 .tbl td.c,.tbl th.c{text-align:center}
 .tbl tr.rw{cursor:pointer}
@@ -372,7 +374,7 @@ details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
 /* revision log */
 .upd{border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink);background:#fff}
 .upd .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-deep);background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px}
-.upd .tag.err{background:var(--r);color:#fff}.upd .tag.note{background:#0F2148;color:#FDBA74}
+.upd .tag.err{background:var(--r);color:#fff}.upd .tag.note{background:#1A2238;color:#E8B84B}
 .upd b{font-size:17px;color:var(--navy-deep)}
 .upd p{margin:6px 0 4px;font-size:15px}
 .flash{animation:flash 1.6s ease-out 1}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--orange);border-radius:8px}100%{box-shadow:0 0 0 0 transparent}}
@@ -396,9 +398,9 @@ dl.gl dt{font-weight:700;color:var(--navy-deep)}
 .kt-list a>span{font-size:18px}.kt-list a.on{background:#F6C08F;color:#141A2E;border-color:#F6C08F}.kt-list em{font-style:normal;margin-left:auto}
 .kt-sheet{background:#fff;color:#141A2E;border-radius:16px;padding:20px 28px;overflow:auto;min-width:0}
 .kt-k{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A4470F}
-.kt-sheet h3{margin:6px 0 14px;font-size:30px;font-weight:800;color:#1E2340}
+.kt-sheet h3{margin:6px 0 14px;font-size:30px;font-weight:800;color:#1A2238}
 .kt-sheet dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 20px;margin:0 0 16px}
-.kt-sheet dt{font-weight:800;font-size:17px;color:#1E2340}.kt-sheet dd{margin:0;font-weight:600;font-size:17px;line-height:1.5}
+.kt-sheet dt{font-weight:800;font-size:17px;color:#1A2238}.kt-sheet dd{margin:0;font-weight:600;font-size:17px;line-height:1.5}
 .kt-tip{margin:0 0 16px;padding:12px 18px;border-left:5px solid #DB8437;background:#FFF4E6;border-radius:0 10px 10px 0;font-weight:700;font-size:16.5px}
 @media(max-width:900px){.kt-body{grid-template-columns:minmax(0,1fr)}.kt-sheet dl{grid-template-columns:minmax(0,1fr)}.kt-sheet{padding:16px}.kt-sheet h3{font-size:24px}}
 /* 🔎 Case Status Online simulator */
@@ -433,21 +435,21 @@ body.has-fnav .foot{padding-top:10px;padding-bottom:6px}
 /* Admin, as in CM / EA-PA: a white panel, Scorecard / Admin Master Control tabs, underline sub-tabs, a navy header and the Scores card */
 .adm{background:rgba(255,255,255,.96);border-radius:20px;padding:20px 24px 24px;box-shadow:0 18px 40px -28px rgba(30,35,64,.55);display:flex;flex-direction:column;gap:16px;min-width:0}
 .adm-tabs{display:flex;gap:10px;flex-wrap:wrap}
-.adm-tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid #1E2340;color:#1E2340;background:#fff;font-weight:800;font-size:15px;text-decoration:none}
-.adm-tabs a[aria-current=page]{background:#1E2340;color:#fff;box-shadow:0 4px 0 -1px var(--orange)}
+.adm-tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid #1A2238;color:#1A2238;background:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.adm-tabs a[aria-current=page]{background:#1A2238;color:#fff;box-shadow:0 4px 0 -1px var(--orange)}
 .adm-tabs a em{font-style:normal;font-size:12.5px;padding:1px 8px;border-radius:999px;background:rgba(30,35,64,.12)}.adm-tabs a[aria-current=page] em{background:rgba(255,255,255,.2)}
 .adm-sub{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.adm-sub a{padding:6px 2px 10px;color:#1E2340;font-weight:800;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.adm-sub a{padding:6px 2px 10px;color:#1A2238;font-weight:800;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
 .adm-sub a[aria-current=page]{border-bottom-color:var(--orange)}
-.adm-hd{background:linear-gradient(135deg,#1E2340,#2F3660);border-radius:16px;padding:18px 20px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
+.adm-hd{background:linear-gradient(135deg,#1A2238,#2F3660);border-radius:16px;padding:18px 20px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
 .adm-hd .ey{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F6C08F}
 .adm-hd h2{font-size:28px;font-weight:800;color:#fff;margin:2px 0}.adm-hd .sb{color:#D9DCEA;font-weight:600}
 .adm-hd .pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.adm-hd .pills span{padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:800}
 .adm-hd .tb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
-.adm-hd .tb select,.adm-hd .tb button,.adm-hd .tb a{font:inherit;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#fff;color:#1E2340;cursor:pointer;text-decoration:none}
+.adm-hd .tb select,.adm-hd .tb button,.adm-hd .tb a{font:inherit;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#fff;color:#1A2238;cursor:pointer;text-decoration:none}
 .adm-hd .tb select{background:#EEF1F8}
 .adm-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;min-width:0}
-.adm-card>.h{background:#1E2340;color:#fff;padding:12px 18px;font-size:22px;font-weight:800;display:flex;align-items:baseline;gap:12px}.adm-card>.h small{font-size:13px;font-weight:600;color:#C9CEDD}
+.adm-card>.h{background:#1A2238;color:#fff;padding:12px 18px;font-size:22px;font-weight:800;display:flex;align-items:baseline;gap:12px}.adm-card>.h small{font-size:13px;font-weight:600;color:#C9CEDD}
 .adm-card>.b{padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 @media(max-width:700px){.adm{padding:14px}.adm-hd{grid-template-columns:minmax(0,1fr)}.adm-hd .pills{justify-content:flex-start}.adm-sub{gap:16px;flex-wrap:nowrap;overflow-x:auto}.adm-sub a{white-space:nowrap}}
 @media(max-width:1250px){.daygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.statband,.systems{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:auto minmax(0,1fr)}.hero .seal{display:none}.hero .act{grid-column:1/-1;justify-content:flex-start}}
@@ -572,7 +574,7 @@ dl.gl dt{font-weight:900}
 .pg-strip{flex:1;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0}
 .pg-strip button{flex:none;font:inherit;font-size:14px;font-weight:800;min-width:36px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--navy-deep);cursor:pointer;font-variant-numeric:tabular-nums}
 .pg-strip button:hover{border-color:var(--orange);background:#fff}
-.pg-strip button[aria-current=page]{background:#0F2148;border-color:#0F2148;color:#FDBA74}
+.pg-strip button[aria-current=page]{background:#1A2238;border-color:#1A2238;color:#E8B84B}
 .pg-strip i{flex:none;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--kick);margin:0 1px 0 8px}
 .pg-strip i:first-child{margin-left:0}
 .pg-n{flex:none;font-size:14px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -608,8 +610,8 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .adm-hd>.tb{flex-direction:row;font-size:inherit;min-height:auto}   /* a global .tb elsewhere must not restyle the admin toolbar */
 .sc-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
 .cg-tog{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
-.cg-tog button{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;padding:5px 12px;border-radius:999px;border:1.5px solid #1E2340;background:#fff;color:#1E2340;cursor:pointer}
-.cg-tog button[aria-pressed=true]{background:#1E2340;color:#fff}
+.cg-tog button{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;padding:5px 12px;border-radius:999px;border:1.5px solid #1A2238;background:#fff;color:#1A2238;cursor:pointer}
+.cg-tog button[aria-pressed=true]{background:#1A2238;color:#fff}
 .tbl.cols-s .cg-d,.tbl.cols-d .cg-s{display:none}
 .rk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
 .rk-grid td:first-child{white-space:normal}
@@ -814,10 +816,11 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 @media(min-width:1001px) and (min-height:480px) and (max-height:620px){main.fit .lc.pf>.lc-b .x>span{display:none}}
 
 </style>
+<link rel="stylesheet" href="css/lsh-nexus.css">
 
 <header class="bar">
   <div class="in">
-    <a class="brand" href="#overview">IP Law Training</a>
+    <a class="brand" href="#overview" aria-label="Legal Support Help · Intellectual Property Law Training, Dashboard"><img class="mono" src="assets/lsh-monogram.png" alt="" width="36" height="36"><span class="bt"><small>Legal Support Help</small><b>IP Law Training</b></span></a>
     <nav class="days" id="nav" aria-label="Course"></nav>
   </div>
 </header>
@@ -929,10 +932,10 @@ const labPct = d => avg(Object.values(dp(d.day).act).map(a => a.score));
 const PORTAL_URL = 'https://cm-training-activity.pages.dev/programs.html';   // 🎓 the LSH Academy Index, last on the bar as in every LSH course
 function nav(h) {
   const r = resumeTarget() || D[0];
-  const on = k => ({lessons: /^day-\d(-s\d+|-slides|-notes)?$/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), checks: h === 'checks' || h === 'final' || /^day-\d-quiz/.test(h), admin: /^(admin|updates)/.test(h), scorecards: h === 'scorecards'})[k] ?? h === k;
-  const items = [['overview', '📚 Dashboard', '#overview'], ['lessons', '📘 Lessons', '#day-' + r.day], ['practice', '🧪 Practice Lab', '#practice'], ['checks', '✅ Knowledge Checks', '#checks'], ['scorecards', '🏅 Scorecard', '#scorecards'], ['admin', '🛡 Admin', '#admin']];
-  document.getElementById('nav').innerHTML = items.map(([k, t, href]) => `<a href="${href}" ${on(k) ? 'aria-current="page"' : ''}>${t}</a>`).join('') +
-    `<a class="portal" href="${PORTAL_URL}">🎓 LSH Academy Index</a>`;
+  const on = k => ({lessons: /^day-\d(-s\d+|-slides|-notes)?$/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), checks: h === 'checks' || h === 'final' || /^day-\d-quiz/.test(h), admin: /^(admin|updates)/.test(h), scorecards: h === 'scorecards', case: /^case-profile/.test(h)})[k] ?? h === k;
+  const items = [['overview', '📚', 'Dashboard', '#overview'], ['case', '📁', 'Case Profile', '#case-profile'], ['lessons', '📘', 'Lessons', '#day-' + r.day], ['practice', '🧪', 'Practice<span class="nx"> Lab</span>', '#practice'], ['checks', '✅', '<span class="nx">Knowledge </span>Checks', '#checks'], ['scorecards', '🏅', 'Scorecard', '#scorecards'], ['admin', '🛡', 'Admin', '#admin']];
+  document.getElementById('nav').innerHTML = items.map(([k, ic, t, href]) => `<a href="${href}" ${on(k) ? 'aria-current="page"' : ''}><span class="ni" aria-hidden="true">${ic}</span>${t}</a>`).join('') +
+    `<a class="portal" href="${PORTAL_URL}"><span class="ni" aria-hidden="true">🎓</span><span class="nx">LSH </span>Academy<span class="nx"> Index</span></a>`;
 }
 
 /* ---------- Admin: the trainer's tools in one place ---------- */
@@ -1008,13 +1011,14 @@ function adminRank(h, rows) {
 function hub(kind) {
   const isLab = kind === 'practice';
   const cards = D.map(d => { const p = dp(d.day), u = unlocked(d.day), L = d.practiceLab, kb = p.kc?.best, lp = labPct(d);
-    const done = isLab ? Object.keys(p.act).length : null;
-    return `<div class="dcard" aria-label="Day ${d.day}"><span class="icon" aria-hidden="true">${isLab ? '🧪' : '✅'}</span>
+    const done = isLab ? Object.keys(p.act).length : null, fin5 = isLab ? done >= L.activities.length : kb != null && kb >= PASS;
+    return `<div class="dcard ${u ? '' : 'locked'}" aria-label="Day ${d.day}">${statusPill(u, fin5)}
+      <a class="spot ${u ? '' : 'off'}" href="#day-${d.day}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'} title="Day ${d.day} Lesson Deck"><span class="icon" aria-hidden="true">${isLab ? '🧪' : '✅'}</span><small>Day ${d.day}</small></a>
       <div class="theme">${esc(isLab ? L.caseFile.client.split(' (')[0] + ' file' : d.title)}</div>
       <div class="kcl">${!u ? `🔒 Pass the Day ${d.day - 1} Knowledge Check to open` : isLab ? `Skill Activities <b>${done}/5</b> done${lp != null ? ` · <b>${lp}%</b>` : ''}` : kb == null ? `20 questions · ${PASS}% to pass` : `Best <b>${kb}%</b> ${kb >= PASS ? '✓ passed' : `· ${PASS}% to pass`} · ${p.kc.attempts} attempt${p.kc.attempts > 1 ? 's' : ''}`}</div>
-      <a class="main ${u ? '' : 'off'}" href="#day-${d.day}-${isLab ? 'lab' : 'quiz'}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}>${!u ? 'Locked' : isLab ? (done ? 'Continue' : 'Start') : (kb == null ? 'Start' : kb >= PASS ? 'Review' : 'Retake')}</a>
-      <div class="two">${isLab ? `<a class="${u ? '' : 'off'}" href="#day-${d.day}-lab-1">01 First activity</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz">✅ Knowledge Check</a>` : `<a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz-tk">✍ Takeaways</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-lab">🧪 Practice Lab</a>`}</div>
-      <a class="vid ${u ? '' : 'off'}" href="#day-${d.day}">▶ Lesson Deck</a></div>`; }).join('');
+      <div class="abar"><a class="seg main ${u ? '' : 'off'}" href="#day-${d.day}-${isLab ? 'lab' : 'quiz'}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}><b>${!u ? 'Locked' : isLab ? (done ? 'Continue' : 'Start') : (kb == null ? 'Start' : kb >= PASS ? 'Review' : 'Retake')}</b><small>${isLab ? '🧪 Lab' : '✅ Quiz'}</small></a>${isLab
+        ? `<a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-lab-1"><b>Part 01</b><small>01 Activity</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-quiz"><b>Part 02</b><small>✅ Quiz</small></a>`
+        : `<a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-quiz-tk"><b>Part 02</b><small>✍ Written</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-lab"><b>Part 03</b><small>🧪 Lab</small></a>`}</div></div>`; }).join('');
   const s = systems(P);
   app.innerHTML = `<section class="band"><div class="wrap stack">
     ${pageHead(isLab ? 'Practice Lab' : 'Knowledge Checks', isLab ? 'Skill Activities on a live client file · latest attempt counts' : `Twenty questions a day · ${PASS}% opens the next day`)}
@@ -1028,7 +1032,9 @@ function hub(kind) {
 }
 
 /* ---------- shared pieces: logo, completion seal, page header ---------- */
-const LOGO = '<img class="logo" src="assets/lsh-logo.png" alt="Legal Support Help" width="260" height="160">';
+const MONO = '<img class="mono" src="assets/lsh-monogram.png" alt="Legal Support Help" width="64" height="64">';
+// the LSH Nexus status pills on the lesson cards: AVAILABLE, COMPLETED, COMING SOON (locked until the day before is passed)
+const statusPill = (u, done) => `<span class="spill ${!u ? 'soon' : done ? 'done' : 'av'}">${!u ? 'Coming soon' : done ? '✓ Completed' : 'Available'}</span>`;
 function seal() {
   const s = systems(P), pct = Math.round(100 * s.passed / D.length);
   const n = 14, r1 = 48, r2 = 41, cx = 60, cy = 52; let path = '';
@@ -1038,8 +1044,8 @@ function seal() {
     <radialGradient id="sgF" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".55" stop-color="#E7C458"/><stop offset="1" stop-color="#B8911F"/></radialGradient></defs>
     <path d="M38,82 L22,152 L40,140 L50,158 L62,92 Z" fill="#D9B748"/><path d="M82,82 L98,152 L80,140 L70,158 L58,92 Z" fill="#A8841F"/>
     <path d="${path}Z" fill="url(#sgS)" stroke="#8A6A12" stroke-width="1.2"/><circle cx="60" cy="52" r="35" fill="url(#sgF)" stroke="#8A6A12"/>
-    <text x="60" y="56" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="800" font-size="${String(pct).length > 2 ? 20 : 24}" fill="#3A2A05">${pct}%</text>
-    <text x="60" y="68" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="700" font-size="7.5" letter-spacing=".6" fill="#3A2A05">${pct >= 100 ? 'DONE' : 'COMPLETE'}</text></svg>`;
+    <text x="60" y="56" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="800" font-size="${String(pct).length > 2 ? 20 : 24}" fill="#3A2A05">${pct}%</text>
+    <text x="60" y="68" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="700" font-size="7.5" letter-spacing=".6" fill="#3A2A05">${pct >= 100 ? 'DONE' : 'COMPLETE'}</text></svg>`;
 }
 function backTo() {   // "← Back to …" above every inner page, as in CM / EA-PA
   const h = location.hash.slice(1), m = h.match(/^day-(\d)-/);
@@ -1047,7 +1053,7 @@ function backTo() {   // "← Back to …" above every inner page, as in CM / EA
 }
 // a day's own pages carry "Back to Day N" in their bottom card instead (see flowBar)
 const backPill = () => { if (/^#day-\d-/.test(location.hash)) return ''; const [href, t] = backTo(); return `<a class="backp" href="${href}">← ${t}</a>`; };
-const pageHead = (title, eyebrow) => `${backPill()}<div class="lc-h">${LOGO}<div class="t"><span class="track">${eyebrow ? eyebrow : 'LSH Intellectual Property Law Track'}</span><h1>${title}</h1></div>${seal()}</div>`;
+const pageHead = (title, eyebrow) => `${backPill()}<div class="lc-h">${MONO}<div class="t"><span class="track">${eyebrow ? eyebrow : 'LSH Intellectual Property Law Track'}</span><h1>${title}</h1></div>${seal()}</div>`;
 const ICON = Object.fromEntries(D.map(d => [d.day, d.icon || '📘']));
 
 /* ---------- dashboard ---------- */
@@ -1063,7 +1069,7 @@ function homeBar() {
   const r = resumeTarget(), word = r ? (dp(r.day).seen.length || dp(r.day).kc ? 'Continue' : 'Start') : '';
   const done = D.filter(d => (dp(d.day).kc?.best ?? -1) >= PASS).length;
   return `<div class="dk-nav home-nav">
-    <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+    <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog" aria-label="Roadmap">🗺 Map</button>
     <a class="btn lt" href="#tools">🧰 Know Your Tools</a>
     <div class="dots fdots">${D.map(d => `<a href="#day-${d.day}" class="${r && d.day === r.day ? 'on' : (dp(d.day).kc?.best ?? -1) >= PASS ? 'past' : ''}" title="Day ${d.day}: ${esc(d.title)}" aria-label="Day ${d.day}"></a>`).join('')}</div>
     <span class="count">${done} of ${D.length} days passed</span>
@@ -1072,29 +1078,30 @@ function homeBar() {
   </div>`;
 }
 function overview() {
-  const s = systems(P), pct = Math.round(100 * s.passed / D.length), r = resumeTarget();
+  const s = systems(P), pct = Math.round(100 * s.passed / D.length);
   const labAll = avg(D.map(labPct).filter(v => v != null));
-  app.innerHTML = `<section class="band"><div class="wrap stack">
-    <div class="hero">${LOGO}${seal()}
-      <div>
-      <span class="track">LSH Intellectual Property Law Track</span>
-      <h1><span class="spark" aria-hidden="true">✦</span>Intellectual Property Law Professional Training Workshop<span class="spark" aria-hidden="true">✦</span></h1>
+  app.innerHTML = `<section class="band"><div class="wrap stack dash">
+    <div class="hero">${MONO}
+      <div><span class="track">LSH Nexus · Intellectual Property Law Track</span>
+      <h1><span class="spark" aria-hidden="true">✨</span> Intellectual Property Law Professional Training Workshop <span class="spark" aria-hidden="true">✨</span></h1>
       <p>Five days for IP legal assistants: the lesson deck, a Practice Lab on a live client file, and a Knowledge Check that opens the next day.</p></div>
     </div>
-    <div class="tools"><span class="ic" aria-hidden="true">🧰</span><div class="tx"><b>Know Your Tools</b><span>Every tool the course uses, and the four to open every time you log in.</span></div><a class="btn ${ktSeen() ? '' : 'pri'}" href="#tools">${ktSeen() ? 'Review' : 'Start'}</a></div>
+    <div class="util">
+      <div class="onb"><span class="opill">🧰 Know Your Tools</span><p>Every tool the course uses, and the four to open every time you log in.</p><a class="btn pri blk" href="#tools">${ktSeen() ? 'Review →' : 'Start →'}</a></div>
+      <div class="onb"><span class="opill">📁 Case Profile</span><p>The five client matters at Raman IP Law Group, their deadlines and standing instructions.</p><a class="btn pri blk" href="#case-profile">Start →</a></div>
+      <div class="kpis"><div><b>${pct}%</b><small>Program complete</small></div><div><b>${s.passed}/${D.length}</b><small>Lessons finished</small></div></div>
+      <div class="usplit"><a href="#admin-rank"><span aria-hidden="true">🏆</span><b>Ranking</b><small>Rankings &amp; progress</small></a><a href="#admin"><span aria-hidden="true">📋</span><b>Batch Sheet</b><small>Every trainee's scores</small></a></div>
+    </div>
     <div class="daygrid">${D.map(d => { const p = dp(d.day), u = unlocked(d.day), kb = p.kc?.best, passed = kb != null && kb >= PASS;
       const word = !u ? 'Locked' : passed ? 'Review' : p.seen.length || kb != null ? 'Continue' : 'Start';
-      return `<div class="dcard" aria-label="Day ${d.day}"><span class="icon" aria-hidden="true">${ICON[d.day] || '📘'}</span>
+      return `<div class="dcard ${u ? '' : 'locked'}" aria-label="Day ${d.day}">${statusPill(u, passed)}
+        <a class="spot ${u ? '' : 'off'}" href="#day-${d.day}-s1" ${u ? '' : 'aria-disabled="true" tabindex="-1"'} title="▶ Lesson Deck, slide 1"><span class="icon" aria-hidden="true">${ICON[d.day] || '📘'}</span><small>Day ${d.day}</small></a>
         <div class="theme">${esc(d.title)}</div>
         <div class="kcl">${!u ? `🔒 Pass the Day ${d.day - 1} Knowledge Check to open` : kb == null ? `Knowledge Check · ${PASS}% to pass` : `Knowledge Check <b>${kb}%</b> ${passed ? '✓ passed' : `· ${PASS}% to pass`}`}</div>
-        <a class="main ${u ? '' : 'off'}" href="#day-${d.day}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}>${word}</a>
-        <div class="two"><a class="${u ? '' : 'off'}" href="#day-${d.day}-quiz">👁 Review Score</a><a class="${u ? '' : 'off'}" href="#day-${d.day}-lab">🧪 Practice Lab</a></div>
-        <a class="vid ${u ? '' : 'off'}" href="#day-${d.day}-s1">▶ Lesson Deck</a></div>`; }).join('')}</div>
+        <div class="abar"><a class="seg main ${u ? '' : 'off'}" href="#day-${d.day}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}><b>${word}</b><small>▶ Deck</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-lab"><b>Part 02</b><small>🧪 Lab</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-quiz"><b>Part 03</b><small>👁 Score</small></a></div></div>`; }).join('')}</div>
     <div class="statband">
-      <div class="st"><span class="num">${pct}%</span><span class="lbl">Program complete</span></div>
       <div class="st"><span class="num">${s.kc ?? 0}%</span><span class="lbl">Knowledge Check average</span></div>
       <div class="st"><span class="num">${labAll ?? 0}%</span><span class="lbl">Skill Activities average</span></div>
-      <div class="st"><span class="num">${s.passed} / ${D.length}</span><span class="lbl">Days completed</span></div>
       <div class="st"><span class="num">${P.final?.best ?? 0}%</span><span class="lbl">Final Assessment<em>Best attempt</em></span></div>
       <a class="st hot" href="#scorecards"><span class="num">${s.overall ?? 0}%</span><span class="lbl">My Score Card<em>Your overall, the same one trainers see</em></span></a>
     </div>
@@ -1128,16 +1135,18 @@ function flowBar(d) {
   return `<div class="dk-nav fb-nav">
     <a class="btn lt" href="#${prev.h}">← ${at === 1 ? 'Lesson Deck' : 'Previous'}</a>
     <a class="btn lt" href="#day-${d.day}">⌂ <span class="nph">Back to </span>Day ${d.day}</a>
-    <button class="btn lt" type="button" onclick="openRoadmap(${d.day}, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+    <button class="btn lt" type="button" onclick="openRoadmap(${d.day}, -1)" aria-haspopup="dialog" aria-label="Roadmap">🗺 Map</button>
     <div class="dots fdots">${dots}</div>
     <span class="count">${at >= 1 ? `Step ${Math.round(at) + 1} of ${done + 1}` : `Day ${d.day}`}</span>
     <div class="nextup"><small>Next up</small><b>${esc(next.t)}</b></div>
     ${next.lock ? `<span class="btn pri off" aria-disabled="true" title="Pass this Knowledge Check at ${PASS}% to open">🔒 ${esc(next.t.split(':')[0])}</span>` : `<a class="btn pri" href="#${next.h}">${at === done ? (next.h === 'final' ? 'Final Assessment →' : `Day ${d.day + 1} →`) : 'Next →'}</a>`}
   </div>`;
 }
+// the Knowledge Check header card (LSH Nexus): gold pill eyebrow, ✍️ title in Merriweather, the standard instructions
+const kcHead = (title, instr) => `${backPill()}<div class="lc-h kc-h"><div class="t"><span class="track">LSH Nexus · Intellectual Property Law</span><h1>✍️ ${title}</h1><p class="kc-i">${instr}</p></div></div>`;
 function dayShell(d, tab, bandHTML, bodyHTML, bodyClass = '') {
-  return `<section class="band"><div class="wrap"><div class="lc pf">
-    ${pageHead(esc(d.title), `IP Law Day ${d.day} · Intellectual Property Law`)}
+  return `<section class="band"><div class="wrap"><div class="lc pf ${tab === 'quiz' ? 'kcw' : ''}">
+    ${tab === 'quiz' ? kcHead(`Knowledge Check · Day ${d.day}`, `${esc(d.title)} · answer each question on its own screen; ${PASS}% opens the next day. Your best attempt counts.`) : pageHead(esc(d.title), `IP Law Day ${d.day} · Intellectual Property Law`)}
     ${bandHTML ? `<div class="lc-b">${bandHTML}</div>` : ''}
     <div class="lc-body ${bodyClass}">${bodyHTML}</div>
     ${flowBar(d)}
@@ -1162,14 +1171,15 @@ function lessonCardSlide(d) {
     ['quiz-tk', 'Process Questions: Submit', 'Assessment', avg(Object.values(p.tk).map(t => t.score)), 1],
   ];
   const keys = d.sections.map(s => s.title).filter(t => !/^(overview|wrap-?up)$/i.test(t.trim()));
+  const at = p.seen.length < d.slides.length ? 0 : rows.findIndex((r, i) => i > 0 && r[3] == null);   // the step you're on: gold-bordered
   return `<div class="dk-lc">
     <div class="dk-seq"><div class="dk-lbl">Activity &amp; Task Sequence</div>
-      ${rows.map(([h, t, pl, sc, hot], i) => `<a class="lr" href="#day-${d.day}-${h}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(t)}</span>${sc != null ? chip(sc) : ''}<span class="lp ${hot ? 'as' : ''}">${pl}</span></a>`).join('')}
+      ${rows.map(([h, t, pl, sc, hot], i) => `<a class="lr ${i === at ? 'on' : ''}" href="#day-${d.day}-${h}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(t)}</span>${sc != null ? chip(sc) : ''}<span class="lp ${hot ? 'as' : ''}">${pl}</span></a>`).join('')}
     </div>
     <div class="dk-focus">
       <div class="fl">Today's Focus</div><div class="focus"><span>Focus on ${esc(d.title)}</span></div><hr>
       <div class="fl o">🎯 Objective</div><p class="obj">${esc(d.objective)}</p>
-      <div class="fl o">Process Questions / Key Takeaways</div>
+      <div class="fl o">Key Takeaways</div>
       <ul class="kt">${keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
       <a class="kpl" href="#day-${d.day}-notes">📝 Key Points and glossary →</a>
     </div></div>`;
@@ -1179,14 +1189,15 @@ function openRoadmap(curDay, curSlide) {
   closeRoadmap();
   const back = document.activeElement;
   const w = document.createElement('div'); w.id = 'rm'; w.className = 'rm';
+  const nLessons = D.reduce((a, d) => a + d.sections.length, 0), here = curDay || resumeTarget()?.day || 0;
   w.innerHTML = `<div class="rm-c" role="dialog" aria-modal="true" aria-labelledby="rmh">
-    <div class="rm-h"><div><h2 id="rmh">🗺 Roadmap</h2></div><button class="btn lt" id="rmx">✕ Close</button></div>
-    <div class="rm-b">${D.map(d => { const u = unlocked(d.day), p = dp(d.day), kb = p.kc?.best;
+    <div class="rm-h"><div><span class="rm-meta">Intellectual Property Law · ${D.length} days · ${nLessons} lessons</span><h2 id="rmh">Training Roadmap</h2></div><button class="btn lt" id="rmx">✕ Close</button></div>
+    <div class="rm-b">${pagerHTML(`<div class="pg"><div class="rm-g pg-items">${D.map(d => { const u = unlocked(d.day), p = dp(d.day), kb = p.kc?.best;
       const it = (h, n, t, sm, on) => u ? `<a class="rm-i ${on ? 'on' : ''}" href="#day-${d.day}${h}"><span class="n">${n}</span><span>${esc(t)}${sm ? `<small>${esc(sm)}</small>` : ''}</span></a>` : `<div class="rm-i off"><span class="n">${n}</span><span>${esc(t)}</span></div>`;
-      return `<div class="rm-d ${d.day === curDay ? 'cur' : ''}"><div class="rm-dh"><b>Day ${d.day}</b>${u ? (kb != null ? chip(kb) : '') : '<span class="pill lock">🔒 Locked</span>'}<span>${esc(d.title)}</span></div>
-        ${it('', '00', 'Lesson Card', 'Task sequence and focus', d.day === curDay && curSlide === 0)}
-        ${d.sections.map((x, i) => it('-s' + x.start, two(i + 1), x.title, `Slides ${x.start}–${x.end}`, d.day === curDay && curSlide >= x.start && curSlide <= x.end)).join('')}
-        ${it('-lab', '🧪', 'Practice Lab', '5 Skill Activities')}${it('-quiz', '✅', 'Knowledge Check', '20 questions · 70% to pass')}</div>`; }).join('')}</div></div>`;
+      return `<div class="rm-d ${d.day === here ? 'cur' : ''}" data-day="${d.day}"><div class="rm-dh"><span class="rm-no">${d.day}</span><span class="rm-dt"><b>Day ${d.day}</b><span>${esc(d.title)}</span></span>${d.day === here ? '<span class="rm-here">You are here</span>' : ''}${u ? (kb != null ? chip(kb) : '') : '<span class="pill lock">🔒 Locked</span>'}</div>
+        <div class="rm-l">${it('', '0.', 'Lesson Card', 'Task sequence and focus', d.day === curDay && curSlide === 0)}
+        ${d.sections.map((x, i) => it('-s' + x.start, (i + 1) + '.', x.title, `Slides ${x.start}–${x.end}`, d.day === curDay && curSlide >= x.start && curSlide <= x.end)).join('')}
+        ${it('-lab', '🧪', 'Practice Lab', '5 Skill Activities')}${it('-quiz', '✅', 'Knowledge Check', '20 questions · 70% to pass')}</div></div>`; }).join('')}</div></div>`, 'mini', 'rmp')}</div></div>`;
   document.body.appendChild(w);
   const close = () => { closeRoadmap(); back?.focus?.(); };
   w.querySelector('#rmx').onclick = close;
@@ -1194,8 +1205,12 @@ function openRoadmap(curDay, curSlide) {
   w._key = e => { if (e.key === 'Escape') close(); };
   addEventListener('keydown', w._key);
   w.querySelector('#rmx').focus();
-  w.querySelector('.rm-d.cur')?.scrollIntoView({block: 'nearest', inline: 'center'});
+  // the days are paged to the room (two across); the page with the day you're on opens first
+  pager(w.querySelector('#rmp'), {mini: true, hideSingle: true, rm: true, at: V => Math.max(0, V.findIndex(v => (v.items || []).some(x => x.classList.contains('cur'))))});
+  if (!fitMode() && !rmFit()) w.querySelector('.rm-d.cur')?.scrollIntoView({block: 'nearest', inline: 'center'});
 }
+// the roadmap pages on any screen big enough to page (the modal sits over the page, so app.fit doesn't apply)
+const rmFit = () => innerWidth >= 1001 && innerHeight >= 480;
 window.openRoadmap = openRoadmap;
 function closeRoadmap() { const w = document.getElementById('rm'); if (w) { removeEventListener('keydown', w._key); w.remove(); } }
 addEventListener('hashchange', closeRoadmap);
@@ -1208,10 +1223,11 @@ function deckPage(d, start) {
       <div class="dk-t"><div class="dk-tr"><h1>${esc(d.title)}</h1></div><div class="dk-bar"><i id="dkbar"></i></div></div>
       <div class="dk-band" id="dkband"></div>
       <div class="dk-stage" id="dkstage" tabindex="-1"></div>
+      <img class="dk-fac" id="dkfac" src="assets/lsh-facilitator.svg" alt="" aria-hidden="true" width="90" height="135">
     </div>
     <div class="dk-nav">
       <button class="btn lt" id="dkprev">← Previous</button>
-      <button class="btn lt" id="dkmap" aria-haspopup="dialog">🗺 Roadmap</button>
+      <button class="btn lt" id="dkmap" aria-haspopup="dialog" aria-label="Roadmap">🗺 Map</button>
       <div class="dots" id="dkdots" aria-hidden="true"></div>
       <span class="count" id="dkcnt"></span>
       <div class="nextup" id="dknu"><small>Next up</small><b></b></div>
@@ -1227,12 +1243,13 @@ function deckPage(d, start) {
     else {
       const s = d.slides[k - 1];
       const un = (d.updates || []).filter(u => u.slides.includes(k));
-      $('dkband').innerHTML = esc(secOf(k)?.title || 'Classroom Discussion') + (un.length ? ` <a class="dk-un" href="${un.some(u => baSlides(u).includes(k)) ? '#updates-ba' : '#updates'}" title="${esc(un.map(u => u.title).join(' · '))}">📜 ${un.some(u => baSlides(u).includes(k)) ? 'Revised slide' : 'Current-law note'}</a>` : '');
+      $('dkband').innerHTML = 'Reading Task: ' + esc(secOf(k)?.title || 'Classroom Discussion') + (un.length ? ` <a class="dk-un" href="${un.some(u => baSlides(u).includes(k)) ? '#updates-ba' : '#updates'}" title="${esc(un.map(u => u.title).join(' · '))}">📜 ${un.some(u => baSlides(u).includes(k)) ? 'Revised slide' : 'Current-law note'}</a>` : '');
       $('dkstage').innerHTML = `<figure class="dk-slide"><img src="${img(d.day, k)}" alt="${esc(s.title + '. ' + s.text)}" width="1920" height="1080"></figure>`;
       [k + 1, k + 2].filter(x => x <= N).forEach(x => { const im = new Image(); im.src = img(d.day, x); });
       if (!p.seen.includes(k)) { p.seen.push(k); save(); }
     }
     $('dkbar').style.width = Math.round(100 * k / N) + '%';
+    placeFac();
     $('dkcnt').textContent = k === 0 ? `Lesson Card · ${N} slides` : `${k} / ${N}`;
     $('dkprev').disabled = k === 0;
     const fa = firstOpenAct(d) || 1;
@@ -1246,11 +1263,20 @@ function deckPage(d, start) {
   function fitCard() {
     const st = $('dkstage'), lc = st.querySelector('.dk-lc'); if (!lc) return;
     if (!app.classList.contains('fit') || innerWidth < 1001 || innerHeight < 480) { lc.style.fontSize = ''; return; }
-    let lo = 9.5, hi = 34;
+    let lo = 13, hi = 34;   // 13px keeps the smallest type on the card (the .85em pills) at 11px or more
     for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; lc.style.fontSize = m + 'px'; if (st.scrollHeight <= st.clientHeight) lo = m; else hi = m; }
     lc.style.fontSize = (lo - .15).toFixed(2) + 'px';
   }
-  const ro = new ResizeObserver(() => { if (!document.getElementById('dk')) return ro.disconnect(); if (cur === 0) fitCard(); });
+  /* the facilitator emblem (placeholder art, assets/lsh-facilitator.svg) stands in the letterbox beside a slide, never over it:
+     it shows only where the slide leaves room for it at the bottom right of the stage, and never on the Lesson Card */
+  function placeFac() {
+    const f = $('dkfac'), st = $('dkstage'), dk = $('dk'); if (!f || !st) return;
+    const R = st.getBoundingClientRect(), D0 = dk.getBoundingClientRect(), rw = Math.min(R.width, R.height * 16 / 9), side = (R.width - rw) / 2, h = Math.min(135, R.height * .42);
+    const ok = cur > 0 && side >= h * .7 + 12 && R.height >= 260;
+    f.hidden = !ok; if (!ok) return;
+    f.style.height = h + 'px'; f.style.right = (D0.right - R.right + 6) + 'px'; f.style.bottom = (D0.bottom - R.bottom) + 'px';
+  }
+  const ro = new ResizeObserver(() => { if (!document.getElementById('dk')) return ro.disconnect(); if (cur === 0) fitCard(); placeFac(); });
   ro.observe($('dkstage'));
   $('dkprev').onclick = () => show(cur - 1);
   $('dknext').onclick = () => cur === N ? (location.hash = `day-${d.day}-lab-${firstOpenAct(d) || 1}`) : show(cur + 1);
@@ -1476,8 +1502,8 @@ function quizPage(d, focusTk) {
   // each Takeaway on its own screen: the list of Takeaways beside it, its answer box filling the room
   const takeaway = i => {
     tkAt[d.day] = i = Math.max(0, Math.min(nT - 1, i)); setHash(`day-${d.day}-quiz-tk`);
-    const r = p.tk[i];
-    put(`<div class="x"><b>Takeaway ${i + 1} of ${nT} · Day ${d.day}</b><span>Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</span></div>${r?.score != null ? chip(r.score) : '<span class="pill hot">Written answer</span>'}`,
+    const r = p.tk[i], nA = d.takeaways.filter((_, j) => p.tk[j]?.answer).length, stt = !nA ? ['soon', 'Not started'] : nA < nT ? ['prog', 'In progress'] : ['done', 'Submitted'];
+    put(`<div class="x"><b>Takeaway ${i + 1} of ${nT} · Day ${d.day}</b><span><b class="ans">${nA} of ${nT} answered</b> · Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</span></div><span class="spill ${stt[0]}">${stt[1]}</span>${r?.score != null ? chip(r.score) : ''}`,
       `<div class="col"><div class="lbl">Takeaways · written answers</div>${tkIndex(d, i)}
         <div class="ctl"><button class="btn lt" type="button" id="tkback">← Knowledge Check</button>${i < nT - 1 ? `<button class="btn pri" type="button" data-tk="${i + 1}">Takeaway ${i + 2} →</button>` : ''}</div></div>
       <div class="wp" id="tkw">${takeawaysHTML(d, i)}</div>`);
@@ -1519,8 +1545,8 @@ function takeawaysHTML(d, only) {   // only: one Takeaway on its own screen, its
   const outHTML = r => r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>${r.by === 'ai' ? 'AI feedback' : 'Self-assessed'}:</b> ${esc(r.feedback)}</div>` : '';
   return (only == null ? `<div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</p>` : '') +
     d.takeaways.map((t, i) => { const r = p.tk[i]; if (only != null && i !== only) return '';
-      const ask = `<div class="p">${esc(t.prompt)}</div>
-      <textarea aria-label="Your answer to takeaway ${i + 1}" placeholder="Write your answer here.">${esc(r?.answer || '')}</textarea>
+      const ask = `<div class="p"><span class="qnum">${i + 1}.</span> ${esc(t.prompt)}</div>
+      <textarea aria-label="Your answer to takeaway ${i + 1}" placeholder="Your answer, in complete sentences.">${esc(r?.answer || '')}</textarea>
       <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo">${r ? 'Re-grade my answer' : 'Submit for grading'}</button></div>`;
       return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div>${only == null ? `${ask}<div class="out">${outHTML(r)}</div>` :
         pagerHTML(`<div class="pg" data-chip="✍ Your answer">${ask}</div><div class="pg" data-chip="💬 Feedback"><div class="out tko pg-items">${outHTML(r) || '<div class="note tk-none">Submit your answer for grading; the feedback shows here.</div>'}</div></div>`, 'mini tkp')}</div>`; }).join('');
@@ -1773,7 +1799,7 @@ function toolsPage(n) {
     </div></div>
     <div class="dk-nav">
       <a class="btn lt ${k === 1 ? 'off' : ''}" href="#tools-${Math.max(1, k - 1)}" ${k === 1 ? 'aria-disabled="true"' : ''}>← Previous</a>
-      <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog">🗺 Roadmap</button>
+      <button class="btn lt" type="button" onclick="openRoadmap(0, -1)" aria-haspopup="dialog" aria-label="Roadmap">🗺 Map</button>
       <div class="dots fdots">${TOOLS.map((x, i) => `<a href="#tools-${i + 1}" class="${i + 1 === k ? 'on' : i + 1 < k ? 'past' : ''}" aria-label="${esc(x.name)}"></a>`).join('')}</div>
       <span class="count">Tool ${k} of ${N}</span>
       <div class="nextup"><small>Next up</small><b>${k < N ? esc(TOOLS[k].name) : 'Day 1: ' + esc(D[0].title)}</b></div>
@@ -1841,10 +1867,18 @@ function caseStatusPage(q) {
    room has its type zoomed down until it fits (to a floor that keeps body text at about 13px). Phones scroll as usual. */
 const fitMode = () => app.classList.contains('fit') && innerWidth >= 1001 && innerHeight >= 480;
 const overflows = el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+// the smallest type in a card, so a zoom never takes any text under about 11px
+const TEXT_FLOOR = 11.2;
+function minFont(el) {
+  let m = 99;
+  for (const x of el.querySelectorAll('*')) { if (!x.offsetParent && x !== el) continue; if (![...x.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue; const f = parseFloat(getComputedStyle(x).fontSize); if (f < m) m = f; }
+  return m;
+}
 function fitZoom(box, inner, min = .76) {
   if (!box?.isConnected || !inner) return;
   inner.style.zoom = '';
   if (!fitMode() || !box.offsetHeight || !overflows(box)) return;
+  min = Math.min(1, Math.max(min, TEXT_FLOOR / minFont(inner)));
   let lo = min, hi = 1;
   for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; inner.style.zoom = m; if (overflows(box)) hi = m; else lo = m; }
   let z = Math.floor(lo * 1000) / 1000; inner.style.zoom = z;
@@ -1877,6 +1911,7 @@ function fitCards(scope = app) {
    prev / next (button words), min (zoom floor), prep (run before the room is measured). Returns {show, refresh}. */
 function pager(root, o = {}) {
   if (!root) return null;
+  const fm = () => o.rm ? rmFit() : fitMode();
   const view = root.querySelector(':scope>.pg-view'), bar = root.querySelector(':scope>.pg-bar'), pgs = [...view.children];
   const own = el => el.closest('.pgr') === root;
   const listOf = pg => [...pg.querySelectorAll('.pg-items')].find(own);
@@ -1890,7 +1925,7 @@ function pager(root, o = {}) {
     for (const pg of pgs) {
       const list = listOf(pg), items = list ? [...list.children] : [];
       items.forEach(x => { x.hidden = false; x.style.zoom = ''; });
-      if (!items.length || !fitMode()) { V.push({pg, items: null, n: 1, of: 1}); continue; }
+      if (!items.length || !fm()) { V.push({pg, items: null, n: 1, of: 1}); continue; }
       pg.hidden = false;
       const room = list.closest('.pg-room') || list, R = room.getBoundingClientRect(), cs = getComputedStyle(room);
       const bottom = R.bottom - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth) + .5, top0 = items[0].getBoundingClientRect().top;
@@ -1911,7 +1946,7 @@ function pager(root, o = {}) {
     bar.innerHTML = `<button type="button" class="btn lt" data-k="${cur - 1}" ${cur ? '' : 'disabled'}>← ${o.mini ? '' : o.prev || 'Previous'}</button><div class="pg-strip">${strip}</div>${o.mini ? '' : `<span class="pg-n">${cur + 1} / ${V.length}</span>`}<button type="button" class="btn ${o.mini ? 'lt' : 'pri'}" data-k="${cur + 1}" ${cur < V.length - 1 ? '' : 'disabled'}>${o.mini ? '' : o.next || 'Next'} →</button>`;
     // a long strip keeps the chips nearest the page shown
     const st = bar.querySelector('.pg-strip');
-    if (fitMode() && st.scrollWidth > st.clientWidth + 1) {
+    if (fm() && st.scrollWidth > st.clientWidth + 1) {
       st.querySelectorAll('i').forEach(x => x.hidden = true);
       const bs = [...st.querySelectorAll('button')].sort((a, b) => Math.abs(b.dataset.k - cur) - Math.abs(a.dataset.k - cur));
       for (const b of bs) { if (st.scrollWidth <= st.clientWidth + 1) break; b.hidden = true; }
