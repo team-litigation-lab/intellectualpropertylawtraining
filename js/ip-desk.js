@@ -162,17 +162,61 @@
   const who = (s) => String(s).replace(/<[^>]*>/g, "").trim();
   const exLabel = (x, i) => { const m = x.label.match(/^(Exhibit\s*[\w()-]+(?:\s*\(excerpt\))?)/i); return m ? m[1] : `Exhibit ${i + 1}`; };
 
-  /* ---------- fit: text scales so each panel fits its box, never scrolls (laptops and up) ---------- */
-  function fit(el, min) {
-    if (!el) return;
-    el.style.setProperty("--k", 1);
-    if (!fitMode()) return;
-    const over = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
-    if (!over()) return;
-    let lo = min || 0.5, hi = 1;
-    for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; el.style.setProperty("--k", m.toFixed(3)); if (over()) hi = m; else lo = m; }
-    el.style.setProperty("--k", lo.toFixed(3));
+  /* ---------- fit: each panel fits its box and never scrolls (laptops and up) ----------
+     A panel a little too tall eases its type (--k) to no less than 88%, which keeps every line at about 11px or more.
+     A panel still too tall is paged instead: its content flows into columns one panel wide, shown one at a time,
+     with ◀ Page x of y ▶ under it (a focused field turns to its own page). Phones stack and scroll as usual. */
+  const KMIN = 0.88;
+  const overflowing = (el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+  function unpage(el) {
+    if (!el._pz) return;
+    el.classList.remove("pz"); ["columnWidth", "columnGap", "columnFill"].forEach((k) => el.style[k] = "");
+    el._pz.nav.remove(); el.scrollLeft = 0; el._pz = null;
   }
+  function fit(el, min, keep) {
+    if (!el || !el.isConnected) return;
+    const at = keep && el._pz ? el._pz.at : 0;
+    unpage(el);
+    el.style.setProperty("--k", 1);
+    if (!fitMode() || !el.clientHeight || !overflowing(el)) return;
+    const floor = Math.max(KMIN, min || 0);
+    el.style.setProperty("--k", floor);
+    if (!overflowing(el)) {
+      let lo = floor, hi = 1;
+      for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; el.style.setProperty("--k", m.toFixed(3)); if (overflowing(el)) hi = m; else lo = m; }
+      el.style.setProperty("--k", lo.toFixed(3));
+      return;
+    }
+    el.style.setProperty("--k", 1);
+    paginate(el, at);
+  }
+  function paginate(el, at) {
+    const nav = document.createElement("div");
+    nav.className = "pz-nav";
+    nav.innerHTML = `<button type="button" class="btn lt sm" data-pz="-1" aria-label="Previous page">◀ Prev</button><span aria-live="polite"></span><button type="button" class="btn pri sm" data-pz="1" aria-label="Next page">Next ▶</button>`;
+    // the work panel's pager sits in its footer, beside the Complete button, so the item keeps the room
+    const host = el.classList.contains("wk-b") && el.parentElement.querySelector(":scope > .wk-f");
+    if (host) { nav.classList.add("in-f"); host.append(nav); } else el.after(nav);
+    el.classList.add("pz");
+    const cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    const cw = el.clientWidth - pl - pr, G = Math.max(pl, pr) + 24;
+    el.style.columnWidth = cw + "px"; el.style.columnGap = G + "px"; el.style.columnFill = "auto";
+    const pages = Math.max(1, Math.round((el.scrollWidth - pl - pr + G) / (cw + G)));
+    const z = (el._pz = { nav, at: 0, pages, step: cw + G });
+    const go = (p) => { z.at = Math.max(0, Math.min(pages - 1, p)); el.scrollLeft = z.at * z.step; nav.querySelector("span").textContent = `Page ${z.at + 1} of ${pages}`; nav.querySelector('[data-pz="-1"]').disabled = z.at === 0; nav.querySelector('[data-pz="1"]').disabled = z.at >= pages - 1; };
+    z.go = go;
+    z.pageOf = (t) => Math.max(0, Math.floor((t.getBoundingClientRect().left - el.getBoundingClientRect().left - pl + el.scrollLeft + 2) / z.step));
+    nav.onclick = (e) => { const b = e.target.closest("[data-pz]"); if (b && !b.disabled) go(z.at + +b.dataset.pz); };
+    if (!el._pzWired) {
+      el._pzWired = true;
+      el.addEventListener("focusin", (e) => { const q = el._pz; if (q) q.go(q.pageOf(e.target)); });
+      el.addEventListener("scroll", () => { const q = el._pz; if (q && Math.abs(el.scrollLeft - q.at * q.step) > 1) el.scrollLeft = q.at * q.step; });
+    }
+    if (pages < 2) { unpage(el); return; }
+    go(at);
+  }
+  // turn a paged panel to the page holding an element (new feedback, an error message)
+  function showIn(el, target) { const z = el && el._pz; if (z && target) z.go(z.pageOf(target)); }
   /* a document is paged: CSS columns one view wide, moved a page at a time; the type shrinks to one page when it can */
   function pager(view, onPage) {
     const cols = view.querySelector(".pv-cols"); if (!cols) return;
@@ -220,20 +264,20 @@
     shell(`<div class="ipd ipd-home" id="ipdh">
       <header class="ipd-mh">${matterHead(d, `<div class="mh-r">${lp == null ? "" : K.chip(lp, "Lab " + lp + "%")}<span class="mh-today">📅 Today ${TODAY}</span></div>`)}</header>
       <div class="hm-b">
-        <section class="hm-m ipd-fit" aria-label="The matter"><div class="hm-k">${esc(L.title)}</div>
+        <div class="hm-w hm-wm"><section class="hm-m ipd-fit" aria-label="The matter"><div class="hm-k">${esc(L.title)}</div>
           <h2>${esc(L.caseFile.client)}</h2><p class="hm-mt">${esc(L.caseFile.matter)}</p>
           <div class="hm-lbl">Situation</div><p>${esc(L.caseFile.summary)}</p>
-          <div class="hm-lbl">Your role</div><p>${esc(L.role)}. ${esc(K.ATTY)} supervises the file and makes every legal call.</p></section>
-        <section class="hm-l ipd-fit" aria-label="Assignments"><div class="hm-lbl">Assignments from ${esc(K.ATTY_SHORT)} · open one to sit down at the desk</div>
+          <div class="hm-lbl">Your role</div><p>${esc(L.role)}. ${esc(K.ATTY)} supervises the file and makes every legal call.</p></section></div>
+        <div class="hm-w"><section class="hm-l ipd-fit" aria-label="Assignments"><div class="hm-lbl">Assignments from ${esc(K.ATTY_SHORT)} · open one to sit down at the desk</div>
           <div class="hm-rows">${rows}<a class="hm-row kc" href="#day-${d.day}-quiz"><span class="n">${two(L.activities.length + 1)}</span><span class="tt">Knowledge Check<small>20 questions · ${K.PASS}% to pass</small></span><span class="sc"><span class="pill hot">Next</span></span></a></div>
           <div class="hm-how"><div class="hm-lbl">How the desk works</div><ul>
             <li>Each assignment arrives in ✉️ Mail. Every work item opens in the app where it really happens: 📄 Doc Hub, 🗒️ Case Notes, 📅 Calendar, ⏱️ Time & Billing, ✔️ Tasks, and the simulated 🔤 Mark Search, 🔎 Records Status and 💵 Fees sites.</li>
             <li>Typed entries (file names, subject lines, notes, deadlines, time) are checked against the firm's desk manual; figures must be exact.</li>
-            <li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note for the AI Grader: 3 attempts, latest counts.</li></ul></div></section>
+            <li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note for the AI Grader: 3 attempts, latest counts.</li></ul></div></section></div>
       </div></div>`, d);
     fitHome();
   }
-  function fitHome() { document.querySelectorAll("#ipdh .ipd-fit").forEach((el) => fit(el, 0.55)); }
+  function fitHome() { document.querySelectorAll("#ipdh .ipd-fit").forEach((el) => fit(el, 0, true)); }
 
   /* ---------- a Skill Activity at the desk ---------- */
   function activity(d, k, kit) {
@@ -298,9 +342,9 @@
     const pane = document.getElementById("ipdpane");
     if (!pane) return;
     pane.querySelectorAll(".pv").forEach((v) => v._pg && v._pg());
-    pane.querySelectorAll(".ipd-fit").forEach((el) => fit(el, 0.5));
-    const wk = document.getElementById("ipdwork"); if (wk) fit(wk.querySelector(".wk-b"), 0.45);
-    const aig = document.getElementById("aig"); if (aig) fit(aig.closest(".cm-b"), 0.45);
+    pane.querySelectorAll(".ipd-fit").forEach((el) => fit(el, 0, true));
+    const wk = document.getElementById("ipdwork"); if (wk) fit(wk.querySelector(".wk-b"), 0, true);
+    const aig = document.getElementById("aig"); if (aig) fit(aig.closest(".cm-b"), 0, true);
   }
 
   /* ---------- panes ---------- */
@@ -310,10 +354,10 @@
     const m = cur.ms.find((x) => x.id === cur.mail) || cur.ms[0];
     if (!cur.w.read.includes(m.id)) { cur.w.read.push(m.id); persist(); setTimeout(drawRail, 0); }
     el.innerHTML = `<div class="ml"><div class="ml-l" role="list" aria-label="Messages">${cur.ms.map((x) => `<button type="button" role="listitem" class="ml-i ${x.id === m.id ? "on" : ""} ${cur.w.read.includes(x.id) ? "" : "un"}" data-m="${x.id}"><span class="ml-f">${cur.w.read.includes(x.id) ? "" : '<i class="dot" aria-label="unread"></i>'}${esc(who(x.from))}</span><span class="ml-s">${esc(x.subject)}</span><span class="ml-d">${esc(x.date)}${x.atts?.length ? " · 📎" : ""}</span></button>`).join("")}</div>
-      <div class="ml-r ipd-fit"><div class="ml-h"><h3>${esc(m.subject)}</h3><div><b>From</b> ${esc(m.from)}</div>${m.to ? `<div><b>To</b> ${esc(m.to)}</div>` : ""}${m.cc ? `<div><b>Cc</b> ${esc(m.cc)}</div>` : ""}<div><b>Date</b> ${esc(m.date)}</div></div>
+      <div class="ml-rw"><div class="ml-r ipd-fit"><div class="ml-h"><h3>${esc(m.subject)}</h3><div><b>From</b> ${esc(m.from)}</div>${m.to ? `<div><b>To</b> ${esc(m.to)}</div>` : ""}${m.cc ? `<div><b>Cc</b> ${esc(m.cc)}</div>` : ""}<div><b>Date</b> ${esc(m.date)}</div></div>
         <div class="ml-body">${esc(m.body).replace(/\n/g, "<br>")}</div>
         ${m.atts?.length ? `<div class="ml-at">${m.atts.map((i) => `<button type="button" class="att" data-doc="${i + 1}">📎 ${esc(exLabel(cur.a.exhibits[i], i))}<small>${esc(cur.a.exhibits[i].label.replace(/^Exhibit\s*\S+\s*(\(excerpt\))?\s*-\s*/i, ""))}</small></button>`).join("")}</div>` : ""}
-        ${m.assign ? `<div class="ml-act"><button type="button" class="btn pri" id="mlreply">↩ Reply with your work note</button><span>${allDone() ? "" : `${tasks().filter((_, i) => cur.w.run.v[i] == null).length} work item(s) still open in your work queue.`}</span>${allDone() ? summaryHTML() : `<button type="button" class="btn lt sm" data-next="${firstOpen()}">Start item ${firstOpen() + 1}: ${APPS[tasks()[firstOpen()].app].icon} ${esc(APPS[tasks()[firstOpen()].app].name)} →</button>`}</div>` : ""}</div></div>`;
+        ${m.assign ? `<div class="ml-act"><button type="button" class="btn pri" id="mlreply">↩ Reply with your work note</button><span>${allDone() ? "" : `${tasks().filter((_, i) => cur.w.run.v[i] == null).length} work item(s) still open in your work queue.`}</span>${allDone() ? summaryHTML() : `<button type="button" class="btn lt sm" data-next="${firstOpen()}">Start item ${firstOpen() + 1}: ${APPS[tasks()[firstOpen()].app].icon} ${esc(APPS[tasks()[firstOpen()].app].name)} →</button>`}</div>` : ""}</div></div></div>`;
     el.querySelector(".ml-l").onclick = (e) => { const b = e.target.closest(".ml-i"); if (!b) return; cur.mail = b.dataset.m; save(); drawRail(); PANES.mail(el); refit(); };
     el.querySelectorAll(".att").forEach((b) => b.onclick = () => { cur.doc = +b.dataset.doc; openApp("docs"); });
     const rb = el.querySelector("#mlreply"); if (rb) rb.onclick = openReply;
@@ -541,6 +585,7 @@
       run.saved = true; K.save();
     }
     persist(); drawHead(); drawRail(); PANES[cur.app] && ["notes", "calendar", "time", "tasks"].includes(cur.app) && PANES[cur.app](document.getElementById("ipdpane")); drawWork(); refit();
+    const wb = document.getElementById("wkb"); showIn(wb, wb && wb.querySelector(".wk-fb"));
     document.querySelector("#ipdwork [data-next]")?.focus();
   }
   function retry() {
@@ -572,7 +617,7 @@
     aig.dataset.view = v;
     document.querySelectorAll(".cm-tabs [data-v]").forEach((b) => { const k = b.dataset.v; if (k === "inbox") return; b.disabled = !has[k]; b.classList.toggle("on", k === v); b.setAttribute("aria-selected", String(k === v)); });
     drawHead();
-    requestAnimationFrame(() => fit(aig.closest(".cm-b"), 0.45));
+    requestAnimationFrame(() => fit(aig.closest(".cm-b"), 0, true));
   }
 
   window.IPDesk = { home, activity, tidy, fieldOk };
