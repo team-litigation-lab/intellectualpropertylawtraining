@@ -204,8 +204,8 @@
   {
    "title": "Skill Builder: Trade Secret Identification",
    "start": 130,
-   "end": 138,
-   "summary": "The Skill Builder tests trade secret identification with eight short scenarios, applying the three core criteria. The deck closes with a thank-you slide.",
+   "end": 137,
+   "summary": "The Skill Builder tests trade secret identification with eight short scenarios, applying the three core criteria.",
    "keyPoints": [
     "Trade secrets: a non-public customer contact database, an internal pricing formula limited to finance, source code on a secure server, and confidential supplier pricing agreements.",
     "Not trade secrets: a public marketing brochure, a published patent, an employee handbook on vacation and leave, and general knowledge from a trade conference.",
@@ -965,11 +965,6 @@
    "n": 137,
    "title": "Skill Builder: Supplier Pricing Agreements",
    "text": "Scenario: supplier pricing agreements with confidential terms, limited to the procurement team. Answer: yes, a trade secret, because it is secret and economically valuable with restricted access."
-  },
-  {
-   "n": 138,
-   "title": "Thank You",
-   "text": "Closing slide: 'Thank You!!' with the Legal Support Help logo and an intellectual property word cloud (copyright, patents, trademarks, trade secret, licensing, invention)."
   }
  ],
  "updates": [

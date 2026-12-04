@@ -194,8 +194,8 @@
   {
    "title": "Skill Builder: Patent Triage",
    "start": 114,
-   "end": 120,
-   "summary": "The closing activity asks trainees to sort five client inquiries into patentable, risky, not patent subject matter, trade secret, or copyright/trademark, with a short reason. The deck ends with a thank-you slide.",
+   "end": 119,
+   "summary": "The closing activity asks trainees to sort five client inquiries into patentable, risky, not patent subject matter, trade secret, or copyright/trademark, with a short reason.",
    "keyPoints": [
     "Magnetic-suspension toothbrush and pressure-sensing robotic gripper: patentable.",
     "Points-for-emotional-engagement business model: abstract idea, likely fails § 101.",
@@ -865,11 +865,6 @@
    "n": 119,
    "title": "Skill Builder: Inquiry 5",
    "text": "'I built software that predicts employee productivity based on daily chat logs.' Answer: low patentability/risky, software tied to abstract data analysis with § 101 risk unless tied to a specific technical improvement."
-  },
-  {
-   "n": 120,
-   "title": "Thank You",
-   "text": "Closing slide: 'Thank You!!' with the Legal Support Help logo and a word cloud of IP terms such as Intellectual Property, Patents, Copyright, Trademarks, Trade Secret, Licensing, and Invention."
   }
  ],
  "updates": [
