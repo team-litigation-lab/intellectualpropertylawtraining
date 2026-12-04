@@ -410,7 +410,7 @@ dl.gl dt{font-weight:700;color:var(--navy-deep)}
 .cs-in .btn[disabled]{background:#cfd2da;border-color:#cfd2da;color:#4b5064;cursor:not-allowed;box-shadow:none}
 .cs-out{margin:14px 0 8px}.cs-err{padding:12px 16px;border-left:5px solid #B42318;background:#FEF3F2;border-radius:0 10px 10px 0;font-weight:600}
 .cs-res h3{margin:4px 0 8px;font-size:24px;font-weight:800;color:var(--navy-deep)}
-.cs-h{margin:10px 0 12px}.cs-h ol{list-style:none;margin:6px 0 0;padding:0;border-left:3px solid var(--orange)}.cs-h li{padding:4px 0 4px 14px;font-size:15px}.cs-h li span{display:inline-block;min-width:96px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy-deep)}
+.cs-h{margin:10px 0 12px}.cs-h ol{list-style:none;margin:6px 0 0;padding:0;border-left:3px solid var(--orange)}.cs-h li{padding:4px 0 4px 14px;font-size:15px}.cs-h li span{display:inline-block;min-width:96px;margin-right:10px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy-deep)}
 .cs-note{font-size:13.5px!important;color:#555}
 .cs-dir{display:flex;flex-direction:column;gap:10px}.cs-dh b{display:block;font-size:18px;color:var(--navy-deep)}.cs-dh span{font-size:14px;color:#555}
 .cs-dir input{padding:10px 12px;border:1.5px solid #8a90a6;border-radius:10px;font-size:15px}
@@ -602,6 +602,8 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .src-all .sr b{display:block;font-size:16.5px;color:var(--navy-deep)}
 .src-all .src{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px}
 .cs-back{display:none}
+.cs-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cs-top h2{margin:0 0 6px}
+.cs-r1 .kt-tip{margin-top:6px}
 .adm-hd>.tb{flex-direction:row;font-size:inherit;min-height:auto}   /* a global .tb elsewhere must not restyle the admin toolbar */
 .sc-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
 .cg-tog{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
@@ -670,7 +672,10 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .up1{height:100%;display:flex;flex-direction:column;gap:6px}
   main.fit .up1.has-ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
   main.fit .up1 .up-tx{min-height:0;min-width:0}
-  main.fit .ba-fit{display:grid;grid-template-rows:repeat(var(--n,1),minmax(0,1fr));gap:10px;min-height:0}
+  main.fit .ba-fit{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+  main.fit .ba-pg{display:flex;flex-direction:column}
+  main.fit .ba-pg>.pgr{flex:1;min-height:0}
+  main.fit .ba-pg .pg>.ba{flex:1;min-height:0}
   main.fit .ba-fit .ba{margin:0;min-height:0;container-type:size;align-items:center}
   main.fit .ba-fit figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0}
   main.fit .ba-fit figure>a{display:block}
@@ -690,10 +695,15 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .cs-list{overflow:hidden}
   main.fit .cs-card{overflow:hidden;display:flex;flex-direction:column}
   main.fit .cs-dir .pgr{flex:1;min-height:0}
-  main.fit .cs.res{grid-template-columns:minmax(0,1fr)}
-  main.fit .cs.res .cs-dir,main.fit .cs.res .cs-intro{display:none}
-  main.fit .cs.res .cs-back{display:inline-flex}
-  main.fit .cs.res .cs-res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+  main.fit .cs-dir{overflow:hidden}
+  main.fit .cs:not(.cs-on){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  main.fit .cs-dir .cs-w{font-size:14.5px;line-height:1.35}
+  main.fit .cs-dir .cs-row{padding:7px 12px}
+  main.fit .cs-dir .pg-items{gap:6px}
+  main.fit .cs.cs-on{grid-template-columns:minmax(0,1fr)}
+  main.fit .cs.cs-on .cs-dir,main.fit .cs.cs-on .cs-intro{display:none}
+  main.fit .cs.cs-on .cs-back{display:inline-flex}
+  main.fit .cs.cs-on .cs-res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 26px;align-items:start}
   main.fit .cs-out{margin:10px 0 6px}
   /* Admin: the panel fills the room; tables page their rows */
   main.fit .wrap.stack>.adm{flex:1;min-height:0}
@@ -736,6 +746,12 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .adm-tabs a{padding:5px 12px;font-size:14px}
   main.fit .adm-sub{gap:16px;flex-wrap:nowrap}
   main.fit .adm-sub a{font-size:14.5px;white-space:nowrap}
+  main.fit .kt-sheet dl{grid-template-columns:150px minmax(0,1fr)}
+}
+@media(min-width:1001px) and (max-width:1120px){
+  .bar .in{gap:10px}.brand{font-size:14.5px;letter-spacing:.05em}
+  nav.days{gap:4px;padding:4px;flex-wrap:nowrap}
+  nav.days a{padding:4px 7px;font-size:13px;gap:3px}
 }
 /* shorter screens: a slimmer page header and admin header, so the cards keep the room */
 @media(min-width:1001px) and (min-height:480px) and (max-height:820px){
@@ -774,10 +790,25 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit>section{padding-block:10px}
   main.fit .lc.pf:has(>.lc-b)>.lc-h{display:none}
   main.fit .wrap.stack:has(>.adm)>.backp{display:none}
+  main.fit .wrap.stack:has(>.kt-deck)>.backp,main.fit .wrap.stack:has(>.cs)>.backp{display:none}
+  main.fit .wrap.stack:has(>.cs.cs-on)>.lc-h{display:none}
+  main.fit .wrap.stack>.lc-h .logo,main.fit .wrap.stack>.lc-h .seal{display:none}
+  main.fit .kt-sheet{padding:14px 22px}
+  main.fit .kt-sheet h3{margin:4px 0 10px}
+  main.fit .kt-sheet dl{gap:8px 16px;margin-bottom:10px}
   main.fit .adm-hd{display:flex;flex-wrap:wrap;align-items:center}
   main.fit .adm-hd>div:first-child{margin-right:auto}
   main.fit .adm-hd .tb{order:3}
   main.fit .sc-top>p,main.fit .adm-card.grow .legend,main.fit .adm-card>.h small{display:none}
+}
+/* the Lesson Card on short screens: the band and the place pills give their room to the card's type */
+@media(min-width:1001px) and (min-height:480px) and (max-height:700px){
+  main.fit .dk:has(.dk-lc) .dk-band{display:none}
+  main.fit .dk:has(.dk-lc) .dk-stage{margin-top:4px}
+  main.fit .dk-lc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:.6em .8em;gap:1em}
+  main.fit .dk-lc .lr .lp{display:none}
+  main.fit .dk-focus{padding:.7em 1em;gap:.3em}
+  main.fit .dk-focus .kt li{margin-bottom:.2em}
 }
 @media(min-width:1001px) and (min-height:480px) and (max-height:620px){main.fit .lc.pf>.lc-b .x>span{display:none}}
 
@@ -1657,7 +1688,7 @@ function updatesPage(jump) {
       <div class="lbl k">Day ${d.day} · ${esc(d.title)} · update ${i + 1} of ${all.length}</div>
       <span class="tag ${tagOf(u.kind)}">${esc(kindLabel(u.kind))}</span><span class="sl">${u.slides.length > 1 ? 'Slides' : 'Slide'} ${u.slides.map(n => `<a href="#day-${d.day}-s${n}">${n}</a>`).join(', ')}</span>
       <b>${esc(u.title)}</b><p>${esc(u.text)}</p>${u.sources.length ? `<div class="src">Sources: ${links(u)}</div>` : ''}</div>
-      ${ba.length ? `<div class="ba-fit" style="--n:${ba.length}">${baHTML(d, u)}</div>` : ''}</div></div>`; };
+      ${ba.length > 1 ? `<div class="ba-fit ba-pg">${pagerHTML(ba.map(n => `<div class="pg" data-chip="Slide ${n}" data-nofit>${baHTML(d, {ba: [n]})}</div>`).join(''), 'mini')}</div>` : ba.length ? `<div class="ba-fit">${baHTML(d, u)}</div>` : ''}</div></div>`; };
   const src = `<div class="pg" id="upsrc" data-chip="🔗" data-group="Sources" data-title="Every source"><div class="wp"><div class="lbl k">Sources <span class="pg-of"></span></div><div class="src-all pg-items">${all.filter(({u}) => u.sources.length).map(({d, u}) => `<div class="sr"><b>Day ${d.day} · ${esc(u.title)}</b><div class="src">${links(u)}</div></div>`).join('')}</div></div></div>`;
   app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Revision Log`, `Reviewed against current law · ${esc(C.reviewedOn || '')}`)}
   <div class="lc-b"><div class="x"><b>${nBa()} slides revised in the original deck design</b><span>Only the wording changed; the originals are archived in the course files. ${nRev() - nBa()} more slides carry a current-law note beside them in the Lesson Deck. Re-check the linked sources before each new cohort.</span></div><div class="toolbar"><a class="btn lt" href="#updates-ba">Before / after</a><a class="btn lt" href="#updates-sources">Sources</a>${backAdmin}</div></div>
@@ -1665,6 +1696,7 @@ function updatesPage(jump) {
   if (!all.length) return false;
   pager(document.getElementById('upp'), {at: V => jump === 'ba' ? V.findIndex(v => v.pg.hasAttribute('data-ba')) : jump === 'sources' ? V.findIndex(v => v.pg.id === 'upsrc') : updAt.k,
     onShow: (v, k) => { updAt.k = k; const n = v.pg.querySelector('.pg-of'); if (n) n.textContent = v.of > 1 ? `· page ${v.n} of ${v.of}` : ''; }});
+  app.querySelectorAll('.ba-pg>.pgr').forEach(r => pager(r, {mini: true}));
   if (!jump) return false;
   const el = app.querySelector(jump === 'ba' ? '.pg:not([hidden]) .ba' : '#upsrc .src-all');
   if (el) { if (!fitMode()) el.scrollIntoView({block: 'center'}); el.classList.add('flash'); }
@@ -1729,7 +1761,7 @@ function toolsPage(n) {
   app.innerHTML = `<section class="band"><div class="wrap stack">${backPill()}<div class="kt-deck">
     <div class="kt-head"><h2>🧰 Know Your Tools</h2><p>Every tool the course uses, one at a time. Open each one as you go, and keep the four marked 🔔 open every time you log in.</p></div>
     <div class="kt-body">
-      <ol class="kt-list">${TOOLS.map((x, i) => `<li><a href="#tools-${i + 1}" class="${i + 1 === k ? 'on' : ''}"><span>${x.icon}</span>${esc(x.name)}${x.daily ? ' <em title="Open it every time you log in">🔔</em>' : ''}</a></li>`).join('')}</ol>
+      <ol class="kt-list">${TOOLS.map((x, i) => `<li><a href="#tools-${i + 1}" class="${i + 1 === k ? 'on' : ''}" title="${esc(x.name)}"><span>${x.icon}</span><b>${esc(x.name)}</b>${x.daily ? ' <em title="Open it every time you log in">🔔</em>' : ''}</a></li>`).join('')}</ol>
       <section class="kt-sheet">
         <p class="kt-k">Tool ${k} of ${N}${t.daily ? ' · 🔔 open it every time you log in' : ''}</p>
         <h3>${t.icon} ${esc(t.name)}</h3>
@@ -1747,6 +1779,8 @@ function toolsPage(n) {
       ${k < N ? `<a class="btn pri" href="#tools-${k + 1}">Next tool →</a>` : `<a class="btn pri" href="#${(resumeTarget() || D[0]) ? 'day-' + (resumeTarget() || D[0]).day : 'overview'}">✅ Start the course →</a>`}
     </div>
   </div></section>`;
+  // one screen: the tool sheet's type scales down until the card fits (as the sibling courses do)
+  fitInside(app.querySelector('.kt-sheet'), .72);
 }
 
 /* ---------- 🔎 Case Status Online, simulated: the Practice Lab's fictional cases, searchable by receipt number (#case-status, #case-status-RECEIPT) ---------- */
@@ -1758,9 +1792,9 @@ function caseStatusPage(q) {
   app.innerHTML = `<section class="band"><div class="wrap stack">${pageHead('IP Status Lookup', 'Practice simulator · the Practice Lab’s fictional matters')}
     <div class="cs">
       <div class="cs-card">
-        <h2>Check Application Status</h2>
-        <p>Track a trademark application in TSDR, a patent application in Patent Center, or a copyright registration in the Copyright Office's public records, the way you will on real files.</p>
-        <p class="cs-rule">Trademarks use an 8-digit <b>serial number</b>; patent applications an 8-digit <b>application number</b> (series code + 6 digits, entered without the slash or comma); copyright registrations a <b>registration number</b> such as VA0002412345. <b>When a number is entered, the “Check Status” button will be enabled.</b></p>
+        <div class="cs-top"><h2>Check Application Status</h2><button type="button" class="btn lt cs-back" id="csback">📂 Case directory</button></div>
+        <p class="cs-intro">Track a trademark application in TSDR, a patent application in Patent Center, or a copyright registration in the Copyright Office's public records, the way you will on real files.</p>
+        <p class="cs-rule cs-intro">Trademarks use an 8-digit <b>serial number</b>; patent applications an 8-digit <b>application number</b> (series code + 6 digits, entered without the slash or comma); copyright registrations a <b>registration number</b> such as VA0002412345. <b>When a number is entered, the “Check Status” button will be enabled.</b></p>
         <form id="csf" autocomplete="off"><label for="csr">Enter a Serial, Application or Registration Number</label>
           <div class="cs-in"><input id="csr" name="csr" maxlength="20" placeholder="${esc(CASES[0]?.r || '99123456')}" spellcheck="false"><button class="btn pri" id="csb" type="submit" disabled>Check Status</button></div></form>
         <div id="csout" class="cs-out" aria-live="polite"></div>
@@ -1769,30 +1803,35 @@ function caseStatusPage(q) {
       <div class="cs-dir">
         <div class="cs-dh"><b>Practice Lab case directory</b><span>Search by client, office, number or day; pick a matter to check it.</span></div>
         <input id="csq" type="search" placeholder="Search: client, TSDR, patent, copyright, Day 4 …" aria-label="Search the practice matters">
-        <div class="cs-list" id="csl"></div>
+        <div class="pgr mini" id="cspg"><div class="pg-view"><div class="pg"><div class="cs-list pg-items" id="csl"></div></div></div><div class="pg-bar"></div></div>
       </div>
     </div></div></section>`;
   const inp = document.getElementById('csr'), btn = document.getElementById('csb'), out = document.getElementById('csout'), list = document.getElementById('csl'), qi = document.getElementById('csq');
+  const cs = app.querySelector('.cs'), pgr = document.getElementById('cspg');
   const show = raw => {
-    const v = raw.trim().toUpperCase(); let c;
+    const v = raw.trim().toUpperCase(); let c; cs.classList.remove('cs-on');
     const k = v.replace(/[\s\/,-]/g, '');
     if (!/^([0-9]{8}|[A-Z]{2,3}[0-9]{7,10})$/.test(k)) out.innerHTML = `<div class="cs-err">That number is not in a valid format. Trademark serial and patent application numbers are 8 digits; copyright registration numbers are letters followed by digits (for example VA0002412345).</div>`;
     else if (!(c = CASES.find(x => x.r === k))) out.innerHTML = `<div class="cs-err"><b>No record found for ${esc(v)}.</b> Check every digit against the filing receipt or registration certificate. A matter the firm has not filed yet has no number.</div>`;
     else {
-      out.innerHTML = `<div class="cs-res"><p class="kt-k">${esc(c.office)} · ${esc(c.form)} · Day ${c.day}</p><h3>${esc(c.status)}</h3><p>${esc(c.text)}</p>
-        <div class="cs-h"><b>Case history</b><ol>${c.hist.map(([d, t]) => `<li><span>${d}</span>${esc(t)}</li>`).join('')}</ol></div>
-        <p class="kt-tip">💡 On the file: ${esc(c.tip)}</p></div>`;
+      out.innerHTML = `<div class="cs-res"><div class="cs-r1"><p class="kt-k">${esc(c.office)} · ${esc(c.form)} · Day ${c.day}</p><h3>${esc(c.status)}</h3><p>${esc(c.text)}</p>
+        <p class="kt-tip">💡 On the file: ${esc(c.tip)}</p></div>
+        <div class="cs-h"><b>Case history</b><ol>${c.hist.map(([d, t]) => `<li><span>${d}</span>${esc(t)}</li>`).join('')}</ol></div></div>`;
+      cs.classList.add('cs-on');
       history.replaceState(null, '', '#case-status-' + c.r);
     }
   };
   const draw = () => { const t = qi.value.trim().toLowerCase(), hit = s => !t || s.toLowerCase().includes(t);
     const a = CASES.filter(c => hit(`${c.r} ${c.form} ${c.who} ${c.status} day ${c.day}`)), b = UNFILED.filter(u => hit(`${u.form} ${u.who} ${u.note} day ${u.day}`));
-    list.innerHTML = a.map(row).join('') + b.map(un).join('') || '<p class="cs-none">No practice case matches that search.</p>'; };
+    list.innerHTML = a.map(row).join('') + b.map(un).join('') || '<p class="cs-none">No practice case matches that search.</p>'; pgr._pg?.refresh(); };
   inp.addEventListener('input', () => { btn.disabled = !inp.value.trim(); });
   document.getElementById('csf').addEventListener('submit', e => { e.preventDefault(); show(inp.value); });
   list.addEventListener('click', e => { const b = e.target.closest('.cs-row[data-r]'); if (!b) return; inp.value = b.dataset.r; btn.disabled = false; show(b.dataset.r); });
+  document.getElementById('csback').addEventListener('click', () => { cs.classList.remove('cs-on'); out.innerHTML = ''; history.replaceState(null, '', '#case-status'); pgr._pg?.refresh(); });
   qi.addEventListener('input', draw); draw();
+  pager(pgr, {mini: true, hideSingle: true});
   if (q) { inp.value = q; btn.disabled = false; show(q); }
+  fitInside(app.querySelector('.cs-card'), .76);
 }
 
 /* ---------- ONE SCREEN FITS ALL: paging and fit-scaling, as on the sibling LSH courses ----------
