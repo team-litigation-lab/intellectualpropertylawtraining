@@ -1,0 +1,208 @@
+/* ============================================================
+   🏅 The standard LSH Scorecard and Admin (js/lsh-scorecard.js, js/lsh-admin-shell.js) in this course's frame.
+   Their own looks are theirs (the LSH navy, big bold type); this file only seats them in the course's white panel and,
+   on laptops and desktops, in ONE SCREEN: the window never scrolls and nothing scrolls inside it; the hero stays in
+   place and the long parts (the 🏅 Scores sheet, a trainee's card, the Rankings and Trainees tables) are laid out in
+   pages with ← Previous / Next → (js/ip-scorecard-setup.js, with index.html's pager).
+   ============================================================ */
+.ipsc-adm{gap:12px}
+.ipsc-save{margin:0;font-weight:800;font-size:15px;color:#1E2340}
+.ipsc .lsc-page{gap:12px}
+.eash-pill,.eash-sub-b{text-decoration:none;display:inline-block}
+.eash-pills{margin:0}
+.eash-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.eash-host{gap:12px}
+.eash-body .adm-b{display:flex;flex-direction:column;gap:12px;min-width:0}
+.eash-back{position:fixed;top:16px;left:16px;z-index:2001;padding:10px 16px;border-radius:10px;background:#fff;color:#1E2340;font:800 15px/1 'Inter',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.eash-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;padding:12px 18px;border-radius:12px;background:#1E2340;color:#fff;font:800 15px/1.3 'Inter',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.eash-banner .btn{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.eash-people .at-btns .btn-primary{background:#1E2340;color:#fff;border:1px solid #1E2340}
+/* the card in pages (js/ip-scorecard-setup.js): the pager's white panel, one item per row or graded piece */
+.ipsc-pgw{background:#fff;border-radius:14px;box-shadow:0 10px 26px -18px rgba(20,24,48,.6);padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.ipsc-items{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ipsc-it{min-width:0}
+.ipsc-it>.lsc-pt-t{margin:0}
+.ipsc-it>.lsc-pt-t>thead+tbody>tr>td,.ipsc-it>.lsc-pt-t>tbody>tr>td{border-top-width:1px}
+.ipsc-it>.lsc-sec{box-shadow:none;border:1px solid #DDE1EA}
+.ipsc-it>.lsc-passline{background:#F4F6F9;border:1px solid #DDE1EA}
+.ipsc-band>h3.lsc-pt-h{margin:0;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;padding:10px 16px;background:linear-gradient(135deg,#1A2238,#2F3660);color:#fff;font:800 20px/1.2 var(--ff)}
+.ipsc-band .lsc-pt-name{font-size:22px}
+.ipsc-pc{border:1px solid #DDE1EA;border-left:4px solid #E8B84B;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.ipsc-pc-h{display:flex;align-items:center;gap:12px}
+.ipsc-pc-h .lsc-sbox{flex:none;font-size:16px;min-width:56px;padding:4px 8px}
+.ipsc-pc-n b{display:block;font:800 16px/1.3 var(--ff);color:#1A2238}
+.ipsc-pc-n small{display:block;font:700 13px/1.35 var(--ff);color:#475569}
+.ipsc-pc-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ipsc-pc-g.ipsc-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ipsc-pc-c{font:700 13px/1.3 var(--ff);color:#475569}
+.ipsc-w{background:#F7F8FB;border:1px solid #E4E7EF;border-radius:8px;padding:6px 10px;font:600 14px/1.4 var(--ff);color:#1F2433;min-width:0;overflow-wrap:anywhere}
+.ipsc-w>b{display:block;font:800 13px/1.3 var(--ff);color:#1A2238;margin-bottom:2px}
+.ipsc-w ul{margin:0;padding:0 0 0 16px}
+.ipsc-w i{color:#5F6368}
+.ipsc-w.lsc-w-great{background:#F2FAF4}.ipsc-w.lsc-w-wrong{background:#FDF3F2}.ipsc-w.lsc-w-better{background:#FFF9EC}
+.ipsc-fbit>.lsc-fb{margin:0;border-left:4px solid #E8B84B}
+.ipsc .lsc-fb textarea{min-height:64px;font-family:var(--ff)}
+.ipsc-fbon{font:700 13px/1.3 var(--ff);color:#8E3A0B;opacity:.85}
+.ipsc-sum{cursor:pointer}
+.ipsc-sum:hover .lsc-pt-m,.ipsc-sum:focus-visible .lsc-pt-m{text-decoration:underline;text-decoration-color:#E8B84B;text-underline-offset:3px}
+.ipsc-sum .lsc-pt-f .lsc-dayline{margin:0}
+.ipsc-tpg{min-width:0}
+@media(max-width:1000px){.ipsc-pc-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ipsc-pgw{padding:10px}}
+@media(max-width:600px){.ipsc-pc-g{grid-template-columns:minmax(0,1fr)}.ipsc-it .lsc-pt-t col.lsc-c1{width:118px}.ipsc-band>h3.lsc-pt-h{font-size:16px}}
+/* printing 🏅 My Scorecard prints every page */
+@media print{.ipsc .pg[hidden]{display:flex !important}.ipsc .pg-items>[hidden]{display:block !important}.ipsc .pg-bar{display:none}}
+
+/* who is signed in, on the top bar */
+nav.days .ipss-out{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+
+/* ONE SCREEN FITS ALL (laptops and up): the hero stays, the long parts are in pages; nothing scrolls */
+@media(min-width:1001px) and (min-height:480px){
+  main.fit .ipsc-wrap{gap:10px}
+  main.fit .adm.ipsc-adm{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  main.fit .ipsc-adm>.lsc-page,main.fit .ipsc-adm>.eash-page{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  /* the two pills and the sub-tabs share one row */
+  main.fit .ipsc-adm>.eash-page{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px 18px;align-items:end}
+  main.fit .ipsc-adm>.eash-page>.eash-body{grid-column:1/-1;align-self:stretch;height:100%}
+  main.fit .ipsc-adm>.eash-page>.eash-subs{padding:0}
+  main.fit .eash-pill{padding:8px 16px}
+  main.fit .eash-sub-b{padding:10px 12px}
+  main.fit .eash-host>.eash-part>.eash-note:first-of-type{display:none}
+  main.fit .eash-body{flex:1;min-height:0;overflow:hidden}
+  main.fit .eash-body>.adm-b,main.fit .eash-body>.adm-sc{flex:1;min-height:0;display:flex;flex-direction:column}
+  main.fit .eash-body>.eash-page{flex:1;min-height:0;overflow:hidden}
+  main.fit .ipsc .lsc-page{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  main.fit .ipsc .lsc-hero{flex:none;padding:12px 20px}
+  main.fit .ipsc .lsc-hero .lsc-tools{margin-top:8px}
+  main.fit .ipsc .lsc-passline{flex:none;padding:6px 12px}
+  main.fit .ipsc .lsc-page>.ipsc-pgw{flex:1 1 0;min-height:0;padding:10px 14px}
+  main.fit .ipsc-pgw>.pgr{flex:1;min-height:0}
+  main.fit .ipsc-pgw .pg>#lsc-scores{flex:1 1 0;min-height:0;display:flex;flex-direction:column;box-shadow:none;border:1px solid #DDE1EA}
+  main.fit .ipsc-pgw .pg>#lsc-scores>*{flex:none}
+  main.fit .ipsc-pgw .pg>#lsc-scores>.lsc-wrap{flex:1 1 0;min-height:0;overflow:hidden}
+  main.fit .ipsc-pgw .lsc-key{display:none}
+  main.fit .ipsc-pgw .ipsc-row .lsc-wrap{overflow:hidden}
+  main.fit .ipsc-pgw .ipsc-row .lsc-letters{display:none}
+  main.fit .ipsc-pgw .ipsc-row .lsc-t td,main.fit .ipsc-pgw .ipsc-row .lsc-t th{padding:6px 10px}
+  main.fit .ipsc-pgw .ipsc-row>.lsc-sec>h3{padding:7px 14px;font-size:17px}
+  main.fit .ipsc-items{gap:8px}
+  main.fit .ipsc-sum .lsc-pt-t>tbody>tr>td{padding:5px 10px}
+  main.fit .ipsc-sum .lsc-pt-m .lsc-dres{display:inline-block;margin:0 0 0 8px}
+  main.fit .ipsc-sum .lsc-pt-m .lsc-res{margin:0}
+  main.fit .ipsc-it .lsc-pt-t{font-size:15px}
+  main.fit .ipsc-it .lsc-pt-v{font-size:18px}
+  main.fit .ipsc-it .lsc-pt-sec th{padding:6px 10px;font-size:15.5px}
+  main.fit .ipsc-pc{padding:8px 10px;gap:6px}
+  main.fit .ipsc-pc-g{gap:6px}
+  main.fit .ipsc-w{padding:5px 9px;font-size:13.5px;line-height:1.36}
+  main.fit .ipsc-w ul{padding-left:15px}
+  /* the trainer's feedback box on one line: the label, the box, Save */
+  main.fit .ipsc-fbit>.lsc-fb{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:6px 10px}
+  main.fit .ipsc-fbit>.lsc-fb>b{font-size:13.5px}
+  main.fit .ipsc-fbit>.lsc-fb .ipsc-fbon{display:block}
+  main.fit .ipsc-fbit>.lsc-fb textarea{resize:none;height:54px;min-height:0;padding:4px 8px;font-size:13.5px;line-height:1.35}
+  main.fit .ipsc-fbit>.lsc-fb-read p{font-size:14px}
+  main.fit .eash-host>.eash-banner{flex:none;padding:12px 20px}
+  main.fit .eash-host>.eash-banner h2{font-size:24px}
+  main.fit .eash-host>.eash-part{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  main.fit .eash-host .eash-part>.ipsc-tpg{flex:1;min-height:0}
+  main.fit .eash-host .eash-tw{overflow:hidden}
+  main.fit .eash-host .eash-t{min-width:0}
+  main.fit .eash-host .eash-t td,main.fit .eash-host .eash-t tbody th{padding:7px 8px}
+  main.fit .eash-host .eash-t thead th{padding:8px}
+  main.fit .eash-people .eash-cells{max-width:none;gap:3px}
+  main.fit .eash-people .eash-cells>span{min-width:27px;padding:2px 4px;font-size:12.5px}
+  main.fit .eash-people .at-act{min-width:0;width:130px}
+  main.fit .eash-people .at-btns{grid-template-columns:minmax(0,1fr)}
+  main.fit .eash-rep td.eash-txt{min-width:0;max-width:none}
+  main.fit .eash-rep td.eash-attr{min-width:0}
+  main.fit .eash-host .eash-note{flex:none;margin:8px 0 0}
+  main.fit .eash-people{table-layout:fixed}
+  main.fit .eash-people th:nth-child(1){width:13%}main.fit .eash-people th:nth-child(2){width:6%}main.fit .eash-people th:nth-child(3){width:7%}
+  main.fit .eash-people th:nth-child(4){width:9%}main.fit .eash-people th:nth-child(5){width:11%}main.fit .eash-people th:nth-child(6){width:17%}
+  main.fit .eash-people th:nth-child(7){width:19%}main.fit .eash-people th:nth-child(8){width:9%}main.fit .eash-people th:nth-child(9){width:9%}
+  main.fit .eash-rep{table-layout:fixed}
+  main.fit .eash-rep th:nth-child(1){width:6%}main.fit .eash-rep th:nth-child(2){width:11%}main.fit .eash-rep th:nth-child(3){width:8%}
+  main.fit .eash-rep th:nth-child(4){width:20%}main.fit .eash-rep th:nth-child(5){width:20%}main.fit .eash-rep th:nth-child(6){width:22%}main.fit .eash-rep th:nth-child(7){width:13%}
+  main.fit .eash-rep tbody th{white-space:normal}
+  main.fit .eash-rep td.eash-txt{line-height:1.4;font-size:13.5px}
+  main.fit .eash-rep td.eash-attr span{font-size:12.5px;line-height:1.25}
+  main.fit .eash-rep td.eash-attr b{font-size:14px;line-height:1.2;letter-spacing:0;margin-bottom:3px}
+  main.fit .eash-rep td.eash-prog{white-space:normal;font-size:13px}
+  main.fit .eash-people .at-act{width:auto}
+  main.fit .eash-people tbody th{white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:900px){
+  main.fit .ipsc .lsc-hero .lsc-k,main.fit .ipsc .lsc-hero .lsc-sub,main.fit .ipsc #lsc-scores>.lsc-note{display:none}
+  main.fit .ipsc .lsc-hero{flex-direction:row;align-items:center;flex-wrap:nowrap}
+  main.fit .ipsc .lsc-hero>div:first-child{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  main.fit .ipsc .lsc-hero .lsc-tools{margin-top:0}
+  main.fit .ipsc #lsc-scores .lsc-wrap{padding-top:8px}
+  main.fit .eash-host>.eash-banner .eash-k,main.fit .eash-host>.eash-part>.eash-note{display:none}
+  main.fit .eash-host>.eash-banner h2{margin-top:0}
+  main.fit .ipsc .lsc-hero{padding:8px 18px}
+  main.fit .ipsc .lsc-hero h2{font-size:24px}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:760px){
+  main.fit .ipsc .lsc-hero .lsc-sub,main.fit .ipsc-save,main.fit .eash-host .eash-note{display:none}
+  main.fit .ipsc .lsc-hero h2{font-size:24px}
+}
+/* the shortest screens: the navy banners keep to one or two short rows, so the pages below have the room */
+@media(min-width:1001px) and (min-height:480px) and (max-height:760px){
+  main.fit .eash-host>.eash-banner{flex-wrap:nowrap;align-items:center;padding:8px 14px;gap:8px 14px;border-bottom-width:3px}
+  main.fit .eash-host>.eash-banner h2{font-size:20px;margin:0;white-space:nowrap}
+  main.fit .eash-host>.eash-banner .eash-sub{font-size:13px}
+  main.fit .eash-host .eash-acts{gap:5px;justify-content:flex-end}
+  main.fit .eash-banner .btn,main.fit .eash-banner .eash-f select{font-size:13px;padding:5px 9px;min-height:0}
+  main.fit .eash-banner .eash-f,main.fit .eash-banner .eash-chk{font-size:13px}
+  main.fit .eash-host>.eash-part{padding:10px 12px}
+  main.fit .eash-host .eash-h{font-size:17px}
+  main.fit .ipsc .lsc-hero{padding:6px 14px}
+  main.fit .ipsc .lsc-hero h2{font-size:21px}
+  main.fit .ipsc .lsc-tools button,main.fit .ipsc .lsc-tools select{font-size:14px;padding:6px 10px}
+  main.fit .ipsc-adm>.eash-page{gap:8px 14px}
+  main.fit .eash-pill{padding:6px 14px;font-size:14px}
+  main.fit .eash-sub-b{padding:7px 10px;font-size:14px}
+}
+@media(min-width:1001px) and (max-width:1300px) and (min-height:480px) and (max-height:760px){
+  main.fit .ipsc .lsc-admin .lsc-hero .lsc-chips{display:none}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:760px){
+  main.fit .eash-host>.eash-banner>.eash-banner-t{flex:none}
+  main.fit .eash-host>.eash-banner>.eash-acts{flex:1 1 0;min-width:0}
+  main.fit .eash-people .eash-cells>span{min-width:25px;padding:1px 3px;font-size:12px;border-radius:5px}
+  main.fit .eash-host .eash-t td,main.fit .eash-host .eash-t tbody th{padding:5px 6px}
+  main.fit .eash-host .eash-t thead th{padding:6px;font-size:11.5px;letter-spacing:.02em}
+  main.fit .eash-people .at-btns .btn{font-size:12.5px;padding:4px 6px}
+}
+@media(min-width:1001px) and (max-width:1180px) and (min-height:480px){
+  main.fit .eash-pill{padding:5px 10px;font-size:13px}
+  main.fit .eash-sub-b{padding:8px 5px;font-size:13px}
+  main.fit .ipsc-adm>.eash-page{gap:8px 10px}
+  main.fit .ipsc-adm>.eash-page>.eash-subs{gap:2px;flex-wrap:nowrap}
+}
+
+/* 🔐 the admin sign-in card (js/portal-gate.js, the same file in every course, draws it with its own small type): here in
+   the LSH Nexus look, navy #1A2238 and gold #E8B84B in Plus Jakarta Sans, with no text under 12px */
+body #gate-box{--acc:#E8B84B;--acc-h:#F2CB6E;--glow:#2B3654;background:radial-gradient(circle at 30% 20%,#2B3654,#1A2238 55%,#121829);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+body #gate-box.admin{--acc:#E8B84B;--acc-h:#F2CB6E;--glow:#2B3654}
+body #gate-box .gb{width:440px;background:#1E2742;border:1px solid #33406B;border-top:4px solid #E8B84B;border-radius:16px;padding:32px 34px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+body #gate-box .brand img{border-color:#E8B84B}
+body #gate-box .brand h1{font-size:17px;font-weight:800;letter-spacing:.06em;color:#fff}
+body #gate-box .brand span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E8B84B}
+body #gate-box p{font-size:14.5px;line-height:1.55;color:#CBD5E1;font-weight:500}
+body #gate-box .err{color:#FCA5A5;font-weight:700}
+body #gate-box #gate-aerr{font-size:13.5px !important}
+body #gate-box label{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#E8B84B;margin-bottom:8px}
+body #gate-box input{font:600 15px/1.3 "Plus Jakarta Sans",Inter,system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:1px solid #3A4672;background:#141B30;margin-bottom:14px}
+body #gate-box input:focus{border-color:#E8B84B;box-shadow:0 0 0 3px rgba(232,184,75,.25)}
+body #gate-box .go{font:800 15px/1 "Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:.04em;padding:13px;border-radius:10px;background:linear-gradient(180deg,#F2CB6E,#E8B84B);color:#1A2238;box-shadow:0 8px 20px -10px rgba(232,184,75,.9)}
+body #gate-box .go:hover{background:#F2CB6E}
+body #gate-box p[style*="font-size:12px"]{font-size:13.5px !important}
+body #gate-box a{color:#CBD5E1 !important}
+body #gate-box .tab{font-size:12.5px}
+.eash-back{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#1A2238}
+@media(min-width:1001px) and (min-height:480px) and (max-height:660px){
+  main.fit .eash-host>.eash-part{padding:8px 10px}
+  main.fit .eash-host .eash-h{font-size:16px;margin:0 0 4px}
+  main.fit .eash-rep td.eash-txt{font-size:13px;line-height:1.36}
+}

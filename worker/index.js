@@ -11,12 +11,15 @@
    (rate limited or Claude overloaded: the page retries later by itself), bad_request, incomplete.
    Claude: the official SDK, model ANTHROPIC_MODEL or claude-opus-5-5, effort medium, structured outputs (the JSON schemas
    in grading.js), server-side fallbacks on a refusal. One call per grading (maxRetries 0); the page owns retries.
+   Every other /api/ route (the Portal sign-in, the admin password, the trainees' records for the standard LSH Scorecard)
+   is worker/lsh-storage.js's, on the LSH_KV binding (wrangler.json).
    Everything else is the static site (assets). The key is a Worker secret: never in the repo, never returned or logged.
    ============================================================ */
 import "./window-shim.js";
 import "../data/course.js";
 import "../grading.js";
 import Anthropic from "@anthropic-ai/sdk";
+import { handleLsh } from "./lsh-storage.js";   // 🔐 the Portal sign-in, the trainees' records and Admin (the standard LSH Scorecard)
 
 const G = globalThis.LSH_GRADING, COURSE = globalThis.COURSE || { days: [] };
 const DEFAULT_MODEL = "claude-opus-5-5";
@@ -123,6 +126,8 @@ export default {
       return grade(request, env);
     }
     if (url.pathname === "/api/grade/status") return json({ ok: true, configured: !!String(env.ANTHROPIC_API_KEY || "").trim() || gatewayOn(env), via: String(env.ANTHROPIC_API_KEY || "").trim() ? "claude" : gatewayOn(env) ? "portal-gateway" : null });
+    // every other /api/ route: sign-in (/api/auth/*), the Time In (/api/checkin) and the records (/api/storage/*)
+    if (url.pathname.startsWith("/api/")) return handleLsh(request, env);
     return env.ASSETS.fetch(request);
   },
 };

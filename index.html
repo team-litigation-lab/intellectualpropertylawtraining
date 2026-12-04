@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ip-desk.css">
+<link rel="stylesheet" href="css/ip-scorecard.css">   <!-- 🏅 the standard LSH Scorecard and Admin, one screen -->
 <script src="js/ip-desk.js"></script>
 <style>
 /* VOICE work: LSH course dashboard, the same system as the Case Management Training
@@ -726,6 +727,9 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
   main.fit .adm-card.grow>.b>.pgr{flex:1;min-height:0}
   main.fit .adm .statband{grid-template-columns:repeat(5,minmax(0,1fr))}
   main.fit .adm-card .tbl{overflow:hidden}
+  main.fit .pg.split>.adm-card{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  main.fit .pg.split>.adm-card>.b>*{flex:none}
+  main.fit .pg.split>.adm-card>.b>.pg-room{flex:1 1 0;min-height:0}
   main.fit .adm-card>.h .btn{white-space:nowrap}
   main.fit .adm .tbl th{letter-spacing:.05em}
 }
@@ -830,6 +834,14 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 <script src="data/course.js"></script>
 <script src="js/case-profile.js"></script>
 <script src="grading.js"></script>
+<!-- 🏅 the standard LSH Scorecard (the same file in every course), plugged in by js/ip-scorecard-setup.js; 🛡 Admin in the
+     LSH sections (js/lsh-admin-shell.js); 🔐 the Portal sign-in (js/portal-gate.js, the same file in every course) and the
+     Worker's records (js/ip-session.js) -->
+<script src="js/lsh-scorecard.js"></script>
+<script src="js/portal-gate.js"></script>
+<script src="js/lsh-admin-shell.js"></script>
+<script src="js/ip-scorecard-setup.js"></script>
+<script src="js/ip-session.js"></script>
 <script>
 {
 const C = window.COURSE || {days: []};
@@ -852,7 +864,7 @@ if (!P || typeof P !== 'object') {
 P.days ||= {};
 const dp = n => { const x = (P.days[n] ||= {}); x.seen ||= []; x.act ||= {}; x.tk ||= {}; return x; };
 let syncT = null;
-const save = () => { P.rev = (P.rev || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} clearTimeout(syncT); syncT = setTimeout(sync, 1200); };
+const save = () => { P.rev = (P.rev || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} clearTimeout(syncT); syncT = setTimeout(sync, 1200); window.IPSession?.saved(); };
 
 /* ---------- grading systems (same model as the Case Management training) ---------- */
 const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
@@ -873,6 +885,7 @@ function systems(S, R) {
   s.passed = D.filter(d => (S.days?.[d.day]?.kc?.best ?? -1) >= PASS).length;
   s.complete = s.passed === D.length;
   s.result = s.overall == null ? 'Not started' : s.complete && s.overall >= READY ? 'Ready' : s.complete ? 'Below standard' : 'In progress';
+  if (window.IPScore) { const c = IPScore.card(S); s.overall = c.overall; s.result = c.result; }   // the standard 🏅 Scorecard's Overall and Result
   return s;
 }
 const resChip = r => `<span class="res ${r === 'Ready' ? 'ok' : r === 'Below standard' ? 'mid' : 'no'}">${esc(r)}</span>`;
@@ -936,7 +949,7 @@ function nav(h) {
   const on = k => ({lessons: /^day-\d(-s\d+|-slides|-notes)?$/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), checks: h === 'checks' || h === 'final' || /^day-\d-quiz/.test(h), admin: /^(admin|updates)/.test(h), scorecards: h === 'scorecards', case: /^case-profile/.test(h)})[k] ?? h === k;
   const items = [['overview', '📚', 'Dashboard', '#overview'], ['case', '📁', 'Case Profile', '#case-profile'], ['lessons', '📘', 'Lessons', '#day-' + r.day], ['practice', '🧪', 'Practice<span class="nx"> Lab</span>', '#practice'], ['checks', '✅', '<span class="nx">Knowledge </span>Checks', '#checks'], ['scorecards', '🏅', 'Scorecard', '#scorecards'], ['admin', '🛡', 'Admin', '#admin']];
   document.getElementById('nav').innerHTML = items.map(([k, ic, t, href]) => `<a href="${href}" ${on(k) ? 'aria-current="page"' : ''}><span class="ni" aria-hidden="true">${ic}</span>${t}</a>`).join('') +
-    `<a class="portal" href="${PORTAL_URL}"><span class="ni" aria-hidden="true">🎓</span><span class="nx">LSH </span>Academy<span class="nx"> Index</span></a>`;
+    `<a class="portal" href="${PORTAL_URL}"><span class="ni" aria-hidden="true">🎓</span><span class="nx">LSH </span>Academy<span class="nx"> Index</span></a>` + (window.IPSession?.navHtml() || '');
 }
 
 /* ---------- Admin: the trainer's tools in one place ---------- */
@@ -954,9 +967,10 @@ function adminNext(kind) {
 const backAdmin = '<a class="btn lt" href="#admin-control">← Admin</a>';
 /* Admin, laid out as in CM and EA-PA: 🏅 Scorecard (Scorecards · Rankings & Progress Report · Feedback Rubric) and 🛡 Admin Master Control */
 const SC_SUBS = [['admin', '🏅 Scorecards'], ['admin-rank', '🏆 Rankings & Progress Report'], ['admin-rubric', '📐 Feedback Rubric']];
-const scoredRows = () => RT.rows.filter(r => r.summary).map(r => ({...r, sys: systems(r.state || {days: {}}, RT.rev[r.id] || null)}));
+const scoredRows = () => window.IPPages?.workerRows() || RT.rows.filter(r => r.summary).map(r => ({...r, sys: systems(r.state || {days: {}}, RT.rev[r.id] || null)}));
 const trName = r => RT.names[r.id] || (r.id === RT.uid ? 'You' : 'Trainee ' + r.id.slice(-4));
 function adminShell(h, inner) {
+  if (window.LSHAdmin) return `<section class="band ipsc"><div class="wrap stack ipsc-wrap">${backPill()}<div class="adm ipsc-adm">${LSHAdmin.frame(h, `<div class="adm-b">${inner}</div>`)}</div></div></section>`;
   const tab = h === 'admin-control' ? 'admin-control' : 'admin', sub = h.replace(/-(csv|review)$/, '');
   return `<section class="band"><div class="wrap stack">${backPill()}<div class="adm">
     <div class="adm-tabs" role="tablist"><a href="#admin" ${tab === 'admin' ? 'aria-current="page"' : ''}>🏅 Scorecard<em>${RT.trainer ? scoredRows().length : 0}</em></a><a href="#admin-control" ${tab !== 'admin' ? 'aria-current="page"' : ''}>🛡 Admin Master Control<em>4</em></a></div>
@@ -971,6 +985,7 @@ async function adminPage() {
   const h = location.hash.slice(1);
   if (h === 'admin-control') return adminControl(h);
   if (h === 'admin-rubric') return adminRubric(h);
+  if (window.IPPages) return IPPages.admin(app, h);   // 🏅 Scorecards, Rankings, Trainees & Actions: the standard (js/lsh-admin-shell.js)
   if (!RT.trainer) { app.innerHTML = adminShell(h, admHead(h === 'admin-rank' ? '🏆 Rankings & Progress Report' : '🏅 Scorecards', 'Every trainee, every grading system', '') + admCard('🏅 Scores', '', trainersOnly)); return; }
   const rows = scoredRows(), ids = rows.map(r => r.id).filter(id => !(id in RT.names));
   if (ids.length && RT.user?.profiles) { try { const ps = await RT.user.profiles(ids); ids.forEach(id => RT.names[id] = ps[id]?.name || ''); } catch (e) {} }
@@ -982,7 +997,7 @@ function adminControl(h) {
   const row = (icon, title, sub, links, btn) => `<div class="kt-card"><span class="ic" aria-hidden="true">${icon}</span><div class="tx"><b>${title}</b><small>${sub}</small></div><div class="lk">${links}</div>${btn}</div>`;
   app.innerHTML = adminShell(h, `
     <div class="adm-rows">
-      ${row('🏅', 'Trainee Scorecards', RT.trainer ? `Every trainee in one sheet, with AI Grader, Trainer Review and Result · <b>${nRows}</b> so far` : 'Trainers see every trainee here: six grading systems, Trainer Review and the result.', RT.trainer ? `<a href="#admin-csv">⬇ Download .csv</a><a href="#admin-review">📐 Trainer Review</a>` : `<a href="#scorecards">🏅 My Scorecard</a>`, `<a class="go" href="#admin">Open</a>`)}
+      ${row('🏅', 'Trainee Scorecards', RT.trainer ? `Every trainee by batch on the standard LSH Scorecard, with trainer feedback on each piece · <b>${nRows}</b> so far` : 'Trainers see every trainee here: six grading systems, Trainer Review and the result.', RT.trainer ? `<a href="#admin-csv">⬇ Download .csv</a><a href="#admin-people">👥 Trainees & Actions</a>` : `<a href="#scorecards">🏅 My Scorecard</a>`, `<a class="go" href="#admin">Open</a>`)}
       ${row('🤖', 'Autograders', `<span id="gstat">Checking the grader…</span>`, `<a href="#${adminNext('lab')}">🧪 Practice Lab</a><a href="#${adminNext('tk')}">✍ Takeaways</a>`, `<span class="go" id="gbtn">Checking…</span>`)}
       ${row('📜', 'Revision Log', `<b>${nBa()}</b> slides revised and <b>${nRev() - nBa()}</b> more with a current-law note, each with its sources.`, `<a href="#updates-ba">Before / after</a><a href="#updates-sources">Sources</a>`, `<a class="go" href="#updates">Review</a>`)}
       ${row('🗺', 'Roadmap', 'Every day\'s sections, Skill Activities and Knowledge Checks in one view.', `<a href="#overview">📊 Dashboard</a><a href="#final">🎓 Final</a>`, `<button type="button" class="go" id="admrm">Open</button>`)}
@@ -994,9 +1009,9 @@ function adminControl(h) {
   graderStatus().then(g => { const a = document.getElementById('gstat'), b = document.getElementById('gbtn'); if (!a) return; a.textContent = g.txt; b.textContent = g.on ? '● Live' : '○ Not connected'; b.classList.add(g.on ? 'live' : 'off'); });
 }
 function adminRubric(h) {
-  app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${SYS.length} systems</span><span>Ready at ${READY}%</span>`) + pagerHTML('<div class="pg" data-chip="🏅 Grading systems">' +
-    admCard('🏅 Grading systems', 'what each counts', `<div class="tbl"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody>${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${LEGEND}<p style="margin:0">The overall is the average of the systems with a score; a trainee is <b>Ready</b> at ${READY}% or more with all five days passed.</p>`) + '</div><div class="pg" data-chip="🤖 AI Grader rubric">' +
-    admCard('🤖 AI Grader rubric', 'Skill Activity work notes', `<div class="tbl"><table><thead><tr><th>Dimension</th><th class="c">Weight</th><th>What it checks</th></tr></thead><tbody>${DIMS.map(([, l, w, x]) => `<tr><td><b>${l}</b></td><td class="c">${w}%</td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div><p style="margin:0">Takeaways are graded point by point against each question's rubric and model answer.</p>`) + '</div>', '', 'rbp'));
+  app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${window.IPScore ? '5 graded kinds' : SYS.length + ' systems'}</span><span>Ready at ${READY}%</span>`) + pagerHTML('<div class="pg" data-chip="🏅 Grading systems">' +
+    admCard('🏅 Grading systems', 'what each counts', window.IPScore ? IPScore.rubricHtml() : `<div class="tbl pg-room"><table><thead><tr><th>Grading system</th><th>What it counts</th></tr></thead><tbody class="pg-items">${SYS.map(([, t, x]) => `<tr><td><b>${t}</b></td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div>${LEGEND}<p style="margin:0">The overall is the average of the systems with a score; a trainee is <b>Ready</b> at ${READY}% or more with all five days passed.</p>`) + '</div><div class="pg" data-chip="🤖 AI Grader rubric">' +
+    admCard('🤖 AI Grader rubric', 'Skill Activity work notes', `<div class="tbl pg-room"><table><thead><tr><th>Dimension</th><th class="c">Weight</th><th>What it checks</th></tr></thead><tbody class="pg-items">${DIMS.map(([, l, w, x]) => `<tr><td><b>${l}</b></td><td class="c">${w}%</td><td style="white-space:normal">${x}</td></tr>`).join('')}</tbody></table></div><p style="margin:0">Takeaways are graded point by point against each question's rubric and model answer.</p>`) + '</div>', '', 'rbp'));
   pager(document.getElementById('rbp'));
 }
 function adminRank(h, rows) {
@@ -1645,6 +1660,7 @@ function wireReviews(id) {
   });
 }
 async function scorecards() {
+  if (window.IPPages) return IPPages.mine(app);   // 🏅 My Scorecard: the standard LSH Scorecard (js/ip-scorecard-setup.js)
   if (RT.db && RT.uid) await loadMyReview();
   if (location.hash !== '#scorecards') return;
   const head = (band, body) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Scorecards`, `Intellectual Property Law · grading systems`)}<div class="lc-b">${band}</div><div class="lc-body wide">${body}</div></div></div></section>`; };
@@ -2058,7 +2074,7 @@ function route() {
   else if (/^case-status(-[A-Z0-9]+)?$/i.test(h)) { caseStatusPage(h.slice(12)); app.dataset.day = ''; }
   else if (/^case-profile(-[a-z]+)?(-d[1-5])?$/.test(h)) { casePage(h); app.dataset.day = ''; }
   else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
-  else if (/^admin(-csv|-review|-rank|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
+  else if (/^admin(-csv|-review|-rank|-people|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
   else if (h === 'practice' || h === 'checks') { hub(h); app.dataset.day = ''; }
   else { overview(); app.dataset.day = ''; }
   window.scrollTo(0, 0);
@@ -2068,12 +2084,14 @@ addEventListener('hashchange', route);
 const fnav = document.getElementById('fnav');
 const footNav = () => { const n = app.querySelector('.dk-nav'); if (n) { fnav.replaceChildren(n); fnav.dataset.owner = location.hash; } else if (fnav.firstChild && fnav.dataset.owner !== location.hash && !app.querySelector('#dk')) fnav.replaceChildren(); document.body.classList.toggle('has-fnav', !!fnav.firstChild); };
 new MutationObserver(footNav).observe(app, {childList: true, subtree: true});
+// what js/ip-session.js and js/ip-scorecard-setup.js use: this trainee's progress record and the page's helpers
+window.IPApp = {get P() { return P; }, setP(x) { P = x && typeof x === 'object' ? x : {rev: 0, batch: '', days: {}, final: null}; P.days ||= {}; },
+  persist() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }, route, backPill, D, PASS, READY, trainer(on) { RT.trainer = !!on; },
+  pager, pagerHTML, fitInside, fitMode, fitW};
 route();
 if (window.claude?.use) boot(); else addEventListener('load', () => setTimeout(boot, 0));
 }
 </script>
-<!-- Opened from the LSH Training Portal: the Portal's one-time sign-in ticket isn't used by this course, so it comes out of the address -->
-<script>try{var u=new URL(location.href);if(u.searchParams.has("ticket")){u.searchParams.delete("ticket");history.replaceState(history.state,"",u.pathname+u.search+u.hash);}}catch(e){}</script>
 <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
 <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 

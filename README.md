@@ -26,17 +26,20 @@ A static, five-day Intellectual Property law training portal (trademarks, copyri
 
 The **Final Assessment** draws 25 random questions from all five Knowledge Checks.
 
-## Scorecards (same model as the Case Management training)
-There are six grading systems, each weighted the same. The overall score is the average of the systems that have a score. A trainee is **Ready** at 80% or more overall with all five days passed. Tints are green at 85% and above, amber at 70–84%, and red under 70%.
+## Scorecards (the standard LSH Scorecard)
+🏅 My Scorecard and Admin's 🏅 Scorecards are the **standard LSH Scorecard** (`js/lsh-scorecard.js`, the same file in every linear LSH course, copied unchanged from Business Law Training), set up for this course in `js/ip-scorecard-setup.js` the EA / PA way. Each day's card lists every graded piece with its score and 🧾 why it scored that, ⭐ what was done well, ❌ what was wrong and 💡 what to do better.
 
-| Grading system | Grader | What it counts |
+| Graded piece | Grader | What it counts |
 |---|---|---|
-| Knowledge Checks | Automatic | Each day's 20-question check; 70% passes and opens the next day (best score) |
-| Takeaways | AI Grader | The two written answers after each check, graded against a rubric |
-| Skill Activities | Automatic | Each activity's tasks on the day's case file (latest attempt) |
-| AI Grader | AI Grader | Each activity's written work note, graded against the case file (latest of 3 attempts) |
-| Trainer Review | Trainer | The trainer's 0–100 score and note on each day's work |
-| Final Assessment | Automatic | 25 questions across all five days (best attempt) |
+| ✅ Knowledge Check | Automatic | Each day's 20 questions, best attempt; 70% passes the day and opens the next |
+| ✍ Takeaways | AI Grader | The two written answers after each check, point by point against the rubric |
+| 🧪 Skill Activities | Automatic | Each IP Desk activity's tasks (latest attempt) |
+| 📝 Work notes | AI Grader | Each activity's note to the attorney, against the case file (latest of 3 attempts) |
+| 🎓 Final Assessment | Automatic | 25 questions across all five days (best attempt), graded on Day 5 |
+
+- **A day's score** is every graded piece of the day together, one not done counting 0. **A day's result** is Passed when its Knowledge Check is at 70% or more, Needs work under 70%, In progress once anything is done.
+- **Overall** is the average of the days started. The course result is **Ready** at 80% or more with every day passed, Below standard when every day is passed under 80%.
+- 💬 **Trainer feedback:** a trainer writes it under any graded piece on a trainee's card (`scfb:<id>`); the trainee reads it on 🏅 My Scorecard. (It replaces the old numeric Trainer Review.)
 
 **The AI Grader** sits at the end of every Skill Activity. The trainee writes the note they would leave on the file for the attorney. The grader is given the activity's brief, exhibits and every task's correct answer as its answer key, and it scores four dimensions:
 - Accuracy (35%);
@@ -46,12 +49,10 @@ There are six grading systems, each weighted the same. The overall score is the 
 
 The page computes the total from those four scores. The result shows a coach's note, what went well, each challenge (what happened, why it matters, how to fix it) and one thing to try next time. Trainees get 3 graded attempts. The answer key opens only when no attempt is left or the trainee chooses "I'm done". If the grader can't be reached, no attempt is used. Where AI isn't available at all, the trainee self-assesses against the answer key.
 
-- **Trainees** see their own scorecard, including the Trainer Review notes, and can enter a Batch ID.
-- **Trainers** (the artifact owner or editors) see every trainee in one sheet. The sheet is sortable and can be filtered by batch, and a Download .csv button exports it.
-  - It has columns for each grading system, the Overall and the Result.
-  - Clicking a trainee opens their card: every graded work note and a Trainer Review box per day (score and note).
-
-Scores are saved in the browser. When the course is opened as a published artifact, they also sync to its shared database. In `scorecards`, each trainee writes only their own record, and only trainers can read the whole collection. In `reviews`, only trainers write, and each trainee can read only their own review. Trainees must be shared as **Contributors** for their scores to save there.
+### Sign-in, records and Admin
+- **Trainees** open the course from the LSH Training Portal. The Portal's ticket signs them in (`js/portal-gate.js`, the same file in every LSH course; the hooks it needs are in `js/ip-session.js`). Their progress is still kept in the browser (`lsh-ip-progress-v1`) and is also saved on the Worker: `progress:<id>` (the whole progress record) and `trainee:<id>` (with `dayProgress`, which the Portal's program progress reads). The newer copy wins, so work done while signed out or offline is sent up at the next sign-in. Nobody signed in, the course works from the browser alone, as before.
+- **Trainers** open 🛡 Admin (the admin password, or the Portal's admin ticket): 🏅 Scorecard (🏅 Scorecards · 🏆 Rankings & Progress Report · 👥 Trainees & Actions · 📐 Feedback Rubric) and 🛡 Admin Master Control (`js/lsh-admin-shell.js`, Business Law's admin shell adapted to this course). Every approved trainee is on the Scorecards by batch, read again once a minute.
+- **The Worker** (`worker/lsh-storage.js`, Business Law's sign-in and storage rules) keeps the records in the shared course KV (`LSH_KV`, the namespace the Portal reads as `COURSE_KV`) under the `ip:` prefix. Secrets: `MASTER_ADMIN_PASSWORD` (the Portal's master admin password; until it is set the trainee records are off and work stays in each browser) and `PORTAL_SSO_SECRET` (the Portal's value). `GET /api/version` shows how they look, never their values.
 
 ## Autograders (Claude)
 
