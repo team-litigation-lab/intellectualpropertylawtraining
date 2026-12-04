@@ -1823,7 +1823,7 @@ function caseStatusPage(q) {
     }
   };
   const draw = () => { const t = qi.value.trim().toLowerCase(), hit = s => !t || s.toLowerCase().includes(t);
-    const a = CASES.filter(c => hit(`${c.r} ${c.form} ${c.who} ${c.status} day ${c.day}`)), b = UNFILED.filter(u => hit(`${u.form} ${u.who} ${u.note} day ${u.day}`));
+    const a = CASES.filter(c => hit(`${c.r} ${c.office} ${c.form} ${c.who} ${c.status} day ${c.day}`)), b = UNFILED.filter(u => hit(`${u.form} ${u.who} ${u.note} day ${u.day}`));
     list.innerHTML = a.map(row).join('') + b.map(un).join('') || '<p class="cs-none">No practice case matches that search.</p>'; pgr._pg?.refresh(); };
   inp.addEventListener('input', () => { btn.disabled = !inp.value.trim(); });
   document.getElementById('csf').addEventListener('submit', e => { e.preventDefault(); show(inp.value); });
