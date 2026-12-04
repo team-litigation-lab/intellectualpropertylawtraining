@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ip-desk.css">
 <script src="js/ip-desk.js"></script>
 <style>
@@ -20,7 +20,7 @@
    TYPE League Spartan throughout (the LSH standard font)
    LAYOUT top bar of pill buttons; hero; five cards across; stats band; stacked on phone */
 :root{color-scheme:light;
-  --ff:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--fs:Merriweather,Georgia,"Times New Roman",serif;
+  --ff:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--fl:"League Spartan",system-ui,sans-serif;--fs:Merriweather,Georgia,"Times New Roman",serif;
   --navy:#1A2238;--navy-deep:#1A2238;--navy-2:#1E2742;--navy-soft:#2B3654;--slate:#253052;--orange:#E5A93B;--orange-deep:#B45309;--ember:#D97724;--kick:#B45309;--goldt:#E8B84B;
   --ink:#1E293B;--ink-soft:#64748B;--body:#334155;--line:#E2E8F0;--tile:#F8FAFC;--tile-ink:#1A2238;--cream:#FFFBEB;--cream-line:#FDE68A;--info:#EFF6FF;--info-line:#BFDBFE;
   --page:#F4F6F9;--veil:rgba(244,246,249,.86);--foot:#1A2238;
@@ -828,6 +828,7 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 <footer class="band foot"><div class="wrap fnav" id="fnav"></div><div class="wrap"><b>© 2026 Legal Support Help. All Rights Reserved.</b> · LSH Intellectual Property Law Training · Lab case files use fictional clients for practice.</div></footer>
 
 <script src="data/course.js"></script>
+<script src="js/case-profile.js"></script>
 <script src="grading.js"></script>
 <script>
 {
@@ -1263,9 +1264,11 @@ function deckPage(d, start) {
   function fitCard() {
     const st = $('dkstage'), lc = st.querySelector('.dk-lc'); if (!lc) return;
     if (!app.classList.contains('fit') || innerWidth < 1001 || innerHeight < 480) { lc.style.fontSize = ''; return; }
-    let lo = 13, hi = 34;   // 13px keeps the smallest type on the card (the .85em pills) at 11px or more
+    lc.classList.remove('tight'); lc.style.fontSize = '20px';
+    let lo = Math.max(9.5, TEXT_FLOOR * 20 / minFont(lc)), hi = 34;   // never so small that any line goes under about 11px
     for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; lc.style.fontSize = m + 'px'; if (st.scrollHeight <= st.clientHeight) lo = m; else hi = m; }
     lc.style.fontSize = (lo - .15).toFixed(2) + 'px';
+    lc.classList.toggle('tight', st.scrollHeight > st.clientHeight);   // still a little tall at the floor: tighter rows
   }
   /* the facilitator emblem (placeholder art, assets/lsh-facilitator.svg) stands in the letterbox beside a slide, never over it:
      it shows only where the slide leaves room for it at the bottom right of the stage, and never on the Lesson Card */
@@ -1606,7 +1609,7 @@ function personDetail(S, name, R, editId, extra = '') {
   const dayRow = d => { const x = S.days?.[d.day] || {}, as = d.practiceLab.activities, of = k => avg(as.map(a => x[k]?.[a.id]?.score).filter(fin));
     return `<tr data-day="${d.day}" title="Open Day ${d.day}"><td style="white-space:normal"><b>Day ${d.day}</b> · ${esc(d.title)}</td><td class="c">${chip(x.kc?.best ?? null)}</td><td class="c">${chip(of('act'))}</td><td class="c">${chip(of('aig'))}</td><td class="c">${chip(avg(Object.values(x.tk || {}).map(t => t.score).filter(fin)))}</td><td class="c">${chip(R?.days?.[d.day]?.score ?? null)}</td></tr>`; };
   const over = `<div class="pg" data-chip="Overview" data-title="${esc(name)} · overview"><div class="systems">${SYS.map(([k, t, x]) => `<div class="sys"><span class="k">${t}</span><span class="v ${tint(s[k])}">${s[k] == null ? '–' : s[k] + '%'}</span><small>${x}</small></div>`).join('')}<div class="sys ov"><span class="k">Overall · ${esc(s.result)}</span><span class="v">${s.overall == null ? '–' : s.overall + '%'}</span><small>Average of the grading systems that have a score · ${s.passed}/${D.length} days passed · Ready at ${READY}% with every day passed</small></div></div>
-    <div class="tbl pd-tbl"><table><thead><tr><th>${esc(name)} · by day</th><th class="c">Knowledge Check</th><th class="c">Skill Activities</th><th class="c">AI Grader</th><th class="c">Takeaways</th><th class="c">Trainer</th></tr></thead><tbody>${D.map(dayRow).join('')}</tbody></table></div>${LEGEND}</div>`;
+    <div class="tbl pd-tbl pg-room"><table><thead><tr><th>${esc(name)} · by day</th><th class="c">Knowledge Check</th><th class="c">Skill Activities</th><th class="c">AI Grader</th><th class="c">Takeaways</th><th class="c">Trainer</th></tr></thead><tbody class="pg-items">${D.map(dayRow).join('')}</tbody></table></div>${LEGEND}</div>`;
   const day = d => { const x = S.days?.[d.day] || {}, rv = R?.days?.[d.day], notes = d.practiceLab.activities.map((a, i) => [a, i]).filter(([a]) => x.aig?.[a.id]?.draft);
     return `<div class="pg" data-chip="Day ${d.day}" data-day="${d.day}" data-title="Day ${d.day}: ${esc(d.title)}" data-nofit><div class="pd-day">
       <div class="dd pd-c"><h3>Day ${d.day} · Checks and review</h3><div class="kv">Knowledge Check ${chip(x.kc?.best ?? null)}</div><div class="kv">Attempts <span>${x.kc?.attempts || 0}</span></div>
@@ -1810,6 +1813,57 @@ function toolsPage(n) {
   fitInside(app.querySelector('.kt-sheet'), .72);
 }
 
+/* ---------- 📁 Case Profile: the dossier of the five practice matters (#case-profile, #case-profile-<tab>, -d<N> picks the matter) ----------
+   The facts live in js/case-profile.js (window.CASE_PROFILE), taken from each day's Practice Lab file. One screen on laptops:
+   the hero, the 2×6 tab grid and one content card whose blocks page when a tab is long. */
+let cpDay = 0;
+function casePage(h) {
+  const CP = window.CASE_PROFILE;
+  if (!CP) { overview(); return; }
+  const m = h.match(/^case-profile(?:-([a-z]+))?(?:-d([1-5]))?$/) || [];
+  if (m[2]) cpDay = +m[2];
+  if (!CP.matters[cpDay]) cpDay = (resumeTarget() || D[0]).day;
+  if (!CP.matters[cpDay]) cpDay = 1;
+  const tabs = CP.tabs, ti = Math.max(0, tabs.findIndex(t => t[0] === m[1])), [slug, name, icon] = tabs[ti], M = CP.matters[cpDay];
+  const no = C.desk?.matters?.[cpDay] || '', d = D.find(x => x.day === cpDay);
+  const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b class="kf">$1</b>');
+  // Filings & Office Status comes straight from the day's status records and unfiled items, as the IP Status Lookup shows them
+  const filings = () => [...(d?.statusRecords || []).flatMap(r => [['h', `${r.id} · ${r.office}`], ['kv', [['Filing', r.form], ['Party', r.who], ['Status', `**${r.status}**`], ['Record', r.text]]], ['dl', r.hist.map(([t, w]) => [t, w, ''])], `**Your next step:** ${r.tip}`]),
+    ...(d?.unfiled || []).flatMap(u => [['h', 'Not filed'], ['kv', [['Filing', u.form], ['Party', u.who], ['Status', `**${u.note}**`]]]])];
+  const blocks = (slug === 'instructions' ? [...M.instructions, ...CP.common.instructions] : slug === 'fees' ? [...CP.common.fees, ...M.fees] : slug === 'filings' ? filings() : M[slug]) || [];
+  let html = '';
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (typeof b === 'string') { html += `<p class="cp-p">${md(b)}</p>`; continue; }
+    const [k, v] = b;
+    if (k === 'h') html += `<h3 class="cp-h3">${md(v)}</h3>`;
+    else if (k === 'kv') html += v.map(([a, c]) => `<div class="cp-kv"><span>${esc(a)}</span><div>${md(c)}</div></div>`).join('');
+    else if (k === 'li') html += v.map(x => `<div class="cp-li">${md(x)}</div>`).join('');
+    else if (k === 'dl') html += v.map(([t, w, n]) => `<div class="cp-dl"><time>${esc(t)}</time><div>${md(w)}${n ? `<small>${md(n)}</small>` : ''}</div></div>`).join('');
+    else if (k === 'do' || k === 'dont') {
+      const col = (kind, xs) => `<div class="cp-dd ${kind}"><h4>${kind === 'do' ? '✓ Do' : '✗ Don’t'}</h4><ul>${xs.map(x => `<li>${md(x)}</li>`).join('')}</ul></div>`;
+      const nx = blocks[i + 1];
+      if (k === 'do' && nx?.[0] === 'dont') { html += `<div class="cp-qr">${col('do', v)}${col('dont', nx[1])}</div>`; i++; }
+      else html += `<div class="cp-qr one">${col(k, v)}</div>`;
+    }
+  }
+  const sfx = '-d' + cpDay;
+  app.innerHTML = `<section class="band"><div class="wrap stack cpw"><div class="cp">
+    <header class="cp-hero">
+      <div class="cp-emb" aria-hidden="true"><span>${M.icon}</span></div>
+      <div class="cp-ht"><span class="cp-track">📁 Case Profile · Matter ${esc(no)} · Day ${cpDay}${d ? ' · ' + esc(d.title) : ''}</span><h1>${esc(M.title)}</h1><p class="cp-sub">${esc(M.subtitle)}</p><p class="cp-tag">${esc(M.tagline)}</p></div>
+      <nav class="cp-sw" aria-label="Choose a matter">${Object.keys(CP.matters).map(n => `<a href="#case-profile-${slug}-d${n}" ${+n === cpDay ? 'aria-current="true" class="on"' : ''}><small>Day ${n}</small><b>${esc(CP.matters[n].short)}</b></a>`).join('')}</nav>
+    </header>
+    <nav class="cp-tabs" aria-label="Case Profile sections">${tabs.map(([sl, nm, ic], j) => `<a href="#case-profile-${sl}${sfx}" ${j === ti ? 'aria-current="page" class="on"' : ''}><span aria-hidden="true">${ic}</span><b>${esc(nm)}</b></a>`).join('')}</nav>
+    <article class="cp-card" aria-labelledby="cph">
+      <p class="cp-ey">${icon} ${esc(M.short)} · Section ${ti + 1} of ${tabs.length}</p>
+      <h2 id="cph">${esc(name)}</h2>
+      ${pagerHTML(`<div class="pg" data-nofit><div class="cp-body pg-room"><div class="pg-items">${html}</div></div></div>`, 'mini cp-pgr')}
+    </article>
+  </div></div></section>`;
+  pager(app.querySelector('.cp-pgr'), {mini: true, hideSingle: true, min: .9});
+}
+
 /* ---------- 🔎 Case Status Online, simulated: the Practice Lab's fictional cases, searchable by receipt number (#case-status, #case-status-RECEIPT) ---------- */
 const CASES = D.flatMap(d => (d.statusRecords || []).map(c => ({...c, r: String(c.id).toUpperCase().replace(/[\s\/,-]/g, ''), day: d.day})));
 const UNFILED = D.flatMap(d => (d.unfiled || []).map(u => ({...u, day: d.day})));
@@ -1971,6 +2025,8 @@ function pager(root, o = {}) {
   show(at >= 0 ? at : 0);
   const ro = new ResizeObserver(() => { if (!root.isConnected) return ro.disconnect(); if (view.clientWidth + 'x' + view.clientHeight !== size) refresh(); });
   ro.observe(view);
+  // the web fonts (League Spartan is wider than the fallback) can land after the first split: split again once they have
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (root.isConnected) refresh(); });
   return root._pg = {show, refresh, get cur() { return cur; }, get V() { return V; }};
 }
 // a table a little wider than its room is zoomed to its width (to 80% at the least)
@@ -2000,6 +2056,7 @@ function route() {
   else if (h === 'scorecards') { scorecards(); app.dataset.day = ''; }
   else if (/^updates(-ba|-sources)?$/.test(h)) { app.dataset.day = ''; if (updatesPage(h.endsWith('-ba') ? 'ba' : h.endsWith('-sources') ? 'sources' : null)) return; }
   else if (/^case-status(-[A-Z0-9]+)?$/i.test(h)) { caseStatusPage(h.slice(12)); app.dataset.day = ''; }
+  else if (/^case-profile(-[a-z]+)?(-d[1-5])?$/.test(h)) { casePage(h); app.dataset.day = ''; }
   else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
   else if (/^admin(-csv|-review|-rank|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
   else if (h === 'practice' || h === 'checks') { hub(h); app.dataset.day = ''; }

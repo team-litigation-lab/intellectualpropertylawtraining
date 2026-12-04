@@ -3,7 +3,8 @@
    Loaded after the course's own sheet (index.html) so it restyles without touching routes, data or behaviour.
    Tokens are on :root in index.html: deep navy #1A2238 / #1E2742, slate navy #253052 / #2B3654, cards #FFF on the
    #F4F6F9 canvas with the flag watermark (about 14%), gold gradient for active tabs and CTAs, the LSH emblem orange.
-   Type: Plus Jakarta Sans everywhere; Merriweather 700 only for the dashboard hero, Knowledge Check titles, the
+   Type: Plus Jakarta Sans for the UI chrome (top bar, nav, buttons, pills, dock); League Spartan (--fl), the LSH standard
+   lesson font, for all lesson content: the deck and slides, the lesson cards, Key Points and reading copy; Merriweather 700 only for the dashboard hero, Knowledge Check titles, the
    admin sheet header and the Case Profile.
    ============================================================ */
 body{font-family:var(--ff);font-size:15px;font-weight:500;line-height:1.65;letter-spacing:0;color:var(--ink);background:var(--page)}
@@ -207,7 +208,7 @@ a.st:hover{border-color:#E8B84B}
 .kc-h h1,main.fit .lc.pf>.kc-h h1{font-family:var(--fs);font-weight:700;font-size:24px;color:#fff;letter-spacing:0}
 .kc-h .kc-i{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#CBD5E1;line-height:1.5}
 .lc.kcw:has(#tkw){max-width:920px;margin-inline:auto;width:100%}
-.lc.kcw:has(#tkw)>.lc-body{grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+@media(min-width:1001px){.lc.kcw:has(#tkw)>.lc-body{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
 .lc.kcw .lc-b{border-top:3px solid #E5A93B}
 #tkw .q{border:0;padding:0}
 #tkw .qn{background:#1A2238;color:#fff;border-radius:8px;padding:8px 12px;letter-spacing:.08em}
@@ -331,3 +332,156 @@ a.st:hover{border-color:#E8B84B}
 @media(min-width:1001px) and (min-height:480px){main.fit .daygrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:600px){.util{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.dk-nav{border-radius:16px}.nextup{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.dcard:hover{transform:none}}
+
+/* ---------- reading sizes on the paged pages (the standard's 14.5–15px copy, so a page holds a full card) ---------- */
+.lr .tt{font-size:1.12em}
+.lr .n{font-size:1.25em}
+.dk-focus .focus span{font-size:1.2em}
+.dk-focus .obj{font-size:1.06em;line-height:1.45}
+.dk-focus .kt{font-size:1em;font-weight:700}
+.upd b{font-size:17px;font-weight:800}
+.upd p{font-size:14.5px;font-weight:500;line-height:1.6;color:var(--body)}
+.upd .src,.src-all .src{font-size:13.5px}
+.src-all .sr b{font-size:14.5px}
+.kt-sheet dt,.kt-sheet dd{font-size:15px;line-height:1.6}
+.kt-sheet dd{font-weight:500;color:var(--body)}
+.kt-sheet h3{font-size:26px;font-weight:800}
+.kt-tip{font-size:14.5px;font-weight:600}
+.kt-head h2{font-size:26px}
+.kt-head p{font-size:14px;font-weight:500}
+.kt-list a{font-size:14px;font-weight:700}
+.cs-card p{font-size:14.5px;font-weight:500;line-height:1.6}
+.cs-card h2{font-size:22px}
+.cs-res h3{font-size:20px}
+.cs-h li{font-size:14px}
+.cs-w{font-size:14px;font-weight:500}
+.kt-card b{font-size:18px;font-weight:800}
+.kt-card small{font-size:13.5px;font-weight:500;line-height:1.5}
+.kt-card .go{font-size:14px;padding:9px 20px;min-width:120px}
+.kt-card .lk a{font-size:13px}
+.wn{font-size:14px}.wn b{font-size:15px}
+dl.gl dt,dl.gl dd{font-size:14.5px}
+dl.gl dd{font-weight:500;color:var(--body)}
+.sys .v{font-size:28px;font-weight:800}
+.sys small{font-size:12px;color:#94A3B8}
+.ladder .rung{font-size:13px}
+@media(min-width:1001px) and (min-height:480px) and (max-height:820px){
+  main.fit .kc-h .kc-i{display:none}
+  main.fit .lc.pf>.kc-h{padding:10px 20px}
+  main.fit .kc-h h1{font-size:22px}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:700px){
+  main.fit .dk-lc .lr .chip{display:none}
+  main.fit .dk-focus hr{display:none}
+}
+
+/* ---------- lesson content in League Spartan (the LSH standard lesson font); the UI chrome stays in Plus Jakarta Sans ---------- */
+.dk-t,.dk-band,.dk-lc,.dk-lc *,.dcard .theme,.dcard .kcl,.col,.wp,.lc-b .x,.q,.opt,.fb,.row .tt,dl.gl,.focus span,.brief,.dexh,.dexh pre,.upd,.kt-sheet,.kt-tip,.cs-card p,.cs-res,.rm-i,.rm-dt span,.wn,.note,.ladder .rung,textarea{font-family:var(--fl)}
+.col .btn,.wp .btn,.col .pill,.wp .pill,.col .chip,.wp .chip,.col .pg-bar,.wp .pg-bar,.dk-lc .chip,.lbl,.wp .lbl,.col .lbl,.kv,.dk-lc .lp{font-family:var(--ff)}
+.wp p,.wp ul,.wp ol,dl.gl dd,.upd p,.kt-sheet dd,.cs-card p{font-size:15px;letter-spacing:.005em}
+.opt{font-size:15.5px}
+.dk-lc.tight .lr{padding:.28em .7em}.dk-lc.tight .dk-seq{gap:.22em}.dk-lc.tight .dk-focus{gap:.2em;padding:.6em .9em}.dk-lc.tight .dk-focus hr{display:none}
+@media(min-width:1001px) and (min-height:480px) and (max-height:820px){
+  main.fit .pg>.legend span:last-child,main.fit .adm-card .legend span:last-child{display:none}
+}
+@media(min-width:1001px) and (min-height:480px) and (max-height:700px){
+  main.fit .up1 p{line-height:1.4;margin:3px 0}
+  main.fit .adm-b .statband{display:none}
+  main.fit .adm-card>.b p:last-child:not(:first-child){display:none}
+  main.fit .up1 .lbl{margin-bottom:2px}main.fit .up1>.up-tx>b{margin:4px 0 0}main.fit .up1 .src{line-height:1.35}
+  main.fit .adm .tbl th,main.fit .adm .tbl td{padding:4px 8px}
+}
+
+/* ---------- 📁 Case Profile (#case-profile): navy hero with the matter emblem, a 2×6 tab grid, one gold-topped content card ---------- */
+.cp{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cp-hero{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px 22px;align-items:center;background:var(--hero);color:#fff;border-radius:14px;padding:18px 24px;box-shadow:0 10px 30px -18px rgba(15,23,42,.6)}
+.cp-emb{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#33406A,#1A2238 72%);border:3px solid #E8B84B;box-shadow:0 0 0 4px rgba(232,184,75,.18)}
+.cp-emb span{font-size:40px;line-height:1}
+.cp-ht{min-width:0;display:flex;flex-direction:column;gap:3px}
+.cp-track{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E8B84B}
+.cp-hero h1{margin:0;font-family:var(--fs);font-size:28px;line-height:1.2;font-weight:700;color:#fff}
+.cp-sub{margin:0;font-size:15px;line-height:1.4;color:#D5DBE7}
+.cp-tag{margin:0;font-size:14.5px;line-height:1.35;font-style:italic;font-weight:600;color:#E8B84B}
+.cp-sw{display:grid;grid-template-columns:repeat(3,auto);gap:6px;align-self:center}
+.cp-sw a{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;text-decoration:none;line-height:1.2}
+.cp-sw a small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#CBD5E1}
+.cp-sw a b{font-size:14px;font-weight:800}
+.cp-sw a:hover{border-color:#E8B84B}
+.cp-sw a.on{background:var(--gold);border-color:#E8B84B;color:#1A2238}
+.cp-sw a.on small{color:#3B2A06}
+.cp-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cp-tabs a{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;font-size:13.5px;line-height:1.2;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.cp-tabs a span{flex:none;font-size:16px}
+.cp-tabs a b{font-weight:800;min-width:0}
+.cp-tabs a:hover{border-color:#E5A93B;background:#FFFBEB}
+.cp-tabs a.on{background:#1A2238;border-color:#1A2238;color:#E8B84B;box-shadow:inset 0 -3px 0 #E5A93B}
+.cp-tabs a:focus-visible,.cp-sw a:focus-visible{outline:3px solid #E5A93B;outline-offset:2px}
+.cp-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1.5px solid var(--line);border-top:3px solid #E5A93B;border-radius:14px;padding:16px 24px;box-shadow:0 8px 24px -18px rgba(15,23,42,.45)}
+.cp-ey{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D97724}
+.cp-card h2{margin:2px 0 8px;font-family:var(--fs);font-size:22px;line-height:1.25;font-weight:700;color:var(--navy)}
+.cp-body{font-family:var(--fl);font-size:15.5px;line-height:1.5;color:var(--ink)}
+.cp-body .pg-items{display:flex;flex-direction:column;gap:6px}
+.cp-body .kf{color:#B45309;font-weight:700}
+.cp-p{margin:0}
+.cp-h3{margin:6px 0 0;font-family:var(--fs);font-size:16.5px;font-weight:700;color:var(--navy)}
+.cp-kv{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:4px 0 6px;border-bottom:1px dashed var(--line)}
+.cp-kv>span{font-family:var(--ff);font-size:13.5px;font-weight:800;color:var(--navy-soft)}
+.cp-li{position:relative;padding-left:20px}
+.cp-li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:#E5A93B}
+.cp-dl{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 16px;align-items:start;padding:5px 0 7px;border-bottom:1px dashed var(--line)}
+.cp-dl time{justify-self:start;font-family:var(--ff);font-size:13.5px;font-weight:800;color:#fff;background:#1A2238;border-radius:999px;padding:3px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-dl small{display:block;font-size:14.5px;color:var(--muted,#475569)}
+.cp-qr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cp-qr.one{grid-template-columns:minmax(0,1fr)}
+.cp-dd{border-radius:12px;padding:12px 16px;border:1.5px solid}
+.cp-dd.do{background:#F0FDF4;border-color:#BBF7D0}
+.cp-dd.dont{background:#FEF2F2;border-color:#FECACA}
+.cp-dd h4{margin:0 0 6px;font-family:var(--ff);font-size:15px;font-weight:800}
+.cp-dd.do h4{color:#15803D}.cp-dd.dont h4{color:#B91C1C}
+.cp-dd ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.cp-pgr>.pg-bar{margin-top:8px}
+@media(min-width:1001px) and (min-height:480px){
+  main.fit .wrap.stack.cpw{gap:0}
+  main.fit .cp{flex:1;min-height:0}
+  main.fit .cp>*{flex:none}
+  main.fit .cp-card{flex:1;min-height:0;padding:12px 22px}
+  main.fit .cp-pgr{flex:1;min-height:0}
+  main.fit .cp-body{height:100%;display:flex;flex-direction:column}
+  main.fit .cp-body>.pg-items{flex:1}
+}
+@media(min-width:1001px) and (max-width:1250px){
+  .cp-hero{grid-template-columns:72px minmax(0,1fr) auto;padding:14px 20px;gap:6px 16px}
+  .cp-emb{width:72px;height:72px}.cp-emb span{font-size:32px}
+  .cp-hero h1{font-size:24px}
+  .cp-tabs a{padding:6px 8px;gap:6px;font-size:13px}.cp-tabs a span{font-size:14px}
+}
+@media(min-width:1001px) and (max-height:820px){
+  .cp{gap:9px}
+  .cp-hero{padding:12px 22px}
+  .cp-sub{font-size:14.5px}
+  .cp-tabs{gap:6px}.cp-tabs a{padding:6px 9px}
+  .cp-card h2{font-size:20px;margin-bottom:6px}
+  .cp-body{font-size:15px;line-height:1.45}
+}
+@media(min-width:1001px) and (max-height:700px){
+  .cp-hero{grid-template-columns:64px minmax(0,1fr) auto;padding:10px 18px}
+  .cp-emb{width:64px;height:64px}.cp-emb span{font-size:28px}
+  .cp-hero h1{font-size:22px}
+  .cp-sub{display:none}
+  .cp-sw a{padding:4px 10px}
+  .cp-card{padding:10px 20px}
+  .cp-card h2{font-size:19px;margin:0 0 4px}
+}
+@media(max-width:1000px){
+  .cp-hero{grid-template-columns:64px minmax(0,1fr);padding:16px}
+  .cp-emb{width:64px;height:64px}.cp-emb span{font-size:28px}
+  .cp-hero h1{font-size:23px}
+  .cp-sw{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cp-sw a{padding:5px 6px;align-items:center}.cp-sw a b{font-size:13px}
+  .cp-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cp-card{padding:14px 16px}
+  .cp-qr{grid-template-columns:minmax(0,1fr)}
+  .cp-kv{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.cp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-dl{grid-template-columns:minmax(0,1fr)}.cp-sw{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-track{white-space:normal}.cp-emb{align-self:start}}
+@media(max-width:1000px){.cp-sw a{min-width:0}.cp-sw a b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

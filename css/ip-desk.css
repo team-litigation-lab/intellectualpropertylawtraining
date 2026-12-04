@@ -117,7 +117,7 @@
 .ipd .ml-body{font-size:calc(var(--k)*15px);font-weight:500;line-height:1.6}
 .ipd .ml-at{display:flex;gap:6px;flex-wrap:wrap}
 .ipd .att{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--k)*6px) 10px;border-radius:9px;border:1px solid var(--cream-line);background:var(--cream);font:800 calc(var(--k)*13.5px)/1.2 var(--ff);color:var(--navy-deep);max-width:100%;text-align:left}
-.ipd .att small{font-weight:600;color:#5c3d17;font-size:.85em}
+.ipd .att small{font-weight:600;color:#5c3d17;font-size:max(11.2px,.85em)}
 .ipd .ml-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--ink-soft);font-size:calc(var(--k)*14px)}
 /* the reply (work note) */
 .ipd .cm{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -197,7 +197,7 @@
 .ipd .cal-or{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;color:var(--ink-soft)}
 .ipd .tb table,.ipd .st-t{width:100%;border-collapse:collapse;font-size:calc(var(--k)*14px)}
 .ipd .tb th,.ipd .tb td,.ipd .st-t th,.ipd .st-t td{border-bottom:1px solid var(--line);padding:calc(var(--k)*6px) 7px;text-align:left;vertical-align:top}
-.ipd .tb th,.ipd .st-t th{background:#1A2238;color:#E8B84B;font-weight:800;font-size:.86em;letter-spacing:.05em;text-transform:uppercase}
+.ipd .tb th,.ipd .st-t th{background:#1A2238;color:#E8B84B;font-weight:800;font-size:max(11.2px,.86em);letter-spacing:.05em;text-transform:uppercase}
 .ipd .tb tr.mine td{background:var(--cream)}
 .ipd .tb-h span{font-weight:700;color:var(--ink-soft);font-size:.9em}
 .ipd .tb-t{font-weight:700}
@@ -210,7 +210,7 @@
 
 /* panes: simulated sites */
 .ipd .st-brand{font-size:calc(var(--k)*19px);font-weight:900;color:#1D3D6B;border-bottom:3px solid #1D3D6B;padding-bottom:calc(var(--k)*5px)}
-.ipd .st-brand small{display:block;font-size:.62em;font-weight:700;color:#5A5F76}
+.ipd .st-brand small{display:block;font-size:.7em;font-weight:700;color:#5A5F76}
 .ipd .st-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ipd .st-f label{font-weight:800;color:var(--navy-deep);font-size:.95em}
 .ipd .st-f>input{flex:1 1 200px;max-width:320px;font:700 calc(var(--k)*16px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;padding:calc(var(--k)*9px) 10px;border:1.5px solid #8a90a6;border-radius:8px;text-transform:uppercase}
@@ -351,3 +351,9 @@
   .ipd .wk-c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
   .ipd .wk-f{padding-block:6px}
 }
+.ipd .aig .dim small{font-size:.95em}
+@media(min-width:1001px) and (max-width:1250px){.ipd .mh-f b{display:none}.ipd .ipd-mh{gap:10px 12px}}
+/* a narrow work panel (laptops under 1250px): the item buttons stand for the item count, and the summary buttons keep their short words */
+@media(min-width:1001px) and (max-width:1250px) and (min-height:480px){.ipd .wk-n~.wk-c{display:none}.ipd .wk-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ipd .wk-n{flex:none}.ipd .wk-f .xl{display:none}.ipd .wk-f .wk-sum{gap:6px}}
+/* lesson content in League Spartan: the matter's documents, e-mails and work items; the desk chrome stays in Plus Jakarta Sans */
+.ipd .pp,.ipd .pp *,.ipd .ml-body,.ipd .ml-h h3,.ipd .wk-p,.ipd .wo,.ipd .wk-ord li,.ipd .wk-fb .fb,.ipd .hm-m p,.ipd .hm-m h2,.ipd .hm-how ul,.ipd .st-res p,.ipd .cn-i p,.ipd .aig p{font-family:var(--fl)}

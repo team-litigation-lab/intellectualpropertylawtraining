@@ -503,8 +503,8 @@
   function wireQueue(box) { box.querySelectorAll(".wk-ql button").forEach((b) => b.onclick = () => openTask(+b.dataset.t)); box.querySelectorAll("[data-next]").forEach((b) => b.onclick = () => { const n = b.dataset.next; if (n === "reply") openReply(); else if (n === "retry") retry(); }); }
   function summaryHTML() {
     const sc = scoreNow(), { d, k, L } = cur;
-    const nx = k < L.activities.length ? `<a class="btn lt sm" href="#day-${d.day}-lab-${k + 1}">Next assignment →</a>` : `<a class="btn lt sm" href="#day-${d.day}-quiz">Knowledge Check →</a>`;
-    return `<div class="wk-sum"><span class="chip ${K.tint(sc)}">${sc}%</span><span>Work queue done · saved to your Scorecard.</span><button type="button" class="btn pri sm" data-next="reply">📝 Reply to ${esc(K.ATTY_SHORT)}</button><button type="button" class="btn lt sm" data-next="retry">↻ Retry activity</button>${nx}</div>`;
+    const nx = k < L.activities.length ? `<a class="btn lt sm" href="#day-${d.day}-lab-${k + 1}">Next<span class="xl"> assignment</span> →</a>` : `<a class="btn lt sm" href="#day-${d.day}-quiz">Knowledge Check →</a>`;
+    return `<div class="wk-sum"><span class="chip ${K.tint(sc)}">${sc}%</span><span class="xl">Work queue done · saved to your Scorecard.</span><button type="button" class="btn pri sm" data-next="reply">📝 Reply<span class="xl"> to ${esc(K.ATTY_SHORT)}</span></button><button type="button" class="btn lt sm" data-next="retry">↻ Retry<span class="xl"> activity</span></button>${nx}</div>`;
   }
   function nextBtn(i) {
     const nxt = tasks().findIndex((_, j) => cur.w.run.v[j] == null);
