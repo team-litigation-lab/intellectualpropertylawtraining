@@ -167,7 +167,21 @@
       extra: { ["trainee:" + id]: t, ["progress:" + id]: { state: A.P } } };
   }
 
-  window.IPScore = { PASS, READY, compute, card, dayScore, piecesOf, stateOf, SRC };
+  // 📐 Admin → Feedback Rubric: how the Scorecard grades (index.html's adminRubric shows it)
+  function rubricHtml() {
+    const R = [["✅ Knowledge Check", `Each day's 20 questions, the best attempt. ${PASS}% passes the day and opens the next.`],
+      ["✍ Takeaways", "The two written answers after each Knowledge Check, graded by the AI Grader point by point against the rubric and the model answer."],
+      ["🧪 Skill Activities", "Each IP Desk activity's tasks (1 point a task; an ordering or multi-field task earns its share), the latest attempt."],
+      ["📝 Work notes", "Each activity's note to the attorney, graded by the AI Grader on Accuracy 35%, Completeness 30%, Scope and escalation 20% and File-ready writing 15%; the latest of 3 attempts."],
+      ["🎓 Final Assessment", "25 questions across all five days, the best attempt, graded on Day 5."],
+      ["📅 A day's score", "Every graded piece of the day together (13 a day, 14 on Day 5); one not done counts 0."],
+      ["📅 A day's result", `Passed when its Knowledge Check is at ${PASS}% or more; Needs work under ${PASS}%; In progress once anything is done.`],
+      ["🏅 Overall and Result", `The average of the days started. Ready at ${READY}% or more with every day passed; Below standard when every day is passed under ${READY}%.`],
+      ["💬 Trainer feedback", "A trainer writes it under any graded piece on the trainee's card (🏅 Scorecards); the trainee reads it on 🏅 My Scorecard."]];
+    const e = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+    return `<div class="tbl"><table><thead><tr><th>Graded piece</th><th>What it counts</th></tr></thead><tbody>${R.map(([t, x]) => `<tr><td><b>${e(t)}</b></td><td style="white-space:normal">${e(x)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  window.IPScore = { PASS, READY, compute, card, dayScore, piecesOf, stateOf, rubricHtml, SRC };
   LSHScorecard.setup({
     course: "Intellectual Property Law Training",
     pass: PASS,

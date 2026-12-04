@@ -17,14 +17,20 @@
 .eash-banner .btn{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer}
 .eash-people .at-btns .btn-primary{background:#1E2340;color:#fff;border:1px solid #1E2340}
 /* who is signed in, on the top bar */
-nav.days .ipss-who{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
 nav.days .ipss-out{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
 
 /* ONE SCREEN FITS ALL (laptops and up): the hero stays, the long parts scroll inside their own panel */
 @media(min-width:1001px) and (min-height:480px){
   main.fit .ipsc-wrap{gap:10px}
-  main.fit .ipsc-adm{flex:1;min-height:0;overflow:hidden}
+  main.fit .adm.ipsc-adm{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:10px}
   main.fit .ipsc-adm>.lsc-page,main.fit .ipsc-adm>.eash-page{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  /* the two pills and the sub-tabs share one row */
+  main.fit .ipsc-adm>.eash-page{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px 18px;align-items:end}
+  main.fit .ipsc-adm>.eash-page>.eash-body{grid-column:1/-1;align-self:stretch;height:100%}
+  main.fit .ipsc-adm>.eash-page>.eash-subs{padding:0}
+  main.fit .eash-pill{padding:8px 16px}
+  main.fit .eash-sub-b{padding:10px 12px}
+  main.fit .eash-host>.eash-part>.eash-note:first-of-type{display:none}
   main.fit .eash-body{flex:1;min-height:0;overflow:hidden}
   main.fit .eash-body>.adm-b,main.fit .eash-body>.adm-sc{flex:1;min-height:0;display:flex;flex-direction:column}
   main.fit .eash-body>.eash-page{flex:1;min-height:0;overflow:auto}
@@ -36,7 +42,8 @@ nav.days .ipss-out{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;
   main.fit .ipsc .lsc-admin #lsc-scores{max-height:40%}
   main.fit .ipsc .lsc-card{flex:1 1 0;min-height:160px;overflow:auto}
   main.fit .ipsc .lsc-sec>h3{position:sticky;top:0;z-index:3}
-  main.fit .ipsc .lsc-sheet thead{position:sticky;top:44px;z-index:2}
+  main.fit .ipsc .lsc-mine #lsc-scores{flex:none;overflow:visible}
+  main.fit .ipsc .lsc-mine .lsc-key{display:none}
   main.fit .eash-host>.eash-banner{flex:none;padding:12px 20px}
   main.fit .eash-host>.eash-banner h2{font-size:24px}
   main.fit .eash-host>.eash-part{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -44,7 +51,18 @@ nav.days .ipss-out{font:inherit;font-weight:800;font-size:14px;padding:6px 12px;
   main.fit .eash-host .eash-t thead th{position:sticky;top:0;z-index:2}
   main.fit .eash-host .eash-note{flex:none;margin:8px 0 0}
 }
+@media(min-width:1001px) and (min-height:480px) and (max-height:900px){
+  main.fit .ipsc .lsc-hero .lsc-k,main.fit .ipsc .lsc-hero .lsc-sub,main.fit .ipsc #lsc-scores>.lsc-note{display:none}
+  main.fit .ipsc .lsc-hero{flex-direction:row;align-items:center;flex-wrap:nowrap}
+  main.fit .ipsc .lsc-hero>div:first-child{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  main.fit .ipsc .lsc-hero .lsc-tools{margin-top:0}
+  main.fit .ipsc #lsc-scores .lsc-wrap{padding-top:8px}
+  main.fit .eash-host>.eash-banner .eash-k,main.fit .eash-host>.eash-part>.eash-note{display:none}
+  main.fit .eash-host>.eash-banner h2{margin-top:0}
+  main.fit .ipsc .lsc-hero{padding:8px 18px}
+  main.fit .ipsc .lsc-hero h2{font-size:24px}
+}
 @media(min-width:1001px) and (min-height:480px) and (max-height:760px){
-  main.fit .ipsc .lsc-hero .lsc-sub,main.fit .ipsc .lsc-hero .lsc-k,main.fit .ipsc-save,main.fit .eash-host .eash-note{display:none}
+  main.fit .ipsc .lsc-hero .lsc-sub,main.fit .ipsc-save,main.fit .eash-host .eash-note{display:none}
   main.fit .ipsc .lsc-hero h2{font-size:24px}
 }

@@ -53,7 +53,7 @@
   const SESSION_IDLE_MS = 8 * 3600 * 1000, SESSION_RENEW_MS = 5 * 60 * 1000;
   const tokenExp = (t) => { const p = String(t || "").split("."); return p.length === 4 ? Number(p[2]) || 0 : 0; };
   const tokenSubject = (t) => { const p = String(t || "").split("."); return p.length === 4 ? decodeURIComponent(p[1]) : ""; };
-  function setAdminToken(tok) { state.adminToken = tok || ""; state.isAdmin = !!tok; store(TOK.admin, state.adminToken); if (A()) A().trainer(state.isAdmin); }
+  function setAdminToken(tok) { state.adminToken = tok || ""; state.isAdmin = !!tok; store(TOK.admin, state.adminToken); if (A() && tok) A().trainer(true); }
   function setTraineeToken(tok) { state.authToken = tok || ""; state.traineeId = tokenSubject(tok); store(TOK.trainee, state.authToken); }
   let renewing = false;
   async function renewSession() {
@@ -83,8 +83,9 @@
     catch (e) { /* no Worker here (a static preview): keep the defaults */ }
   }
   async function logout() {
-    setAdminToken(""); setTraineeToken(""); state.trainee = null; state.isAdmin = false;
-    if (A()) A().trainer(false);
+    const was = state.isAdmin;
+    setAdminToken(""); setTraineeToken(""); state.trainee = null; state.isAdmin = false; state.paused = false;
+    if (A() && was) A().trainer(false);
     render();
   }
   function render() { if (A()) A().route(); }
@@ -153,8 +154,8 @@
   /* ---------- the top bar: who is signed in, and Sign out ---------- */
   function navHtml() {
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    if (state.isAdmin) return `<span class="ipss-who">🛡 Trainer</span><button type="button" class="ipss-out" onclick="logout()">Sign out</button>`;
-    if (state.traineeId) return `<span class="ipss-who" title="${state.paused ? "Your access to this course is paused: your progress is kept in this browser only" : "Your progress saves to your account"}">👤 ${esc((state.trainee && (state.trainee.fullName || state.trainee.name)) || state.traineeId)}${state.paused ? " · paused" : ""}</span><button type="button" class="ipss-out" onclick="logout()">Sign out</button>`;
+    if (state.isAdmin) return `<button type="button" class="ipss-out" title="Signed in as a trainer" onclick="logout()">🛡 Sign out</button>`;
+    if (state.traineeId) return `<button type="button" class="ipss-out" title="Signed in as ${esc((state.trainee && (state.trainee.fullName || state.trainee.name)) || state.traineeId)}${state.paused ? " (access paused: progress kept in this browser only)" : ": your progress saves to your account"}. Sign out." onclick="logout()">👤 Sign out</button>`;
     return "";
   }
 
@@ -162,7 +163,7 @@
   async function boot() {
     state.adminToken = stored(TOK.admin); state.isAdmin = !!state.adminToken;
     const t = stored(TOK.trainee); if (t) setTraineeToken(t);
-    if (A()) A().trainer(state.isAdmin);
+    if (A() && state.isAdmin) A().trainer(true);
     if (online()) {
       try { await window.portalGate.init(); } catch (e) {}   // asks /api/auth/status, then signs in whoever came from the Portal
       await renewSession();
