@@ -167,8 +167,7 @@
     if (online()) {
       try { await window.portalGate.init(); } catch (e) {}   // asks /api/auth/status, then signs in whoever came from the Portal
       await renewSession();
-      // open mode (no MASTER_ADMIN_PASSWORD on the Worker yet): the Worker treats every request as an admin's
-      if (!state.secure && state.portalOnly === false && !state.traineeId && !state.adminToken && (await hasWorker())) { state.isAdmin = true; if (A()) A().trainer(true); }
+      // no MASTER_ADMIN_PASSWORD on the Worker yet: the records are off (the Worker fails closed), so nobody is made an admin
       if (state.traineeId && state.authToken && !state.isAdmin) await loadTrainee();
       try { if (new URL(location.href).searchParams.get("admin") === "1" && !/^#admin/.test(location.hash)) location.hash = "#admin"; } catch (e) {}
     }

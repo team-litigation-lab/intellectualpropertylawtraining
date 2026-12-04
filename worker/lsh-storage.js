@@ -12,8 +12,8 @@
    Bindings and secrets (Cloudflare → Workers & Pages → intellectualpropertylawtraining → Settings → Variables and Secrets):
      LSH_KV                 the shared course KV (wrangler.json), the namespace the LSH Training Portal reads as COURSE_KV
      MASTER_ADMIN_PASSWORD  the admin password (the Portal's master admin password). Setting it switches on SECURE MODE:
-                            every storage request must carry a signed session token. Unset: open mode (every request
-                            is an admin's), so nothing breaks before it is configured.
+                            every storage request must carry a signed session token. Unset: the trainee records are OFF (fail closed,
+                            unlike Business Law's open mode); the page keeps work in the browser until it is set.
      PORTAL_SSO_SECRET      the Portal's single sign-on secret (the same value as the Portal's): checks a ticket
      SESSION_SECRET         optional; signs session tokens (defaults to MASTER_ADMIN_PASSWORD)
      SSO_REQUIRE_AUDIENCE   optional, "1": refuse a Portal ticket with no audience (set once every program is deployed)
@@ -62,7 +62,7 @@ function normPass(v) { const t = cleanPass(v), q = t.match(PASS_QUOTED); return 
 // What /version says about the stored password (never the password itself).
 function adminPassStatus(env) {
   const raw = String(env.MASTER_ADMIN_PASSWORD || "");
-  if (!raw) return "not set (open mode)";
+  if (!raw) return "not set (trainee records off)";
   if (!normPass(raw)) return "MASTER_ADMIN_PASSWORD is set but holds no password, only quotes, spaces or invisible characters: not accepted";
   const ignored = [];
   if (raw !== raw.trim()) ignored.push("spaces or a line break around it");
@@ -376,7 +376,10 @@ export async function handleLsh(request, env) {
         return json(Object.assign(out, { name: who.name, first: who.first, last: who.last, batch: who.batch }));
       }
 
-      const tok = secure ? await readToken(env, request) : { role: "a", id: "open-mode" };
+      // Fail closed (unlike Business Law's open mode): with no MASTER_ADMIN_PASSWORD the trainee records stay off, so no
+      // visitor can read or change them; the page keeps each trainee's work in their browser until the secret is set.
+      if (!secure) return json({ error: "not-configured" }, 503);
+      const tok = await readToken(env, request);
       if (!tok) return json({ error: "Sign-in required" }, 401);
 
       /* ---------- a session that is still in use is renewed before it runs out ----------
