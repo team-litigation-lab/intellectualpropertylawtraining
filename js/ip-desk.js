@@ -252,29 +252,73 @@
       <div class="mh-c"><b title="${esc(L.caseFile.client)}">${esc(L.caseFile.client.replace(/\s*\(.*\)$/, ""))}</b><small title="${esc(L.caseFile.matter)}">${esc(L.caseFile.matter)}</small></div>${mid || ""}`;
   }
 
+  /* ---------- 🏛 the LSH Academy lab frame: breadcrumb, the day's activities, the activity card (Brief | Desk) ----------
+     The left card lists the day's activities (✓ done, the one you're on, the rest numbered); the right card has the navy
+     header (title, SKILL ACTIVITY, Your Task, 💡 Tips, Brief | Desk) and either the Brief (Your Case, What to do, the desk's
+     apps) or the IP Desk itself. Which view shows is kept in memory only (MODE); nothing new is saved. */
+  const MODE = {};
+  function sideHTML(d, k) {
+    const L = d.practiceLab, p = K.dp(d.day);
+    const kc = p.kc?.best;
+    return `<div class="ls-h">Day ${d.day}’s Activities</div><ol class="ls-l">${L.activities.map((a, i) => { const r = p.act[a.id], on = i + 1 === k;
+      return `<li><a class="ls-i ${on ? "on" : r ? "dn" : ""}" href="#day-${d.day}-lab-${i + 1}" ${on ? 'aria-current="step"' : ""} title="${esc(a.title)}"><span class="ls-n" aria-hidden="true">${r && !on ? "✓" : two(i + 1)}</span>${r && !on ? `<span class="lsr">Completed: </span>` : ""}<span class="ls-t">${esc(a.title)}${r ? `<small>Tasks ${r.score}%${p.aig?.[a.id]?.score != null ? ` · Note ${p.aig[a.id].score}%` : ""}</small>` : `<small>${a.minutes || 10} min · ${a.tasks.length} items</small>`}</span></a></li>`; }).join("")}
+      <li><a class="ls-i kc ${kc != null && kc >= K.PASS ? "dn" : ""}" href="#day-${d.day}-quiz"><span class="ls-n" aria-hidden="true">${kc != null && kc >= K.PASS ? "✓" : "✅"}</span><span class="ls-t">Knowledge Check<small>${kc != null ? `Best ${kc}%` : `20 questions · ${K.PASS}% to pass`}</small></span></a></li></ol>`;
+  }
+  function frame(d, k, o) {
+    const L = d.practiceLab, n = L.activities.length;
+    return `<div class="lab" id="lab" data-mode="${o.mode}">
+      <nav class="lab-crumb" aria-label="Breadcrumb"><a class="lab-back" href="#day-${d.day}">← Back to Day ${d.day}</a><span class="lc-t">Practice Lab · Day ${d.day}${k ? ` · Activity ${k} of ${n}` : ""} · <b>${esc(o.title)}</b></span></nav>
+      <div class="lab-g">
+        <aside class="lab-side" id="labside" aria-label="Day ${d.day}’s activities">${sideHTML(d, k)}</aside>
+        <section class="lab-card" aria-labelledby="labt">
+          <header class="lab-hd"><div class="lh-t"><div class="lh-r1"><h2 id="labt">${esc(o.title)}</h2><span class="sa-b">${o.badge}</span></div><small>${o.sub}</small></div>
+            <div class="lh-a">${o.toggle ? `<div class="lab-tog" role="tablist" aria-label="View"><button type="button" role="tab" data-mode="brief" aria-selected="${o.mode === "brief"}">📋 Brief</button><button type="button" role="tab" data-mode="desk" aria-selected="${o.mode === "desk"}">🖥 Desk</button></div>` : ""}<button type="button" class="btn tips" id="labtips" aria-haspopup="dialog">💡 Tips</button>${o.go || ""}</div></header>
+          <div class="lab-bd">${o.body}</div>
+        </section>
+      </div></div>`;
+  }
+  const CONV = { docs: "docs", mail: "mail", notes: "notes", calendar: "calendar", time: "time" };
+  function openTips(d, a) {
+    closeTips();
+    const cv = course().desk?.conventions || [], used = a ? [...new Set(a.tasks.map((t) => t.app))] : [];
+    const rel = a ? cv.filter((c) => used.includes(CONV[c.id])) : cv;
+    const back = document.activeElement, w = document.createElement("div");
+    w.id = "labtip"; w.className = "rm lab-tipm";
+    w.innerHTML = `<div class="rm-c" role="dialog" aria-modal="true" aria-labelledby="ltph"><div class="rm-h"><div><span class="rm-meta">💡 Tips · ${a ? esc(a.title) : "Practice Lab"}</span><h2 id="ltph">The desk manual</h2></div><button class="btn lt" type="button" id="ltpx">✕ Close</button></div>
+      <div class="lt-b"><div class="lt-g"><div class="lt-c">${(rel.length ? rel : cv).map((c) => `<div class="lt-cv"><b>${esc(c.title)}</b><code>${esc(c.rule)}</code><p>${esc(c.detail)}</p><p class="lt-ex"><span>Example</span> <code>${esc(c.example)}</code></p></div>`).join("")}</div>
+        <div class="lt-s"><div class="lt-k">How the desk works</div><ul><li>Each assignment arrives in ✉️ Mail; every work item opens in the app where it really happens.</li><li>Typed entries are checked against the firm's desk manual; figures must be exact.</li><li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note: 3 attempts, latest counts.</li></ul>
+        ${a && a.slideRefs?.length ? `<div class="lt-k">Review the lesson</div><div class="lt-sl">${a.slideRefs.map((n) => `<a href="#day-${d.day}-s${n}">Slide ${n}</a>`).join("")}</div>` : ""}</div></div></div></div>`;
+    document.body.appendChild(w);
+    const close = () => { closeTips(); back?.focus?.(); };
+    w.querySelector("#ltpx").onclick = close;
+    w.onclick = (e) => { if (e.target === w || e.target.closest(".lt-sl a")) closeTips(); };
+    w._key = (e) => { if (e.key === "Escape") close(); };
+    addEventListener("keydown", w._key);
+    w.querySelector("#ltpx").focus();
+    const c = w.querySelector(".lt-b"); if (window.IPApp?.fitInside && fitMode()) window.IPApp.fitInside(c, 0.8);
+  }
+  function closeTips() { const w = document.getElementById("labtip"); if (w) { removeEventListener("keydown", w._key); w.remove(); } }
+  addEventListener("hashchange", closeTips);
+
   /* ---------- the Practice Lab home: the matter and its five assignments ---------- */
   function home(d, kit) {
     K = kit; cur = null;
-    const L = d.practiceLab, p = K.dp(d.day), lp = K.labPct(d);
-    const rows = L.activities.map((a, i) => {
-      const r = p.act[a.id], g = p.aig?.[a.id], n = a.tasks.length, hands = a.tasks.filter((t) => t.type === "fields" || t.type === "number").length;
-      const apps = [...new Set(a.tasks.map((t) => t.app))].map((x) => APPS[x]?.icon || "").join(" ");
-      return `<a class="hm-row" href="#day-${d.day}-lab-${i + 1}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(a.title)}<small>${a.minutes || 10} min · ${n} work items (${hands} hands-on) · <span aria-label="apps">${apps}</span>${r ? ` · ${r.attempts} attempt${r.attempts > 1 ? "s" : ""}` : ""}</small></span><span class="sc">${r ? K.chip(r.score, "Tasks " + r.score + "%") : '<span class="pill">Open</span>'}${g?.score != null ? K.chip(g.score, "Note " + g.score + "%") : ""}</span></a>`;
-    }).join("");
-    shell(`<div class="ipd ipd-home" id="ipdh">
-      <header class="ipd-mh">${matterHead(d, `<div class="mh-r">${lp == null ? "" : K.chip(lp, "Lab " + lp + "%")}<span class="mh-today">📅 Today ${TODAY}</span></div>`)}</header>
-      <div class="hm-b">
-        <div class="hm-w hm-wm"><section class="hm-m ipd-fit" aria-label="The matter"><div class="hm-k">${esc(L.title)}</div>
-          <h2>${esc(L.caseFile.client)}</h2><p class="hm-mt">${esc(L.caseFile.matter)}</p>
-          <div class="hm-lbl">Situation</div><p>${esc(L.caseFile.summary)}</p>
-          <div class="hm-lbl">Your role</div><p>${esc(L.role)}. ${esc(K.ATTY)} supervises the file and makes every legal call.</p></section></div>
-        <div class="hm-w"><section class="hm-l ipd-fit" aria-label="Assignments"><div class="hm-lbl">Assignments from ${esc(K.ATTY_SHORT)} · open one to sit down at the desk</div>
-          <div class="hm-rows">${rows}<a class="hm-row kc" href="#day-${d.day}-quiz"><span class="n">${two(L.activities.length + 1)}</span><span class="tt">Knowledge Check<small>20 questions · ${K.PASS}% to pass</small></span><span class="sc"><span class="pill hot">Next</span></span></a></div>
-          <div class="hm-how"><div class="hm-lbl">How the desk works</div><ul>
+    const L = d.practiceLab, p = K.dp(d.day), lp = K.labPct(d), mno = (course().desk?.matters || {})[d.day] || "";
+    const nx = L.activities.findIndex((a) => !p.act[a.id]), go = nx < 0 ? 1 : nx + 1;
+    const body = `<div class="ipd ipd-home lb-home" id="ipdh"><div class="lb-hg">
+        <div class="lb-hc"><div class="lb ipd-fit"><div class="lb-case"><div class="lb-cb"><span aria-hidden="true">📁</span> Your Case</div><div class="lb-cx">
+          <p class="lb-cl"><b>${esc(L.caseFile.client)}</b><span class="mono-f">Matter ${esc(mno)}</span>${lp == null ? "" : K.chip(lp, "Lab " + lp + "%")}</p>
+          <p class="lb-mt">${esc(L.caseFile.matter)}</p>
+          <p class="lb-br">${esc(L.caseFile.summary)}</p></div></div></div></div>
+        <div class="lb-hc"><div class="lb ipd-fit"><div><div class="lb-k">Your role</div><p class="lb-p">${esc(L.role)}. ${esc(K.ATTY)} supervises the file and makes every legal call.</p></div>
+          <div><div class="lb-k">How the desk works</div><ul class="lb-ul">
             <li>Each assignment arrives in ✉️ Mail. Every work item opens in the app where it really happens: 📄 Doc Hub, 🗒️ Case Notes, 📅 Calendar, ⏱️ Time & Billing, ✔️ Tasks, and the simulated 🔤 Mark Search, 🔎 Records Status and 💵 Fees sites.</li>
             <li>Typed entries (file names, subject lines, notes, deadlines, time) are checked against the firm's desk manual; figures must be exact.</li>
-            <li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note for the AI Grader: 3 attempts, latest counts.</li></ul></div></section></div>
-      </div></div>`, d);
+            <li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note for the AI Grader: 3 attempts, latest counts.</li></ul></div>
+</div></div>
+      </div></div>`;
+    shell(frame(d, 0, { mode: "home", go: `<a class="btn pri lb-gob" href="#day-${d.day}-lab-${go}" title="${esc(L.activities[go - 1].title)}">${nx < 0 ? "Review" : p.act[L.activities[0].id] ? "Continue" : "Start"} Activity ${two(go)} →</a>`, title: L.title, badge: "Practice Lab", sub: `The matter · ${L.activities.length} assignments from ${esc(K.ATTY_SHORT)}`, body }), d);
+    K.app.querySelector("#labtips").onclick = () => openTips(d, null);
     fitHome();
   }
   function fitHome() { document.querySelectorAll("#ipdh .ipd-fit").forEach((el) => fit(el, 0, true)); }
@@ -290,8 +334,34 @@
     cur = { d, k, a, L, w, p, ms, app: w.view.app || "mail", task: w.view.task ?? null, mail: w.view.mail || "assign", doc: w.view.doc ?? 1, aigView: null, aigSig: null };
     if (cur.task == null) cur.task = firstOpen();
     persist();
-    shell(`<div class="ipd" id="ipd"><header class="ipd-mh" id="ipdmh"></header><div class="ipd-body"><nav class="ipd-rail" id="ipdrail" aria-label="Desk apps"></nav><section class="ipd-win" id="ipdwin"></section></div></div>`, d);
+    const mode = MODE[a.id] || (Object.keys(w.run.v || {}).length || w.view.app ? "desk" : "brief");
+    shell(frame(d, k, { mode, toggle: true, title: a.title, badge: "Skill Activity", sub: `Your Task · from ${esc(K.ATTY_SHORT)} · ${a.minutes || 10} min · ${a.tasks.length} work items`,
+      body: `<div class="lab-brief" id="labbrief">${briefHTML()}</div><div class="ipd" id="ipd"><header class="ipd-mh" id="ipdmh"></header><div class="ipd-body"><nav class="ipd-rail" id="ipdrail" aria-label="Desk apps"></nav><section class="ipd-win" id="ipdwin"></section></div></div>` }), d);
+    const lab = K.app.querySelector("#lab");
+    lab.querySelector(".lab-tog").onclick = (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); };
+    lab.querySelector("#labtips").onclick = () => openTips(d, a);
+    lab.querySelector("#labbrief").onclick = (e) => { const b = e.target.closest("[data-go]"); if (!b) return; const g = b.dataset.go; setMode("desk"); if (g === "reply") openReply(); else if (/^\d+$/.test(g)) openTask(+g); else openApp(g); };
     drawHead(); drawRail(); drawWin();
+    if (mode === "brief") requestAnimationFrame(() => fit(K.app.querySelector("#labbrief .lb"), 0, true));
+  }
+  function setMode(m) {
+    const lab = document.getElementById("lab"); if (!lab || !cur) return;
+    MODE[cur.a.id] = m; lab.dataset.mode = m;
+    lab.querySelectorAll(".lab-tog [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
+    if (m === "brief") { const b = document.getElementById("labbrief"); b.innerHTML = briefHTML(); fit(b.querySelector(".lb"), 0, true); }
+    else refit();
+  }
+  // the Brief: Your Case (the assignment, from the activity's brief) and What to do (its work items, in order)
+  function briefHTML() {
+    const { d, a, L, w } = cur, mno = (course().desk?.matters || {})[d.day] || "", used = usedApps(), sites = [...SITES, "copyright", "assign"].filter((x) => used.includes(x));
+    const steps = tasks().map((t, i) => { const v = w.run.v[i]; return `<li class="${v == null ? "" : v === 1 ? "ok" : "dn"}"><button type="button" data-go="${i}"><span class="n">${v == null ? i + 1 : "✓"}</span><span class="tx">${esc(t.prompt)}</span><em>${APPS[t.app].icon} ${esc(APPS[t.app].name)}</em></button></li>`; }).join("");
+    const app = (id) => `<button type="button" class="btn nv" data-go="${id}"><span aria-hidden="true">${APPS[id].icon}</span> ${esc(APPS[id].name)}</button>`;
+    return `<div class="lb ipd-fit">
+      <div class="lb-case"><div class="lb-cb"><span aria-hidden="true">📁</span> Your Case</div><div class="lb-cx"><p class="lb-cl"><b>${esc(L.caseFile.client)}</b><span class="mono-f">Matter ${esc(mno)}</span></p><p class="lb-br">${esc(a.brief)}</p></div></div>
+      <div class="lb-k">What to do</div>
+      <ol class="lb-st">${steps}<li class="${cur.p.aig?.[a.id]?.score != null ? "ok" : ""}"><button type="button" data-go="reply"><span class="n">${cur.p.aig?.[a.id]?.score != null ? "✓" : tasks().length + 1}</span><span class="tx">Reply to ${esc(K.ATTY_SHORT)} with your work note: what you checked, what you found and what needs her decision.</span><em>📝 Mail</em></button></li></ol>
+      <div class="lb-apps" role="group" aria-label="Open the IP Desk">${ALWAYS.map(app).join("")}${sites.map(app).join("")}</div>
+    </div>`;
   }
   const tasks = () => cur.a.tasks;
   const firstOpen = () => { const i = tasks().findIndex((_, j) => cur.w.run.v[j] == null); return i < 0 ? null : i; };
@@ -307,6 +377,7 @@
       <div class="mh-q" role="group" aria-label="Work queue"><small>Work queue</small><div>${chips}<button type="button" class="wq note ${cur.app === "mail" && cur.mail === "reply" ? "on" : ""}" data-reply="1" title="Reply to ${esc(K.ATTY_SHORT)} with your work note" aria-label="Work note to ${esc(K.ATTY_SHORT)}">📝</button></div></div>
       <div class="mh-r">${allDone() ? K.chip(scoreNow(), "Tasks " + scoreNow() + "%") : r ? K.chip(r.score, "Last " + r.score + "%") : `<span class="pill">${a.minutes || 10} min</span>`}${g?.score != null ? K.chip(g.score, "Note " + g.score + "%") : ""}<a class="btn lt sm" href="#day-${d.day}-lab">All assignments</a></div>`);
     document.getElementById("ipdmh").onclick = (e) => { const b = e.target.closest(".wq"); if (!b) return; if (b.dataset.reply) openReply(); else openTask(+b.dataset.t); };
+    const side = document.getElementById("labside"); if (side) side.innerHTML = sideHTML(d, k);
   }
   function unread() { return cur.ms.filter((m) => !cur.w.read.includes(m.id)).length; }
   function drawRail() {
@@ -339,6 +410,8 @@
     refit();
   }
   function refit() {
+    const lab = document.getElementById("lab");
+    if (lab && lab.dataset.mode === "brief") { fit(lab.querySelector("#labbrief .lb"), 0, true); return; }
     const pane = document.getElementById("ipdpane");
     if (!pane) return;
     pane.querySelectorAll(".pv").forEach((v) => v._pg && v._pg());

@@ -6,7 +6,7 @@
    scrolls: panels scale their type (--k, set by fit() in the script) and documents are paged.
    Phones stack the desk and scroll down, never sideways.
    ============================================================ */
-.ipd{--k:1;display:flex;flex-direction:column;gap:0;background:#fff;border:1.5px solid var(--line);border-top:3px solid #E5A93B;border-radius:14px;box-shadow:0 16px 34px -20px rgba(30,35,64,.55);overflow:hidden;color:var(--ink)}
+.ipd{--k:1;display:flex;flex-direction:column;gap:0;background:#fff;border:1.5px solid var(--line);border-top:3px solid #F59E0B;border-radius:14px;box-shadow:0 16px 34px -20px rgba(30,35,64,.55);overflow:hidden;color:var(--ink)}
 .ipd .btn.sm{min-height:36px;padding:6px 14px;font-size:15px}
 .ipd .none{color:var(--ink-soft);font-weight:600;margin:6px 0}
 .ipd code{font:700 .92em/1.3 ui-monospace,Menlo,Consolas,monospace;background:#EEF1F8;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
@@ -40,7 +40,7 @@
 .ipd .rl-g{grid-column:1/-1;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--kick);padding:2px 4px 0}
 .ipd .rl{position:relative;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:9999px;border:1px solid transparent;background:transparent;color:var(--navy-deep);font:700 14px/1.1 var(--ff);text-align:left}
 .ipd .rl:hover{background:#fff;border-color:var(--line)}
-.ipd .rl.on{background:#1A2238;color:#E8B84B;border-color:#1A2238}
+.ipd .rl.on{background:#0F172A;color:#F59E0B;border-color:#0F172A}
 .ipd .rl .ic{font-size:19px;flex:none;width:24px;text-align:center}
 .ipd .rl .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ipd .rl .bd{flex:none;min-width:22px;height:22px;border-radius:999px;background:var(--orange);color:#fff;font-size:12.5px;display:grid;place-items:center;padding:0 6px}
@@ -52,13 +52,13 @@
 .ipd .aw-dots{display:flex;gap:6px;flex:none}.ipd .aw-dots i{width:11px;height:11px;border-radius:50%;background:#E5675B}.ipd .aw-dots i:nth-child(2){background:#E9B949}.ipd .aw-dots i:nth-child(3){background:#5FB56C}
 .ipd .aw-app{display:flex;align-items:center;gap:7px;font-weight:900;color:var(--navy-deep);flex:none;white-space:nowrap}.ipd .aw-app b{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--navy);font-size:13px}
 .ipd .aw-title{flex:1;min-width:0;text-align:center;font-weight:700;color:#4A4F66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ipd .aw-sim{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:#9A3412;background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:3px 9px}
+.ipd .aw-sim{flex:none;font-size:12px;font-weight:900;letter-spacing:.08em;color:#9A3412;background:var(--cream);border:1px solid var(--cream-line);border-radius:999px;padding:3px 9px}
 .ipd .aw-main{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .ipd .aw-pane{min-width:0;padding:12px 14px;display:flex;flex-direction:column}
 .ipd .aw-work{min-width:0;display:flex;flex-direction:column;background:#FBFAF7;border-top:1px solid var(--line)}
 
 /* the work panel */
-.ipd .wk-h{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#1A2238;color:#E8B84B}
+.ipd .wk-h{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:#0F172A;color:#F59E0B}
 .ipd .wk-h b{font-size:16px;font-weight:900;letter-spacing:.04em}
 .ipd .wk-n{display:flex;gap:4px}.ipd .wk-n button{min-width:30px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 13.5px var(--ff)}
 .ipd .wk-n button.on{background:var(--gold);color:var(--navy-deep);border-color:#e0a43a}.ipd .wk-n button.dn:not(.on){background:rgba(74,222,128,.25)}
@@ -76,7 +76,7 @@
 .ipd .wk-ord .ix{font-weight:900;color:var(--orange-deep);min-width:16px}
 .ipd .wk-ord small{display:block;font-size:max(11.5px,.82em);color:var(--r);font-weight:700}
 .ipd .wk-ord .mv{display:flex;gap:4px}
-.ipd .wk-ord .mv button{width:calc(var(--k)*40px + 4px);height:calc(var(--k)*40px + 4px);border-radius:8px;border:1px solid var(--line);background:var(--tile);color:#1A2238;font-size:calc(var(--k)*17px);font-weight:900}
+.ipd .wk-ord .mv button{width:calc(var(--k)*40px + 4px);height:calc(var(--k)*40px + 4px);border-radius:8px;border:1px solid var(--line);background:var(--tile);color:#0F172A;font-size:calc(var(--k)*17px);font-weight:900}
 .ipd .wk-ord .mv button:disabled{opacity:.35}
 .ipd .wk-ord li.right{border-color:var(--g);background:var(--gf)}.ipd .wk-ord li.wrong{border-color:var(--r);background:var(--rf)}
 .ipd .wk-fl{display:flex;flex-direction:column;gap:calc(var(--k)*8px)}
@@ -125,7 +125,7 @@
 .ipd .cm-h b{color:var(--navy);font-weight:900;margin-right:6px}
 .ipd .cm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 .ipd .cm-tabs button{min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--tile-ink);font:800 14.5px var(--ff)}
-.ipd .cm-tabs button.on{background:#1A2238;border-color:#1A2238;color:#E8B84B}
+.ipd .cm-tabs button.on{background:#0F172A;border-color:#0F172A;color:#F59E0B}
 .ipd .cm-tabs button:disabled{opacity:.4;cursor:default}
 .ipd .cm-b{--k:1;flex:1;min-height:0;display:flex;flex-direction:column}
 .ipd .aig{margin:0;border:0;padding:0;background:transparent;flex:1;min-height:0;gap:calc(var(--k)*9px);font-size:calc(var(--k)*15px)}
@@ -142,7 +142,7 @@
 .ipd .dh{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 .ipd .dh-tabs{flex:none;display:flex;gap:5px;flex-wrap:wrap}
 .ipd .dh-tabs button{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--tile);font:800 14px/1.2 var(--ff);color:var(--tile-ink)}
-.ipd .dh-tabs button.on{background:#1A2238;border-color:#1A2238;color:#E8B84B}
+.ipd .dh-tabs button.on{background:#0F172A;border-color:#0F172A;color:#F59E0B}
 .ipd .pv{position:relative;flex:1;min-height:300px;overflow:hidden;background:#fff;border:1px solid #D9DEEA;border-top:4px solid var(--navy);border-radius:8px;padding:16px 22px;box-shadow:0 8px 20px -12px rgba(20,24,48,.45);outline:none}
 .ipd .pv-clip{height:100%;overflow:hidden}
 .ipd .pv:focus-visible{outline:3px solid var(--orange)}
@@ -197,7 +197,7 @@
 .ipd .cal-or{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;color:var(--ink-soft)}
 .ipd .tb table,.ipd .st-t{width:100%;border-collapse:collapse;font-size:calc(var(--k)*14px)}
 .ipd .tb th,.ipd .tb td,.ipd .st-t th,.ipd .st-t td{border-bottom:1px solid var(--line);padding:calc(var(--k)*6px) 7px;text-align:left;vertical-align:top}
-.ipd .tb th,.ipd .st-t th{background:#1A2238;color:#E8B84B;font-weight:800;font-size:max(11.2px,.86em);letter-spacing:.05em;text-transform:uppercase}
+.ipd .tb th,.ipd .st-t th{background:#0F172A;color:#F59E0B;font-weight:800;font-size:max(11.2px,.86em);letter-spacing:.05em;text-transform:uppercase}
 .ipd .tb tr.mine td{background:var(--cream)}
 .ipd .tb-h span{font-weight:700;color:var(--ink-soft);font-size:.9em}
 .ipd .tb-t{font-weight:700}
@@ -335,7 +335,7 @@
 .ipd .pz{display:block!important;overflow:hidden!important}
 .ipd .pz>*+*{margin-top:calc(var(--k)*8px)}
 .ipd .pz :is(li,.cn-i,.cal-i,.wo,.st-res,.att,tr,.wf,.hm-row,.ml-h,.cal-f,.cal-c,.cn-rule,.ph-card,.fb,.aig-h,.ctl,.wk-p,.cp-form label,.gap,.dim,.wk-sum,.ml-act,.st-f){break-inside:avoid}
-.ipd .pz-nav{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 10px;border-top:1px solid var(--line);background:#F8FAFC;font-size:13px;font-weight:800;color:#1A2238;font-variant-numeric:tabular-nums}
+.ipd .pz-nav{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 10px;border-top:1px solid var(--line);background:#F8FAFC;font-size:13px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums}
 .ipd .pz-nav .btn.sm{min-height:30px;padding:3px 14px;font-size:12.5px}
 .ipd .pz-nav .btn:disabled{opacity:.4}
 

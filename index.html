@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ip-desk.css">
 <link rel="stylesheet" href="css/ip-scorecard.css">   <!-- 🏅 the standard LSH Scorecard and Admin, one screen -->
 <script src="js/ip-desk.js"></script>
@@ -17,17 +17,17 @@
 /* VOICE work: LSH course dashboard, the same system as the Case Management Training
    IDEA the LSH course dashboard: navy hero panel with the LSH mark and gold completion seal, white day cards in the navy-to-gold frame
    PICTURE the hero panel and the five day cards, with the stats band under them
-   COLOUR LSH navy #262B45/#1A2238, orange #DB8437, gold buttons, white cards over a soft office photo
+   COLOUR LSH navy #1E293B/#0F172A, orange #D97706, gold buttons, white cards over a soft office photo
    TYPE League Spartan throughout (the LSH standard font)
    LAYOUT top bar of pill buttons; hero; five cards across; stats band; stacked on phone */
 :root{color-scheme:light;
   --ff:"Plus Jakarta Sans",Inter,system-ui,sans-serif;--fl:"League Spartan",system-ui,sans-serif;--fs:Merriweather,Georgia,"Times New Roman",serif;
-  --navy:#1A2238;--navy-deep:#1A2238;--navy-2:#1E2742;--navy-soft:#2B3654;--slate:#253052;--orange:#E5A93B;--orange-deep:#B45309;--ember:#D97724;--kick:#B45309;--goldt:#E8B84B;
-  --ink:#1E293B;--ink-soft:#64748B;--body:#334155;--line:#E2E8F0;--tile:#F8FAFC;--tile-ink:#1A2238;--cream:#FFFBEB;--cream-line:#FDE68A;--info:#EFF6FF;--info-line:#BFDBFE;
-  --page:#F4F6F9;--veil:rgba(244,246,249,.86);--foot:#1A2238;
-  --gold:linear-gradient(135deg,#E8B84B 0%,#D49A2A 100%);--gold-h:linear-gradient(135deg,#F0C665 0%,#DCA437 100%);
+  --navy:#0F172A;--navy-deep:#0F172A;--navy-2:#1E293B;--navy-soft:#334155;--slate:#1E293B;--orange:#F59E0B;--orange-deep:#B45309;--ember:#D97706;--kick:#B45309;--goldt:#F59E0B;
+  --ink:#1E293B;--ink-soft:#64748B;--body:#334155;--line:#E2E8F0;--tile:#F8FAFC;--tile-ink:#0F172A;--cream:#FFFBEB;--cream-line:#FDE68A;--info:#EFF6FF;--info-line:#BFDBFE;
+  --page:#F4F6F9;--veil:rgba(244,246,249,.86);--foot:#0F172A;
+  --gold:linear-gradient(135deg,#F59E0B 0%,#D49A2A 100%);--gold-h:linear-gradient(135deg,#F0C665 0%,#DCA437 100%);
   --frame:linear-gradient(#E2E8F0,#E2E8F0);
-  --hero:radial-gradient(460px 300px at 104% 50%,rgba(217,119,36,.30),rgba(217,119,36,.08) 45%,transparent 72%),linear-gradient(135deg,#1A2238 0%,#1E2742 100%);
+  --hero:radial-gradient(460px 300px at 104% 50%,rgba(217,119,36,.30),rgba(217,119,36,.08) 45%,transparent 72%),linear-gradient(135deg,#0F172A 0%,#1E293B 100%);
   --g:#15803D;--gf:#DCFCE7;--a:#B45309;--af:#FEF3C7;--r:#B91C1C;--rf:#FEE2E2}
 /* the page stays light in every theme: a soft American flag behind the course (assets/bg-flag.webp) */
 *{box-sizing:border-box;min-width:0}
@@ -43,25 +43,25 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
 .muted{color:var(--ink-soft)}
 
 /* top bar */
-.bar{background:linear-gradient(135deg,#1A2238 0%,#262B45 55%,#3C4268 100%);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;box-shadow:inset 0 -1px 0 rgba(56,189,248,.38),0 2px 16px rgba(0,0,0,.18);padding:10px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1A2238;z-index:21}
+.bar{background:linear-gradient(135deg,#0F172A 0%,#1E293B 55%,#334155 100%);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;box-shadow:inset 0 -1px 0 rgba(56,189,248,.38),0 2px 16px rgba(0,0,0,.18);padding:10px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0F172A;z-index:21}
 .bar .in{max-width:1760px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:12px}
 .brand{font-weight:900;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f5c451 75%,#e0a43a 100%);-webkit-background-clip:text;background-clip:text;color:#f5c451;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 /* Admin: CM's banner rows (navy, orange edge, white title, outlined button) */
 .adm-rows{display:flex;flex-direction:column;gap:12px}
-.kt-card{display:flex;align-items:center;gap:22px;padding:18px 28px;min-height:96px;border-radius:16px;background:linear-gradient(135deg,#1A2238 0%,#343C66 100%);border:1px solid #2C335A;border-left:7px solid #DB8437;box-shadow:0 10px 24px -16px rgba(38,43,69,.4);color:#fff}
+.kt-card{display:flex;align-items:center;gap:22px;padding:18px 28px;min-height:96px;border-radius:16px;background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);border:1px solid #2C335A;border-left:7px solid #D97706;box-shadow:0 10px 24px -16px rgba(38,43,69,.4);color:#fff}
 .kt-card .ic{font-size:40px;line-height:1;flex:none;width:52px;text-align:center}
 .kt-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .kt-card b{font-weight:800;font-size:23px;color:#fff}
 .kt-card small{font-size:15.5px;font-weight:600;line-height:1.45;color:#D9DCEA}
-.kt-card small b{font-size:inherit;color:#F6C08F}
+.kt-card small b{font-size:inherit;color:#FBBF24}
 .kt-card .lk{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .kt-card .lk a{color:#E3E7F1;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
 .kt-card .lk a:hover{background:rgba(255,255,255,.16);color:#fff}
 .kt-card .go{flex:none;min-width:150px;text-align:center;padding:12px 26px;font-family:inherit;font-weight:800;font-size:17px;border-radius:12px;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.75);text-decoration:none;cursor:pointer}
-.kt-card .go:hover{background:#fff;color:#1A2238}
-.kt-card .go.live{border-color:#4ADE80;color:#BBF7D0}.kt-card .go.off{border-color:#F6C08F;color:#F6C08F}
+.kt-card .go:hover{background:#fff;color:#0F172A}
+.kt-card .go.live{border-color:#4ADE80;color:#BBF7D0}.kt-card .go.off{border-color:#FBBF24;color:#FBBF24}
 @media(max-width:900px){.kt-card{flex-wrap:wrap;padding:16px 18px;gap:14px}.kt-card .tx{flex-basis:calc(100% - 70px)}.kt-card .lk{justify-content:flex-start;flex:1}.kt-card .go{min-width:0}}
 @media(max-width:600px){.kt-card .lk{flex-basis:100%}.kt-card .go{width:100%}}
 .brand img{width:62px;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
@@ -80,9 +80,9 @@ nav.days a .lk{width:12px;height:12px;opacity:.75}
 .hero>*{position:relative;z-index:1}
 .hero .logo{width:150px;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .hero .seal{width:66px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
-.eyebrow{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(219,132,55,.16);border:1px solid rgba(240,192,138,.45);color:#F5C99A;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(219,132,55,.16);border:1px solid rgba(240,192,138,.45);color:#F5C99A;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.18;color:#fff}
-.hero h1 .spark{color:#F0C08A;font-size:.7em;vertical-align:.12em;margin:0 .25em}
+.hero h1 .spark{color:#FBBF24;font-size:.7em;vertical-align:.12em;margin:0 .25em}
 .hero p{margin:6px 0 0;color:#C9CDE3;font-size:15px;line-height:1.5}
 .hero .act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .hero .act .btn{white-space:nowrap}
@@ -107,17 +107,17 @@ button.main{border:0;width:100%;cursor:pointer;font-family:inherit}
 .dcard>.icon:first-child{margin-top:16px}
 .dcard .kick{padding:18px 12px 0;text-align:center;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kick)}
 .dcard .icon{display:block;text-align:center;font-size:30px;line-height:1;margin:22px 0 14px}
-.dcard .theme{margin:0 14px;padding:8px 10px;min-height:62px;display:grid;place-items:center;text-align:center;background:#E9EBEF;border:2px solid #1A2238;border-radius:10px;color:#1A2238;font-size:17px;font-weight:800;line-height:1.2}
+.dcard .theme{margin:0 14px;padding:8px 10px;min-height:62px;display:grid;place-items:center;text-align:center;background:#E9EBEF;border:2px solid #0F172A;border-radius:10px;color:#0F172A;font-size:17px;font-weight:800;line-height:1.2}
 .dcard .kcl{padding:22px 14px 12px;font-size:14.5px;color:var(--navy-deep);flex:1;display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap}
 .dcard .kcl b{font-weight:800}
-.dcard .main{display:block;text-align:center;text-decoration:none;background:#1A2238;color:#E8B84B;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:13px 10px}
-.dcard .main:hover{background:#2B3654;color:#FFD3A1}
+.dcard .main{display:block;text-align:center;text-decoration:none;background:#0F172A;color:#F59E0B;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:13px 10px}
+.dcard .main:hover{background:#334155;color:#FFD3A1}
 .dcard .main.off{background:#64748B;color:#E2E8F0;pointer-events:none}
 .dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .dcard .two a,.dcard .vid{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:var(--tile);color:var(--tile-ink);font-size:14px;font-weight:700;padding:10px 6px}
 .dcard .two a+a{box-shadow:inset 1px 0 0 #fff}
-.dcard .two a:hover{background:#E2E8F0;color:#1A2238}
-.dcard .vid{background:var(--cream);color:#1A2238;font-size:16px;font-weight:800;padding:12px 6px;border-top:1px solid #fff}
+.dcard .two a:hover{background:#E2E8F0;color:#0F172A}
+.dcard .vid{background:var(--cream);color:#0F172A;font-size:16px;font-weight:800;padding:12px 6px;border-top:1px solid #fff}
 .dcard .vid:hover{background:#FFEBD3}
 .dcard .off{color:#64748B;pointer-events:none}
 
@@ -128,7 +128,7 @@ button.main{border:0;width:100%;cursor:pointer;font-family:inherit}
 .st .lbl{font-size:12px;font-weight:600;color:#C9CCDD;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
 .st .lbl em{display:block;font-style:normal;text-transform:none;letter-spacing:0;color:#9EA3BD;font-weight:500}
 .st.hot{background:linear-gradient(135deg,rgba(219,132,55,.28),rgba(255,255,255,.06));border-color:rgba(240,192,138,.5)}
-a.st:hover{border-color:#F0C08A}
+a.st:hover{border-color:#FBBF24}
 
 /* page shell for days and other pages */
 .lc{display:grid;gap:14px}
@@ -140,8 +140,8 @@ a.st:hover{border-color:#F0C08A}
 .lc-h .seal{width:62px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
 .lc-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(38,43,69,.35)}
 .lc-tabs a{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--tile-ink);text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
-.lc-tabs a:hover{background:#E2E8F0;color:#1A2238}
-.lc-tabs a[aria-current=page]{background:#1A2238;border-color:#1A2238;color:#E8B84B;font-weight:800;letter-spacing:.04em}
+.lc-tabs a:hover{background:#E2E8F0;color:#0F172A}
+.lc-tabs a[aria-current=page]{background:#0F172A;border-color:#0F172A;color:#F59E0B;font-weight:800;letter-spacing:.04em}
 .lc-tabs a em{font-style:normal;font-weight:600;opacity:.8;margin-left:5px}
 .lc-b{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 24px;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--frame) border-box;border:5px solid transparent;box-shadow:0 12px 26px -18px rgba(30,35,64,.45)}
 .lc-b .x{flex:1 1 320px}
@@ -173,17 +173,17 @@ button.row{width:100%;text-align:left;font:inherit}
 .row .tt{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.25}
 .row .tt small{display:block;font-weight:500;font-size:13.5px;color:var(--ink-soft);margin-top:2px}
 .row.on{border-color:var(--orange);background:var(--cream)}
-.pill{flex:none;display:inline-block;padding:5px 11px;border-radius:999px;background:#E9EBEF;border:1px solid #CBD2DC;color:#1A2238;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill{flex:none;display:inline-block;padding:5px 11px;border-radius:999px;background:#E9EBEF;border:1px solid #CBD2DC;color:#0F172A;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .pill.hot{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep)}
 .pill.lock{background:transparent;color:#64748B}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 20px;border-radius:10px;border:1px solid #CBD2DC;background:var(--tile);color:var(--tile-ink);font-weight:700;font-size:15px;text-decoration:none}
-.btn:hover{background:#E2E8F0;color:#1A2238}
+.btn:hover{background:#E2E8F0;color:#0F172A}
 .btn.pri{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep);font-weight:800;box-shadow:0 4px 14px -8px rgba(224,164,58,.9)}
 .btn.pri:hover{background:var(--gold-h)}
 .btn.lt{background:#fff;color:var(--navy-deep);border-color:var(--line)}
-.btn.nv{background:#1A2238;border-color:#1A2238;color:#E8B84B;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.btn.nv{background:#0F172A;border-color:#0F172A;color:#F59E0B;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .wp a.btn{color:var(--tile-ink)}.wp a.btn.pri{color:var(--navy-deep)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -225,7 +225,7 @@ button.row{width:100%;text-align:left;font:inherit}
 .ordl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:#fff;color:var(--ink);font-size:16px}
 .ordl li .ix{font-weight:800;color:var(--orange-deep);min-width:18px}
 .ordl li .mv{display:flex;gap:4px}
-.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#1A2238;border-radius:8px;width:44px;height:44px;font-size:17px}
+.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#0F172A;border-radius:8px;width:44px;height:44px;font-size:17px}
 .ordl li.right{border-color:var(--g);background:var(--gf)}.ordl li.wrong{border-color:var(--r);background:var(--rf)}
 .ordl li small{display:block;color:var(--ink-soft);font-size:13px}
 textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
@@ -234,15 +234,15 @@ textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;b
 .big{font-size:clamp(46px,6vw,64px);font-weight:800;line-height:1;color:var(--orange-deep);font-variant-numeric:tabular-nums}
 .ladder{display:flex;flex-direction:column;gap:4px}
 .ladder .rung{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;border-radius:8px;background:var(--tile);border:1px solid #E2E8F0;font-size:13.5px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}
-.ladder .rung.cur{background:#1A2238;border-color:#1A2238;color:#E8B84B}
+.ladder .rung.cur{background:#0F172A;border-color:#0F172A;color:#F59E0B}
 .ladder .rung.ok{color:var(--g);background:var(--gf)}.ladder .rung.no{color:var(--r);background:var(--rf)}
-.ladder .gate{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);padding:4px 12px 0;border-bottom:2px dashed var(--orange);margin-bottom:2px}
+.ladder .gate{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);padding:4px 12px 0;border-bottom:2px dashed var(--orange);margin-bottom:2px}
 .prog{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--orange)}
 .lockc{max-width:900px}
 
 /* lesson deck (VA Essentials deck pattern): navy frame, title with progress rule, Classroom Activity band, slide stage, nav bar */
-.dk{position:relative;border-radius:22px;padding:16px 18px 18px;background:linear-gradient(160deg,#2B3158 0%,#262B45 60%,#2E3560 100%);box-shadow:0 22px 44px -24px rgba(20,24,48,.75);color:#fff}
+.dk{position:relative;border-radius:22px;padding:16px 18px 18px;background:linear-gradient(160deg,#2B3158 0%,#1E293B 60%,#2E3560 100%);box-shadow:0 22px 44px -24px rgba(20,24,48,.75);color:#fff}
 .dk::before,.dk::after{content:"";position:absolute;width:70px;height:46px;pointer-events:none;border-color:var(--orange);border-style:solid;opacity:.9}
 .dk::before{top:10px;right:10px;border-width:1px 1px 0 0;border-radius:0 6px 0 0}
 .dk::after{bottom:10px;left:10px;border-width:0 0 1px 1px;border-radius:0 0 0 6px}
@@ -256,8 +256,8 @@ textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;b
 .dk-t h1{font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 0 rgba(219,132,55,.35)}
 .dk-bar{margin-top:8px;height:4px;border-radius:3px;background:rgba(255,255,255,.18);position:relative}
 .dk-bar::before{content:"";position:absolute;left:0;top:-1px;height:6px;width:120px;border-radius:3px;background:var(--orange)}
-.dk-bar i{position:absolute;left:0;top:0;height:4px;border-radius:3px;background:#F0C08A;transition:width .25s}
-.dk-band{background:#3C4268;border-bottom:3px solid var(--orange);border-radius:10px 10px 4px 4px;padding:9px 14px;text-align:center;font-size:15.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-bar i{position:absolute;left:0;top:0;height:4px;border-radius:3px;background:#FBBF24;transition:width .25s}
+.dk-band{background:#334155;border-bottom:3px solid var(--orange);border-radius:10px 10px 4px 4px;padding:9px 14px;text-align:center;font-size:15.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dk-stage{margin-top:14px;outline:none}
 .dk-slide{margin:0;display:grid;place-items:center;background:#11141F;border-radius:12px;border:1px solid rgba(255,255,255,.1);overflow:hidden}
 .dk-slide img{display:block;width:100%;height:auto;max-height:calc(100vh - 360px);min-height:200px;object-fit:contain;aspect-ratio:16/9}
@@ -265,7 +265,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;b
 .dk-seq{display:flex;flex-direction:column;gap:.36em}
 .dk-lbl{font-size:1.1em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E4E6F0;margin:0 0 .2em}
 .lr{display:flex;align-items:center;gap:.75em;padding:.42em .8em;border-radius:.75em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
-.lr:hover{border-color:#F0C08A;background:rgba(255,255,255,.11)}
+.lr:hover{border-color:#FBBF24;background:rgba(255,255,255,.11)}
 .lr .n{flex:none;font-size:1.4em;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums;min-width:1.3em}
 .lr .tt{flex:1;min-width:0;font-size:1.25em;font-weight:800;line-height:1.18;letter-spacing:.03em}
 .lr .lp{flex:none;padding:.4em .9em;border-radius:999px;background:#4A5170;color:#fff;font-size:.8em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
@@ -290,8 +290,8 @@ textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;b
 .fb-nav{margin-top:12px}.btn.off{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.nph{display:none}}
 .kpl{display:inline-block;margin-top:.6em;font-weight:800;color:var(--navy-deep);text-decoration:none;border-bottom:2px solid var(--orange)}
-.nextup{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:340px;padding:5px 16px;border-radius:10px;background:#1A2238;border:2px solid var(--orange);color:#fff;text-align:center}
-.nextup small{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F0C08A}
+.nextup{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:340px;padding:5px 16px;border-radius:10px;background:#0F172A;border:2px solid var(--orange);color:#fff;text-align:center}
+.nextup small{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FBBF24}
 .nextup b{font-size:14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [hidden]{display:none!important}
 .rm{position:fixed;inset:0;z-index:50;background:rgba(20,24,48,.6);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px}
@@ -306,7 +306,7 @@ textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;b
 .rm-dh>span:last-child{flex-basis:100%;font-size:15px;font-weight:700;color:var(--navy-deep);line-height:1.2}
 .rm-i{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--navy-deep);font-size:13.5px;font-weight:600;line-height:1.25;background:var(--tile)}
 .rm-i:hover{background:#E2E8F0}
-.rm-i.on{background:#1A2238;color:#fff}
+.rm-i.on{background:#0F172A;color:#fff}
 .rm-i.on small{color:#C9CDE3}
 .rm-i .n{flex:none;min-width:20px;font-weight:800;color:var(--orange-deep)}
 .rm-i small{display:block;font-size:12px;font-weight:500;color:var(--ink-soft)}
@@ -360,7 +360,7 @@ details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px;color:var(--ink)}
 .tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-.tbl th{background:#1A2238;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E8B84B}
+.tbl th{background:#0F172A;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F59E0B}
 .tbl th button{all:unset;cursor:pointer}
 .tbl td.c,.tbl th.c{text-align:center}
 .tbl tr.rw{cursor:pointer}
@@ -374,8 +374,8 @@ details.wk p{white-space:pre-wrap;font-size:14px;margin:6px 0}
 
 /* revision log */
 .upd{border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink);background:#fff}
-.upd .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-deep);background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px}
-.upd .tag.err{background:var(--r);color:#fff}.upd .tag.note{background:#1A2238;color:#E8B84B}
+.upd .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-deep);background:var(--gold);border-radius:999px;padding:3px 10px;margin-right:8px}
+.upd .tag.err{background:var(--r);color:#fff}.upd .tag.note{background:#0F172A;color:#F59E0B}
 .upd b{font-size:17px;color:var(--navy-deep)}
 .upd p{margin:6px 0 4px;font-size:15px}
 .flash{animation:flash 1.6s ease-out 1}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--orange);border-radius:8px}100%{box-shadow:0 0 0 0 transparent}}
@@ -392,17 +392,17 @@ dl.gl dt{font-weight:700;color:var(--navy-deep)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 /* 🧰 Know Your Tools (CM's kt-page) */
 .kt-deck{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(135deg,#1F2440,#2B3158 60%,#353C68);border-radius:20px;padding:18px 22px;color:#fff}
-.kt-head h2{margin:0;font-size:30px;font-weight:800;color:#F6C08F}.kt-head p{margin:4px 0 14px;font-size:16px;font-weight:600;color:#E3E7F1}
+.kt-head h2{margin:0;font-size:30px;font-weight:800;color:#FBBF24}.kt-head p{margin:4px 0 14px;font-size:16px;font-weight:600;color:#E3E7F1}
 .kt-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:18px}
 .kt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;overflow:auto}
 .kt-list a{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:15.5px;text-decoration:none}
-.kt-list a>span{font-size:18px}.kt-list a.on{background:#F6C08F;color:#141A2E;border-color:#F6C08F}.kt-list em{font-style:normal;margin-left:auto}
+.kt-list a>span{font-size:18px}.kt-list a.on{background:#FBBF24;color:#141A2E;border-color:#FBBF24}.kt-list em{font-style:normal;margin-left:auto}
 .kt-sheet{background:#fff;color:#141A2E;border-radius:16px;padding:20px 28px;overflow:auto;min-width:0}
 .kt-k{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A4470F}
-.kt-sheet h3{margin:6px 0 14px;font-size:30px;font-weight:800;color:#1A2238}
+.kt-sheet h3{margin:6px 0 14px;font-size:30px;font-weight:800;color:#0F172A}
 .kt-sheet dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 20px;margin:0 0 16px}
-.kt-sheet dt{font-weight:800;font-size:17px;color:#1A2238}.kt-sheet dd{margin:0;font-weight:600;font-size:17px;line-height:1.5}
-.kt-tip{margin:0 0 16px;padding:12px 18px;border-left:5px solid #DB8437;background:#FFF4E6;border-radius:0 10px 10px 0;font-weight:700;font-size:16.5px}
+.kt-sheet dt{font-weight:800;font-size:17px;color:#0F172A}.kt-sheet dd{margin:0;font-weight:600;font-size:17px;line-height:1.5}
+.kt-tip{margin:0 0 16px;padding:12px 18px;border-left:5px solid #D97706;background:#FFF4E6;border-radius:0 10px 10px 0;font-weight:700;font-size:16.5px}
 @media(max-width:900px){.kt-body{grid-template-columns:minmax(0,1fr)}.kt-sheet dl{grid-template-columns:minmax(0,1fr)}.kt-sheet{padding:16px}.kt-sheet h3{font-size:24px}}
 /* 🔎 Case Status Online simulator */
 .cs{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
@@ -428,29 +428,29 @@ dl.gl dt{font-weight:700;color:var(--navy-deep)}
 .foot .dk-nav .btn{min-height:38px}
 .foot .dk-nav{position:static;margin:0;text-align:left;box-shadow:0 -10px 28px -18px rgba(0,0,0,.6);border:0}
 body.has-fnav .foot{padding-top:10px;padding-bottom:6px}
-@media(max-width:1000px){body.has-fnav .foot{position:sticky;bottom:0;z-index:15}body.has-fnav .foot>.wrap:last-child{font-size:11px;line-height:1.3}}
-.foot{background:#0B1730;border-top:3px solid var(--orange);color:#C9CEDD;font-size:13.5px;text-align:center;font-weight:600}.foot b{color:#fff}
-.track{display:inline-block;margin-bottom:6px;padding:3px 12px;border-radius:999px;border:1px solid rgba(246,192,143,.55);background:rgba(255,255,255,.06);color:#F6C08F;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:1000px){body.has-fnav .foot{position:sticky;bottom:0;z-index:15}body.has-fnav .foot>.wrap:last-child{font-size:12px;line-height:1.3}}
+.foot{background:#0F172A;border-top:3px solid var(--orange);color:#C9CEDD;font-size:13.5px;text-align:center;font-weight:600}.foot b{color:#fff}
+.track{display:inline-block;margin-bottom:6px;padding:3px 12px;border-radius:999px;border:1px solid rgba(246,192,143,.55);background:rgba(255,255,255,.06);color:#FBBF24;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .backp{align-self:flex-start;justify-self:start;width:max-content;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy-deep);font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -10px rgba(30,35,64,.5)}
 .backp:hover{background:#F1F4FA}
 /* Admin, as in CM / EA-PA: a white panel, Scorecard / Admin Master Control tabs, underline sub-tabs, a navy header and the Scores card */
 .adm{background:rgba(255,255,255,.96);border-radius:20px;padding:20px 24px 24px;box-shadow:0 18px 40px -28px rgba(30,35,64,.55);display:flex;flex-direction:column;gap:16px;min-width:0}
 .adm-tabs{display:flex;gap:10px;flex-wrap:wrap}
-.adm-tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid #1A2238;color:#1A2238;background:#fff;font-weight:800;font-size:15px;text-decoration:none}
-.adm-tabs a[aria-current=page]{background:#1A2238;color:#fff;box-shadow:0 4px 0 -1px var(--orange)}
+.adm-tabs a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1.5px solid #0F172A;color:#0F172A;background:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.adm-tabs a[aria-current=page]{background:#0F172A;color:#fff;box-shadow:0 4px 0 -1px var(--orange)}
 .adm-tabs a em{font-style:normal;font-size:12.5px;padding:1px 8px;border-radius:999px;background:rgba(30,35,64,.12)}.adm-tabs a[aria-current=page] em{background:rgba(255,255,255,.2)}
 .adm-sub{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.adm-sub a{padding:6px 2px 10px;color:#1A2238;font-weight:800;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.adm-sub a{padding:6px 2px 10px;color:#0F172A;font-weight:800;font-size:16px;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
 .adm-sub a[aria-current=page]{border-bottom-color:var(--orange)}
-.adm-hd{background:linear-gradient(135deg,#1A2238,#2F3660);border-radius:16px;padding:18px 20px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
-.adm-hd .ey{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F6C08F}
+.adm-hd{background:linear-gradient(135deg,#0F172A,#1E293B);border-radius:16px;padding:18px 20px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
+.adm-hd .ey{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FBBF24}
 .adm-hd h2{font-size:28px;font-weight:800;color:#fff;margin:2px 0}.adm-hd .sb{color:#D9DCEA;font-weight:600}
 .adm-hd .pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.adm-hd .pills span{padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:800}
 .adm-hd .tb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
-.adm-hd .tb select,.adm-hd .tb button,.adm-hd .tb a{font:inherit;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#fff;color:#1A2238;cursor:pointer;text-decoration:none}
+.adm-hd .tb select,.adm-hd .tb button,.adm-hd .tb a{font:inherit;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:8px;border:0;background:#fff;color:#0F172A;cursor:pointer;text-decoration:none}
 .adm-hd .tb select{background:#EEF1F8}
 .adm-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;min-width:0}
-.adm-card>.h{background:#1A2238;color:#fff;padding:12px 18px;font-size:22px;font-weight:800;display:flex;align-items:baseline;gap:12px}.adm-card>.h small{font-size:13px;font-weight:600;color:#C9CEDD}
+.adm-card>.h{background:#0F172A;color:#fff;padding:12px 18px;font-size:22px;font-weight:800;display:flex;align-items:baseline;gap:12px}.adm-card>.h small{font-size:13px;font-weight:600;color:#C9CEDD}
 .adm-card>.b{padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 @media(max-width:700px){.adm{padding:14px}.adm-hd{grid-template-columns:minmax(0,1fr)}.adm-hd .pills{justify-content:flex-start}.adm-sub{gap:16px;flex-wrap:nowrap;overflow-x:auto}.adm-sub a{white-space:nowrap}}
 @media(max-width:1250px){.daygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.statband,.systems{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:auto minmax(0,1fr)}.hero .seal{display:none}.hero .act{grid-column:1/-1;justify-content:flex-start}}
@@ -575,7 +575,7 @@ dl.gl dt{font-weight:900}
 .pg-strip{flex:1;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0}
 .pg-strip button{flex:none;font:inherit;font-size:14px;font-weight:800;min-width:36px;height:34px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--navy-deep);cursor:pointer;font-variant-numeric:tabular-nums}
 .pg-strip button:hover{border-color:var(--orange);background:#fff}
-.pg-strip button[aria-current=page]{background:#1A2238;border-color:#1A2238;color:#E8B84B}
+.pg-strip button[aria-current=page]{background:#0F172A;border-color:#0F172A;color:#F59E0B}
 .pg-strip i{flex:none;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--kick);margin:0 1px 0 8px}
 .pg-strip i:first-child{margin-left:0}
 .pg-n{flex:none;font-size:14px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -611,8 +611,8 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 .adm-hd>.tb{flex-direction:row;font-size:inherit;min-height:auto}   /* a global .tb elsewhere must not restyle the admin toolbar */
 .sc-top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
 .cg-tog{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kick)}
-.cg-tog button{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;padding:5px 12px;border-radius:999px;border:1.5px solid #1A2238;background:#fff;color:#1A2238;cursor:pointer}
-.cg-tog button[aria-pressed=true]{background:#1A2238;color:#fff}
+.cg-tog button{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;padding:5px 12px;border-radius:999px;border:1.5px solid #0F172A;background:#fff;color:#0F172A;cursor:pointer}
+.cg-tog button[aria-pressed=true]{background:#0F172A;color:#fff}
 .tbl.cols-s .cg-d,.tbl.cols-d .cg-s{display:none}
 .rk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
 .rk-grid td:first-child{white-space:normal}
@@ -821,10 +821,11 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 
 </style>
 <link rel="stylesheet" href="css/lsh-nexus.css">
+<link rel="stylesheet" href="css/lsh-academy.css">   <!-- 🏛 the LSH Academy UI & lesson architecture: top bar, dashboard tiers, lesson banner, slide stage, lab brief, facilitator sheets -->
 
 <header class="bar">
   <div class="in">
-    <a class="brand" href="#overview" aria-label="Legal Support Help · Intellectual Property Law Training, Dashboard"><img class="mono" src="assets/lsh-monogram.png" alt="" width="36" height="36"><span class="bt"><small>Legal Support Help</small><b>IP Law Training</b></span></a>
+    <a class="brand" href="#overview" aria-label="Legal Support Help · Intellectual Property Law Training, Dashboard"><img class="mono" src="assets/lsh-monogram.png" alt="" width="40" height="40"><span class="bt"><b><span>Intellectual Property</span> <span>Law Training</span></b></span></a>
     <nav class="days" id="nav" aria-label="Course"></nav>
   </div>
 </header>
@@ -899,7 +900,7 @@ const SYS = [
 ];
 
 /* ---------- runtime: identity, shared scorecards, AI grading ---------- */
-const RT = {user: null, db: null, uid: null, trainer: false, rows: [], names: {}, rev: {}, myRev: null};
+const RT = {user: null, db: null, uid: null, trainer: false, asTrainee: false, rows: [], names: {}, rev: {}, myRev: null};
 let chain = Promise.resolve();
 function sync() {
   if (!RT.db || !RT.uid) return;
@@ -938,18 +939,54 @@ async function loadMyReview() {
 }
 
 /* ---------- gating ---------- */
-const unlocked = day => day === 1 || RT.trainer || (dp(day - 1).kc?.best ?? -1) >= PASS;
+const unlocked = day => day === 1 || isTrainer() || (dp(day - 1).kc?.best ?? -1) >= PASS;
 const seenPct = d => Math.round(100 * dp(d.day).seen.length / d.slides.length);
 const labPct = d => avg(Object.values(dp(d.day).act).map(a => a.score));
 
 /* ---------- top bar: the LSH course pattern (logo and course name, then the course's sections) ---------- */
 const PORTAL_URL = 'https://cm-training-activity.pages.dev/programs.html';   // 🎓 the LSH Academy Index, last on the bar as in every LSH course
+/* the LSH Academy top bar (Variant B): Dashboard | Case Profile | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View |
+   Admin | LSH Academy Index, then Sign out. Every pill is a link to an existing page; the two menus are keyboard menus. */
+const isTrainer = () => !!RT.trainer && !RT.asTrainee;   // 🔁 Switch View shows a trainer the course as a trainee sees it
+const navDay = h => { const m = h.match(/^day-(\d)/); return m ? +m[1] : (resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0]).day; };
 function nav(h) {
-  const r = resumeTarget() || D[0];
-  const on = k => ({lessons: /^day-\d(-s\d+|-slides|-notes)?$/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), checks: h === 'checks' || h === 'final' || /^day-\d-quiz/.test(h), admin: /^(admin|updates)/.test(h), scorecards: h === 'scorecards', case: /^case-profile/.test(h)})[k] ?? h === k;
-  const items = [['overview', '📚', 'Dashboard', '#overview'], ['case', '📁', 'Case Profile', '#case-profile'], ['lessons', '📘', 'Lessons', '#day-' + r.day], ['practice', '🧪', 'Practice<span class="nx"> Lab</span>', '#practice'], ['checks', '✅', '<span class="nx">Knowledge </span>Checks', '#checks'], ['scorecards', '🏅', 'Scorecard', '#scorecards'], ['admin', '🛡', 'Admin', '#admin']];
-  document.getElementById('nav').innerHTML = items.map(([k, ic, t, href]) => `<a href="${href}" ${on(k) ? 'aria-current="page"' : ''}><span class="ni" aria-hidden="true">${ic}</span>${t}</a>`).join('') +
-    `<a class="portal" href="${PORTAL_URL}"><span class="ni" aria-hidden="true">🎓</span><span class="nx">LSH </span>Academy<span class="nx"> Index</span></a>` + (window.IPSession?.navHtml() || '');
+  const nd = navDay(h);
+  const on = {overview: h === 'overview' || h === 'expectations', case: /^case-profile/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), tools: /^(tools|case-status)/.test(h),
+    guides: /^day-\d-(notes|quiz)/.test(h) || /^(updates|checks|scorecards|final)/.test(h), lessons: /^day-\d(-s\d+|-slides)?$/.test(h), admin: /^admin/.test(h)};
+  const cur = k => on[k] ? 'aria-current="page"' : '';
+  const menu = (k, label, items) => `<div class="nd ${on[k] ? 'on' : ''}"><button type="button" class="ndb" aria-haspopup="true" aria-expanded="false" ${on[k] ? 'aria-current="page"' : ''}>${label}<span class="car" aria-hidden="true">▾</span></button><div class="ndm" role="menu" hidden>${items.map(([href, ic, t, sm]) => `<a role="menuitem" href="${href}"><span aria-hidden="true">${ic}</span><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></a>`).join('')}</div></div>`;
+  const adm = !!window.state?.isAdmin || !!RT.trainer;
+  const sw = adm ? `<button type="button" class="sw" id="navsw" aria-pressed="${!RT.asTrainee}" title="${RT.asTrainee ? 'Trainee view: days open as a trainee sees them. Switch to the trainer view.' : 'Trainer view: every day open. Switch to the trainee view.'}"><span class="lg">Switch </span>View<em>${RT.asTrainee ? 'Trainee' : 'Trainer'}</em></button>`
+    : `<a class="sw" href="#admin" title="Sign in as a trainer to switch between the trainer and trainee views"><span class="lg">Switch </span>View</a>`;
+  document.getElementById('nav').innerHTML =
+    `<a href="#overview" ${cur('overview')}>Dashboard</a><a href="#case-profile" ${cur('case')}><span class="lg">Case </span>Profile</a><a href="#practice" ${cur('practice')}>Practice</a>` +
+    menu('tools', 'Tools', [['#tools', '🧰', 'Know Your Tools', `${TOOLS.length} tools, one at a time`], ['#case-status', '🔎', 'IP Status Lookup', 'Practice serial and registration lookup']]) +
+    menu('guides', 'Guides', [[`#day-${nd}-notes`, '📝', 'Key Points', `Day ${nd} sections and glossary`], ['#updates', '📜', 'Revision Log', 'Current-law updates and sources'], ['#checks', '✅', 'Knowledge Checks', 'Every day’s check'], ['#scorecards', '🏅', 'Scorecard', 'Your scores'], ['#final', '🎓', 'Final', '25 questions across the course']]) +
+    `<a href="#day-${nd}" ${cur('lessons')}><span class="lg">Open </span>Lessons</a>${sw}<a href="#admin" ${cur('admin')}>Admin</a>` +
+    `<a class="portal" href="${PORTAL_URL}"><span class="lg">LSH </span>Academy<span class="lg"> Index</span></a>` + (window.IPSession?.navHtml() || '');
+}
+{ // the menus: click or Enter / Space / ↓ opens, ↑ ↓ move, Esc closes and returns focus, a click outside or Tab away closes
+  const navEl = document.getElementById('nav');
+  const closeAll = except => navEl.querySelectorAll('.nd').forEach(n => { if (n === except) return; const b = n.querySelector('.ndb'), m = n.querySelector('.ndm'); if (!m.hidden) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  const open = (n, focus) => { closeAll(n); const b = n.querySelector('.ndb'), m = n.querySelector('.ndm'); m.hidden = false; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 6) + 'px'; m.style.left = Math.round(Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8))) + 'px';
+    if (focus) m.querySelectorAll('a')[focus > 0 ? 0 : m.querySelectorAll('a').length - 1]?.focus(); };
+  navEl.addEventListener('click', e => {
+    const b = e.target.closest('.ndb'); if (b) { const n = b.parentElement; n.querySelector('.ndm').hidden ? open(n, 0) : closeAll(); return; }
+    if (e.target.closest('#navsw')) { RT.asTrainee = !RT.asTrainee; route(); return; }
+    if (e.target.closest('.ndm a')) closeAll();
+  });
+  navEl.addEventListener('keydown', e => {
+    const n = e.target.closest('.nd'); if (!n) return;
+    const items = [...n.querySelectorAll('.ndm a')], i = items.indexOf(document.activeElement);
+    if (e.target.classList.contains('ndb') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); open(n, e.key === 'ArrowDown' ? 1 : -1); }
+    else if (i >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+    else if (e.key === 'Escape') { closeAll(); n.querySelector('.ndb').focus(); }
+    else if (e.key === 'Home' && i >= 0) { e.preventDefault(); items[0].focus(); } else if (e.key === 'End' && i >= 0) { e.preventDefault(); items.at(-1).focus(); }
+  });
+  navEl.addEventListener('focusout', e => { const n = e.target.closest('.nd'); if (n && !n.contains(e.relatedTarget)) closeAll(); });
+  document.addEventListener('click', e => { if (!e.target.closest('#nav .nd')) closeAll(); });
+  addEventListener('resize', () => closeAll()); addEventListener('hashchange', () => closeAll());
 }
 
 /* ---------- Admin: the trainer's tools in one place ---------- */
@@ -1093,36 +1130,86 @@ function homeBar() {
     ${r ? `<a class="btn pri" href="#day-${r.day}">▶ ${word} Day ${r.day}</a>` : '<a class="btn pri" href="#final">🎓 Final Assessment</a>'}
   </div>`;
 }
+/* the LSH Academy dashboard in four tiers: 1 the navy hero; 2 the two onboarding cards (Expectations & Policies, Know Your
+   Tools) beside the five-tile status container; 3 the module grid, 4 × 2: Days 1–5, Final Assessment, Case Profile and the
+   LSH Atlas quick reference; then the © footer. Every link goes to an existing page. */
+const ATLAS = [['Copyright', 'c', '#day-2-notes', '©️'], ['Trademarks', 't', '#day-3-notes', '™️'], ['Patents', 'p', '#day-4-notes', '⚙️'], ['Trade Secrets', 's', '#day-5-notes', '🔐'],
+  ['Forms & Filings', 'f', '#case-profile-filings', '🏛'], ['Status Lookup', 'l', '#case-status', '🔎'], ['Glossary', 'g', '#day-1-notes', '📖']];
+function todayTests() {   // the day you're on: its Knowledge Check, its Skill Activities and its Takeaways, done of all
+  const d = resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0], p = dp(d.day);
+  const acts = d.practiceLab.activities, done = (p.kc ? 1 : 0) + acts.filter(a => p.act[a.id]).length + d.takeaways.filter((_, i) => p.tk[i]?.score != null || p.tk[i]?.answer).length;
+  return {d, done, of: 1 + acts.length + d.takeaways.length};
+}
 function overview() {
-  const s = systems(P), pct = Math.round(100 * s.passed / D.length);
-  const labAll = avg(D.map(labPct).filter(v => v != null));
+  const s = systems(P), pct = Math.round(100 * s.passed / D.length), T = todayTests(), tr = isTrainer();
+  const date = new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+  const card = (o) => `<div class="mc ${o.locked ? 'locked' : ''} ${o.cls || ''}" aria-label="${esc(o.aria)}">
+      <div class="mc-h"><div class="mc-k"><small><span class="mc-si" aria-hidden="true">${o.icon} </span>${o.kick}</small>${o.pill || ''}</div><b>${esc(o.title)}</b></div>
+      <a class="mc-ic ${o.locked ? 'off' : ''}" href="${o.href}" ${o.locked ? 'aria-disabled="true" tabindex="-1"' : ''} title="${esc(o.aria)}"><span class="mc-g" aria-hidden="true">${o.icon}</span></a>
+      <div class="mc-a">${o.parts.map(([href, t]) => `<a class="${o.locked ? 'off' : ''}" href="${href}" ${o.locked ? 'aria-disabled="true" tabindex="-1"' : ''}>${t}</a>`).join('')}</div>
+      <div class="mc-f">${o.foot}</div></div>`;
+  const days = D.map(d => { const p = dp(d.day), u = unlocked(d.day), kb = p.kc?.best, passed = kb != null && kb >= PASS;
+    return card({locked: !u, aria: `Day ${d.day}: ${d.title}`, kick: `Day ${d.day}`, title: d.title, href: `#day-${d.day}-s1`, icon: ICON[d.day] || '📘',
+      pill: `<span class="spill ${!u ? 'soon' : passed ? 'done' : p.seen.length || kb != null ? 'prog' : 'av'}">${!u ? '🔒 Locked' : passed ? `✓ <span class="lg2">Completed </span>${kb}%` : p.seen.length || kb != null ? 'In progress' : 'Available'}</span>`,
+      parts: [[`#day-${d.day}`, 'Part 1'], [`#day-${d.day}-lab`, 'Part 2'], [`#day-${d.day}-quiz`, 'Part 3']],
+      foot: '<span>📹 Deck</span><i>|</i><span>🧪 IP Desk</span><i>|</i><span>✅ Check</span>'}); });
+  const f = P.final;
+  const finalCard = card({aria: 'Final Assessment', kick: 'Assessment', title: 'Final Assessment', href: '#final', icon: '🎓', cls: 'mc-as',
+    pill: `<span class="spill ${f ? (f.best >= PASS ? 'done' : 'prog') : s.complete ? 'av' : 'soon'}">${f ? `Best ${f.best}%` : s.complete ? 'Available' : 'After Day 5'}</span>`,
+    parts: [['#final', f ? 'Retake' : 'Start']], foot: '<span>✅ 25 questions</span><i>|</i><span>🎓 Best attempt</span>'});
+  const caseCard = card({aria: 'Case Profile: the five client matters', kick: 'Case Profile', title: 'The Five Client Matters', href: '#case-profile', icon: '📁',
+    parts: [['#case-profile', 'Start']], foot: '<span>📁 5 matters</span><i>|</i><span>🗂 12 sections</span>'});
+  const atlas = `<div class="mc mc-atlas" aria-label="LSH Atlas quick reference"><div class="mc-h"><div class="mc-k"><small>Quick reference</small></div><b>LSH Atlas</b></div>
+      <div class="atl">${ATLAS.map(([t, c, href, ic]) => `<a class="ap ap-${c}" href="${href}"><span class="ai" aria-hidden="true">${ic}</span>${t}</a>`).join('')}</div>
+      <div class="mc-a"><a href="#case-profile-quickref"><span class="mc-al">LSH Atlas · </span>Open ↗</a></div></div>`;
   app.innerHTML = `<section class="band"><div class="wrap stack dash">
-    <div class="hero">${MONO}
-      <div><span class="track">LSH Nexus · Intellectual Property Law Track</span>
-      <h1><span class="spark" aria-hidden="true">✨</span> Intellectual Property Law Professional Training Workshop <span class="spark" aria-hidden="true">✨</span></h1>
+    <div class="hero ah">${MONO}
+      <div class="ah-t"><h1><span class="spark" aria-hidden="true">✨</span> Intellectual Property Law Professional Training Workshop <span class="spark" aria-hidden="true">✨</span></h1>
       <p>Five days for IP legal assistants: the lesson deck, a Practice Lab on a live client file, and a Knowledge Check that opens the next day.</p></div>
     </div>
-    <div class="util">
-      <div class="onb"><span class="opill">🧰 Know Your Tools</span><p>Every tool the course uses, and the four to open every time you log in.</p><a class="btn pri blk" href="#tools">${ktSeen() ? 'Review →' : 'Start →'}</a></div>
-      <div class="onb"><span class="opill">📁 Case Profile</span><p>The five client matters at Raman IP Law Group, their deadlines and standing instructions.</p><a class="btn pri blk" href="#case-profile">Start →</a></div>
-      <div class="kpis"><div><b>${pct}%</b><small>Program complete</small></div><div><b>${s.passed}/${D.length}</b><small>Lessons finished</small></div></div>
-      <div class="usplit"><a href="#admin-rank"><span aria-hidden="true">🏆</span><b>Ranking</b><small>Rankings &amp; progress</small></a><a href="#admin"><span aria-hidden="true">📋</span><b>Batch Sheet</b><small>Every trainee's scores</small></a></div>
+    <div class="t2">
+      <div class="t2l">
+        <div class="onb"><span class="opill">Setting of Training Expectations and Company Policies</span><a class="btn pri blk go" href="#expectations">Start →</a></div>
+        <div class="onb"><span class="opill">🧰 Know Your Tools</span><a class="btn pri blk go" href="#tools">Start →</a></div>
+      </div>
+      <div class="t2r" role="group" aria-label="Your progress">
+        <a class="kt5" href="#scorecards"><b>${pct}%</b><small>Program complete</small><i class="kbar"><i style="width:${pct}%"></i></i></a>
+        <a class="kt5" href="#day-${T.d.day}"><b>${s.passed}/${D.length}</b><small>Lessons finished</small></a>
+        <a class="kt5" href="${tr ? '#admin-rank' : '#scorecards'}"><b aria-hidden="true">🏆</b><small>Ranking</small><em>${tr ? 'Cohort rankings' : `Your overall ${s.overall ?? 0}%`}</em></a>
+        <a class="kt5" href="${tr ? '#admin' : '#scorecards'}"><b aria-hidden="true">📋</b><small>Batch sheet</small><em>Progress, scores, daily outputs, rank</em></a>
+        <a class="kt5 ${T.done >= T.of ? 'ok' : ''}" href="#day-${T.d.day}-quiz"><b class="${T.done >= T.of ? 'tx' : ''}">${T.done >= T.of ? '✓ All done' : `${T.done}/${T.of}`}</b><small>Tests today</small><em>Day ${T.d.day} · ${date}</em></a>
+      </div>
     </div>
-    <div class="daygrid">${D.map(d => { const p = dp(d.day), u = unlocked(d.day), kb = p.kc?.best, passed = kb != null && kb >= PASS;
-      const word = !u ? 'Locked' : passed ? 'Review' : p.seen.length || kb != null ? 'Continue' : 'Start';
-      return `<div class="dcard ${u ? '' : 'locked'}" aria-label="Day ${d.day}">${statusPill(u, passed)}
-        <a class="spot ${u ? '' : 'off'}" href="#day-${d.day}-s1" ${u ? '' : 'aria-disabled="true" tabindex="-1"'} title="▶ Lesson Deck, slide 1"><span class="icon" aria-hidden="true">${ICON[d.day] || '📘'}</span><small>Day ${d.day}</small></a>
-        <div class="theme">${esc(d.title)}</div>
-        <div class="kcl">${!u ? `🔒 Pass the Day ${d.day - 1} Knowledge Check to open` : kb == null ? `Knowledge Check · ${PASS}% to pass` : `Knowledge Check <b>${kb}%</b> ${passed ? '✓ passed' : `· ${PASS}% to pass`}`}</div>
-        <div class="abar"><a class="seg main ${u ? '' : 'off'}" href="#day-${d.day}" ${u ? '' : 'aria-disabled="true" tabindex="-1"'}><b>${word}</b><small>▶ Deck</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-lab"><b>Part 02</b><small>🧪 Lab</small></a><a class="seg ${u ? '' : 'off'}" href="#day-${d.day}-quiz"><b>Part 03</b><small>👁 Score</small></a></div></div>`; }).join('')}</div>
-    <div class="statband">
-      <div class="st"><span class="num">${s.kc ?? 0}%</span><span class="lbl">Knowledge Check average</span></div>
-      <div class="st"><span class="num">${labAll ?? 0}%</span><span class="lbl">Skill Activities average</span></div>
-      <div class="st"><span class="num">${P.final?.best ?? 0}%</span><span class="lbl">Final Assessment<em>Best attempt</em></span></div>
-      <a class="st hot" href="#scorecards"><span class="num">${s.overall ?? 0}%</span><span class="lbl">My Score Card<em>Your overall, the same one trainers see</em></span></a>
-    </div>
-    ${homeBar()}
+    <div class="mgrid">${days.join('')}${finalCard}${caseCard}${atlas}</div>
   </div></section>`;
+}
+
+/* ---------- 📋 Setting of Training Expectations and Company Policies (#expectations) ----------
+   What the course itself requires (its own rules: pass marks, attempts, the day's flow) and the firm's standing desk
+   policies from the course content (course.json desk conventions, the Case Profile's standing instructions). The few
+   general LSH training expectations are labelled as such. */
+function expectationsPage() {
+  const cv = C.desk?.conventions || [];
+  const exp = [
+    ['📅', 'Five days, in order', `Each day runs the same way: the Lesson Deck, five Skill Activities at the IP Desk, then the Knowledge Check. ${PASS}% on the check opens the next day.`],
+    ['✅', 'Knowledge Checks', `Twenty questions a day. Retakes are allowed and your best attempt counts. Two written Takeaways follow each check.`],
+    ['🧪', 'Skill Activities', `Work every item in the app where it happens. Your latest attempt counts. Then reply to ${ATTY_SHORT} with your work note: the AI Grader allows ${MAX_TRIES} attempts and the latest counts.`],
+    ['🎓', 'Final Assessment', `Twenty-five questions across all five days, best attempt. You are Ready at ${READY}% overall with every day passed.`],
+    ['🏅', 'Your Scorecard', 'Your trainer sees the same Scorecard you do, with feedback on each graded piece.'],
+  ];
+  const gen = ['Arrive on time with your camera and microphone ready for classroom sessions.', 'Finish each day’s work before the next session, and ask your trainer early when you are stuck.', 'Write in complete, professional sentences: every note is written for an attorney.'];
+  const pol = [['⚖️', 'No legal advice', `You organize, docket and report. Every legal judgment goes to ${ATTY_SHORT}.`], ['🔒', 'Confidentiality', 'Client information goes only to the client and the firm. Confirm who is calling before you share anything.'],
+    ...cv.map(c => [{docs: '📄', mail: '✉️', notes: '🗒️', calendar: '📅', time: '⏱️'}[c.id] || '📘', c.title, `<code>${esc(c.rule)}</code>`])];
+  const item = ([ic, t, x]) => `<div class="xp-i"><span aria-hidden="true">${ic}</span><div><b>${esc(t)}</b><p>${/^<code>/.test(x) ? x : esc(x)}</p></div></div>`;
+  const col = (id, label, items) => `<div class="col xp-c"><div class="lbl k">${label}</div>${pagerHTML(`<div class="pg"><div class="xp-l pg-items">${items}</div></div>`, 'mini', id)}</div>`;
+  app.innerHTML = `<section class="band"><div class="wrap stack">${pageHead('Setting of Training Expectations and Company Policies', 'LSH Academy · before you start')}
+    <div class="xp">
+      ${col('xp1', 'Training expectations · this course', exp.map(item).join('') + `<div class="lbl xp-g">General LSH training expectations</div>` + gen.map(x => item(['•', '', x])).join(''))}
+      ${col('xp2', `Company policies · ${esc(C.firm || 'the firm')} (practice firm)`, pol.map(item).join('') + `<p class="xp-n">Each convention’s detail and an example: <a href="#case-profile-instructions">📋 Standing Case Instructions</a>.</p>`)}
+    </div>
+    <div class="dk-nav"><a class="btn lt" href="#overview">← Dashboard</a><span class="count">Before Day 1</span><div class="nextup"><small>Next up</small><b>Know Your Tools</b></div><a class="btn pri" href="#tools">Know Your Tools →</a></div>
+  </div></section>`;
+  ['xp1', 'xp2'].forEach(id => pager(document.getElementById(id), {mini: true, hideSingle: true}));
 }
 
 /* ---------- the day's flow: one path through the day, as on the other LSH courses ----------
@@ -1193,12 +1280,21 @@ function lessonCardSlide(d) {
       ${rows.map(([h, t, pl, sc, hot], i) => `<a class="lr ${i === at ? 'on' : ''}" href="#day-${d.day}-${h}"><span class="n">${two(i + 1)}</span><span class="tt">${esc(t)}</span>${sc != null ? chip(sc) : ''}<span class="lp ${hot ? 'as' : ''}">${pl}</span></a>`).join('')}
     </div>
     <div class="dk-focus">
-      <div class="fl">Today's Focus</div><div class="focus"><span>Focus on ${esc(d.title)}</span></div><hr>
+      <div class="fl">Today's Focus</div><div class="focus"><span>${esc(d.title)}</span></div><hr>
       <div class="fl o">🎯 Objective</div><p class="obj">${esc(d.objective)}</p>
-      <div class="fl o">Key Takeaways</div>
+      <div class="fl o">Process Questions / Key Takeaways</div>
       <ul class="kt">${keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
-      <a class="kpl" href="#day-${d.day}-notes">📝 Key Points and glossary →</a>
+      <div class="kt-f"><a class="kpl" href="#day-${d.day}-notes">📝 Key Points and glossary →</a>${flowSVG(d)}</div>
     </div></div>`;
+}
+/* the day's process, drawn: Lesson Deck → IP Desk → Knowledge Check, with a gold pulse travelling along the arrows */
+function flowSVG(d) {
+  const st = [['📹', 'Deck', `#day-${d.day}-s1`], ['🧪', 'IP Desk', `#day-${d.day}-lab`], ['✅', 'Check', `#day-${d.day}-quiz`]];
+  return `<svg class="flow" viewBox="0 0 270 58" role="img" aria-label="The day's process: Lesson Deck, then the IP Desk, then the Knowledge Check">
+    <path class="fl-ln" d="M44 21 H92 M178 21 H226" /><path class="fl-ar" d="M86 15 L94 21 L86 27 M220 15 L228 21 L220 27" />
+    <circle class="fl-p" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M44 21 H92 M178 21 H226" /></circle>
+    ${st.map(([ic, t, h], i) => `<a href="${h}"><g transform="translate(${22 + i * 113} 21)"><circle r="19" class="fl-c ${i === 0 ? 'on' : ''}" /><text y="1" text-anchor="middle" dominant-baseline="middle" font-size="17">${ic}</text><text y="34" text-anchor="middle" class="fl-t">${t}</text></g></a>`).join('')}
+  </svg>`;
 }
 /* ---------- 🗺 Roadmap: a pop-up of every day's topics, as on the LSH courses ---------- */
 function openRoadmap(curDay, curSlide) {
@@ -1231,12 +1327,22 @@ window.openRoadmap = openRoadmap;
 function closeRoadmap() { const w = document.getElementById('rm'); if (w) { removeEventListener('keydown', w._key); w.remove(); } }
 addEventListener('hashchange', closeRoadmap);
 
+/* a slide's Key Takeaway: the first sentence of the slide's own text (data/course.js), never a title-slide description, a
+   repeat or a quiz slide's answer; a long sentence is cut at a clause */
+function slideTake(s) {
+  let t = String(s?.text || '').trim();
+  if (!t || /^(title slide|this slide repeats|repeat of)/i.test(t) || /\banswer:/i.test(t) || /\b(images? of|photo of|picture of)\b/i.test(t.slice(0, 160))) return '';
+  t = t.replace(/^[^.:]{0,60}?\b(card )?slide\.\s*/i, '');
+  let one = t.split(/(?<!\b(?:Atty|Mr|Mrs|Ms|Dr|No|Nos|v|vs|Inc|Co|Corp|Ltd|St|Fed|Cir|Reg|Sec|Pat|Ser|App|Art|U\.S|e\.g|i\.e|[A-Z])\.)(?<=[.!?])\s+(?=[A-Z0-9'"‘“(])/)[0];
+  if (one.length > 170) { const c = one.slice(0, 170), cut = Math.max(c.lastIndexOf('; '), c.lastIndexOf(', ')); one = (cut > 80 ? c.slice(0, cut) : c.slice(0, c.lastIndexOf(' '))).replace(/[,;:]$/, '') + '…'; }
+  return one.length >= 24 ? one : '';
+}
 function deckPage(d, start) {
   const N = d.slides.length, secOf = n => d.sections.find(s => n >= s.start && n <= s.end);
   const label = k => k === 0 ? 'Lesson Card' : `Slide ${k}: ${d.slides[k - 1].title}`;
   app.innerHTML = `<section class="band"><div class="wrap lc">
     <div class="dk" id="dk">
-      <div class="dk-t"><div class="dk-tr"><h1>${esc(d.title)}</h1></div><div class="dk-bar"><i id="dkbar"></i></div></div>
+      <div class="dk-t"><div class="dk-tr"><h1><span class="dk-dn">Day ${d.day}</span> ${esc(d.title)}</h1><span class="dk-sn" id="dksn"></span></div><div class="dk-bar"><i id="dkbar"></i></div></div>
       <div class="dk-band" id="dkband"></div>
       <div class="dk-stage" id="dkstage" tabindex="-1"></div>
       <img class="dk-fac" id="dkfac" src="assets/lsh-facilitator.svg" alt="" aria-hidden="true" width="90" height="135">
@@ -1255,12 +1361,14 @@ function deckPage(d, start) {
   const show = k => {
     cur = k = Math.max(0, Math.min(N, k));
     const p = dp(d.day);
-    if (k === 0) { $('dkband').textContent = 'Classroom Activity'; $('dkstage').innerHTML = lessonCardSlide(d); fitCard(); }
+    $('dksn').textContent = k === 0 ? 'Lesson Card' : `Slide ${k} of ${N}`;
+    if (k === 0) { $('dkband').innerHTML = '<span class="bt-s">Classroom Activity</span>'; $('dkstage').innerHTML = lessonCardSlide(d); fitCard(); }
     else {
-      const s = d.slides[k - 1];
+      const s = d.slides[k - 1], kt = slideTake(s);
       const un = (d.updates || []).filter(u => u.slides.includes(k));
-      $('dkband').innerHTML = 'Reading Task: ' + esc(secOf(k)?.title || 'Classroom Discussion') + (un.length ? ` <a class="dk-un" href="${un.some(u => baSlides(u).includes(k)) ? '#updates-ba' : '#updates'}" title="${esc(un.map(u => u.title).join(' · '))}">📜 ${un.some(u => baSlides(u).includes(k)) ? 'Revised slide' : 'Current-law note'}</a>` : '');
-      $('dkstage').innerHTML = `<figure class="dk-slide"><img src="${img(d.day, k)}" alt="${esc(s.title + '. ' + s.text)}" width="1920" height="1080"></figure>`;
+      $('dkband').innerHTML = `<span class="bt-s">Reading Task: ${esc(secOf(k)?.title || 'Classroom Discussion')}</span><span class="bt-t"> · ${esc(s.title)}</span>` + (un.length ? ` <a class="dk-un" href="${un.some(u => baSlides(u).includes(k)) ? '#updates-ba' : '#updates'}" title="${esc(un.map(u => u.title).join(' · '))}">📜 ${un.some(u => baSlides(u).includes(k)) ? 'Revised slide' : 'Current-law note'}</a>` : '');
+      // the stage: the slide's title as the headline, the firm's original slide as the centerpiece, its one-line Key Takeaway
+      $('dkstage').innerHTML = `<div class="dk-sv"><h2 class="dk-hl">${esc(s.title)}</h2><figure class="dk-slide"><img src="${img(d.day, k)}" alt="${esc(s.title + '. ' + s.text)}" width="1920" height="1080"></figure>${kt ? `<p class="dk-kt"><b>Key Takeaway</b><span>${esc(kt)}</span></p>` : ''}</div>`;
       [k + 1, k + 2].filter(x => x <= N).forEach(x => { const im = new Image(); im.src = img(d.day, x); });
       if (!p.seen.includes(k)) { p.seen.push(k); save(); }
     }
@@ -1289,7 +1397,7 @@ function deckPage(d, start) {
      it shows only where the slide leaves room for it at the bottom right of the stage, and never on the Lesson Card */
   function placeFac() {
     const f = $('dkfac'), st = $('dkstage'), dk = $('dk'); if (!f || !st) return;
-    const R = st.getBoundingClientRect(), D0 = dk.getBoundingClientRect(), rw = Math.min(R.width, R.height * 16 / 9), side = (R.width - rw) / 2, h = Math.min(135, R.height * .42);
+    const fg = st.querySelector('.dk-slide'), im = fg?.querySelector('img'), R = (fg || st).getBoundingClientRect(), D0 = dk.getBoundingClientRect(), rw = im ? im.getBoundingClientRect().width : Math.min(R.width, R.height * 16 / 9), side = (R.width - rw) / 2, h = Math.min(135, R.height * .42);
     const ok = cur > 0 && side >= h * .7 + 12 && R.height >= 260;
     f.hidden = !ok; if (!ok) return;
     f.style.height = h + 'px'; f.style.right = (D0.right - R.right + 6) + 'px'; f.style.bottom = (D0.bottom - R.bottom) + 'px';
@@ -2076,6 +2184,7 @@ function route() {
   else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
   else if (/^admin(-csv|-review|-rank|-people|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
   else if (h === 'practice' || h === 'checks') { hub(h); app.dataset.day = ''; }
+  else if (h === 'expectations') { expectationsPage(); app.dataset.day = ''; }
   else { overview(); app.dataset.day = ''; }
   window.scrollTo(0, 0);
 }
