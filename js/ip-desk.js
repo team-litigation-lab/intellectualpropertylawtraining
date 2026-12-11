@@ -1,26 +1,27 @@
 /* ============================================================
-   🖥 The IP Desk: the Practice Lab as the matter system an IP legal assistant works in
+   🧪 The Practice Lab (the IP Desk): each Skill Activity is worked one step at a time, in the app where it happens
 
-   Each Skill Activity (#day-N-lab-K) opens as one screen at the fictional Raman IP Law Group: the matter header with the
-   work queue, an app rail, and the window of the app the work happens in. Every task sits in that app's window,
-   beside what it is about (the "app" of each task in content/dayN.json):
-     ✉️ Mail            Atty. Raman's assignment (built from the brief), the client e-mails in the exhibits, and the
-                        reply with the work note (the AI Grader: drawGrader from index.html, unchanged)
-     📞 Phone           a caller on the line
-     📄 Doc Hub         the exhibits as documents (intake form, office action, letter …), paged to fit, the matter
-                        cover sheet and the desk manual (file naming, subject lines, Case Notes, docket, time)
-     🗒️ Case Notes      the matter's notes, searchable
-     📅 Calendar        the docket: entries the trainee makes, a date calculator
-     ⏱️ Time & Billing  time entries in tenths
-     ✔️ Tasks           the matter's work list, and the ordering tasks
-     🔤 Mark Search, 🔎 Records Status, 💵 Fees, ©️ Copyright Portal, 📜 Assignment Recordation:
-                        simulated sites on the course's own fictional data (trademarkRecords, statusRecords, fees)
+   The LSH Practice Lab layout (the same as the sibling LSH courses' labs), one screen on laptops and up:
+     breadcrumb row   ← Back to the Practice Lab · PRACTICE LAB · DAY N · ACTIVITY K OF M · title · Return to Day N
+     left sidebar     the day's activities (number, title, Not started / In progress / score), the Knowledge Check,
+                      🧪 Every activity
+     the stage        centered title; 🎯 Scenario 1 of 1 · ‹ Step N of M › · Score so far
+                      left  📁 the case file: the assignment, the activity's exhibits and the matter cover sheet as
+                            paper, paged; lines the current step's prompt names are highlighted
+                      right a browser window on the app the current step belongs to (the "app" of each task in
+                            content/dayN.json): Mail, Doc Hub, Case Notes, Calendar, Time & Billing, Tasks, Phone, or a
+                            simulated site (Mark Search, Records Status, Fees, Copyright Portal, Assignment
+                            Recordation) on the course's own fictional data. Its left nav opens any other app to look
+                            something up. YOUR MOVE at the foot of the page asks the step's question with its answer
+                            controls; after an answer, the explanation and Next step.
+     the last step    the reply to Atty. Raman with the work note (the AI Grader: drawGrader from index.html,
+                      unchanged), in the Mail window.
    Task kinds: mc, multi and order (the original skill tasks), fields (typed entries, each checked against its rule,
    "re", after tidy()) and number (a figure within "tol"). Each task is worth 1; an order task or a fields task earns
    its share of items in place / fields right. When the last task is done the activity's score is saved exactly as
    before: P.days[n].act[activityId] = {score, attempts, at}.
-   Desk conveniences (read mail, docket and note entries, the attempt in progress, the open app) are kept per browser in
-   localStorage "lsh-ip-desk-v1"; losing them never touches a score.
+   Lab conveniences (read mail, docket and note entries, the attempt in progress, the step and paper open) are kept per
+   browser in localStorage "lsh-ip-desk-v1"; losing them never touches a score.
    index.html hands in its helpers (IPDesk.home(d, kit), IPDesk.activity(d, k, kit)).
    ============================================================ */
 (function () {
@@ -88,12 +89,13 @@
     uspto: (x) => `<div class="pp-lh us"><span class="pp-seal" aria-hidden="true">★</span><div><b>United States Patent and Trademark Office</b><small>Simulated record for training · fictional matter</small></div></div>`,
     contract: (x, L) => `<div class="pp-lh ct"><b>Agreement on file</b><small>${esc(L.caseFile.client)} · copy in the Doc Hub</small></div>`,
     form: (x, L) => `<div class="pp-lh fm"><b>Raman IP Law Group</b><small>Client intake · ${esc(L.caseFile.client)}</small></div>`,
-    docket: (x, L) => `<div class="pp-lh dk"><b>Raman IP Law Group · Docket</b><small>${esc(L.caseFile.client)}</small></div>`,
+    docket: (x, L) => `<div class="pp-lh dkt"><b>Raman IP Law Group · Docket</b><small>${esc(L.caseFile.client)}</small></div>`,
     letter: (x, L) => `<div class="pp-lh lt"><b>Correspondence</b><small>Saved to the matter from Mail · ${esc(L.caseFile.client)}</small></div>`,
     memo: (x, L) => `<div class="pp-lh mm"><b>Raman IP Law Group</b><small>Confidential · prepared for Atty. Priya Raman</small></div>`,
   };
-  function bodyHTML(text) {
+  function bodyHTML(text, hl) {
     const lines = String(text).split("\n"), out = [];
+    const H = (raw) => hl && hl(raw) ? ' class="hl"' : "";
     let list = null, table = null;
     const flush = () => { if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; } if (table) { out.push(`<table>${table.join("")}</table>`); table = null; } };
     lines.forEach((raw) => {
@@ -103,15 +105,15 @@
         if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
         const cells = l.trim().slice(1, -1).split("|").map((c) => c.trim());
         table ||= []; const th = table.length === 0;
-        table.push(`<tr>${cells.map((c) => `<${th ? "th" : "td"}>${esc(c)}</${th ? "th" : "td"}>`).join("")}</tr>`); return;
+        table.push(`<tr${H(l)}>${cells.map((c) => `<${th ? "th" : "td"}>${esc(c)}</${th ? "th" : "td"}>`).join("")}</tr>`); return;
       }
       if (/^\s*-{3,}\s*$/.test(l) || /^-{3,}/.test(l.trim()) && /-{3,}$/.test(l.trim())) { flush(); out.push(l.replace(/-/g, "").trim() ? `<div class="hr"><span>${esc(l.replace(/-+/g, "").trim())}</span></div>` : '<div class="hr"></div>'); return; }
       const li = l.match(/^\s*(?:-|•)\s+(.*)$/);
-      if (li) { if (table) { out.push(`<table>${table.join("")}</table>`); table = null; } (list ||= []).push(`<li>${inline(li[1])}</li>`); return; }
+      if (li) { if (table) { out.push(`<table>${table.join("")}</table>`); table = null; } (list ||= []).push(`<li${H(l)}>${inline(li[1])}</li>`); return; }
       flush();
       const t = l.trim();
-      if (t.length < 90 && /[A-Z]/.test(t) && t === t.toUpperCase() && !/^\[/.test(t)) { out.push(`<h4>${esc(t)}</h4>`); return; }
-      out.push(`<p>${inline(t)}</p>`);
+      if (t.length < 90 && /[A-Z]/.test(t) && t === t.toUpperCase() && !/^\[/.test(t)) { out.push(`<h4${H(l)}>${esc(t)}</h4>`); return; }
+      out.push(`<p${H(l)}>${inline(t)}</p>`);
     });
     flush();
     return out.join("");
@@ -122,9 +124,9 @@
     if (kv && !/^https?$/i.test(kv[1])) h = `<b class="k">${kv[1]}:</b> ${kv[2]}`;
     return h;
   }
-  function docHTML(x, L, n) {
+  function docHTML(x, L, n, hl) {
     const k = docKind(x);
-    return `<article class="pp pp-${k}">${KIND_HEAD[k](x, L)}<h3 class="pp-t">${esc(x.label)}</h3><div class="pp-b">${bodyHTML(x.content)}</div><div class="pp-end">End of document · ${esc(L.caseFile.client)}</div></article>`;
+    return `<article class="pp pp-${k}">${KIND_HEAD[k](x, L)}<h3 class="pp-t">${esc(x.label)}</h3><div class="pp-b">${bodyHTML(x.content, hl)}</div><div class="pp-end">End of document · ${esc(L.caseFile.client)}</div></article>`;
   }
   function coverHTML(d, L, K) {
     const mno = (course().desk?.matters || {})[d.day] || "";
@@ -175,7 +177,7 @@
   }
   function fit(el, min, keep) {
     if (!el || !el.isConnected) return;
-    const at = keep && el._pz ? el._pz.at : 0;
+    const at = keep ? (el._pz ? el._pz.at : el._at0 || 0) : 0; el._at0 = 0;
     unpage(el);
     el.style.setProperty("--k", 1);
     if (!fitMode() || !el.clientHeight || !overflowing(el)) return;
@@ -218,7 +220,7 @@
   // turn a paged panel to the page holding an element (new feedback, an error message)
   function showIn(el, target) { const z = el && el._pz; if (z && target) z.go(z.pageOf(target)); }
   /* a document is paged: CSS columns one view wide, moved a page at a time; the type shrinks to one page when it can */
-  function pager(view, onPage) {
+  function pager(view, onPage, sizes) {
     const cols = view.querySelector(".pv-cols"); if (!cols) return;
     const gap = 40;
     const lay = () => {
@@ -227,53 +229,56 @@
       return Math.max(1, Math.round((cols.scrollWidth + gap) / (w + gap)));
     };
     let pages = 1;
-    const fsz = fitMode() ? [17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5] : [16];
+    const fsz = fitMode() ? sizes || [17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5] : [16];
     // the largest type that fits on one page; failing that, on two; failing that, 14px over as many pages as it takes
-    const sizes = {};
-    for (const f of fsz) { cols.style.fontSize = f + "px"; sizes[f] = pages = lay(); if (pages === 1) break; }
-    if (pages > 1 && fitMode()) { const two = fsz.find((f) => sizes[f] <= 2); cols.style.fontSize = (two || 14) + "px"; pages = lay(); }
+    const got = {};
+    for (const f of fsz) { cols.style.fontSize = f + "px"; got[f] = pages = lay(); if (pages === 1) break; }
+    if (pages > 1 && fitMode()) { const two = fsz.find((f) => got[f] <= 2); cols.style.fontSize = (two || 14) + "px"; pages = lay(); }
     if (!fitMode()) { cols.style.columnWidth = ""; cols.style.columnCount = ""; pages = 1; }
     let at = Math.min(+view.dataset.page || 0, pages - 1);
     const go = (p) => { at = Math.max(0, Math.min(pages - 1, p)); view.dataset.page = at; cols.scrollLeft = 0; cols.style.transform = pages > 1 ? `translateX(${-at * (cols.clientWidth + gap)}px)` : ""; onPage && onPage(at, pages); };
     view._go = go; go(at);
   }
 
-  /* ---------- the desk ---------- */
+  /* ---------- the lab ---------- */
   let K = null, cur = null, roT = null;
-  addEventListener("resize", () => { clearTimeout(roT); roT = setTimeout(() => { if (cur && document.getElementById("ipd")) refit(); else if (document.getElementById("ipdh")) fitHome(); }, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cur && document.getElementById("ipd")) refit(); });
+  const onLab = () => !!(cur && document.getElementById("labstage"));
+  addEventListener("resize", () => { clearTimeout(roT); roT = setTimeout(() => { if (onLab()) refit(); }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (onLab()) refit(); });
 
-  function shell(inner, d) {
-    K.app.innerHTML = `<section class="band ipd-band"><div class="wrap">${inner}${K.flowBar(d)}</div></section>`;
-  }
-  function matterHead(d, mid) {
-    const L = d.practiceLab, mno = (course().desk?.matters || {})[d.day] || "";
-    return `<div class="mh-f"><span class="mh-logo" aria-hidden="true">⚖</span><div><b>Raman IP Law Group</b><small>IP Desk · Matter ${esc(mno)}</small></div></div>
-      <div class="mh-c"><b title="${esc(L.caseFile.client)}">${esc(L.caseFile.client.replace(/\s*\(.*\)$/, ""))}</b><small title="${esc(L.caseFile.matter)}">${esc(L.caseFile.matter)}</small></div>${mid || ""}`;
-  }
+  const mnoOf = (d) => (course().desk?.matters || {})[d.day] || "";
+  const conv = (id) => (course().desk?.conventions || []).find((c) => c.id === id);
+  function shell(inner) { K.app.innerHTML = `<section class="band ipd-band lab-band"><div class="wrap">${inner}</div></section>`; }
 
-  /* ---------- 🏛 the LSH Academy lab frame: breadcrumb, the day's activities, the activity card (Brief | Desk) ----------
-     The left card lists the day's activities (✓ done, the one you're on, the rest numbered); the right card has the navy
-     header (title, SKILL ACTIVITY, Your Task, 💡 Tips, Brief | Desk) and either the Brief (Your Case, What to do, the desk's
-     apps) or the IP Desk itself. Which view shows is kept in memory only (MODE); nothing new is saved. */
-  const MODE = {};
+  // an activity's status for the sidebar and the lab home: Not started, In progress (an attempt under way), or its score
+  function actStatus(d, a) {
+    const p = K.dp(d.day), r = p.act[a.id], g = p.aig?.[a.id], run = MEM[a.id]?.run, n = a.tasks.length;
+    const got = run && run.v ? Object.keys(run.v).filter((j) => +j < n).length : 0;
+    if (got && got < n) return { cls: "ip", txt: `In progress · step ${got + 1} of ${n + 1}` };
+    if (r) return { cls: "dn", txt: `Score ${r.score}%${g?.score != null ? ` · Note ${g.score}%` : ""}` };
+    if (got) return { cls: "ip", txt: `In progress · step ${n + 1} of ${n + 1}` };
+    return { cls: "", txt: "Not started" };
+  }
   function sideHTML(d, k) {
-    const L = d.practiceLab, p = K.dp(d.day);
-    const kc = p.kc?.best;
-    return `<div class="ls-h">Day ${d.day}’s Activities</div><ol class="ls-l">${L.activities.map((a, i) => { const r = p.act[a.id], on = i + 1 === k;
-      return `<li><a class="ls-i ${on ? "on" : r ? "dn" : ""}" href="#day-${d.day}-lab-${i + 1}" ${on ? 'aria-current="step"' : ""} title="${esc(a.title)}"><span class="ls-n" aria-hidden="true">${r && !on ? "✓" : two(i + 1)}</span>${r && !on ? `<span class="lsr">Completed: </span>` : ""}<span class="ls-t">${esc(a.title)}${r ? `<small>Tasks ${r.score}%${p.aig?.[a.id]?.score != null ? ` · Note ${p.aig[a.id].score}%` : ""}</small>` : `<small>${a.minutes || 10} min · ${a.tasks.length} items</small>`}</span></a></li>`; }).join("")}
-      <li><a class="ls-i kc ${kc != null && kc >= K.PASS ? "dn" : ""}" href="#day-${d.day}-quiz"><span class="ls-n" aria-hidden="true">${kc != null && kc >= K.PASS ? "✓" : "✅"}</span><span class="ls-t">Knowledge Check<small>${kc != null ? `Best ${kc}%` : `20 questions · ${K.PASS}% to pass`}</small></span></a></li></ol>`;
+    const L = d.practiceLab, p = K.dp(d.day), kc = p.kc?.best, kcOk = kc != null && kc >= K.PASS;
+    const rows = L.activities.map((a, i) => { const s = actStatus(d, a), on = i + 1 === k;
+      return `<li><a class="ls-i ${on ? "on" : ""} ${s.cls}" href="#day-${d.day}-lab-${i + 1}" ${on ? 'aria-current="page"' : ""}><span class="ls-n" aria-hidden="true">${i + 1}</span><span class="ls-t"><b>${esc(a.title)}</b><small>${esc(s.txt)}</small></span></a></li>`; }).join("");
+    return `<div class="ls-h" id="lsh">Day ${d.day}’s activities</div><ol class="ls-l" aria-labelledby="lsh">${rows}
+      <li><a class="ls-i kc ${kcOk ? "dn" : ""}" href="#day-${d.day}-quiz"><span class="ls-n" aria-hidden="true">${kcOk ? "✓" : "?"}</span><span class="ls-t"><b>Knowledge Check</b><small>${kc != null ? `Best ${kc}%${kcOk ? " · passed" : ` · ${K.PASS}% to pass`}` : `Not started · ${K.PASS}% to pass`}</small></span></a></li></ol>
+      <a class="ls-all" href="#practice"><span aria-hidden="true">🧪</span> Every activity</a>`;
   }
-  function frame(d, k, o) {
-    const L = d.practiceLab, n = L.activities.length;
-    return `<div class="lab" id="lab" data-mode="${o.mode}">
-      <nav class="lab-crumb" aria-label="Breadcrumb"><a class="lab-back" href="#day-${d.day}">← Back to Day ${d.day}</a><span class="lc-t">Practice Lab · Day ${d.day}${k ? ` · Activity ${k} of ${n}` : ""} · <b>${esc(o.title)}</b></span></nav>
+  function drawSide() { const s = document.getElementById("labside"); if (s && cur) s.innerHTML = sideHTML(cur.d, cur.k); }
+  function frame(d, k, title) {
+    const n = d.practiceLab.activities.length, dot = '<i aria-hidden="true">·</i>';
+    return `<div class="lab" id="lab">
+      <nav class="lab-crumb" aria-label="Breadcrumb"><a class="lab-back" href="#practice">← Back to the Practice Lab</a>
+        <span class="lc-t"><a href="#practice">Practice Lab</a>${dot}${k ? `<a href="#day-${d.day}-lab">Day ${d.day}</a>${dot}<span>Activity ${k} of ${n}</span>` : `<span>Day ${d.day}</span>`}${dot}<b title="${esc(title)}">${esc(title)}</b></span>
+        <a class="lab-ret" href="#day-${d.day}">Return to Day ${d.day}</a></nav>
       <div class="lab-g">
         <aside class="lab-side" id="labside" aria-label="Day ${d.day}’s activities">${sideHTML(d, k)}</aside>
-        <section class="lab-card" aria-labelledby="labt">
-          <header class="lab-hd"><div class="lh-t"><div class="lh-r1"><h2 id="labt">${esc(o.title)}</h2><span class="sa-b">${o.badge}</span></div><small>${o.sub}</small></div>
-            <div class="lh-a">${o.toggle ? `<div class="lab-tog" role="tablist" aria-label="View"><button type="button" role="tab" data-mode="brief" aria-selected="${o.mode === "brief"}">📋 Brief</button><button type="button" role="tab" data-mode="desk" aria-selected="${o.mode === "desk"}">🖥 Desk</button></div>` : ""}<button type="button" class="btn tips" id="labtips" aria-haspopup="dialog">💡 Tips</button>${o.go || ""}</div></header>
-          <div class="lab-bd">${o.body}</div>
+        <section class="lab-stage" id="labstage" aria-labelledby="labt">
+          <header class="sg-hd"><span class="sg-l"><span class="sg-ac" aria-hidden="true"></span><a class="sg-x" href="#practice">← Practice Lab</a></span><h2 id="labt" title="${esc(title)}">${esc(title)}</h2><span class="sg-r"><a class="sg-x" href="#day-${d.day}">Day ${d.day} ↩</a><button type="button" class="btn tips sm" id="labtips" aria-haspopup="dialog">💡 Tips</button></span><div class="sg-ch" id="sgch"></div></header>
+          <div class="sg-b"><section class="cf ipd" id="labcf" aria-label="Case file"></section><section class="bw ipd" id="ipd" aria-label="App window"></section></div>
         </section>
       </div></div>`;
   }
@@ -286,8 +291,8 @@
     w.id = "labtip"; w.className = "rm lab-tipm";
     w.innerHTML = `<div class="rm-c" role="dialog" aria-modal="true" aria-labelledby="ltph"><div class="rm-h"><div><span class="rm-meta">💡 Tips · ${a ? esc(a.title) : "Practice Lab"}</span><h2 id="ltph">The desk manual</h2></div><button class="btn lt" type="button" id="ltpx">✕ Close</button></div>
       <div class="lt-b"><div class="lt-g"><div class="lt-c">${(rel.length ? rel : cv).map((c) => `<div class="lt-cv"><b>${esc(c.title)}</b><code>${esc(c.rule)}</code><p>${esc(c.detail)}</p><p class="lt-ex"><span>Example</span> <code>${esc(c.example)}</code></p></div>`).join("")}</div>
-        <div class="lt-s"><div class="lt-k">How the desk works</div><ul><li>Each assignment arrives in ✉️ Mail; every work item opens in the app where it really happens.</li><li>Typed entries are checked against the firm's desk manual; figures must be exact.</li><li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note: 3 attempts, latest counts.</li></ul>
-        ${a && a.slideRefs?.length ? `<div class="lt-k">Review the lesson</div><div class="lt-sl">${a.slideRefs.map((n) => `<a href="#day-${d.day}-s${n}">Slide ${n}</a>`).join("")}</div>` : ""}</div></div></div></div>`;
+        <div class="lt-s"><div class="lt-k">How the lab works</div><ul><li>The case file is on the left; the app the step happens in is on the right. Answer each step in YOUR MOVE, at the foot of the app's page.</li><li>The app's left menu opens any other app or site to look something up; Back to your move returns you.</li><li>Typed entries are checked against the firm's desk manual; figures must be exact. Your score is the share of steps right, latest attempt. The last step is your work note to ${esc(K.ATTY_SHORT)}: 3 attempts, latest counts.</li></ul>
+        ${a && a.slideRefs?.length ? `<div class="lt-k">Review the lesson</div><div class="lt-sl">${a.slideRefs.filter((n) => n <= d.slides.length).map((n) => `<a href="#day-${d.day}-s${n}">Slide ${n}</a>`).join("")}</div>` : ""}</div></div></div></div>`;
     document.body.appendChild(w);
     const close = () => { closeTips(); back?.focus?.(); };
     w.querySelector("#ltpx").onclick = close;
@@ -300,160 +305,292 @@
   function closeTips() { const w = document.getElementById("labtip"); if (w) { removeEventListener("keydown", w._key); w.remove(); } }
   addEventListener("hashchange", closeTips);
 
-  /* ---------- the Practice Lab home: the matter and its five assignments ---------- */
-  function home(d, kit) {
-    K = kit; cur = null;
-    const L = d.practiceLab, p = K.dp(d.day), lp = K.labPct(d), mno = (course().desk?.matters || {})[d.day] || "";
-    const nx = L.activities.findIndex((a) => !p.act[a.id]), go = nx < 0 ? 1 : nx + 1;
-    const body = `<div class="ipd ipd-home lb-home" id="ipdh"><div class="lb-hg">
-        <div class="lb-hc"><div class="lb ipd-fit"><div class="lb-case"><div class="lb-cb"><span aria-hidden="true">📁</span> Your Case</div><div class="lb-cx">
-          <p class="lb-cl"><b>${esc(L.caseFile.client)}</b><span class="mono-f">Matter ${esc(mno)}</span>${lp == null ? "" : K.chip(lp, "Lab " + lp + "%")}</p>
-          <p class="lb-mt">${esc(L.caseFile.matter)}</p>
-          <p class="lb-br">${esc(L.caseFile.summary)}</p></div></div></div></div>
-        <div class="lb-hc"><div class="lb ipd-fit"><div><div class="lb-k">Your role</div><p class="lb-p">${esc(L.role)}. ${esc(K.ATTY)} supervises the file and makes every legal call.</p></div>
-          <div><div class="lb-k">How the desk works</div><ul class="lb-ul">
-            <li>Each assignment arrives in ✉️ Mail. Every work item opens in the app where it really happens: 📄 Doc Hub, 🗒️ Case Notes, 📅 Calendar, ⏱️ Time & Billing, ✔️ Tasks, and the simulated 🔤 Mark Search, 🔎 Records Status and 💵 Fees sites.</li>
-            <li>Typed entries (file names, subject lines, notes, deadlines, time) are checked against the firm's desk manual; figures must be exact.</li>
-            <li>Your score is the share of work items right, latest attempt. Then reply to ${esc(K.ATTY_SHORT)} with your work note for the AI Grader: 3 attempts, latest counts.</li></ul></div>
-</div></div>
-      </div></div>`;
-    shell(frame(d, 0, { mode: "home", go: `<a class="btn pri lb-gob" href="#day-${d.day}-lab-${go}" title="${esc(L.activities[go - 1].title)}">${nx < 0 ? "Review" : p.act[L.activities[0].id] ? "Continue" : "Start"} Activity ${two(go)} →</a>`, title: L.title, badge: "Practice Lab", sub: `The matter · ${L.activities.length} assignments from ${esc(K.ATTY_SHORT)}`, body }), d);
-    K.app.querySelector("#labtips").onclick = () => openTips(d, null);
-    fitHome();
+  /* ---------- the case file: papers, tabs, highlights ---------- */
+  const exNum = (x, i) => x.label.match(/^Exhibit\s*([\w]+(?:\s*\(excerpt\))?)/i)?.[1] || String(i + 1);
+  const exName = (x) => x.label.replace(/^Exhibit\s*\S+\s*(\(excerpt\))?\s*-\s*/i, "");
+  const firstSentence = (s) => (String(s).match(/^.*?(?<!\b(?:Atty|Inc|No|Co|Mr|Ms|Mrs|Dr|Reg|Ser|U\.S|v|vs))[.!?](?=\s|$)/) || [String(s)])[0].trim();
+  const STOP = new Set(["only", "each", "must", "best", "this", "from", "with", "that", "does", "first", "next", "last", "what", "which", "select", "all"]);
+  // the lines a step is about: distinctive words and figures its prompt names (KESTRYL, USPTO, 03/09/2021 …) that appear
+  // on one to four lines of the papers. The prompt only: never the answer.
+  function hlFn() {
+    if (cur.home || cur.step >= tasks().length) return null;
+    const src = tasks()[cur.step].prompt, toks = new Set();
+    (src.match(/\b[A-Z][A-Z0-9&-]{3,}\b/g) || []).forEach((w) => { if (!STOP.has(w.toLowerCase())) toks.add(w.toLowerCase()); });
+    (src.match(/\b\d[\d,./-]{3,}\d\b/g) || []).forEach((w) => toks.add(w.toLowerCase()));
+    if (!toks.size) return null;
+    const lines = [cur.a.brief, ...(cur.a.exhibits || []).map((x) => x.content)].join("\n").split("\n").map((l) => l.toLowerCase());
+    const keep = [...toks].filter((t) => { const n = lines.filter((l) => l.includes(t)).length; return n >= 1 && n <= 4; });
+    if (!keep.length) return null;
+    return (line) => { const l = String(line).toLowerCase(); return keep.some((t) => l.includes(t)); };
   }
-  function fitHome() { document.querySelectorAll("#ipdh .ipd-fit").forEach((el) => fit(el, 0, true)); }
+  function assignHTML(hl) {
+    const { L, a } = cur;
+    return `<article class="pp pp-memo"><div class="pp-lh mm"><b>Raman IP Law Group</b><small>Assignment · from ${esc(K.ATTY)} · ${TODAY}</small></div><h3 class="pp-t">${esc(a.title)}</h3>
+      <div class="pp-b"><p><b class="k">Client:</b> ${esc(L.caseFile.client)}</p><p><b class="k">Matter No.:</b> ${esc(mnoOf(cur.d))}</p><div class="sp"></div>${bodyHTML(a.brief, hl)}<div class="sp"></div><p><b class="k">Steps:</b> ${a.tasks.length} in the apps, then your work note to ${esc(K.ATTY_SHORT)}.</p></div></article>`;
+  }
+  function papers() {
+    const { d, L } = cur, out = [];
+    if (cur.home) {
+      out.push({ id: "cover", t: "Cover sheet", h: coverHTML(d, L, K) });
+      const seen = new Set();
+      L.activities.forEach((a) => (a.exhibits || []).forEach((x, i) => { if (seen.has(x.label)) return; seen.add(x.label); out.push({ id: `${a.id}-${i}`, t: `Ex. ${exNum(x, i)}`, f: x.label, h: docHTML(x, L) }); }));
+      return out;
+    }
+    const hl = hlFn();
+    out.push({ id: "brief", t: "Assignment", f: `Assignment from ${K.ATTY}`, h: assignHTML(hl) });
+    (cur.a.exhibits || []).forEach((x, i) => out.push({ id: "x" + i, t: `Ex. ${exNum(x, i)}`, tn: exName(x), f: x.label, h: docHTML(x, L, i, hl) }));
+    out.push({ id: "cover", t: "Cover sheet", f: "Matter cover sheet", h: coverHTML(d, L, K) });
+    return out;
+  }
+  const CF_SIZES = [16, 15.5, 15, 14.5, 14, 13.5, 13];
+  function drawCase() {
+    const el = document.getElementById("labcf"); if (!el || !cur) return;
+    const ps = papers(), at = ps.some((x) => x.id === cur.cf) ? cur.cf : "all";
+    const shown = at === "all" ? ps : ps.filter((x) => x.id === at);
+    const what = cur.home ? `${cur.L.caseFile.client.replace(/\s*\(.*\)$/, "")} · Matter ${mnoOf(cur.d)}` : firstSentence(cur.a.brief);
+    el.innerHTML = `<div class="cf-h"><span aria-hidden="true">📁</span><b>Case file</b><span class="cf-w" title="${esc(cur.home ? cur.L.caseFile.matter : cur.a.brief)}">${esc(what)}</span></div>
+      <div class="cf-tabs" role="group" aria-label="Papers in the case file">${[{ id: "all", t: "All papers", f: "Every paper in the case file" }, ...ps].map((x) => `<button type="button" data-cf="${x.id}" aria-pressed="${x.id === at}" title="${esc(x.f || x.t)}">${esc(x.t)}${x.tn ? `<span class="tn"> · ${esc(x.tn)}</span>` : ""}</button>`).join("")}</div>
+      <div class="pv cf-pv" tabindex="0" role="document" aria-label="${esc(at === "all" ? "All papers" : shown[0].f || shown[0].t)}: the arrow keys turn pages"><div class="pv-clip"><div class="pv-cols">${shown.map((x) => x.h).join("")}</div></div></div>
+      <div class="pv-nav"><button type="button" class="btn lt sm" data-pv="-1" aria-label="Previous page">◀</button><span class="pv-n" aria-live="polite">Page 1 of 1</span><button type="button" class="btn lt sm" data-pv="1" aria-label="Next page">▶</button><span class="pv-fn"></span></div>`;
+    const v = el.querySelector(".pv"), n = el.querySelector(".pv-n"), fn = el.querySelector(".pv-fn");
+    const hls = el.querySelectorAll(".pv-cols .hl").length;
+    fn.textContent = hls ? `🖍 ${hls} line${hls > 1 ? "s" : ""} for this step` : at === "all" ? `${ps.length} papers` : "";
+    el.querySelector(".cf-tabs").onclick = (e) => { const b = e.target.closest("[data-cf]"); if (!b) return; cur.cf = b.dataset.cf; save(); drawCase(); el.querySelector(`[data-cf="${cur.cf}"]`)?.focus(); };
+    el.querySelector(".pv-nav").onclick = (e) => { const b = e.target.closest("[data-pv]"); if (b && !b.disabled && v._go) v._go(+v.dataset.page + +b.dataset.pv); };
+    v.onkeydown = (e) => { if (!v._go) return; if (e.key === "ArrowRight" || e.key === "PageDown") { v._go(+v.dataset.page + 1); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "PageUp") { v._go(+v.dataset.page - 1); e.preventDefault(); } };
+    v.dataset.page = 0;
+    v._pg = () => pager(v, (p, pages) => { n.textContent = `Page ${p + 1} of ${pages}`; el.querySelector('[data-pv="-1"]').disabled = p === 0; el.querySelector('[data-pv="1"]').disabled = p >= pages - 1; }, CF_SIZES);
+    v._pg();
+    // open on the page of the first highlighted line
+    const h1 = el.querySelector(".pv-cols .hl");
+    if (h1 && v._go && fitMode()) { const cols = el.querySelector(".pv-cols"), w = cols.clientWidth + 40; const left = h1.getBoundingClientRect().left - cols.getBoundingClientRect().left; v._go(Math.max(0, Math.floor((left + 2) / w))); }
+  }
 
-  /* ---------- a Skill Activity at the desk ---------- */
-  function activity(d, k, kit) {
-    K = kit;
-    const L = d.practiceLab, a = L.activities[k - 1];
-    const w = W(a.id), p = K.dp(d.day);
-    if (!w.run || w.run.n == null) w.run = { n: 1, v: {}, ans: {}, ord: {} };
-    const ms = mails(d, a, K);
-    if (!w.read.includes("assign")) { w.read.push("assign"); }
-    cur = { d, k, a, L, w, p, ms, app: w.view.app || "mail", task: w.view.task ?? null, mail: w.view.mail || "assign", doc: w.view.doc ?? 1, aigView: null, aigSig: null };
-    if (cur.task == null) cur.task = firstOpen();
-    persist();
-    const mode = MODE[a.id] || (Object.keys(w.run.v || {}).length || w.view.app ? "desk" : "brief");
-    shell(frame(d, k, { mode, toggle: true, title: a.title, badge: "Skill Activity", sub: `Your Task · from ${esc(K.ATTY_SHORT)} · ${a.minutes || 10} min · ${a.tasks.length} work items`,
-      body: `<div class="lab-brief" id="labbrief">${briefHTML()}</div><div class="ipd" id="ipd"><header class="ipd-mh" id="ipdmh"></header><div class="ipd-body"><nav class="ipd-rail" id="ipdrail" aria-label="Desk apps"></nav><section class="ipd-win" id="ipdwin"></section></div></div>` }), d);
-    const lab = K.app.querySelector("#lab");
-    lab.querySelector(".lab-tog").onclick = (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); };
-    lab.querySelector("#labtips").onclick = () => openTips(d, a);
-    lab.querySelector("#labbrief").onclick = (e) => { const b = e.target.closest("[data-go]"); if (!b) return; const g = b.dataset.go; setMode("desk"); if (g === "reply") openReply(); else if (/^\d+$/.test(g)) openTask(+g); else openApp(g); };
-    drawHead(); drawRail(); drawWin();
-    if (mode === "brief") requestAnimationFrame(() => fit(K.app.querySelector("#labbrief .lb"), 0, true));
-  }
-  function setMode(m) {
-    const lab = document.getElementById("lab"); if (!lab || !cur) return;
-    MODE[cur.a.id] = m; lab.dataset.mode = m;
-    lab.querySelectorAll(".lab-tog [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === m)));
-    if (m === "brief") { const b = document.getElementById("labbrief"); b.innerHTML = briefHTML(); fit(b.querySelector(".lb"), 0, true); }
-    else refit();
-  }
-  // the Brief: Your Case (the assignment, from the activity's brief) and What to do (its work items, in order)
-  function briefHTML() {
-    const { d, a, L, w } = cur, mno = (course().desk?.matters || {})[d.day] || "", used = usedApps(), sites = [...SITES, "copyright", "assign"].filter((x) => used.includes(x));
-    const steps = tasks().map((t, i) => { const v = w.run.v[i]; return `<li class="${v == null ? "" : v === 1 ? "ok" : "dn"}"><button type="button" data-go="${i}"><span class="n">${v == null ? i + 1 : "✓"}</span><span class="tx">${esc(t.prompt)}</span><em>${APPS[t.app].icon} ${esc(APPS[t.app].name)}</em></button></li>`; }).join("");
-    const app = (id) => `<button type="button" class="btn nv" data-go="${id}"><span aria-hidden="true">${APPS[id].icon}</span> ${esc(APPS[id].name)}</button>`;
-    return `<div class="lb ipd-fit">
-      <div class="lb-case"><div class="lb-cb"><span aria-hidden="true">📁</span> Your Case</div><div class="lb-cx"><p class="lb-cl"><b>${esc(L.caseFile.client)}</b><span class="mono-f">Matter ${esc(mno)}</span></p><p class="lb-br">${esc(a.brief)}</p></div></div>
-      <div class="lb-k">What to do</div>
-      <ol class="lb-st">${steps}<li class="${cur.p.aig?.[a.id]?.score != null ? "ok" : ""}"><button type="button" data-go="reply"><span class="n">${cur.p.aig?.[a.id]?.score != null ? "✓" : tasks().length + 1}</span><span class="tx">Reply to ${esc(K.ATTY_SHORT)} with your work note: what you checked, what you found and what needs her decision.</span><em>📝 Mail</em></button></li></ol>
-      <div class="lb-apps" role="group" aria-label="Open the IP Desk">${ALWAYS.map(app).join("")}${sites.map(app).join("")}</div>
-    </div>`;
-  }
+  /* ---------- the browser window ---------- */
+  const HOSTS = { marks: "marksearch.lsh-training.example/search", status: "ip-status.lsh-training.example/lookup", fees: "fees.lsh-training.example/schedules", copyright: "copyright-portal.lsh-training.example/application/draft", assign: "recordation.lsh-training.example/cover-sheet" };
+  const FIRM_PATH = { mail: "mail/inbox", phone: "phone/line-1", docs: "docs", notes: "case-notes", calendar: "calendar", time: "time", tasks: "tasks" };
+  const SITE_HEAD = () => ({
+    marks: { logo: "TM", name: "Federal Mark Search", tag: "Trademark register search · LSH training replica" },
+    status: { logo: "IP", name: "IP Records Status", tag: "Trademark, patent and copyright status · LSH training replica" },
+    fees: { logo: "$", name: "Official Fee Schedules", tag: `Course snapshot · as of ${course().fees?.asOf || ""}` },
+    copyright: { logo: "©", name: "Copyright Registration Portal", tag: "Application drafts · LSH training replica" },
+    assign: { logo: "PTO", name: "Assignment Recordation", tag: "Patent assignment cover sheets · LSH training replica" },
+  });
   const tasks = () => cur.a.tasks;
   const firstOpen = () => { const i = tasks().findIndex((_, j) => cur.w.run.v[j] == null); return i < 0 ? null : i; };
   const allDone = () => tasks().every((_, j) => cur.w.run.v[j] != null);
   const scoreNow = () => Math.round(100 * tasks().reduce((s, _, j) => s + (cur.w.run.v[j] || 0), 0) / tasks().length);
   const usedApps = () => [...new Set(tasks().map((t) => t.app))];
-
-  function drawHead() {
-    const { d, k, a, p, w } = cur, r = p.act[a.id], g = p.aig?.[a.id];
-    const chips = tasks().map((t, i) => { const v = w.run.v[i]; const cls = v == null ? "" : v === 1 ? "ok" : v > 0 ? "part" : "no";
-      return `<button type="button" class="wq ${cls} ${cur.task === i && cur.app === t.app ? "on" : ""}" data-t="${i}" title="Work item ${i + 1}: ${esc(APPS[t.app]?.name)}" aria-label="Work item ${i + 1} in ${esc(APPS[t.app]?.name)}${v == null ? ", open" : v === 1 ? ", right" : ", done"}"><span>${i + 1}</span>${APPS[t.app]?.icon || ""}</button>`; }).join("");
-    document.getElementById("ipdmh").innerHTML = matterHead(d, `<div class="mh-a"><small>Skill Activity ${two(k)} of ${two(cur.L.activities.length)}</small><b title="${esc(a.title)}">${esc(a.title)}</b></div>
-      <div class="mh-q" role="group" aria-label="Work queue"><small>Work queue</small><div>${chips}<button type="button" class="wq note ${cur.app === "mail" && cur.mail === "reply" ? "on" : ""}" data-reply="1" title="Reply to ${esc(K.ATTY_SHORT)} with your work note" aria-label="Work note to ${esc(K.ATTY_SHORT)}">📝</button></div></div>
-      <div class="mh-r">${allDone() ? K.chip(scoreNow(), "Tasks " + scoreNow() + "%") : r ? K.chip(r.score, "Last " + r.score + "%") : `<span class="pill">${a.minutes || 10} min</span>`}${g?.score != null ? K.chip(g.score, "Note " + g.score + "%") : ""}<a class="btn lt sm" href="#day-${d.day}-lab">All assignments</a></div>`);
-    document.getElementById("ipdmh").onclick = (e) => { const b = e.target.closest(".wq"); if (!b) return; if (b.dataset.reply) openReply(); else openTask(+b.dataset.t); };
-    const side = document.getElementById("labside"); if (side) side.innerHTML = sideHTML(d, k);
+  const stepApp = () => cur.home ? "mail" : cur.step < tasks().length ? tasks()[cur.step].app : "mail";
+  const curApp = () => cur.look || stepApp();
+  const atNote = () => !cur.home && !cur.look && cur.step >= tasks().length;
+  const url = (id) => HOSTS[id] ? `https://${HOSTS[id]}` : `https://ipdesk.raman-ip.lsh-training.example/${mnoOf(cur.d)}/${atNote() ? "mail/compose" : FIRM_PATH[id]}`;
+  function navHTML(id) {
+    const used = usedApps(), firm = [...ALWAYS, ...(used.includes("phone") ? ["phone"] : [])], sites = [...SITES, ...["copyright", "assign"].filter((x) => used.includes(x))], sa = stepApp();
+    const b = (x) => { const open = tasks().some((t, i) => t.app === x && cur.w.run.v[i] == null), here = x === sa;
+      return `<button type="button" class="bn ${x === id ? "on" : ""}" data-app="${x}" ${x === id ? 'aria-current="page"' : ""} aria-label="${esc(APPS[x].name)}${here ? ", your move is here" : open ? ", has open steps" : ""}" title="${esc(APPS[x].name)}"><span class="ic" aria-hidden="true">${APPS[x].icon}</span><span class="nm">${esc(APPS[x].name)}</span>${here ? '<i class="bd mv" aria-hidden="true"></i>' : open ? '<i class="bd" aria-hidden="true"></i>' : ""}</button>`; };
+    return `<span class="bn-g">IP Desk</span>${firm.map(b).join("")}<span class="bn-g">Sites</span>${sites.map(b).join("")}`;
   }
-  function unread() { return cur.ms.filter((m) => !cur.w.read.includes(m.id)).length; }
-  function drawRail() {
-    const used = usedApps(), list = [...ALWAYS, ...(used.includes("phone") ? ["phone"] : [])], sites = [...SITES, ...["copyright", "assign"].filter((x) => used.includes(x))];
-    const btn = (id) => { const A = APPS[id], open = tasks().filter((t, i) => t.app === id && cur.w.run.v[i] == null).length, badge = id === "mail" ? unread() : 0;
-      return `<button type="button" class="rl ${cur.app === id ? "on" : ""}" data-app="${id}" ${cur.app === id ? 'aria-current="page"' : ""} aria-label="${esc(A.name)}${badge ? `, ${badge} unread` : ""}${open ? `, ${open} work item${open > 1 ? "s" : ""}` : ""}"><span class="ic" aria-hidden="true">${A.icon}</span><span class="nm">${esc(A.name)}</span>${badge ? `<span class="bd">${badge}</span>` : open ? `<span class="bd wk">${open}</span>` : ""}</button>`; };
-    const rail = document.getElementById("ipdrail");
-    rail.innerHTML = `<div class="rl-g">Matter</div>${list.map(btn).join("")}<div class="rl-g">Sites · simulated</div>${sites.map(btn).join("")}`;
-    rail.onclick = (e) => { const b = e.target.closest(".rl"); if (!b) return; openApp(b.dataset.app); };
-  }
-  function save() { cur.w.view = { app: cur.app, task: cur.task, mail: cur.mail, doc: cur.doc }; persist(); }
-  function openApp(id) { cur.app = id; if (id !== "mail" && cur.mail === "reply") cur.mail = "assign"; const t = tasks().findIndex((x, i) => x.app === id && cur.w.run.v[i] == null); const any = tasks().findIndex((x) => x.app === id); cur.task = t >= 0 ? t : any >= 0 ? any : cur.task; save(); drawHead(); drawRail(); drawWin(); }
-  function openTask(i) { cur.task = i; cur.app = tasks()[i].app; if (cur.mail === "reply") cur.mail = "assign"; save(); drawHead(); drawRail(); drawWin(); }
-  function openReply() { cur.app = "mail"; cur.mail = "reply"; save(); drawHead(); drawRail(); drawWin(); }
-
-  const winTitle = (id) => {
-    const { L, a } = cur, sn = shortName(L);
-    return { mail: cur.mail === "reply" ? `RE: ${sn} - ${a.title}` : `Inbox · ${sn} matter`, phone: "Front desk · line 1", docs: `${sn} · Doc Hub`, notes: `${sn} · Case Notes`, calendar: `${sn} · Calendar (docket)`, time: `${sn} · Time & Billing`, tasks: `${sn} · Work list`,
-      marks: "Federal Mark Search · simulated register", status: "IP Records Status · simulated", fees: "Official fee schedules · course snapshot", copyright: "Copyright Registration Portal · simulated", assign: "Assignment Recordation · simulated" }[id];
-  };
   function drawWin() {
-    const id = cur.app, A = APPS[id], win = document.getElementById("ipdwin");
-    const reply = id === "mail" && cur.mail === "reply", wide = reply || !tasks().some((t) => t.app === id);
-    win.className = `ipd-win app-${id}${wide ? " wide" : ""}`;
-    win.setAttribute("aria-label", `${A.name} window`);
-    win.innerHTML = `<div class="aw-bar"><span class="aw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="aw-app"><b aria-hidden="true">${A.icon}</b>${esc(A.site || A.name)}</span><span class="aw-title">${esc(winTitle(id))}</span>${A.site ? '<span class="aw-sim">SIMULATED · fictional records</span>' : ""}</div>
-      <div class="aw-main"><div class="aw-pane" id="ipdpane"></div>${wide ? "" : `<aside class="aw-work" id="ipdwork" aria-label="${esc(A.work)}"></aside>`}</div>`;
-    (PANES[id] || (() => {}))(document.getElementById("ipdpane"));
-    if (!wide) drawWork();
+    const el = document.getElementById("ipd"); if (!el || !cur) return;
+    const id = curApp(), A = APPS[id], site = !!HOSTS[id], note = atNote();
+    el.className = `bw ipd app-${id} ${site ? "site" : "firm"}${note ? " wnote" : ""}${cur.home ? " home" : ""}`;
+    el.setAttribute("aria-label", `${A.site || A.name} window`);
+    const h = site ? SITE_HEAD()[id] : { logo: "⚖", name: "Raman IP Law Group", tag: `IP Desk · ${note ? "Mail · reply" : A.name} · Matter ${mnoOf(cur.d)}` };
+    el.innerHTML = `<div class="bw-bar"><span class="aw-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="bw-url" title="${esc(url(id))}"><span aria-hidden="true">🔒</span><span class="u">${esc(url(id))}</span></div></div>
+      <div class="bw-sim" role="note"><span aria-hidden="true">🧪</span> ${site ? "Training simulation · Not a real government website · Nothing you enter is sent anywhere" : "LSH IP Desk · training matter system · Fictional client file · Nothing you enter leaves this page"}</div>
+      <header class="bw-sh"><span class="bw-logo" aria-hidden="true">${h.logo}</span><span class="bw-sn"><b>${esc(h.name)}</b><small>${esc(h.tag)}</small></span><span class="bw-acct"><span aria-hidden="true">👤</span> ${site ? "Training account" : "You · legal assistant"}</span></header>
+      <div class="bw-main">${cur.home ? "" : `<nav class="bw-nav" id="ipdrail" aria-label="Apps and sites">${navHTML(id)}</nav>`}<div class="bw-page"><div class="aw-pane" id="ipdpane"><div class="aw-in"></div></div><section class="ym" id="ym" aria-label="Your move"></section></div></div>`;
+    const rail = el.querySelector("#ipdrail"); if (rail) rail.onclick = (e) => { const b = e.target.closest(".bn"); if (b) openApp(b.dataset.app); };
+    const pane = el.querySelector("#ipdpane");
+    if (!note) { if (!cur.home) peekBar(pane, id); (cur.home ? PANES.home : PANES[id] || (() => {}))(pane.querySelector(".aw-in")); }
+    drawMove();
     refit();
   }
   function refit() {
-    const lab = document.getElementById("lab");
-    if (lab && lab.dataset.mode === "brief") { fit(lab.querySelector("#labbrief .lb"), 0, true); return; }
-    const pane = document.getElementById("ipdpane");
-    if (!pane) return;
-    pane.querySelectorAll(".pv").forEach((v) => v._pg && v._pg());
-    pane.querySelectorAll(".ipd-fit").forEach((el) => fit(el, 0, true));
-    const wk = document.getElementById("ipdwork"); if (wk) fit(wk.querySelector(".wk-b"), 0, true);
-    const aig = document.getElementById("aig"); if (aig) fit(aig.closest(".cm-b"), 0, true);
+    if (!onLab()) return;
+    const v = document.querySelector("#labcf .pv"); if (v && v._pg) v._pg();
+    navFit(); layWin();
+  }
+  function navFit() { const nav = document.getElementById("ipdrail"); if (!nav) return; nav.classList.remove("two"); if (fitMode() && overflowing(nav)) nav.classList.add("two"); }
+  // YOUR MOVE takes the room it needs. The app's page keeps the rest; when that would be too small to use, the page shows
+  // a one-line bar instead (Show the page folds YOUR MOVE down to its header, ▴ Show brings it back). Each part then fits
+  // its box: the type eases a little, then the rest is paged.
+  const PANE_MIN = 140, PEEK = 44;
+  function layWin() {
+    const page = document.querySelector("#ipd .bw-page"); if (!page) return;
+    const ym = page.querySelector("#ym"), pane = page.querySelector("#ipdpane"), b = ym && ym.querySelector(".ym-b");
+    // a paged page (CSS columns, column-fill:auto) squeezed to no height while YOUR MOVE is measured would lay out
+    // thousands of columns: unpage it first, keeping its page for the refit below
+    pane.querySelectorAll(".ipd-fit").forEach((x) => { if (x._pz) { x._at0 = x._pz.at; unpage(x); } });
+    ym.style.height = ""; pane.classList.remove("peek");
+    if (b) { unpage(b); b.style.setProperty("--k", 1); }
+    if (fitMode() && b && !ym.classList.contains("min") && !ym.classList.contains("wnote")) {
+      const H = page.clientHeight, nat = ym.offsetHeight - b.clientHeight + b.scrollHeight;
+      if (nat > H - PANE_MIN && !cur.home) { pane.classList.add("peek"); ym.style.height = Math.max(60, H - PEEK) + "px"; }
+      else ym.style.height = Math.max(60, Math.min(nat, H - PANE_MIN)) + "px";
+    }
+    if (pane && !pane.classList.contains("peek")) {
+      pane.querySelectorAll(".ipd-fit").forEach((x) => fit(x, 0, true));
+      // a page that still does not fit its strip (a long mail list, a pager with no room) folds to its bar too
+      if (fitMode() && b && !cur.home && !ym.classList.contains("min") && !ym.classList.contains("wnote") && (overflowing(pane) || [...pane.querySelectorAll(".aw-in>*, .aw-in .pz-nav, .aw-in .ipd-fit, .aw-in .ml-l")].some((x) => x.getBoundingClientRect().bottom > pane.getBoundingClientRect().bottom + 1))) {
+        pane.classList.add("peek"); ym.style.height = Math.max(60, page.clientHeight - PEEK) + "px";
+      }
+    }
+    if (b) fit(b, 0, true);
+    const cm = ym && ym.querySelector(".cm-b"); if (cm) fit(cm, 0, true);
+  }
+  function peekBar(pane, id) {
+    const pk = document.createElement("div");
+    pk.className = "pk";
+    pk.innerHTML = `<span><span aria-hidden="true">${APPS[id].icon}</span> ${esc(APPS[id].site || APPS[id].name)} page</span><button type="button" class="btn lt sm">⤢ Show the page</button>`;
+    pk.querySelector("button").onclick = () => { cur.ymMin = true; drawMove(); layWin(); document.querySelector("#ym .ym-x")?.focus(); };
+    pane.prepend(pk);
+  }
+  function save() { if (cur.home) { MEM._home ||= {}; MEM._home[cur.d.day] = cur.cf; persist(); return; } Object.assign(cur.w.view, { step: cur.step, look: cur.look, mail: cur.mail, cf: cur.cf }); persist(); }
+  function openApp(id) {
+    // the app already open, folded to its one-line bar: show its page (YOUR MOVE folds to its header)
+    if (id === curApp() && document.querySelector("#ipdpane.peek")) { cur.ymMin = true; drawMove(); layWin(); return; }
+    cur.look = id === stepApp() && cur.step < tasks().length ? null : id; if (cur.mail === "reply") cur.mail = "assign"; save(); drawWin(); }
+  function setStep(j) {
+    const n = tasks().length; j = Math.max(0, Math.min(n, +j || 0));
+    cur.step = j; cur.look = null; cur.ymMin = false;
+    const t = tasks()[j], m = t && t.prompt.match(/\bExhibit\s*(\d+)/i);
+    if (m) { const xi = (cur.a.exhibits || []).findIndex((x) => new RegExp(`^Exhibit\\s*${m[1]}\\b`, "i").test(x.label)); if (xi >= 0) cur.cf = "x" + xi; }
+    save(); drawChips(); drawCase(); drawWin();
+  }
+  const fmtPts = (x) => Number.isInteger(x) ? String(x) : x.toFixed(1);
+  function drawChips() {
+    const el = document.getElementById("sgch"); if (!el || !cur) return;
+    const sc = `<span class="sgc-s"><span aria-hidden="true">🎯</span> Scenario 1 of 1 <i class="sdot on" aria-hidden="true"></i></span>`;
+    if (cur.home) {
+      const L = cur.L, p = K.dp(cur.d.day), done = L.activities.filter((a) => p.act[a.id]).length, lp = K.labPct(cur.d);
+      el.innerHTML = `<span class="sgc">${sc}<span class="sgc-d" aria-hidden="true"></span><span>${L.activities.length} activities · ${done} done</span></span><span class="sgc">Lab score: <b>${lp ?? 0}%</b></span>`;
+      return;
+    }
+    const n = tasks().length, M = n + 1, s = cur.step, g = cur.p.aig?.[cur.a.id];
+    const dots = [...Array(M)].map((_, j) => { const v = j < n ? cur.w.run.v[j] : g?.score != null ? 1 : null, c = v == null ? "" : v === 1 ? "ok" : v > 0 ? "pt" : "no";
+      return `<button type="button" class="sd ${c} ${j === s ? "on" : ""}" data-step="${j}" aria-label="Step ${j + 1}${j === n ? ", work note" : ""}${v == null ? "" : j === n ? ", graded" : v === 1 ? ", right" : ", answered"}" ${j === s ? 'aria-current="step"' : ""}></button>`; }).join("");
+    const pts = tasks().reduce((a, _, j) => a + (cur.w.run.v[j] || 0), 0);
+    el.innerHTML = `<span class="sgc">${sc}<span class="sgc-d" aria-hidden="true"></span><button type="button" class="sa" data-step="${s - 1}" ${s === 0 ? "disabled" : ""} aria-label="Previous step">‹</button><span class="sgc-n">Step ${s + 1} of ${M}</span><span class="sds" role="group" aria-label="Steps">${dots}</span><button type="button" class="sa" data-step="${s + 1}" ${s >= n ? "disabled" : ""} aria-label="Next step">›</button></span><span class="sgc">Score so far: <b>${fmtPts(pts)} / ${n}</b></span>`;
+    el.onclick = (e) => { const b = e.target.closest("[data-step]"); if (b && !b.disabled) setStep(+b.dataset.step); };
   }
 
-  /* ---------- panes ---------- */
+  /* ---------- YOUR MOVE: the step's question and its answer controls, at the foot of the app's page ---------- */
+  function drawMove() {
+    const el = document.getElementById("ym"); if (!el) return;
+    if (cur.home) return homeMove(el);
+    const n = tasks().length, sa = stepApp();
+    el.className = "ym";
+    if (cur.look && (cur.look !== sa || cur.step >= n)) {
+      el.classList.add("min", "away");
+      el.innerHTML = `<div class="ym-h"><span class="ym-k">Your move</span><span class="ym-t">Step ${cur.step + 1} of ${n + 1}${cur.step >= n ? ", the work note," : ""} is in ${APPS[sa].icon} ${esc(APPS[sa].name)}</span><button type="button" class="btn pri sm" id="ymback">← Back to your move</button></div>`;
+      el.querySelector("#ymback").onclick = () => { cur.look = null; cur.ymMin = false; save(); drawWin(); document.querySelector("#ym .ym-q, #ym #aigta")?.focus?.(); };
+      return;
+    }
+    if (cur.step >= n) return noteMove(el);
+    const i = cur.step, t = tasks()[i], v = cur.w.run.v[i], done = v != null;
+    if (cur.ymMin) el.classList.add("min");
+    el.innerHTML = `<div class="ym-h"><span class="ym-k">Your move</span><span class="ym-t" title="${esc(t.prompt)}">${cur.ymMin ? esc(t.prompt) : `Step ${i + 1} of ${n + 1} · ${KIND[t.type]}`}</span><button type="button" class="ym-x" aria-expanded="${!cur.ymMin}" aria-controls="wkb">${cur.ymMin ? "▴ Show" : "▾ Hide"}</button></div>
+      <div class="ym-b wk-b" id="wkb"><p class="ym-q" id="wkp${i}" tabindex="-1">${esc(t.prompt)}</p>${widget(t, i, done)}<div class="wk-fb" aria-live="polite">${done ? feedback(t, i) : ""}</div></div>
+      <div class="ym-f wk-f">${done ? nextBtn(i) : t.type === "mc" ? `<span class="ym-hint pk1" id="wkmsg" role="status">Choose the answer you would give.</span>` : `<button type="button" class="btn pri" id="wkgo">✓ Check my answer</button><span class="ym-hint" id="wkmsg" role="status"></span>`}</div>`;
+    el.querySelector(".ym-x").onclick = () => { cur.ymMin = !cur.ymMin; drawMove(); layWin(); el.querySelector(".ym-x").focus(); };
+    wireWidget(el, t, i, done);
+    const go = el.querySelector("#wkgo"); if (go) go.onclick = () => complete(t, i, el);
+    el.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => complete(t, i, el, [+b.dataset.pick]));
+    wireNext(el);
+  }
+  function wireNext(el) {
+    el.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => setStep(+b.dataset.step));
+    el.querySelectorAll("[data-next]").forEach((b) => b.onclick = () => { if (b.dataset.next === "retry") retry(); });
+  }
+  function nextStep(i) { const n = tasks().length; for (let j = i + 1; j < n; j++) if (cur.w.run.v[j] == null) return j; const f = firstOpen(); return f == null ? n : f; }
+  function nextBtn(i) {
+    const nx = nextStep(i), n = tasks().length;
+    return `<button type="button" class="btn pri" data-step="${nx}">${nx < n ? `Next step <span class="xl">· ${APPS[tasks()[nx].app].icon} ${esc(APPS[tasks()[nx].app].name)}</span> →` : "Write your work note →"}</button>`;
+  }
+  function summaryHTML() {
+    const sc = scoreNow(), { d, k, L } = cur;
+    const nx = k < L.activities.length ? `<a class="btn lt sm" href="#day-${d.day}-lab-${k + 1}">Next activity →</a>` : `<a class="btn lt sm" href="#day-${d.day}-quiz">Knowledge Check →</a>`;
+    return `<div class="wk-sum"><span class="chip ${K.tint(sc)}">${sc}%</span><span class="xl">Steps done · saved to your Scorecard.</span><button type="button" class="btn lt sm" data-next="retry">↻ Retry activity</button>${nx}</div>`;
+  }
+  function noteMove(el) {
+    const n = tasks().length, open = tasks().filter((_, j) => cur.w.run.v[j] == null).length;
+    el.className = "ym wnote";
+    el.innerHTML = `<div class="ym-h"><span class="ym-k">Your move</span><span class="ym-t">Step ${n + 1} of ${n + 1} · Reply to ${esc(K.ATTY_SHORT)} with your work note</span>${allDone() ? "" : `<span class="ym-hint">${open} open</span><button type="button" class="btn lt sm" data-step="${firstOpen()}" title="${open} step${open > 1 ? "s" : ""} still open: finish them first for the best note">Go to step ${firstOpen() + 1} →</button>`}</div>
+      ${allDone() ? `<div class="ym-s">${summaryHTML()}</div>` : ""}
+      <div class="ym-c" id="ymc"></div>`;
+    composeReply(el.querySelector("#ymc"));
+    wireNext(el);
+  }
+
+  /* ---------- the Practice Lab home: the matter's case file and the inbox of assignments ---------- */
+  function homeMove(el) {
+    const { d, L } = cur, p = K.dp(d.day), nx = L.activities.findIndex((a) => !p.act[a.id]), go = nx < 0 ? 1 : nx + 1, a = L.activities[go - 1];
+    el.className = "ym";
+    el.innerHTML = `<div class="ym-h"><span class="ym-k">Your move</span><span class="ym-t">${nx < 0 ? "Every assignment is done: review one, or take the Knowledge Check" : nx === 0 && !Object.keys(p.act).length ? "Open your first assignment" : "Open your next assignment"}</span></div>
+      <div class="ym-b wk-b" id="wkb"><div class="ym-go"><a class="btn pri" href="#day-${d.day}-lab-${go}" title="${esc(a.title)}">${nx < 0 ? "Review" : nx === 0 && !Object.keys(p.act).length ? "Start" : "Continue with"} Activity ${two(go)} →</a>${nx < 0 ? `<a class="btn lt" href="#day-${d.day}-quiz">✅ Knowledge Check →</a>` : `<span class="ym-hint">${esc(a.title)}</span>`}</div></div>`;
+  }
   const PANES = {};
+  PANES.home = (el) => {
+    const { d, L } = cur;
+    el.innerHTML = `<div class="hin ipd-fit"><div class="hin-h"><b>✉️ Inbox</b><span>${L.activities.length} assignments · ${esc(K.ATTY)}</span></div>
+      <ol class="hin-l">${L.activities.map((a, i) => { const s = actStatus(d, a); return `<li><a class="hin-i ${s.cls}" href="#day-${d.day}-lab-${i + 1}"><span class="n">${two(i + 1)}</span><span class="tx"><b>${esc(a.title)}</b><small>${a.minutes || 10} min · ${a.tasks.length + 1} steps · ${[...new Set(a.tasks.map((t) => APPS[t.app].icon))].join(" ")}</small></span><span class="st">${esc(s.txt.replace(/^In progress · /, "In progress "))}</span></a></li>`; }).join("")}</ol></div>`;
+  };
+  function home(d, kit) {
+    K = kit;
+    const L = d.practiceLab;
+    cur = { home: true, d, k: 0, L, cf: (MEM._home || {})[d.day] || "all" };
+    shell(frame(d, 0, L.title));
+    K.app.querySelector("#labtips").onclick = () => openTips(d, null);
+    drawChips(); drawCase(); drawWin();
+  }
+
+  /* ---------- a Skill Activity ---------- */
+  function activity(d, k, kit) {
+    K = kit;
+    const L = d.practiceLab, a = L.activities[k - 1];
+    const w = W(a.id), p = K.dp(d.day);
+    if (!w.run || w.run.n == null) w.run = { n: 1, v: {}, ans: {}, ord: {} };
+    if (!w.read.includes("assign")) w.read.push("assign");
+    const n = a.tasks.length, vw = w.view;
+    cur = { d, k, a, L, w, p, ms: mails(d, a, K), mail: vw.mail && vw.mail !== "reply" ? vw.mail : "assign", cf: vw.cf || "all", look: vw.look && APPS[vw.look] ? vw.look : null, ymMin: false, aigView: null, aigSig: null };
+    const st = vw.step ?? vw.task;
+    cur.step = st != null && +st >= 0 && +st <= n ? +st : (firstOpen() ?? n);
+    if (cur.look === stepApp()) cur.look = null;
+    persist();
+    shell(frame(d, k, a.title));
+    K.app.querySelector("#labtips").onclick = () => openTips(d, a);
+    drawChips(); drawCase(); drawWin();
+  }
+
+  /* ---------- panes: the apps' own pages ---------- */
   PANES.mail = (el) => {
-    if (cur.mail === "reply") return composeReply(el);
     const m = cur.ms.find((x) => x.id === cur.mail) || cur.ms[0];
-    if (!cur.w.read.includes(m.id)) { cur.w.read.push(m.id); persist(); setTimeout(drawRail, 0); }
-    el.innerHTML = `<div class="ml"><div class="ml-l" role="list" aria-label="Messages">${cur.ms.map((x) => `<button type="button" role="listitem" class="ml-i ${x.id === m.id ? "on" : ""} ${cur.w.read.includes(x.id) ? "" : "un"}" data-m="${x.id}"><span class="ml-f">${cur.w.read.includes(x.id) ? "" : '<i class="dot" aria-label="unread"></i>'}${esc(who(x.from))}</span><span class="ml-s">${esc(x.subject)}</span><span class="ml-d">${esc(x.date)}${x.atts?.length ? " · 📎" : ""}</span></button>`).join("")}</div>
+    if (!cur.w.read.includes(m.id)) { cur.w.read.push(m.id); persist(); }
+    const n = tasks().length, fo = firstOpen();
+    el.innerHTML = `<div class="ml"><div class="ml-l" role="list" aria-label="Messages">${cur.ms.map((x) => `<button type="button" role="listitem" class="ml-i ${x.id === m.id ? "on" : ""} ${cur.w.read.includes(x.id) ? "" : "un"}" data-m="${x.id}" aria-current="${x.id === m.id}"><span class="ml-f">${cur.w.read.includes(x.id) ? "" : '<i class="dot" aria-label="unread"></i>'}${esc(who(x.from))}</span><span class="ml-s">${esc(x.subject)}</span><span class="ml-d">${esc(x.date)}${x.atts?.length ? " · 📎" : ""}</span></button>`).join("")}</div>
       <div class="ml-rw"><div class="ml-r ipd-fit"><div class="ml-h"><h3>${esc(m.subject)}</h3><div><b>From</b> ${esc(m.from)}</div>${m.to ? `<div><b>To</b> ${esc(m.to)}</div>` : ""}${m.cc ? `<div><b>Cc</b> ${esc(m.cc)}</div>` : ""}<div><b>Date</b> ${esc(m.date)}</div></div>
         <div class="ml-body">${esc(m.body).replace(/\n/g, "<br>")}</div>
-        ${m.atts?.length ? `<div class="ml-at">${m.atts.map((i) => `<button type="button" class="att" data-doc="${i + 1}">📎 ${esc(exLabel(cur.a.exhibits[i], i))}<small>${esc(cur.a.exhibits[i].label.replace(/^Exhibit\s*\S+\s*(\(excerpt\))?\s*-\s*/i, ""))}</small></button>`).join("")}</div>` : ""}
-        ${m.assign ? `<div class="ml-act"><button type="button" class="btn pri" id="mlreply">↩ Reply with your work note</button><span>${allDone() ? "" : `${tasks().filter((_, i) => cur.w.run.v[i] == null).length} work item(s) still open in your work queue.`}</span>${allDone() ? summaryHTML() : `<button type="button" class="btn lt sm" data-next="${firstOpen()}">Start item ${firstOpen() + 1}: ${APPS[tasks()[firstOpen()].app].icon} ${esc(APPS[tasks()[firstOpen()].app].name)} →</button>`}</div>` : ""}</div></div></div>`;
-    el.querySelector(".ml-l").onclick = (e) => { const b = e.target.closest(".ml-i"); if (!b) return; cur.mail = b.dataset.m; save(); drawRail(); PANES.mail(el); refit(); };
-    el.querySelectorAll(".att").forEach((b) => b.onclick = () => { cur.doc = +b.dataset.doc; openApp("docs"); });
-    const rb = el.querySelector("#mlreply"); if (rb) rb.onclick = openReply;
-    el.querySelectorAll("[data-next]").forEach((b) => b.onclick = () => { const n = b.dataset.next; if (n === "reply") openReply(); else if (n === "retry") retry(); else openTask(+n); });
+        ${m.atts?.length ? `<div class="ml-at">${m.atts.map((i) => `<button type="button" class="att" data-cf="x${i}">📎 ${esc(exLabel(cur.a.exhibits[i], i))}<small>${esc(exName(cur.a.exhibits[i]))} · opens in the case file</small></button>`).join("")}</div>` : ""}
+        ${m.assign ? `<div class="ml-act"><button type="button" class="btn pri sm" data-step="${n}">↩ Reply with your work note</button>${fo == null ? "" : `<button type="button" class="btn lt sm" data-step="${fo}">Go to step ${fo + 1} →</button>`}</div>` : ""}</div></div></div>`;
+    el.querySelector(".ml-l").onclick = (e) => { const b = e.target.closest(".ml-i"); if (!b) return; cur.mail = b.dataset.m; save(); PANES.mail(el); layWin(); };
+    el.querySelectorAll(".att").forEach((b) => b.onclick = () => { cur.cf = b.dataset.cf; save(); drawCase(); document.querySelector("#labcf .pv")?.focus(); });
+    el.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => setStep(+b.dataset.step));
   };
   PANES.phone = (el) => {
     el.innerHTML = `<div class="ph ipd-fit"><div class="ph-card"><span class="ph-ic" aria-hidden="true">📞</span><div><b>Incoming call · line 1</b><small>${TODAY} · Raman IP Law Group front desk</small></div><span class="ph-live">● On the line</span></div>
       <div class="ph-rule"><b>Before you say anything</b><ul><li>Confirm who is calling and whether they are the client.</li><li>No legal advice, and no client information to anyone who is not the client.</li><li>Take a full message for ${esc(K.ATTY_SHORT)}: name, number, what they want, when.</li></ul></div>
-      <div class="ph-log"><b>Call log</b><div>${TODAY} · Line 1 · caller in the work item → message for ${esc(K.ATTY_SHORT)}</div></div></div>`;
+      <div class="ph-log"><b>Call log</b><div>${TODAY} · Line 1 · the caller in YOUR MOVE → message for ${esc(K.ATTY_SHORT)}</div></div></div>`;
   };
+  const KIND_NAME = { uspto: "Office record", contract: "Agreement", form: "Intake form", docket: "Docket sheet", letter: "Correspondence", memo: "Memo" };
   PANES.docs = (el) => {
-    const ex = cur.a.exhibits || [];
-    const docs = [{ t: "Cover sheet", h: coverHTML(cur.d, cur.L, K) }, ...ex.map((x, i) => ({ t: exLabel(x, i), h: docHTML(x, cur.L, i) })), { t: "Desk manual", h: manualHTML() }];
-    const at = Math.min(cur.doc ?? 1, docs.length - 1);
-    el.innerHTML = `<div class="dh"><div class="dh-tabs" role="tablist" aria-label="Documents">${docs.map((x, i) => `<button type="button" role="tab" aria-selected="${i === at}" class="${i === at ? "on" : ""}" data-i="${i}">${i === 0 ? "🗂 " : i === docs.length - 1 ? "📘 " : "📄 "}${esc(x.t)}</button>`).join("")}</div>
-      <div class="pv" tabindex="0" role="document" aria-label="${esc(docs[at].t)}, use the arrow keys to turn pages"><div class="pv-clip"><div class="pv-cols">${docs[at].h}</div></div></div>
-      <div class="pv-nav"><button type="button" class="btn lt sm" id="pvp" aria-label="Previous page">◀</button><span id="pvn" aria-live="polite">Page 1 of 1</span><button type="button" class="btn lt sm" id="pvx" aria-label="Next page">▶</button><span class="pv-fn">${at > 0 && at < docs.length - 1 ? "Saved in the Doc Hub" : at === 0 ? "Matter cover sheet" : "Firm conventions"}</span></div></div>`;
-    el.querySelector(".dh-tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; cur.doc = +b.dataset.i; save(); PANES.docs(el); refit(); };
-    const v = el.querySelector(".pv"), n = el.querySelector("#pvn");
-    v._pg = () => pager(v, (p, ps) => { n.textContent = `Page ${p + 1} of ${ps}`; el.querySelector("#pvp").disabled = p === 0; el.querySelector("#pvx").disabled = p >= ps - 1; });
-    el.querySelector("#pvp").onclick = () => v._go && v._go(+v.dataset.page - 1);
-    el.querySelector("#pvx").onclick = () => v._go && v._go(+v.dataset.page + 1);
-    v.onkeydown = (e) => { if (e.key === "ArrowRight" || e.key === "PageDown") { v._go(+v.dataset.page + 1); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "PageUp") { v._go(+v.dataset.page - 1); e.preventDefault(); } };
+    const ex = cur.a.exhibits || [], mno = mnoOf(cur.d), c = conv("docs");
+    const rows = [{ id: "brief", n: `Assignment from ${K.ATTY_SHORT}: ${cur.a.title}`, k: "E-mail", dt: TODAY }, ...ex.map((x, i) => ({ id: "x" + i, n: x.label, k: KIND_NAME[docKind(x)], dt: "12/02/2026" })), { id: "cover", n: "Matter cover sheet", k: "Cover sheet", dt: "12/02/2026" }];
+    el.innerHTML = `<div class="dhl ipd-fit"><div class="cn-h"><b>📁 ${esc(shortName(cur.L))} · <span class="mono-f">${esc(mno)}</span></b><span>${rows.length} documents</span></div>
+      <table class="st-t dh-t"><thead><tr><th>Document</th><th>Type</th><th class="m">Saved</th></tr></thead><tbody>${rows.map((r) => `<tr class="${cur.cf === r.id ? "on" : ""}"><td><button type="button" class="dh-o" data-cf="${r.id}" aria-pressed="${cur.cf === r.id}">📄 ${esc(r.n)}</button></td><td>${esc(r.k)}</td><td class="m mono-f">${esc(r.dt)}</td></tr>`).join("")}</tbody></table>
+      ${c ? `<div class="cn-rule"><b>File naming</b> <code>${esc(c.rule)}</code> · a document opens in the case file at left.</div>` : ""}</div>`;
+    el.querySelectorAll(".dh-o").forEach((b) => b.onclick = () => { cur.cf = b.dataset.cf; save(); drawCase(); PANES.docs(el); layWin(); });
   };
   PANES.notes = (el) => {
     const seed = [{ text: `12/02/2026 - Matter opened; exhibits saved to the Doc Hub - Assistant to work the file 12/03 - (PR)`, by: "PR" }];
@@ -487,10 +624,11 @@
       <div class="cn-rule"><b>Billing rule</b> 0.1 hr = 6 minutes, rounded up: 1–6 min 0.1 · 7–12 min 0.2 · 13–18 min 0.3. Narratives in the past tense, no legal conclusions.</div></div>`;
   };
   PANES.tasks = (el) => {
-    el.innerHTML = `<div class="tl ipd-fit"><div class="tl-h"><b>✔️ My Day · ${esc(shortName(cur.L))} matter</b><span>${tasks().filter((_, i) => cur.w.run.v[i] != null).length} of ${tasks().length} done</span></div>
-      <ul>${tasks().map((t, i) => { const v = cur.w.run.v[i]; return `<li class="${v != null ? "done" : ""}"><button type="button" data-t="${i}"><span class="bx" aria-hidden="true">${v != null ? "✓" : ""}</span><span class="tx">${APPS[t.app].icon} ${esc(t.prompt.length > 96 ? t.prompt.slice(0, 94) + "…" : t.prompt)}</span><span class="ap">${esc(APPS[t.app].name)}</span></button></li>`; }).join("")}
-      <li class="${cur.p.aig?.[cur.a.id]?.score != null ? "done" : ""}"><button type="button" data-reply="1"><span class="bx" aria-hidden="true">${cur.p.aig?.[cur.a.id]?.score != null ? "✓" : ""}</span><span class="tx">📝 Reply to ${esc(K.ATTY_SHORT)} with the work note</span><span class="ap">Mail</span></button></li></ul></div>`;
-    el.querySelector("ul").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.reply) openReply(); else openTask(+b.dataset.t); };
+    const n = tasks().length, g = cur.p.aig?.[cur.a.id]?.score != null;
+    el.innerHTML = `<div class="tl ipd-fit"><div class="tl-h"><b>✔️ My Day · ${esc(shortName(cur.L))} matter</b><span>${tasks().filter((_, i) => cur.w.run.v[i] != null).length} of ${n} done</span></div>
+      <ul>${tasks().map((t, i) => { const v = cur.w.run.v[i]; return `<li class="${v != null ? "done" : ""} ${i === cur.step ? "on" : ""}"><button type="button" data-step="${i}"><span class="bx" aria-hidden="true">${v != null ? "✓" : ""}</span><span class="tx">${APPS[t.app].icon} ${esc(t.prompt.length > 96 ? t.prompt.slice(0, 94) + "…" : t.prompt)}</span><span class="ap">Step ${i + 1}</span></button></li>`; }).join("")}
+      <li class="${g ? "done" : ""} ${cur.step === n ? "on" : ""}"><button type="button" data-step="${n}"><span class="bx" aria-hidden="true">${g ? "✓" : ""}</span><span class="tx">📝 Reply to ${esc(K.ATTY_SHORT)} with the work note</span><span class="ap">Step ${n + 1}</span></button></li></ul></div>`;
+    el.querySelector("ul").onclick = (e) => { const b = e.target.closest("[data-step]"); if (b) setStep(+b.dataset.step); };
   };
   const allTm = () => course().days.flatMap((d) => (d.trademarkRecords || []).map((r) => ({ ...r, day: d.day })));
   const lev = (a, b) => { const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) dp[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return dp[m][n]; };
@@ -554,44 +692,18 @@
       <p class="st-note">${esc(A.note)} Nothing is recorded until ${esc(K.ATTY_SHORT)} reviews and approves the cover sheet.</p></div>`;
   };
 
-  /* ---------- the work panel: the current app's work item ---------- */
-  function drawWork() {
-    const box = document.getElementById("ipdwork"); if (!box) return;
-    const id = cur.app, mine = tasks().map((t, i) => [t, i]).filter(([t]) => t.app === id);
-    let i = cur.task != null && tasks()[cur.task]?.app === id ? cur.task : mine.length ? (mine.find(([, j]) => cur.w.run.v[j] == null) || mine[0])[1] : null;
-    if (i == null) { box.innerHTML = `<div class="wk-h"><b>${APPS[id].icon} ${esc(APPS[id].work)}</b></div><div class="wk-b">${queueHTML()}</div>`; wireQueue(box); return; }
-    cur.task = i; save();
-    const t = tasks()[i], v = cur.w.run.v[i], done = v != null;
-    box.innerHTML = `<div class="wk-h"><b>${APPS[id].icon} ${esc(APPS[id].work)}</b>${mine.length > 1 ? `<span class="wk-n">${mine.map(([, j]) => `<button type="button" class="${j === i ? "on" : ""} ${cur.w.run.v[j] != null ? "dn" : ""}" data-t="${j}" aria-label="Work item ${j + 1}">${j + 1}</button>`).join("")}</span>` : ""}<span class="wk-c">Item ${i + 1} of ${tasks().length} · ${KIND[t.type]}</span></div>
-      <div class="wk-b" id="wkb"><div class="wk-p" id="wkp${i}">${esc(t.prompt)}</div>${widget(t, i, done)}<div class="wk-fb" aria-live="polite">${done ? feedback(t, i) : ""}</div></div>
-      <div class="wk-f">${done ? nextBtn(i) : `<button type="button" class="btn pri" id="wkgo">✓ Complete item ${i + 1}</button><span id="wkmsg" role="status"></span>`}</div>`;
-    box.querySelectorAll(".wk-n button").forEach((b) => b.onclick = () => openTask(+b.dataset.t));
-    wireWidget(box, t, i, done);
-    const go = box.querySelector("#wkgo"); if (go) go.onclick = () => complete(t, i, box);
-    box.querySelectorAll("[data-next]").forEach((b) => b.onclick = () => { const n = b.dataset.next; if (n === "reply") openReply(); else if (n === "retry") retry(); else openTask(+n); });
-  }
-  function queueHTML() {
-    return `<p class="wk-q">No work item in this app. Your work queue:</p><ol class="wk-ql">${tasks().map((t, i) => { const v = cur.w.run.v[i]; return `<li><button type="button" data-t="${i}" class="${v == null ? "" : v === 1 ? "ok" : "no"}">${APPS[t.app].icon} <b>${esc(APPS[t.app].name)}</b> · ${esc(t.prompt.slice(0, 70))}${t.prompt.length > 70 ? "…" : ""}<span>${v == null ? "open" : Math.round(v * 100) + "%"}</span></button></li>`; }).join("")}</ol>${allDone() ? summaryHTML() : ""}`;
-  }
-  function wireQueue(box) { box.querySelectorAll(".wk-ql button").forEach((b) => b.onclick = () => openTask(+b.dataset.t)); box.querySelectorAll("[data-next]").forEach((b) => b.onclick = () => { const n = b.dataset.next; if (n === "reply") openReply(); else if (n === "retry") retry(); }); }
-  function summaryHTML() {
-    const sc = scoreNow(), { d, k, L } = cur;
-    const nx = k < L.activities.length ? `<a class="btn lt sm" href="#day-${d.day}-lab-${k + 1}">Next<span class="xl"> assignment</span> →</a>` : `<a class="btn lt sm" href="#day-${d.day}-quiz">Knowledge Check →</a>`;
-    return `<div class="wk-sum"><span class="chip ${K.tint(sc)}">${sc}%</span><span class="xl">Work queue done · saved to your Scorecard.</span><button type="button" class="btn pri sm" data-next="reply">📝 Reply<span class="xl"> to ${esc(K.ATTY_SHORT)}</span></button><button type="button" class="btn lt sm" data-next="retry">↻ Retry<span class="xl"> activity</span></button>${nx}</div>`;
-  }
-  function nextBtn(i) {
-    const nxt = tasks().findIndex((_, j) => cur.w.run.v[j] == null);
-    if (nxt >= 0) return `<button type="button" class="btn pri" data-next="${nxt}">Next work item: ${APPS[tasks()[nxt].app].icon} ${esc(APPS[tasks()[nxt].app].name)} →</button>`;
-    return summaryHTML();
-  }
-
   // ---- widgets
   function seedShuffle(n, seed) { let o = [...Array(n).keys()], tries = 0; const sh = (s) => { const a = o.slice(); for (let i = a.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }; let r; do { r = sh(seed + tries++); } while (r.every((v, i) => v === i) && tries < 9); return r; }
   function widget(t, i, done) {
     const a = cur.w.run.ans[i];
-    if (t.type === "mc" || t.type === "multi") {
-      const ans = t.type === "multi" ? t.answer : [t.answer], picked = Array.isArray(a) ? a : a != null ? [a] : [];
-      return `<div class="wk-o" role="${t.type === "mc" ? "radiogroup" : "group"}" aria-labelledby="wkp${i}">${t.options.map((o, j) => `<label class="wo ${done ? (ans.includes(j) ? "right" : picked.includes(j) ? "wrong" : "") : ""}"><input type="${t.type === "mc" ? "radio" : "checkbox"}" name="wk${i}" value="${j}" ${picked.includes(j) ? "checked" : ""} ${done ? "disabled" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+    if (t.type === "mc") {   // one click answers: full-width outlined choices, as in the sibling LSH labs
+      const picked = a != null ? [].concat(a) : [];
+      return `<div class="wk-o" role="group" aria-labelledby="wkp${i}">${t.options.map((o, j) => { const r = done && j === t.answer, w = done && !r && picked.includes(j);
+        return `<button type="button" class="wo ch ${r ? "right" : w ? "wrong" : ""}" data-pick="${j}" ${done ? "disabled" : ""} aria-pressed="${picked.includes(j)}">${r ? '<span class="mk" aria-label="Right answer">✓</span>' : w ? '<span class="mk" aria-label="Your answer">✗</span>' : ""}<span>${esc(o)}</span></button>`; }).join("")}</div>`;
+    }
+    if (t.type === "multi") {
+      const ans = t.answer, picked = Array.isArray(a) ? a : a != null ? [a] : [];
+      return `<div class="wk-o" role="group" aria-labelledby="wkp${i}">${t.options.map((o, j) => `<label class="wo ${done ? (ans.includes(j) ? "right" : picked.includes(j) ? "wrong" : "") : ""}"><input type="${t.type === "mc" ? "radio" : "checkbox"}" name="wk${i}" value="${j}" ${picked.includes(j) ? "checked" : ""} ${done ? "disabled" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
     }
     if (t.type === "order") {
       const ord = (cur.w.run.ord[i] ||= seedShuffle(t.items.length, 97 + i * 13 + cur.k));
@@ -612,7 +724,7 @@
   function wireWidget(box, t, i, done) {
     if (done) return;
     const run = cur.w.run;
-    if (t.type === "mc" || t.type === "multi") box.querySelectorAll(".wk-o input").forEach((x) => x.onchange = () => { const p = [...box.querySelectorAll(".wk-o input:checked")].map((y) => +y.value); run.ans[i] = t.type === "mc" ? p[0] : p; persist(); });
+    if (t.type === "multi") box.querySelectorAll(".wk-o input").forEach((x) => x.onchange = () => { run.ans[i] = [...box.querySelectorAll(".wk-o input:checked")].map((y) => +y.value); persist(); });
     if (t.type === "order") box.querySelector(".wk-ord").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const up = b.dataset.u != null, a = +(up ? b.dataset.u : b.dataset.d), j = up ? a - 1 : a + 1, o = run.ord[i]; [o[a], o[j]] = [o[j], o[a]]; persist();
       const wb = box.querySelector(".wk-ord"); wb.outerHTML = widget(t, i, false); wireWidget(box, t, i, false); box.querySelector(`.wk-ord [data-${up ? "u" : "d"}="${j}"]:not([disabled])`)?.focus() || box.querySelector(`.wk-ord [data-${up ? "d" : "u"}="${j}"]`)?.focus(); };
     let tm;
@@ -623,13 +735,13 @@
   function feedback(t, i) {
     const v = cur.w.run.v[i];
     const head = v === 1 ? "Correct." : t.type === "order" ? `${Math.round(v * 100)}% in the right place.` : t.type === "fields" && v > 0 ? `${Math.round(v * t.fields.length)} of ${t.fields.length} entries right.` : "Not quite.";
-    return `<div class="fb ${v === 1 ? "ok" : "no"}"><b>${head}</b> ${esc(t.explanation)}${t.slideRef ? ` <a href="#day-${cur.d.day}-s${t.slideRef}">Review slide ${t.slideRef}</a>` : ""}</div>`;
+    return `<div class="fb ${v === 1 ? "ok" : "no"}"><b>${head}</b> ${esc(t.explanation)}${t.slideRef && t.slideRef <= cur.d.slides.length ? ` <a href="#day-${cur.d.day}-s${t.slideRef}">Review slide ${t.slideRef}</a>` : ""}</div>`;
   }
-  function complete(t, i, box) {
+  function complete(t, i, box, pick) {
     const run = cur.w.run, msg = box.querySelector("#wkmsg");
     let v;
     if (t.type === "mc" || t.type === "multi") {
-      const p = [...box.querySelectorAll(".wk-o input:checked")].map((y) => +y.value);
+      const p = pick || [...box.querySelectorAll(".wk-o input:checked")].map((y) => +y.value);
       if (!p.length) { msg.textContent = "Choose an answer first."; return; }
       run.ans[i] = t.type === "mc" ? p[0] : p;
       const ans = t.type === "multi" ? t.answer : [t.answer];
@@ -657,24 +769,28 @@
       cur.p.act[cur.a.id] = { score: scoreNow(), attempts: (r?.attempts || 0) + 1, at: new Date().toISOString() };
       run.saved = true; K.save();
     }
-    persist(); drawHead(); drawRail(); PANES[cur.app] && ["notes", "calendar", "time", "tasks"].includes(cur.app) && PANES[cur.app](document.getElementById("ipdpane")); drawWork(); refit();
+    persist(); drawSide(); drawChips();
+    const id = curApp(), pane = document.getElementById("ipdpane");
+    if (pane && ["notes", "calendar", "time", "tasks"].includes(id)) PANES[id](pane.querySelector(".aw-in"));
+    const rail = document.getElementById("ipdrail"); if (rail) rail.innerHTML = navHTML(id);
+    drawMove(); refit();
     const wb = document.getElementById("wkb"); showIn(wb, wb && wb.querySelector(".wk-fb"));
-    document.querySelector("#ipdwork [data-next]")?.focus();
+    document.querySelector("#ym .ym-f [data-step]")?.focus();
   }
   function retry() {
     const w = cur.w; w.run = { n: (w.run?.n || 1) + 1, v: {}, ans: {}, ord: {} };
     w.docket = w.docket.filter((x) => x.task == null); w.notes = []; w.time = [];
-    cur.task = 0; cur.app = tasks()[0].app; save(); drawHead(); drawRail(); drawWin();
+    drawSide(); setStep(0);
   }
 
   /* ---------- the reply to Atty. Raman: the AI Grader's work note (index.html drawGrader, unchanged) ---------- */
   function composeReply(el) {
     const { a, L } = cur;
-    el.innerHTML = `<div class="cm"><div class="cm-h"><div><b>To</b> ${esc(K.ATTY)}</div><div><b>Subject</b> RE: ${esc(shortName(L))} - ${esc(a.title)}</div>
-        <div class="cm-tabs" role="tablist" aria-label="Work note views"><button type="button" role="tab" data-v="draft">✍️ Draft</button><button type="button" role="tab" data-v="result">📊 Grader feedback</button><button type="button" role="tab" data-v="key">🔑 Answer key</button><button type="button" class="cm-back" data-v="inbox">← Inbox</button></div></div>
+    el.innerHTML = `<div class="cm"><div class="cm-h"><div class="cm-to" title="To ${esc(K.ATTY)} · RE: ${esc(shortName(L))} - ${esc(a.title)}"><b>To</b> ${esc(K.ATTY)} <b class="cm-s">Subject</b> RE: ${esc(shortName(L))} - ${esc(a.title)}</div>
+        <div class="cm-tabs" role="tablist" aria-label="Work note views"><button type="button" role="tab" data-v="draft">✍️ Draft</button><button type="button" role="tab" data-v="result">📊 <span class="xl">Grader </span>Feedback</button><button type="button" role="tab" data-v="key">🔑 <span class="xl">Answer </span>Key</button></div></div>
       <div class="cm-b"><div class="aig" id="aig"></div></div></div>`;
     const aig = el.querySelector("#aig");
-    el.querySelector(".cm-tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; if (b.dataset.v === "inbox") { cur.mail = "assign"; save(); drawHead(); drawWin(); return; } cur.aigView = b.dataset.v; tabAig(aig); };
+    el.querySelector(".cm-tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; cur.aigView = b.dataset.v; tabAig(aig); };
     new MutationObserver(() => tabAig(aig)).observe(aig, { childList: true });
     K.drawGrader(cur.d, a);
     tabAig(aig);
@@ -683,14 +799,15 @@
     if (!aig || !aig.isConnected) return;
     const has = { draft: true, result: !!aig.querySelector(".aig-r, :scope > .fb"), key: !!aig.querySelector(".key") };
     const r = cur.p.aig?.[cur.a.id] || {}, sig = `${r.tries || 0}|${r.score ?? ""}|${!!aig.querySelector(":scope > .fb")}|${!!r.pending}`;
-    if (cur.aigSig !== null && sig !== cur.aigSig && has.result) cur.aigView = "result";
+    const changed = cur.aigSig !== null && sig !== cur.aigSig;
+    if (changed && has.result) cur.aigView = "result";
     if (cur.aigSig === null && has.result && (r.done || (r.tries || 0) >= 3)) cur.aigView = "result";
     cur.aigSig = sig;
-    let v = cur.aigView && has[cur.aigView] ? cur.aigView : "draft";
+    const v = cur.aigView && has[cur.aigView] ? cur.aigView : "draft";
     aig.dataset.view = v;
     document.querySelectorAll(".cm-tabs [data-v]").forEach((b) => { const k = b.dataset.v; if (k === "inbox") return; b.disabled = !has[k]; b.classList.toggle("on", k === v); b.setAttribute("aria-selected", String(k === v)); });
-    drawHead();
-    requestAnimationFrame(() => fit(aig.closest(".cm-b"), 0, true));
+    if (changed) { drawChips(); drawSide(); }
+    requestAnimationFrame(() => { const cm = aig.closest(".cm-b"); if (cm) fit(cm, 0, true); });
   }
 
   window.IPDesk = { home, activity, tidy, fieldOk };

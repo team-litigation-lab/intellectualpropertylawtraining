@@ -155,7 +155,7 @@
 .ipd .pp-lh small{display:block;font-size:.85em;font-weight:700;color:#5A5F76}
 .ipd .pp-lh.us{border-bottom-color:#1D3D6B}.ipd .pp-lh.us b{color:#1D3D6B;text-transform:uppercase;font-size:.98em}
 .ipd .pp-seal{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:#1D3D6B;color:#F5C451;font-size:1em;flex:none}
-.ipd .pp-lh.lt{border-bottom:1px solid #9aa0b4}.ipd .pp-lh.ct{border-bottom:2px double #4A4F66}.ipd .pp-lh.fm,.ipd .pp-lh.dk{border-bottom-color:var(--orange)}
+.ipd .pp-lh.lt{border-bottom:1px solid #9aa0b4}.ipd .pp-lh.ct{border-bottom:2px double #4A4F66}.ipd .pp-lh.fm,.ipd .pp-lh.dkt{border-bottom-color:var(--orange)}
 .ipd .pp-t{font-size:1.06em;font-weight:900;color:var(--kick);margin:0 0 6px;break-after:avoid}
 .ipd .pp-b p{margin:0 0 .18em;font-weight:500}
 .ipd .pp-b h4{margin:.35em 0 .15em;font-size:.92em;font-weight:900;letter-spacing:.06em;color:var(--navy-deep);break-after:avoid}
@@ -357,3 +357,9 @@
 @media(min-width:1001px) and (max-width:1250px) and (min-height:480px){.ipd .wk-n~.wk-c{display:none}.ipd .wk-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ipd .wk-n{flex:none}.ipd .wk-f .xl{display:none}.ipd .wk-f .wk-sum{gap:6px}}
 /* lesson content in League Spartan: the matter's documents, e-mails and work items; the desk chrome stays in Plus Jakarta Sans */
 .ipd .pp,.ipd .pp *,.ipd .ml-body,.ipd .ml-h h3,.ipd .wk-p,.ipd .wo,.ipd .wk-ord li,.ipd .wk-fb .fb,.ipd .hm-m p,.ipd .hm-m h2,.ipd .hm-how ul,.ipd .st-res p,.ipd .cn-i p,.ipd .aig p{font-family:var(--fl)}
+
+/* inside the Practice Lab's browser window (css/lsh-academy.css, VIEW 4): the mail list sits above the message */
+.ipd.bw .ml{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+.ipd.bw .ml-l{flex-direction:row;flex-wrap:wrap;gap:5px}
+.ipd.bw .ml-i{flex:0 1 180px;padding:4px 9px}
+.ipd.bw .ml-i .ml-s{display:none}
