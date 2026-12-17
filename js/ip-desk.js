@@ -245,6 +245,8 @@
   const onLab = () => !!(cur && document.getElementById("labstage"));
   addEventListener("resize", () => { clearTimeout(roT); roT = setTimeout(() => { if (onLab()) refit(); }, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (onLab()) refit(); });
+  // a face that starts loading after the lab is drawn (the papers' type) changes how many pages they take: lay them out again
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { clearTimeout(roT); roT = setTimeout(() => { if (onLab()) refit(); }, 60); });
 
   const mnoOf = (d) => (course().desk?.matters || {})[d.day] || "";
   const conv = (id) => (course().desk?.conventions || []).find((c) => c.id === id);
