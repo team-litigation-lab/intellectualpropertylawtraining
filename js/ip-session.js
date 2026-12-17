@@ -176,7 +176,6 @@
     // js/portal-gate.js covers the page while a Portal sign-in settles: the page is drawn, so the cover comes off
     setTimeout(() => { [].forEach.call(document.documentElement.children, (el) => { if (el.tagName === "DIV" && el.style.zIndex === "2147483000") el.remove(); }); }, 150);
   }
-  async function hasWorker() { try { const r = await fetch("/api/auth/status", { method: "POST" }); return r.ok && /json/.test(r.headers.get("content-type") || ""); } catch (e) { return false; } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 
   window.IPSession = { api, kvGet, kvSet, saved, push, navHtml, loadTrainee, PORTAL_HOME, get signedIn() { return !!(state.traineeId && state.authToken); } };
