@@ -221,13 +221,6 @@ button.row{width:100%;text-align:left;font:inherit}
 .opt.wrong{border-color:var(--r);background:var(--rf)}
 .fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--tile);font-size:15px;color:var(--ink)}
 .fb.ok{background:var(--gf)}.fb.no{background:var(--rf)}
-.ordl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.ordl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:#fff;color:var(--ink);font-size:16px}
-.ordl li .ix{font-weight:800;color:var(--orange-deep);min-width:18px}
-.ordl li .mv{display:flex;gap:4px}
-.ordl li .mv button{border:1px solid var(--line);background:var(--tile);color:#0F172A;border-radius:8px;width:44px;height:44px;font-size:17px}
-.ordl li.right{border-color:var(--g);background:var(--gf)}.ordl li.wrong{border-color:var(--r);background:var(--rf)}
-.ordl li small{display:block;color:var(--ink-soft);font-size:13px}
 textarea{width:100%;min-height:130px;font:16px/1.5 var(--ff);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .rub label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:15px;color:var(--ink)}
 .rub input{accent-color:var(--g);width:18px;height:18px;margin-top:3px;flex:none}
@@ -455,7 +448,7 @@ body.has-fnav .foot{padding-top:10px;padding-bottom:6px}
 @media(max-width:700px){.adm{padding:14px}.adm-hd{grid-template-columns:minmax(0,1fr)}.adm-hd .pills{justify-content:flex-start}.adm-sub{gap:16px;flex-wrap:nowrap;overflow-x:auto}.adm-sub a{white-space:nowrap}}
 @media(max-width:1250px){.daygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.statband,.systems{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:auto minmax(0,1fr)}.hero .seal{display:none}.hero .act{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:900px){.lc-body,.lc-body.r{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.daygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.secs{max-height:none}nav.days{margin-left:0;width:100%;justify-content:flex-start}}
-@media(max-width:600px){nav.days{overflow-x:auto;flex-wrap:nowrap}.hero,.lc-h{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:12px}.hero .logo{width:110px}.lc-h .logo,.lc-h .seal{display:none}.lc-b,.col,.wp{padding-left:14px;padding-right:14px}.lc-tabs{flex-wrap:nowrap;overflow-x:auto}.daygrid,.statband,.systems{grid-template-columns:minmax(0,1fr)}.tools{padding:16px}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border-bottom:0;padding-bottom:0}.ordl li{grid-template-columns:auto minmax(0,1fr)}.ordl li .mv{grid-column:1/-1;justify-content:flex-end}.ba{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.days{overflow-x:auto;flex-wrap:nowrap}.hero,.lc-h{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:12px}.hero .logo{width:110px}.lc-h .logo,.lc-h .seal{display:none}.lc-b,.col,.wp{padding-left:14px;padding-right:14px}.lc-tabs{flex-wrap:nowrap;overflow-x:auto}.daygrid,.statband,.systems{grid-template-columns:minmax(0,1fr)}.tools{padding:16px}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border-bottom:0;padding-bottom:0}.ba{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dcard{transition:none}}
 /* BIG AND BOLD: the IP course reads larger and heavier than the base LSH sheet */
 body{font-weight:600;font-size:17.5px}
@@ -1434,15 +1427,6 @@ function notes(d) {
 const ref = (d, n) => n ? ` <a href="#day-${d}-s${n}">Review slide ${n}</a>` : '';
 const optList = (name, q, multi) => q.options.map((o, i) => `<label class="opt" data-i="${i}"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${i}"><span>${esc(o)}</span></label>`).join('');
 function shuffle(a, seed) { a = a.slice(); let s = seed || (Date.now() % 2147483646) + 1; for (let i = a.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function orderWidget(box, items, seed) {
-  let ord = items.map((_, i) => i); let tries = 0;
-  do { ord = shuffle(ord, seed + tries++); } while (ord.every((v, i) => v === i) && tries < 9);
-  const ul = box.querySelector('.ordl');
-  const draw = focus => { ul.innerHTML = ord.map((k, pos) => `<li data-k="${k}"><span class="ix">${pos + 1}</span><span>${esc(items[k])}</span><span class="mv"><button type="button" data-u="${pos}" aria-label="Move up" ${pos === 0 ? 'disabled' : ''}>&#8593;</button><button type="button" data-d="${pos}" aria-label="Move down" ${pos === ord.length - 1 ? 'disabled' : ''}>&#8595;</button></span></li>`).join(''); if (focus) ul.querySelector(focus)?.focus(); };
-  ul.onclick = e => { const b = e.target.closest('button'); if (!b || ul.dataset.done) return; const up = b.dataset.u != null; const i = +(up ? b.dataset.u : b.dataset.d), j = up ? i - 1 : i + 1; [ord[i], ord[j]] = [ord[j], ord[i]]; draw(`[data-${up ? 'u' : 'd'}="${j}"]:not([disabled])`); };
-  draw();
-  return () => { ul.dataset.done = 1; let right = 0; ul.querySelectorAll('li').forEach((li, pos) => { const ok = +li.dataset.k === pos; if (ok) right++; li.classList.add(ok ? 'right' : 'wrong'); if (!ok) li.children[1].insertAdjacentHTML('beforeend', `<small>Belongs in position ${+li.dataset.k + 1}</small>`); li.querySelectorAll('button').forEach(b => b.disabled = true); }); return right / items.length; };
-}
 function gradeChoice(box, q, multi) {
   const picked = [...box.querySelectorAll('input:checked')].map(i => +i.value);
   const ans = multi ? q.answer : [q.answer];
