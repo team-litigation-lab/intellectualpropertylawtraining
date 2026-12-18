@@ -72,7 +72,6 @@ nav.days a{flex:none;color:#fff;text-decoration:none;padding:8px 15px;border-rad
 nav.days a:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
 nav.days a[aria-current=page]{background:var(--gold);border-color:#e0a43a;color:var(--navy-deep);font-weight:700;box-shadow:0 4px 14px -6px rgba(245,196,81,.8)}
 nav.days a.portal{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);font-weight:700}
-nav.days a .lk{width:12px;height:12px;opacity:.75}
 
 /* hero panel (dashboard banner) */
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 30px;background:var(--hero);box-shadow:0 18px 40px -22px rgba(20,24,48,.65);color:#fff;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:22px;align-items:center}
@@ -846,7 +845,6 @@ const two = n => String(n).padStart(2, '0');
 const img = (d, n) => D.find(x => x.day === d)?.slideUrls?.[n - 1] || `assets/slides/day${d}/${n}.webp`;
 const PASS = 70;
 const ATTY = C.attorney || 'Atty. Priya Raman', ATTY_SHORT = C.attorneyShort || 'Atty. Raman';
-const LOCK = '<svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
 
 /* ---------- state: this trainee's record ---------- */
 const KEY = 'lsh-ip-progress-v1';
