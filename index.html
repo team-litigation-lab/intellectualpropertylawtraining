@@ -1890,7 +1890,6 @@ const TOOLS = [
     where: 'Admin → Admin Master Control → Revision Log, or the 📜 tag on a flagged slide.', when: 'Before each new cohort, and whenever a rule looks different from what you remember.',
     tip: 'Re-check the linked source before relying on a fee or a rule.'},
 ];
-const ktSeen = () => { try { return localStorage.getItem('ip_knowtools_done') === '1'; } catch (e) { return false; } };
 function toolsPage(n) {
   const N = TOOLS.length, k = Math.max(1, Math.min(N, n || 1)), t = TOOLS[k - 1], href = typeof t.href === 'function' ? t.href() : t.href, ext = /^https:/.test(href);
   if (k === N) { try { localStorage.setItem('ip_knowtools_done', '1'); } catch (e) {} }
