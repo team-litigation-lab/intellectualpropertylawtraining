@@ -11,3 +11,4 @@ scripts
 tools
 content
 .dev.vars
+.gitignore
