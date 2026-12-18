@@ -10,3 +10,4 @@ worker
 scripts
 tools
 content
+.dev.vars
