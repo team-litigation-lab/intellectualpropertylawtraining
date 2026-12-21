@@ -1611,7 +1611,7 @@
       "answer": 0,
       "tol": 0,
       "prompt": "Atty. Raman asks for the cost of recording the inventors' assignment of 18/412,775 electronically (EPAS, with the PTO-1595 cover sheet). What is the USPTO recording fee? Use the Fee Schedule.",
-      "explanation": "Recording a patent assignment electronically through EPAS has no USPTO fee ($0); paper recording costs $50. Prepare the cover sheet for Atty. Raman's review; she signs off before it is recorded.",
+      "explanation": "Recording a patent assignment electronically through EPAS has no USPTO fee ($0); paper recording costs $54. Prepare the cover sheet for Atty. Raman's review; she signs off before it is recorded.",
       "app": "assign"
      }
     ]

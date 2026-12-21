@@ -39,7 +39,7 @@ window.CASE_PROFILE = {
         ["Billing unit", "Tenths of an hour, rounded up: 1 to 6 minutes is 0.1, 7 to 12 is 0.2, 13 to 18 is 0.3"],
         ["Narrative", "What you did, in the past tense, with no legal conclusions"]
       ]],
-      "Government fees below are the course's simulated snapshot as of **December 3, 2026**. On a real filing, confirm the fee on the official schedule the day the filing goes out. Nothing is paid without Atty. Raman's approval."
+      "Government fees below are the course's simulated snapshot as of **January 5, 2027**. On a real filing, confirm the fee on the official schedule the day the filing goes out. Nothing is paid without Atty. Raman's approval."
     ]
   },
   matters: {
@@ -298,9 +298,9 @@ window.CASE_PROFILE = {
       ],
       fees: [
         ["kv", [
-          ["Standard Application (copyright)", "**$65**"],
-          ["Single Application", "$45 (one work, one author who is also the claimant, not made for hire)"],
-          ["Special handling (expedited)", "$800"],
+          ["Standard Application (copyright)", "**$85**"],
+          ["Single Application", "$55 (one work, one author who is also the claimant, not made for hire)"],
+          ["Special handling (expedited)", "$1,100"],
           ["Payment", "Firm card ending 4471, **requires Atty. Raman's approval**; fee confirmed in eCO before payment"],
           ["Client's own filing", "Soundtrack application fee paid 10/06/2026"]
         ]],
@@ -585,7 +585,7 @@ window.CASE_PROFILE = {
           ["Maintenance fee, 7.5 years", "$4,040 · $1,616 · $808"],
           ["Maintenance fee, 11.5 years", "$8,280 · $3,312 · $1,656"],
           ["Provisional application", "$325 · $130 · $65"],
-          ["Recording an assignment", "Electronic (EPAS): $0 · on paper: $50"],
+          ["Recording an assignment", "Electronic (EPAS): $0 · on paper: $54"],
           ["Contract designer's rate", "$95 per hour (Design Services Agreement, Section 4)"]
         ]],
         "Which rate applies depends on entity status, which **Atty. Raman re-verifies** after the Northfork license."
@@ -720,8 +720,8 @@ window.CASE_PROFILE = {
         ["kv", [
           ["Section 8 declaration", "**$325** per class"],
           ["Section 9 renewal", "$325 per class · Section 15: $250"],
-          ["Recording an assignment", "Electronic (EPAS): **$0** · on paper: $50"],
-          ["Copyright Standard Application", "$65 · special handling (expedited): $800"]
+          ["Recording an assignment", "Electronic (EPAS): **$0** · on paper: $54"],
+          ["Copyright Standard Application", "$85 · special handling (expedited): $1,100"]
         ]],
         ["h", "Billing example"],
         "12/02/2026 · 0.4 · Logged Brenner incident and preserved IT access log for attorney review"

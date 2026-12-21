@@ -54,7 +54,7 @@
   ]
  },
  "fees": {
-  "asOf": "December 3, 2026",
+  "asOf": "January 5, 2027",
   "note": "Simulated course snapshot of the published fee schedules. On a real filing, confirm the fee on the official schedule the day the filing goes out.",
   "groups": [
    {
@@ -165,9 +165,9 @@
      ],
      [
       "Recording an assignment, on paper",
-      50,
-      50,
-      50
+      54,
+      54,
+      54
      ]
     ]
    },
@@ -180,15 +180,15 @@
     "rows": [
      [
       "Single Application (one work, one author who is also the claimant, not a work made for hire)",
-      45
+      55
      ],
      [
       "Standard Application",
-      65
+      85
      ],
      [
       "Special handling (expedited)",
-      800
+      1100
      ]
     ]
    }
