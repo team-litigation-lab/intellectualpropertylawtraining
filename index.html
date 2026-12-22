@@ -995,7 +995,14 @@ function nav(h) {
 async function graderStatus() {
   try { const c = await window.claude?.use?.('sample'); if (c) return {on: true, txt: 'Claude grades inside this page'}; } catch (e) {}
   if (!GRADER_URL) return {on: false, txt: 'No grader here: trainees self-assess'};
-  try { const j = await (await fetch(new URL('api/grade/status', location.href))).json(); return j.configured ? {on: true, txt: 'Claude is connected through the Worker'} : {on: false, txt: 'Add the ANTHROPIC_API_KEY Worker secret in Cloudflare'}; }
+  // the Worker checks the key with Claude itself (worker/index.js keyState): connected, refused, or couldn't check
+  try {
+    const j = await (await fetch(new URL('api/grade/status', location.href))).json();
+    if (j.state === 'refused') return {on: false, txt: 'Claude refused the ANTHROPIC_API_KEY (expired or revoked): replace the Worker secret in Cloudflare. Until then trainees self-assess'};
+    if (j.state === 'unchecked') return {on: false, unknown: true, txt: 'ANTHROPIC_API_KEY is set, but Claude could not be reached to check it. Try again in a minute'};
+    if (j.state === 'gateway' || j.via === 'portal-gateway') return {on: true, txt: 'Claude is connected through the LSH Portal\'s AI gateway'};
+    return j.configured ? {on: true, txt: 'Claude is connected through the Worker (the key was checked with Claude)'} : {on: false, txt: 'No key set: add the ANTHROPIC_API_KEY Worker secret in Cloudflare'};
+  }
   catch (e) { return {on: false, txt: 'The grader could not be reached'}; }
 }
 // where Admin's quick links land: the next open Skill Activity, or the Takeaways of the first day not yet passed
@@ -1048,7 +1055,7 @@ function adminControl(h) {
 `);
   document.getElementById('admrm').onclick = () => openRoadmap(0, -1);
   fitInside(app.querySelector('.adm-b'));
-  graderStatus().then(g => { const a = document.getElementById('gstat'), b = document.getElementById('gbtn'); if (!a) return; a.textContent = g.txt; b.textContent = g.on ? '● Live' : '○ Not connected'; b.classList.add(g.on ? 'live' : 'off'); });
+  graderStatus().then(g => { const a = document.getElementById('gstat'), b = document.getElementById('gbtn'); if (!a) return; a.textContent = g.txt; b.textContent = g.on ? '● Live' : g.unknown ? '◌ Not checked' : '○ Not connected'; b.classList.add(g.on ? 'live' : 'off'); });
 }
 function adminRubric(h) {
   app.innerHTML = adminShell(h, admHead('📐 Feedback Rubric', 'How each grading system scores a trainee', `<span>${window.IPScore ? '5 graded kinds' : SYS.length + ' systems'}</span><span>Ready at ${READY}%</span>`) + pagerHTML('<div class="pg" data-chip="🏅 Grading systems">' +
