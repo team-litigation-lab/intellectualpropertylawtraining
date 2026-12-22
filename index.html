@@ -953,7 +953,7 @@ const finalOpen = () => isTrainer() || !!P.final || D.every(d => (dp(d.day).kc?.
 const navDay = h => { const m = h.match(/^day-(\d)/); return m ? +m[1] : (resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0]).day; };
 function nav(h) {
   const nd = navDay(h);
-  const on = {overview: h === 'overview' || h === 'expectations', case: /^case-profile/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), tools: /^(tools|case-status)/.test(h),
+  const on = {overview: h === 'overview', case: /^case-profile/.test(h), practice: h === 'practice' || /^day-\d-lab/.test(h), tools: /^(tools|case-status)/.test(h),
     guides: /^day-\d-(notes|quiz)/.test(h) || /^(updates|checks|scorecards|final)/.test(h), lessons: /^day-\d(-s\d+|-slides)?$/.test(h), admin: /^admin/.test(h)};
   const cur = k => on[k] ? 'aria-current="page"' : '';
   const menu = (k, label, items) => `<div class="nd ${on[k] ? 'on' : ''}"><button type="button" class="ndb" aria-haspopup="true" aria-expanded="false" ${on[k] ? 'aria-current="page"' : ''}>${label}<span class="car" aria-hidden="true">▾</span></button><div class="ndm" role="menu" hidden>${items.map(([href, ic, t, sm]) => `<a role="menuitem" href="${href}"><span aria-hidden="true">${ic}</span><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></a>`).join('')}</div></div>`;
@@ -1135,8 +1135,7 @@ function homeBar() {
     ${r ? `<a class="btn pri" href="#day-${r.day}">▶ ${word} Day ${r.day}</a>` : '<a class="btn pri" href="#final">🎓 Final Assessment</a>'}
   </div>`;
 }
-/* the LSH Academy dashboard in four tiers: 1 the navy hero; 2 the two onboarding cards (Expectations & Policies, Know Your
-   Tools) beside the five-tile status container; 3 the module grid, 4 × 2: Days 1–5, Final Assessment, Case Profile and the
+/* the LSH Academy dashboard in four tiers: 1 the navy hero; 2 the Know Your Tools onboarding card beside the five-tile status container; 3 the module grid, 4 × 2: Days 1–5, Final Assessment, Case Profile and the
    LSH Atlas quick reference; then the © footer. Every link goes to an existing page. */
 const ATLAS = [['Copyright', 'c', '#day-2-notes', '©️'], ['Trademarks', 't', '#day-3-notes', '™️'], ['Patents', 'p', '#day-4-notes', '⚙️'], ['Trade Secrets', 's', '#day-5-notes', '🔐'],
   ['Forms & Filings', 'f', '#case-profile-filings', '🏛'], ['Status Lookup', 'l', '#case-status', '🔎'], ['Glossary', 'g', '#day-1-notes', '📖']];
@@ -1174,7 +1173,6 @@ function overview() {
     </div>
     <div class="t2">
       <div class="t2l">
-        <div class="onb"><span class="opill">Setting of Training Expectations and Company Policies</span><a class="btn pri blk go" href="#expectations">Start →</a></div>
         <div class="onb"><span class="opill">🧰 Know Your Tools</span><a class="btn pri blk go" href="#tools">Start →</a></div>
       </div>
       <div class="t2r" role="group" aria-label="Your progress">
@@ -1187,34 +1185,6 @@ function overview() {
     </div>
     <div class="mgrid">${days.join('')}${finalCard}${caseCard}${atlas}</div>
   </div></section>`;
-}
-
-/* ---------- 📋 Setting of Training Expectations and Company Policies (#expectations) ----------
-   What the course itself requires (its own rules: pass marks, attempts, the day's flow) and the firm's standing desk
-   policies from the course content (course.json desk conventions, the Case Profile's standing instructions). The few
-   general LSH training expectations are labelled as such. */
-function expectationsPage() {
-  const cv = C.desk?.conventions || [];
-  const exp = [
-    ['📅', 'Five days, in order', `Each day runs the same way: the Lesson Deck, five Skill Activities at the IP Desk, then the Knowledge Check. ${PASS}% on the check opens the next day.`],
-    ['✅', 'Knowledge Checks', `Twenty questions a day. Retakes are allowed and your best attempt counts. Two written Takeaways follow each check.`],
-    ['🧪', 'Skill Activities', `Work every item in the app where it happens. Your latest attempt counts. Then reply to ${ATTY_SHORT} with your work note: the AI Grader allows ${MAX_TRIES} attempts and the latest counts.`],
-    ['🎓', 'Final Assessment', `Twenty-five questions across all five days, best attempt. You are Ready at ${READY}% overall with every day passed.`],
-    ['🏅', 'Your Scorecard', 'Your trainer sees the same Scorecard you do, with feedback on each graded piece.'],
-  ];
-  const gen = ['Arrive on time with your camera and microphone ready for classroom sessions.', 'Finish each day’s work before the next session, and ask your trainer early when you are stuck.', 'Write in complete, professional sentences: every note is written for an attorney.'];
-  const pol = [['⚖️', 'No legal advice', `You organize, docket and report. Every legal judgment goes to ${ATTY_SHORT}.`], ['🔒', 'Confidentiality', 'Client information goes only to the client and the firm. Confirm who is calling before you share anything.'],
-    ...cv.map(c => [{docs: '📄', mail: '✉️', notes: '🗒️', calendar: '📅', time: '⏱️'}[c.id] || '📘', c.title, `<code>${esc(c.rule)}</code>`])];
-  const item = ([ic, t, x]) => `<div class="xp-i"><span aria-hidden="true">${ic}</span><div><b>${esc(t)}</b><p>${/^<code>/.test(x) ? x : esc(x)}</p></div></div>`;
-  const col = (id, label, items) => `<div class="col xp-c"><div class="lbl k">${label}</div>${pagerHTML(`<div class="pg"><div class="xp-l pg-items">${items}</div></div>`, 'mini', id)}</div>`;
-  app.innerHTML = `<section class="band"><div class="wrap stack">${pageHead('Setting of Training Expectations and Company Policies', 'LSH Academy · before you start')}
-    <div class="xp">
-      ${col('xp1', 'Training expectations · this course', exp.map(item).join('') + `<div class="lbl xp-g">General LSH training expectations</div>` + gen.map(x => item(['•', '', x])).join(''))}
-      ${col('xp2', `Company policies · ${esc(C.firm || 'the firm')} (practice firm)`, pol.map(item).join('') + `<p class="xp-n">Each convention’s detail and an example: <a href="#case-profile-instructions">📋 Standing Case Instructions</a>.</p>`)}
-    </div>
-    <div class="dk-nav"><a class="btn lt" href="#overview">← Dashboard</a><span class="count">Before Day 1</span><div class="nextup"><small>Next up</small><b>Know Your Tools</b></div><a class="btn pri" href="#tools">Know Your Tools →</a></div>
-  </div></section>`;
-  ['xp1', 'xp2'].forEach(id => pager(document.getElementById(id), {mini: true, hideSingle: true}));
 }
 
 /* ---------- the day's flow: one path through the day, as on the other LSH courses ----------
@@ -2205,7 +2175,7 @@ function route() {
   else if (/^tools(-\d+)?$/.test(h)) { toolsPage(+h.split('-')[1] || 1); app.dataset.day = ''; }
   else if (/^admin(-csv|-review|-rank|-people|-rubric|-control)?$/.test(h)) { adminPage(); app.dataset.day = ''; }
   else if (h === 'practice' || h === 'checks') { hub(h); app.dataset.day = ''; }
-  else if (h === 'expectations') { expectationsPage(); app.dataset.day = ''; }
+  else if (h === 'expectations') { location.replace('#overview'); return; }   // the expectations and policies page lives in the Foundational module
   else { overview(); app.dataset.day = ''; }
   window.scrollTo(0, 0);
 }

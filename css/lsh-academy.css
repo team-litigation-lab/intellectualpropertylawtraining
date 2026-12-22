@@ -61,8 +61,9 @@ nav.days .ipss-out{padding:7px 12px;font-size:13px}
 .hero.ah h1{font-family:var(--ff);font-weight:800;font-size:clamp(26px,2.4vw,36px);line-height:1.15;color:#fff;letter-spacing:-.01em}
 .hero.ah h1 .spark{color:#FBBF24;font-size:.75em;vertical-align:.08em;text-shadow:0 0 12px rgba(251,191,36,.6)}
 .hero.ah p{margin:4px 0 0;font-size:16px;font-weight:500;color:#CBD5E1}
-.t2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.t2l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.t2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}   /* Know Your Tools over the first module column, the status tiles over the other three */
+.t2l{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.t2>.t2r{grid-column:2/-1}
 .t2 .onb{background:var(--hero);border:1px solid #1E293B;border-top:3px solid #F59E0B;border-radius:12px;padding:14px 16px;justify-content:space-between;gap:12px}
 .t2 .opill{align-self:stretch;text-align:center;padding:6px 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:9999px;font-size:15px;font-weight:700;line-height:1.3;color:#fff}
 .t2 .onb .go{min-height:44px;font-size:16px;font-weight:800;border-radius:10px}
@@ -161,25 +162,10 @@ nav.days .ipss-out{padding:7px 12px;font-size:13px}
   .mc-f{gap:4px;letter-spacing:0}
   .mc-a a{letter-spacing:.06em}
 }
-@media(max-width:1000px){.t2{grid-template-columns:minmax(0,1fr)}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.t2{grid-template-columns:minmax(0,1fr)}.t2>.t2r{grid-column:auto}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.t2l,.mgrid{grid-template-columns:minmax(0,1fr)}.t2r{grid-template-columns:repeat(2,minmax(0,1fr))}.t2r>.kt5:last-child{grid-column:1/-1}.mc-ic{min-height:96px}}
 
 /* ---------- 📋 Expectations & Policies ---------- */
-.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.xp-c{gap:8px}
-.xp-i{display:flex;gap:12px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #E2E8F0}
-.xp-i>span{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#FEF3C7;font-size:18px}
-.xp-i b{display:block;font-size:17px;font-weight:800;color:#0F172A}
-.xp-i p{margin:2px 0 0;font-size:16px;font-weight:500;line-height:1.45;color:#334155}
-.xp-i code{font-family:var(--fm);font-size:14.5px;font-weight:700;color:#0F172A;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;padding:2px 7px}
-.xp-g{margin-top:6px}
-.xp-ul{margin:0;padding-left:20px;font-size:16px;line-height:1.45;color:#334155}
-.xp-n{margin:4px 0 0;font-size:15px}
-.xp-l{display:flex;flex-direction:column}
-.xp-i b:empty{display:none}
-@media(min-width:1001px) and (min-height:480px){main.fit .xp{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}main.fit .xp-c{min-height:0;overflow:hidden}main.fit .xp-c>.pgr{flex:1;min-height:0}}
-@media(min-width:1001px) and (min-height:480px) and (max-height:820px){main.fit .xp-i{padding:3px 0}main.fit .xp-i p{line-height:1.35}}
-@media(max-width:900px){.xp{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 3. the lesson: banner, sub-banner, the Lesson Card and the slide stage ---------- */
 .dk{background:#0F172A;border-radius:12px;border:1px solid #1E293B}
