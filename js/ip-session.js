@@ -41,7 +41,7 @@
     const r = await fetch(path, { method: "POST", headers: h, body: JSON.stringify(body || {}) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && path.startsWith("/api/storage")) { await logout(); throw new Error("Sign-in required"); }
-    if (r.status === 403 && j.code === "access-offboarded") { await logout(); throw new Error(j.error || "Access revoked"); }
+    if (r.status === 403 && j.code === "access-offboarded") { await logout(); stopCard(j.error, j.code); throw new Error(j.error || "Access revoked"); }
     if (!r.ok) throw new Error(j.error || "Request failed (" + r.status + ")");
     return j;
   }
@@ -68,6 +68,7 @@
           const r = await fetch("/api/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: "{}" });
           if (r.status === 401) { await logout(); return; }
           const j = await r.json().catch(() => ({}));
+          if (r.status === 403 && j.code === "access-offboarded") { await logout(); stopCard(j.error, j.code); return; }
           if (j.token && (state.adminToken === tok || state.authToken === tok)) set(j.token);
         }
       }
@@ -159,6 +160,24 @@
     return "";
   }
 
+  /* ---------- 🚫 a sign-in that didn't work, or an access the Portal revoked ----------
+     Shown over the course, so a trainee isn't left working signed out (their work would stay in this browser and their
+     trainer would never see it) and a revoked trainee can't go on using the course. */
+  function stopCard(msg, code) {
+    if (document.getElementById("ipss-stop")) return;
+    const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const revoked = code === "access-offboarded";
+    const d = document.createElement("div");
+    d.id = "ipss-stop"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "ipss-stop-h");
+    d.style.cssText = "position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,18,38,.92);font-family:'IBM Plex Sans',Arial,Helvetica,sans-serif";
+    d.innerHTML = `<div style="max-width:440px;width:100%;background:#fff;color:#0f172a;border-radius:12px;border-top:4px solid ${revoked ? "#dc2626" : "#f97316"};padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)">`
+      + `<h2 id="ipss-stop-h" style="margin:0 0 10px;font-size:20px;font-weight:900">${revoked ? "🚫 Access revoked" : "⚠️ You're not signed in"}</h2>`
+      + `<p style="margin:0 0 18px;font-size:16px;font-weight:600;line-height:1.45">${esc(msg || "We couldn't sign you in from the LSH Training Portal. Open the program from the Portal again.")}</p>`
+      + `<a href="${PORTAL_HOME}" style="display:inline-block;background:#1E2340;color:#fff;font-weight:800;font-size:16px;text-decoration:none;padding:11px 18px;border-radius:8px">← Back to the LSH Training Portal</a></div>`;
+    document.body.appendChild(d);
+    const a = d.querySelector("a"); if (a) a.focus();
+  }
+
   /* ---------- boot: after index.html's script has drawn the first page ---------- */
   async function boot() {
     state.adminToken = stored(TOK.admin); state.isAdmin = !!state.adminToken;
@@ -173,6 +192,9 @@
     }
     state.view = "page";
     render();
+    // the Portal sent a sign-in link that didn't sign anyone in (used, expired, revoked, a secret mismatch): say so
+    const failed = window.portalGate && window.portalGate.failed;
+    if (failed && !state.traineeId && !state.isAdmin) stopCard(failed.error, failed.code);
     // js/portal-gate.js covers the page while a Portal sign-in settles: the page is drawn, so the cover comes off
     setTimeout(() => { [].forEach.call(document.documentElement.children, (el) => { if (el.tagName === "DIV" && el.style.zIndex === "2147483000") el.remove(); }); }, 150);
   }

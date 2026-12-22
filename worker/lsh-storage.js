@@ -381,6 +381,9 @@ export async function handleLsh(request, env) {
       if (!secure) return json({ error: "not-configured" }, 503);
       const tok = await readToken(env, request);
       if (!tok) return json({ error: "Sign-in required" }, 401);
+      // 🚫 a trainee the Portal revoked or suspended while signed in: their session ends on its next request (reads, saves
+      // and the renewal below), not only at the next sign-in (the list is re-read at most every minute)
+      if (tok.role === "t" && (await blockedIds(env))[tok.id]) return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
 
       /* ---------- a session that is still in use is renewed before it runs out ----------
          An open page asks for a fresh token every few minutes (each lasts SESSION_IDLE_HOURS, 8 hours), so a session
