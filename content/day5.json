@@ -165,7 +165,7 @@
    "end": 97,
    "summary": "This section covers USPTO trademark filings from application through maintenance, plus TTAB oppositions and enforcement documents. It explains when Section 8, Section 9 and incontestability filings are made and what monitoring reports track.",
    "keyPoints": [
-    "TEAS Plus is described as a lower-cost application with stricter requirements (see the update on the 2025 fee change).",
+    "Since January 18, 2025 the USPTO uses one base trademark application at $350 per class in place of TEAS Plus and TEAS Standard; surcharges apply for insufficient information, free-form goods and services text, and long identifications (see the update on the 2025 fee change).",
     "Section 8 Declaration of Use: between the 5th and 6th year after registration, then every 10 years with the Section 9 renewal.",
     "Section 9 renewal: every 10 years from registration; can be combined with Section 8.",
     "Incontestability affidavit: after 5 years of continuous use following registration.",
@@ -977,8 +977,23 @@
    "text": "Since January 18, 2025, the USPTO accepts a single base trademark application at $350 per class instead of TEAS Plus and TEAS Standard. Surcharges apply per class for insufficient information, for using free-form text instead of the ID Manual, and for each additional 1,000 characters in the identification of goods and services.",
    "sources": [
     {
-     "label": "USPTO: Trademark fee information",
-     "url": "https://www.uspto.gov/trademarks/fees-payment-information"
+     "label": "USPTO fee schedule (trademark fees)",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
+    }
+   ],
+   "ba": true
+  },
+  {
+   "slides": [
+    92
+   ],
+   "kind": "Outdated",
+   "title": "The sample form on the Section 8 slide still said TEAS Plus",
+   "text": "The sample trademark form on this slide was titled 'TEAS Plus Trademark Application' and marked two fields as TEAS Plus requirements. TEAS Plus was retired on January 18, 2025, when the USPTO moved to a single base application, so the form now matches the corrected sample on the previous slide.",
+   "sources": [
+    {
+     "label": "USPTO fee schedule (trademark fees)",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule"
     }
    ],
    "ba": true

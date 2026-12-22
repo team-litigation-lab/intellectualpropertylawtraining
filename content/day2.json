@@ -1341,8 +1341,8 @@
       "unit": "$",
       "answer": 85,
       "tol": 0,
-      "prompt": "The checklist says the fee is to be confirmed. Using the Fee Schedule, what eCO fee applies to this application (a work made for hire, so not eligible for the Single Application)?",
-      "explanation": "The Single Application ($55) is only for one work by one author who is also the claimant and not a work made for hire. The Tidecaller code names the studio as employer for hire, so the Standard Application fee of $85 applies (the Copyright Office fees in effect from January 5, 2027). Pay only after Atty. Raman approves.",
+      "prompt": "The checklist says the fee is to be confirmed. Atty. Raman will submit after the new Copyright Office fees take effect on January 5, 2027. Using the Fee Schedule, what eCO fee applies to this application (a work made for hire, so not eligible for the Single Application)?",
+      "explanation": "The Single Application ($55) is only for one work by one author who is also the claimant and not a work made for hire. The Tidecaller code names the studio as employer for hire, so the Standard Application fee of $85 applies under the fees in effect from January 5, 2027, when Atty. Raman submits it. Pay only after Atty. Raman approves.",
       "app": "copyright"
      },
      {

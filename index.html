@@ -496,7 +496,7 @@ dl.gl dt{font-weight:900}
 .cs-card p{font-size:16.5px;font-weight:600}
 .cs-w{font-size:15.5px;font-weight:600}
 .dk-band{font-size:17px;font-weight:900}
-.dk-band .dk-un{margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--navy-deep);font-size:.8em;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.dk-band .dk-un{margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--navy-deep);font-size:max(11.5px,.8em);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
 .foot{font-size:14.5px;font-weight:700}
 /* ONE SCREEN FITS ALL (laptops and up, as on the LSH courses): the window never scrolls. The top bar and footer keep their
    place and <main> takes the height between them. The dashboard and the lesson deck fit it exactly; longer pages scroll inside it. */
@@ -947,7 +947,9 @@ const labPct = d => avg(Object.values(dp(d.day).act).map(a => a.score));
 const PORTAL_URL = 'https://cm-training-activity.pages.dev/programs.html';   // 🎓 the LSH Academy Index, last on the bar as in every LSH course
 /* the LSH Academy top bar (Variant B): Dashboard | Case Profile | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View |
    Admin | LSH Academy Index, then Sign out. Every pill is a link to an existing page; the two menus are keyboard menus. */
-const isTrainer = () => !!RT.trainer && !RT.asTrainee;   // 🔁 Switch View shows a trainer the course as a trainee sees it
+const isTrainer = () => !!RT.trainer && !RT.asTrainee;
+// the Final Assessment opens once every day's Knowledge Check is passed (a trainer, or a trainee who already sat it, keeps access)
+const finalOpen = () => isTrainer() || !!P.final || D.every(d => (dp(d.day).kc?.best ?? -1) >= PASS);   // 🔁 Switch View shows a trainer the course as a trainee sees it
 const navDay = h => { const m = h.match(/^day-(\d)/); return m ? +m[1] : (resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0]).day; };
 function nav(h) {
   const nd = navDay(h);
@@ -1020,8 +1022,11 @@ const LEGEND = `<div class="legend"><span class="chip t-g">85%+</span><span clas
 const trainersOnly = `<p style="margin:0">Trainers see every trainee here. Open the course with Editor access to see the sheet. Your own scores are on <a href="#scorecards">🏅 My Scorecard</a>.</p>`;
 async function adminPage() {
   const h = location.hash.slice(1);
-  if (h === 'admin-control') return adminControl(h);
-  if (h === 'admin-rubric') return adminRubric(h);
+  // Master Control and the rubric are for a signed-in admin or a trainer; anyone else gets the sign-in screen, as on the other admin pages
+  const staff = RT.trainer || (window.state && window.state.isAdmin);
+  if (!staff && window.IPPages) return IPPages.admin(app, 'admin');
+  if (h === 'admin-control') return staff ? adminControl(h) : (app.innerHTML = adminShell(h, admHead('🛠 Admin Master Control', 'Trainers only', '') + admCard('🔒 Sign in', '', trainersOnly)));
+  if (h === 'admin-rubric') return staff ? adminRubric(h) : (app.innerHTML = adminShell(h, admHead('📋 Grading Rubric', 'Trainers only', '') + admCard('🔒 Sign in', '', trainersOnly)));
   if (window.IPPages) return IPPages.admin(app, h);   // 🏅 Scorecards, Rankings, Trainees & Actions: the standard (js/lsh-admin-shell.js)
   if (!RT.trainer) { app.innerHTML = adminShell(h, admHead(h === 'admin-rank' ? '🏆 Rankings & Progress Report' : '🏅 Scorecards', 'Every trainee, every grading system', '') + admCard('🏅 Scores', '', trainersOnly)); return; }
   const rows = scoredRows(), ids = rows.map(r => r.id).filter(id => !(id in RT.names));
@@ -1154,7 +1159,7 @@ function overview() {
       parts: [[`#day-${d.day}`, 'Part 1'], [`#day-${d.day}-lab`, 'Part 2'], [`#day-${d.day}-quiz`, 'Part 3']],
       foot: '<span>📹 Deck</span><i>|</i><span>🧪 IP Desk</span><i>|</i><span>✅ Check</span>'}); });
   const f = P.final;
-  const finalCard = card({aria: 'Final Assessment', kick: 'Assessment', title: 'Final Assessment', href: '#final', icon: '🎓', cls: 'mc-as',
+  const finalCard = card({locked: !finalOpen(), aria: 'Final Assessment', kick: 'Assessment', title: 'Final Assessment', href: '#final', icon: '🎓', cls: 'mc-as',
     pill: `<span class="spill ${f ? (f.best >= PASS ? 'done' : 'prog') : s.complete ? 'av' : 'soon'}">${f ? `Best ${f.best}%` : s.complete ? 'Available' : 'After Day 5'}</span>`,
     parts: [['#final', f ? 'Retake' : 'Start']], foot: '<span>✅ 25 questions</span><i>|</i><span>🎓 Best attempt</span>'});
   const caseCard = card({aria: 'Case Profile: the five client matters', kick: 'Case Profile', title: 'The Five Client Matters', href: '#case-profile', icon: '📁',
@@ -1496,7 +1501,10 @@ async function aiGrade(kind, d, id, answer) {
   } catch (e) { return {ok: false, code: 'retry'}; }
 }
 const applyNote = (rec, r) => { Object.assign(rec, r, {by: 'ai', tries: (rec.tries || 0) + 1, at: new Date().toISOString()}); delete rec.pending; save(); };
-const applyTk = (p, i, ans, r) => { p.tk[i] = {score: r.score, met: r.met, answer: ans, feedback: r.feedback, by: 'ai', at: new Date().toISOString()}; save(); };
+// graded attempts on a takeaway: each AI grade that comes back is one (an answer graded before attempts were counted is one); MAX_TRIES, as for work notes
+const tkUsed = r => r?.tries || (r?.by === 'ai' && r.score != null ? 1 : 0);
+const tkBtnTxt = r => !r || r.score == null ? 'Submit for grading' : tkUsed(r) >= MAX_TRIES ? 'No re-grades left' : `Re-grade my answer (${MAX_TRIES - tkUsed(r)} left)`;
+const applyTk = (p, i, ans, r) => { p.tk[i] = {score: r.score, met: r.met, answer: ans, feedback: r.feedback, by: 'ai', tries: tkUsed(p.tk[i]) + 1, at: new Date().toISOString()}; save(); };
 
 /* Auto-grade: work handed in whose grading didn't come back is sent again by itself, on the trainee's page: a while after
    the course loads, when they come back to the tab and on a minute's tick, with backoff from the last failure (1 minute,
@@ -1668,14 +1676,16 @@ function quizPage(d, focusTk) {
 /* ---------- takeaways: written answers, AI-graded ---------- */
 function takeawaysHTML(d, only) {   // only: one Takeaway on its own screen, its answer and its feedback as two pages
   const p = dp(d.day);
-  const outHTML = r => r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>${r.by === 'ai' ? 'AI feedback' : 'Self-assessed'}:</b> ${esc(r.feedback)}</div>` : '';
+  const outHTML = (r, t) => r?.pending ? '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>' : r?.feedback ? (r.by === 'ai'
+    ? paras(r.feedback, r.score >= 70 ? 'ok' : 'no').map((x, k) => k ? x : x.replace('">', `"><b>AI feedback · ${r.score}%:</b> `)).join('') + modelHTML(t)
+    : `<div class="fb ${r.score >= 70 ? 'ok' : 'no'}"><b>Self-assessed:</b> ${esc(r.feedback)}</div>`) : '';
   return (only == null ? `<div class="lbl k">Takeaways · written answers</div><p style="margin-top:0">Answer in 2 to 5 sentences. Claude grades each answer against the rubric. If AI grading is unavailable, you mark your answer against the model answer.</p>` : '') +
     d.takeaways.map((t, i) => { const r = p.tk[i]; if (only != null && i !== only) return '';
       const ask = `<div class="p"><span class="qnum">${i + 1}.</span> ${esc(t.prompt)}</div>
       <textarea aria-label="Your answer to takeaway ${i + 1}" placeholder="Your answer, in complete sentences.">${esc(r?.answer || '')}</textarea>
-      <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo">${r ? 'Re-grade my answer' : 'Submit for grading'}</button></div>`;
-      return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div>${only == null ? `${ask}<div class="out">${outHTML(r)}</div>` :
-        pagerHTML(`<div class="pg" data-chip="✍ Your answer">${ask}</div><div class="pg" data-chip="💬 Feedback"><div class="out tko pg-items">${outHTML(r) || '<div class="note tk-none">Submit your answer for grading; the feedback shows here.</div>'}</div></div>`, 'mini tkp')}</div>`; }).join('');
+      <div class="ctl" style="margin-top:8px"><button class="btn pri tkgo" ${r && r.score != null && tkUsed(r) >= MAX_TRIES ? 'disabled' : ''}>${tkBtnTxt(r)}</button></div>`;
+      return `<div class="q" data-t="${i}"><div class="qn"><span>Takeaway ${i + 1}</span>${r && r.score != null ? chip(r.score) : ''}</div>${only == null ? `${ask}<div class="out">${outHTML(r, t)}</div>` :
+        pagerHTML(`<div class="pg" data-chip="✍ Your answer">${ask}</div><div class="pg" data-chip="💬 Feedback"><div class="out tko pg-items">${outHTML(r, t) || '<div class="note tk-none">Submit your answer for grading; the feedback shows here.</div>'}</div></div>`, 'mini tkp')}</div>`; }).join('');
 }
 // a long answer in short paragraphs (sentences grouped to about 260 characters), so a page can show as many as fit
 const paras = (txt, cls = '') => { const ss = String(txt).split(/(?<!\b(?:Atty|Mr|Mrs|Ms|Dr|No|Nos|v|vs|Inc|Co|Corp|Ltd|St|Fed|Cir|Reg|Sec|Pat|Ser|App|Art|U\.S|e\.g|i\.e|[A-Z])\.)(?<=[.!?]['"’”)]?)\s+(?=[A-Z0-9'"‘“(])/), out = []; for (const x of ss) { if (out.length && out.at(-1).length + x.length < 260) out[out.length - 1] += ' ' + x; else out.push(x); } return out.map(x => `<div class="fb ${cls}">${esc(x)}</div>`); };
@@ -1691,13 +1701,14 @@ function wireTakeaways(d) {
     btn.onclick = async () => {
       const ans = ta.value.trim();
       if (ans.length < 20) { out.innerHTML = '<div class="fb">Write at least a sentence or two first.</div>'; return; }
+      if (p.tk[i]?.score != null && tkUsed(p.tk[i]) >= MAX_TRIES) { btn.disabled = true; btn.textContent = tkBtnTxt(p.tk[i]); return; }
       btn.disabled = true; out.innerHTML = '<div class="fb">Grading…</div>';
       const g = await aiGrade('takeaway', d, i, ans);
       if (g.ok) {
         applyTk(p, i, ans, g.result); const sc = p.tk[i].score;
         out.innerHTML = paras(p.tk[i].feedback, sc >= 70 ? 'ok' : 'no').map((x, k) => k ? x : x.replace('">', `"><b>AI feedback · ${sc}%:</b> `)).join('') + modelHTML(t);
         box.querySelector('.qn').innerHTML = `<span>Takeaway ${i + 1}</span>${chip(sc)}`; tkChip(i, sc);
-        btn.disabled = false; btn.textContent = 'Re-grade my answer';
+        btn.textContent = tkBtnTxt(p.tk[i]); btn.disabled = tkUsed(p.tk[i]) >= MAX_TRIES;
       } else if (g.code === 'retry') {
         p.tk[i] = {...(p.tk[i] || {}), answer: ans, pending: {at: new Date().toISOString(), n: 0}}; save();
         out.innerHTML = '<div class="fb">Handed in. The grader is busy, so it will grade this automatically.</div>'; btn.disabled = false;
@@ -1711,11 +1722,21 @@ function wireTakeaways(d) {
 
 /* ---------- final assessment ---------- */
 function finalPage() {
+  if (!finalOpen()) {
+    const next = D.find(d => (dp(d.day).kc?.best ?? -1) < PASS);
+    app.innerHTML = `<section class="band"><div class="wrap"><div class="lc lockc pf">
+    ${pageHead('Final Assessment', 'All five days · Locked')}
+    <div class="wp"><div class="lbl">How to open the Final Assessment</div><div class="focus"><span>Pass every day's Knowledge Check at ${PASS}% or more.</span></div>
+    <p>${D.map(d => { const b = dp(d.day).kc?.best; return `Day ${d.day}: ${b != null ? b + '%' : 'not taken yet'}${b != null && b >= PASS ? ' ✓' : ''}`; }).join(' · ')}</p>
+    <div class="ctl" style="margin-top:6px"><a class="btn pri" href="#day-${next.day}-quiz">Day ${next.day} Knowledge Check</a><a class="btn lt" href="#overview">Dashboard</a></div></div></div></div></section>`;
+    fitInside(app.querySelector('.lockc>.wp'));
+    return;
+  }
   const pool = D.flatMap(d => d.knowledgeCheck.map(q => ({...q, day: d.day})));
   const shell = (band, body, cls) => { app.innerHTML = `<section class="band"><div class="wrap"><div class="lc pf">${pageHead(`Final Assessment`, `All five days · 25 questions`)}<div class="lc-b">${band}</div><div class="lc-body ${cls || ''}">${body}</div></div></div></section>`; fitCards(); };
   const f = P.final;
-  shell(`<div class="x"><b>Twenty-five questions drawn at random from all five Knowledge Checks.</b><span>${f ? `Best ${f.best}% · ${f.attempts} attempt${f.attempts > 1 ? 's' : ''}` : 'Pass all five days first for the best result.'}</span></div>${f ? chip(f.best, 'Best ' + f.best + '%') : '<span class="pill hot">25 questions</span>'}`,
-    `<div class="col"><div class="lbl">How it counts</div><div class="note">The Final Assessment is one of the four grading systems on your Scorecard. Your best attempt counts.</div><div class="ctl"><button class="btn pri" id="start">${f ? 'Retake' : 'Start'}</button></div></div>
+  shell(`<div class="x"><b>Twenty-five questions drawn at random from all five Knowledge Checks.</b><span>${f ? `Best ${f.best}% · ${f.attempts} attempt${f.attempts > 1 ? 's' : ''}` : 'Not taken yet. Your best attempt counts.'}</span></div>${f ? chip(f.best, 'Best ' + f.best + '%') : '<span class="pill hot">25 questions</span>'}`,
+    `<div class="col"><div class="lbl">How it counts</div><div class="note">The Final Assessment is one of the grading systems on your Scorecard. Your best attempt counts.</div><div class="ctl"><button class="btn pri" id="start">${f ? 'Retake' : 'Start'}</button></div></div>
     <div class="wp"><div class="lbl k">Covers</div><ul>${D.map(d => `<li>Day ${d.day}: ${esc(d.title)}</li>`).join('')}</ul></div>`);
   document.getElementById('start').onclick = () => runCheck({qs: shuffle(pool).slice(0, 25), title: 'Final Assessment',
     render: (b, x) => shell(b, x),

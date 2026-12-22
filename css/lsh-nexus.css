@@ -258,6 +258,10 @@ a.st:hover{border-color:#F59E0B}
   .rm .pg-bar{flex:none}
   .rm-c{height:calc(100vh - 40px);max-height:860px}
 }
+/* on a short screen two days across don't fit: each day runs the full width with its lessons in columns, so whole days page */
+@media(min-width:1001px) and (max-height:899px){.rm-g{grid-template-columns:minmax(0,1fr);gap:10px}.rm-l{grid-template-columns:repeat(4,minmax(0,1fr))}.rm-dh{padding-bottom:6px}.rm-d{padding:8px 12px}}
+@media(min-width:1001px) and (max-height:660px){.rm-i small{display:none}.rm-l{gap:3px 6px}}
+.rm-dh>.chip:last-child,.rm-dh>.pill:last-child{flex:none;flex-basis:auto}
 @media(max-width:700px){.rm-g,.rm-l{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- pager bar ---------- */

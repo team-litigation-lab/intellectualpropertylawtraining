@@ -193,11 +193,11 @@
     paginate(el, at);
   }
   function paginate(el, at) {
-    const nav = document.createElement("div");
+    const nav = document.createElement("div"), arrows = el.classList.contains("cm-b");   // beside the note's Submit row: arrows only
     nav.className = "pz-nav";
-    nav.innerHTML = `<button type="button" class="btn lt sm" data-pz="-1" aria-label="Previous page">◀ Prev</button><span aria-live="polite"></span><button type="button" class="btn pri sm" data-pz="1" aria-label="Next page">Next ▶</button>`;
+    nav.innerHTML = `<button type="button" class="btn lt sm" data-pz="-1" aria-label="Previous page" title="Previous page">${arrows ? "◀" : "◀ Prev"}</button><span aria-live="polite"></span><button type="button" class="btn pri sm" data-pz="1" aria-label="Next page" title="Next page">${arrows ? "▶" : "Next ▶"}</button>`;
     // the work panel's pager sits in its footer, beside the Complete button, so the item keeps the room
-    const host = el.classList.contains("wk-b") && el.parentElement.querySelector(":scope > .wk-f");
+    const host = (el.classList.contains("wk-b") && el.parentElement.querySelector(":scope > .wk-f")) || (el.classList.contains("cm-b") && el.parentElement.querySelector(":scope > .cm-f"));
     if (host) { nav.classList.add("in-f"); host.append(nav); } else el.after(nav);
     el.classList.add("pz");
     const cs = getComputedStyle(el), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
@@ -790,7 +790,7 @@
     const { a, L } = cur;
     el.innerHTML = `<div class="cm"><div class="cm-h"><div class="cm-to" title="To ${esc(K.ATTY)} · RE: ${esc(shortName(L))} - ${esc(a.title)}"><b>To</b> ${esc(K.ATTY)} <b class="cm-s">Subject</b> RE: ${esc(shortName(L))} - ${esc(a.title)}</div>
         <div class="cm-tabs" role="tablist" aria-label="Work note views"><button type="button" role="tab" data-v="draft">✍️ Draft</button><button type="button" role="tab" data-v="result">📊 <span class="xl">Grader </span>Feedback</button><button type="button" role="tab" data-v="key">🔑 <span class="xl">Answer </span>Key</button></div></div>
-      <div class="cm-b"><div class="aig" id="aig"></div></div></div>`;
+      <div class="cm-b"><div class="aig" id="aig"></div></div><div class="cm-f wk-f" hidden></div></div>`;
     const aig = el.querySelector("#aig");
     el.querySelector(".cm-tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; cur.aigView = b.dataset.v; tabAig(aig); };
     new MutationObserver(() => tabAig(aig)).observe(aig, { childList: true });
@@ -807,9 +807,26 @@
     cur.aigSig = sig;
     const v = cur.aigView && has[cur.aigView] ? cur.aigView : "draft";
     aig.dataset.view = v;
+    // in the lab the Submit row is pinned in the panel's footer (beside the pager) so it is always on screen,
+    // and the note box sits right under the header with the full instructions after it
+    const ta = aig.querySelector("#aigta"), how = aig.querySelector(":scope > p"), foot = aig.closest(".cm")?.querySelector(":scope > .cm-f");
+    if (ta && how && how.nextElementSibling === ta) { ta.after(how); how.classList.add("aig-how"); }
+    if (ta && !ta.value && ta.placeholder === "Work note: ...") ta.placeholder = `Your note to ${K.ATTY}: what you checked, what you found for each task, and what needs her decision (4 to 10 sentences). Full instructions below.`;
+    const pill = aig.querySelector(":scope > .aig-h .pill");
+    if (pill && / attempts left$/.test(pill.textContent)) { pill.title = pill.textContent; pill.textContent = pill.textContent.replace(" attempts left", " left"); }
+    const nc = aig.querySelector(":scope > .ctl");
+    if (foot && nc) { foot.querySelector(":scope > .ctl")?.remove(); foot.prepend(nc); }
+    const fc = foot?.querySelector(":scope > .ctl");
+    const dn = fc?.querySelector("#aigdone"); if (dn && !dn.title) { dn.title = dn.textContent; dn.textContent = "Done · answer key"; }
+    if (fc) fc.hidden = v !== "draft" || !fc.children.length;
     document.querySelectorAll(".cm-tabs [data-v]").forEach((b) => { const k = b.dataset.v; if (k === "inbox") return; b.disabled = !has[k]; b.classList.toggle("on", k === v); b.setAttribute("aria-selected", String(k === v)); });
     if (changed) { drawChips(); drawSide(); }
-    requestAnimationFrame(() => { const cm = aig.closest(".cm-b"); if (cm) fit(cm, 0, true); });
+    requestAnimationFrame(() => {
+      const cm = aig.closest(".cm-b"), f = cm?.parentElement.querySelector(":scope > .cm-f");
+      if (f) f.hidden = false;   // reserve the footer's room before measuring
+      if (cm) fit(cm, 0, true);
+      if (f) f.hidden = ![...f.children].some((c) => !c.hidden);
+    });
   }
 
   window.IPDesk = { home, activity, tidy, fieldOk };

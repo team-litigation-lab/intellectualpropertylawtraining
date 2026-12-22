@@ -72,7 +72,13 @@
 .ipd .cm-b{--k:1;flex:1;min-height:0;display:flex;flex-direction:column}
 .ipd .aig{margin:0;border:0;padding:0;background:transparent;flex:1;min-height:0;gap:calc(var(--k)*9px);font-size:calc(var(--k)*15px)}
 .ipd .aig p{font-size:calc(var(--k)*15px)}
-.ipd .aig textarea{flex:1;min-height:110px;font-size:calc(var(--k)*15px)}
+.ipd .aig textarea{flex:1 1 48px;height:48px;min-height:44px;font-size:calc(var(--k)*15px)}
+.ipd .aig .aig-how{color:var(--ink-soft,#475569)}
+.ipd .cm-f{padding:6px 0 0;border-top:1px solid var(--line);background:transparent}.ipd .cm-f>.ctl{margin:0;display:flex;gap:8px;flex-wrap:wrap}.ipd .cm-f[hidden],.ipd .cm-f>.ctl[hidden]{display:none}
+.ipd .cm-f{flex-wrap:wrap;gap:6px 8px}.ipd .cm-f>.ctl{flex-wrap:nowrap;min-width:0}.ipd .cm-f .btn{min-height:32px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.ipd .cm-f #aigmsg:empty{display:none}.ipd .cm-f .pz-nav.in-f{gap:6px}.ipd .cm-f .pz-nav .btn.sm{padding:3px 10px}.ipd .cm-f .pz-nav .btn.sm[data-pz]{min-width:34px;padding:3px 8px}
+.bw.wnote .wk-sum .xl{display:none}.bw.wnote .wk-sum{flex-wrap:nowrap}.bw.wnote .wk-sum .btn{white-space:nowrap}
+.ipd .aig-h{flex-wrap:nowrap;min-width:0}.ipd .aig-h b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ipd .aig-h .pill,.ipd .aig-h .chip{white-space:nowrap;flex:none}
 .ipd .aig[data-view=draft] .aig-r,.ipd .aig[data-view=draft] .key,.ipd .aig[data-view=draft]>.fb{display:none}
 .ipd .aig[data-view=result]>:not(.aig-h):not(.aig-r):not(.fb){display:none}
 .ipd .aig[data-view=key]>:not(.aig-h):not(.key){display:none}

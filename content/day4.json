@@ -1137,7 +1137,7 @@
      },
      {
       "type": "fields",
-      "prompt": "Exhibit 1 lists Sam's full legal name as 'TBD'. Find it in the exhibits and complete the contributor line, with the date of his first sketches.",
+      "prompt": "The invention intake notes from the first activity list Sam's full legal name as 'TBD'. Find his full legal name in this activity's exhibits and complete the contributor line, with the date of his first sketches.",
       "fields": [
        {
         "label": "Full legal name",
