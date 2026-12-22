@@ -63,11 +63,13 @@ if(ticket){
 }
 var pending = null;     // the trainee the Portal vouched for, until their registration has been processed
 var notice = "";
+var failed = null;      // a Portal sign-in that didn't work ({error, code}): js/ip-session.js shows it instead of the course
 var secretMissing = false;   // single sign-on is on but this Worker has no PORTAL_SSO_SECRET: nobody can be signed in
 
 function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
 window.portalGate = {
+  get failed(){ return failed; },
   active: function(){ return true; },
   // Headers for the trainee sign-in call: a signed-in trainee's own token lets the Worker renew their session.
   headers: function(){
@@ -105,13 +107,13 @@ window.portalGate = {
       // shared computer) is signed out first, or it would open the trainee's dashboard instead of the admin screen.
       if((j.code === "admin-password" || j.admin) && state.traineeId){ try{ await logout(); }catch(e){} }
       if(j.code === "admin-password"){ wantAdmin = true; uncover(0); return; }   // administrators always type the admin password: straight to that prompt
-      if(!r.ok || !j.token){ notice = j.error || "We couldn't sign you in from the LSH Training Portal. Open the program from the Portal again."; uncover(0); return; }
+      if(!r.ok || !j.token){ notice = j.error || "We couldn't sign you in from the LSH Training Portal. Open the program from the Portal again."; failed = { error: notice, code: j.code || "" }; uncover(0); return; }
       if(j.admin){ setAdminToken(j.token); uncover(250); return; }                                        // an admin signed in on the Portal: no password here (boot picks up the token)
       if(state.traineeId && state.traineeId === j.id){ setTraineeToken(j.token); uncover(250); return; }   // already signed in as them
       if(state.traineeId){ try{ await logout(); }catch(e){} }                               // someone else was signed in on this device
       setTraineeToken(j.token);
       pending = j;
-    }catch(e){ notice = "We couldn't reach the server to sign you in. Check your connection and open the program from the LSH Training Portal again."; uncover(0); }
+    }catch(e){ notice = "We couldn't reach the server to sign you in. Check your connection and open the program from the LSH Training Portal again."; failed = { error: notice, code: "offline" }; uncover(0); }
   },
   // The sign-in screen's tabs (Trainee Portal / Admin Portal) switch in place: the page isn't re-rendered.
   tab: function(t){
