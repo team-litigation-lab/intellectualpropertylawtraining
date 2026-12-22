@@ -44,6 +44,42 @@ function clientFor(key) {
   return client;
 }
 
+/* 🔑 Is the key Claude would grade with really accepted? /api/grade/status used to report "connected" whenever ANTHROPIC_API_KEY
+   was non-empty, so an expired or revoked key showed as connected in Admin while every grading fell back to self-assessment.
+   It is now checked with the cheapest authenticated call there is (GET /v1/models: no tokens, no cost) and the answer kept a
+   few minutes, so Admin page loads don't each ask. States: "connected", "refused" (401/403: replace the secret), "unchecked"
+   (Claude couldn't be reached or answered oddly: that says nothing about the key, so it is never reported as refused and is
+   kept for less time). A grading refused for the key marks it refused at once. The cache is keyed by a digest of the key, so a
+   replaced key is checked afresh; the key itself is never logged or returned. */
+const KEY_OK_MS = 5 * 60 * 1000, KEY_UNCHECKED_MS = 30 * 1000;
+let keyCheck = null;   // { digest, state, at }
+async function keyDigest(key) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function keyState(key) {
+  const digest = await keyDigest(key), now = Date.now();
+  if (keyCheck && keyCheck.digest === digest && now - keyCheck.at < (keyCheck.state === "unchecked" ? KEY_UNCHECKED_MS : KEY_OK_MS)) return keyCheck.state;
+  let state = "unchecked";
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/models?limit=1", {
+      headers: { "x-api-key": key, "anthropic-version": "2023-06-01" }, signal: AbortSignal.timeout(8000) });
+    state = res.ok ? "connected" : res.status === 401 || res.status === 403 ? "refused" : "unchecked";
+  } catch (e) { state = "unchecked"; }
+  keyCheck = { digest, state, at: Date.now() };
+  return state;
+}
+async function markKey(key, state) { keyCheck = { digest: await keyDigest(key), state, at: Date.now() }; }
+async function gradeStatus(env) {
+  const key = String(env.ANTHROPIC_API_KEY || "").trim();
+  if (key) {
+    const state = await keyState(key);
+    return json({ ok: true, configured: state !== "refused", via: "claude", state });
+  }
+  if (gatewayOn(env)) return json({ ok: true, configured: true, via: "portal-gateway", state: "gateway" });
+  return json({ ok: true, configured: false, via: null, state: "no-key" });
+}
+
 /* The Portal's shared AI gateway (Training-Portal functions/api/ai-gateway.js): with no ANTHROPIC_API_KEY on this Worker but
    AI_GATEWAY_SECRET set (the same secret the Portal, the CMS and the other programs use), grading goes there, on the Portal's
    master key pool and shared budget (json requests get the grading model and the review reserve). PORTAL_URL overrides the Portal. */
@@ -106,7 +142,7 @@ async function grade(request, env) {
     });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError || e instanceof Anthropic.InternalServerError || e instanceof Anthropic.APIConnectionError) return fail("busy", 503, true);
-    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return fail("not_configured", 503);
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) { await markKey(key, "refused"); return fail("not_configured", 503); }
     if (e instanceof Anthropic.APIError && e.status >= 500) return fail("busy", 503, true);
     return fail("incomplete", 502, true);
   }
@@ -125,7 +161,7 @@ export default {
       if (request.method !== "POST") return fail("bad_request", 405);
       return grade(request, env);
     }
-    if (url.pathname === "/api/grade/status") return json({ ok: true, configured: !!String(env.ANTHROPIC_API_KEY || "").trim() || gatewayOn(env), via: String(env.ANTHROPIC_API_KEY || "").trim() ? "claude" : gatewayOn(env) ? "portal-gateway" : null });
+    if (url.pathname === "/api/grade/status") return gradeStatus(env);
     // every other /api/ route: sign-in (/api/auth/*), the Time In (/api/checkin) and the records (/api/storage/*)
     if (url.pathname.startsWith("/api/")) return handleLsh(request, env);
     return env.ASSETS.fetch(request);

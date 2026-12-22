@@ -78,7 +78,7 @@ Every written answer is graded by Claude: each Skill Activity's work note and ea
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
-`GET /api/grade/status` reports whether the key is set; it never returns the key. Each browser address is limited to 60 gradings an hour.
+`GET /api/grade/status` checks the key with Claude (`GET /v1/models`, no tokens) and reports `state`: `connected`, `refused` (expired or revoked: replace `ANTHROPIC_API_KEY`), `unchecked` (Claude couldn't be reached: not a verdict on the key), `gateway` (no key, the Portal's AI gateway) or `no-key`; the answer is kept 5 minutes (30 s when unchecked), and a grading refused for the key marks it refused at once. It never returns or logs the key. Test: `node tools/grade-status-test.cjs`. Each browser address is limited to 60 gradings an hour.
 
 **Checks:** `npm install`, then `npm run check` (syntax plus `wrangler deploy --dry-run`).
 
