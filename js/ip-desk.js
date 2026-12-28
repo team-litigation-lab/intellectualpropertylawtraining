@@ -133,11 +133,6 @@
     return `<article class="pp pp-memo"><div class="pp-lh mm"><b>Raman IP Law Group</b><small>Matter cover sheet · ${esc(mno)}</small></div><h3 class="pp-t">${esc(L.caseFile.client)}</h3>
       <div class="pp-b"><p><b class="k">Matter:</b> ${esc(L.caseFile.matter)}</p><p><b class="k">Matter No.:</b> ${esc(mno)}</p><p><b class="k">Responsible attorney:</b> ${esc(K.ATTY)}</p><p><b class="k">Your role:</b> ${esc(L.role)}</p><div class="sp"></div><h4>SITUATION</h4><p>${esc(L.caseFile.summary)}</p></div></article>`;
   }
-  function manualHTML() {
-    const cv = course().desk?.conventions || [];
-    return `<article class="pp pp-memo"><div class="pp-lh mm"><b>Raman IP Law Group</b><small>Desk manual · how this firm files, writes and dockets</small></div><h3 class="pp-t">Desk conventions</h3>
-      <div class="pp-b">${cv.map((c) => `<h4>${esc(c.title.toUpperCase())}</h4><p><b class="k">Rule:</b> <code>${esc(c.rule)}</code></p><p>${esc(c.detail)}</p><p><b class="k">Example:</b> <code>${esc(c.example)}</code></p>`).join("")}</div></article>`;
-  }
 
   /* ---------- mail: the assignment, and every e-mail in the exhibits ---------- */
   function parseMail(chunk) {
