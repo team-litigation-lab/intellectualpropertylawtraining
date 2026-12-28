@@ -835,6 +835,9 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 <script src="js/lsh-admin-shell.js"></script>
 <script src="js/ip-scorecard-setup.js"></script>
 <script src="js/ip-session.js"></script>
+<!-- 🛡 no copying or screenshots for a signed-in trainee (js/lsh-no-copy.js, the same file in every LSH course); told who is
+     signed in by js/lsh-no-copy-wire.js after the main script -->
+<script src="js/lsh-no-copy.js"></script>
 <script>
 {
 const C = window.COURSE || {days: []};
@@ -2180,6 +2183,7 @@ route();
 if (window.claude?.use) boot(); else addEventListener('load', () => setTimeout(boot, 0));
 }
 </script>
+<script src="js/lsh-no-copy-wire.js"></script>
 <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
 <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 
