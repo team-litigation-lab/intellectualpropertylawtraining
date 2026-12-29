@@ -16,7 +16,8 @@
      🛡 an ADMIN signs in with the admin password (Admin → the sign-in card) or from the Portal's admin ticket.
      Nobody signed in: the course works exactly as before, from this browser only.
 
-   Sessions last until 8 hours with no activity (renewed every few minutes while a page is open), as on every LSH course.
+   A trainee is never signed out for being idle (30 days, renewed while a page is open); an admin's session lasts until 8 hours
+   with no activity, as on every LSH course.
    index.html hands in IPApp (P, setP, route, …); everything here waits for it.
    ============================================================ */
 (function () {
@@ -50,7 +51,7 @@
   const kvSet = (key, value) => api("/api/storage/set", { key, value: JSON.stringify(value) });
 
   /* ---------- tokens: "<role>.<subject>.<expiry>.<hmac>" ---------- */
-  const SESSION_IDLE_MS = 8 * 3600 * 1000, SESSION_RENEW_MS = 5 * 60 * 1000;
+  const SESSION_IDLE_MS = 8 * 3600 * 1000, TRAINEE_SESSION_MS = 30 * 24 * 3600 * 1000, SESSION_RENEW_MS = 5 * 60 * 1000;
   const tokenExp = (t) => { const p = String(t || "").split("."); return p.length === 4 ? Number(p[2]) || 0 : 0; };
   const tokenSubject = (t) => { const p = String(t || "").split("."); return p.length === 4 ? decodeURIComponent(p[1]) : ""; };
   function setAdminToken(tok) { state.adminToken = tok || ""; state.isAdmin = !!tok; store(TOK.admin, state.adminToken); if (A() && tok) A().trainer(true); }
@@ -63,8 +64,9 @@
       for (const [tok, set] of [[state.adminToken, setAdminToken], [state.authToken, setTraineeToken]]) {
         if (!tok) continue;
         const left = tokenExp(tok) - Date.now();
+        const life = tok[0] === "t" ? TRAINEE_SESSION_MS : SESSION_IDLE_MS;   // how long a fresh one lasts (worker/lsh-storage.js sessionHours)
         if (left <= 0) { await logout(); return; }
-        if (left < SESSION_IDLE_MS - SESSION_RENEW_MS || left > SESSION_IDLE_MS) {
+        if (left < life - SESSION_RENEW_MS || left > life) {
           const r = await fetch("/api/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: "{}" });
           if (r.status === 401) { await logout(); return; }
           const j = await r.json().catch(() => ({}));
