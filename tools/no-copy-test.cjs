@@ -89,6 +89,8 @@ const mark = (page) => page.evaluate(() => { const m = document.getElementById('
     check(!!own.shown && own.shown !== 'none', 'a trainee printing their own scorecard gets it on paper');
     check(!!own.mark && own.mark !== 'none', "a trainee's printed scorecard carries the watermark");
     check(own.after === 'none', 'after printing their scorecard, a printed page is blank again for a trainee');
+    // the README says what the 🖨 Print above does (a trainee's own scorecard prints; it doesn't print blank)
+    check(!/(scorecard|My Performance)[^.;]{0,40}prints (a )?blank/i.test(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')), "README.md says a trainee's own scorecard prints (not a blank page)");
     // the written Takeaway after the Knowledge Check is a textarea the trainee types and pastes into
     await t.goto(BASE + '/#day-1-quiz-tk'); await t.waitForTimeout(400);
     let field = await t.$('#app textarea');
