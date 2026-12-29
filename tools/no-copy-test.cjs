@@ -64,6 +64,31 @@ const mark = (page) => page.evaluate(() => { const m = document.getElementById('
     const text = await t.evaluate(() => { const el = [...document.querySelectorAll('#app h1, #app h2, #app h3, #app p')].find((e) => e.textContent.trim()); if (el) el.id = el.id || 'nc-text'; return el ? '#' + el.id : ''; });
     check(!!text && await copyPrevented(t, text), 'copying lesson text is prevented for a trainee');
     check(!!text && await menuPrevented(t, text), 'right-click on lesson text is prevented for a trainee');
+    // a printed page shows none of the course
+    await t.emulateMedia({ media: 'print' });
+    const plainPrint = await t.evaluate(() => getComputedStyle(document.getElementById('app')).display);
+    // 🖨 a trainee's own scorecard (🏅 My Scorecard) prints: its Print button calls lshNoCopy.printOwn (watermark and all);
+    // printing anything else stays blank, and is blank again once that print is over
+    await t.emulateMedia({ media: 'screen' });
+    await t.waitForFunction(() => window.LSHScorecard && /🖨 Print/.test(LSHScorecard.mineHtml()), null, { timeout: 15000 }).catch(() => {});
+    await t.emulateMedia({ media: 'print' });
+    const own = await t.evaluate(() => {
+      const host = document.getElementById('app'), box = document.createElement('div');
+      box.innerHTML = window.LSHScorecard ? LSHScorecard.mineHtml() : ''; host.appendChild(box);
+      const btn = [...box.querySelectorAll('button')].find((b) => /Print/.test(b.textContent));
+      const out = { btn: !!btn }, print0 = window.print;
+      window.print = () => { const m = document.getElementById('lsh-no-copy-mark'); out.shown = getComputedStyle(host).display; out.mark = m ? getComputedStyle(m).display : 'none'; };
+      if (btn) btn.click();
+      window.print = print0; window.dispatchEvent(new Event('afterprint'));
+      out.after = getComputedStyle(host).display; box.remove();
+      return out;
+    });
+    await t.emulateMedia({ media: 'screen' });
+    check(plainPrint === 'none', 'a printed page shows none of the course for a trainee');
+    check(own.btn, "a trainee's My Scorecard has a 🖨 Print button");
+    check(!!own.shown && own.shown !== 'none', 'a trainee printing their own scorecard gets it on paper');
+    check(!!own.mark && own.mark !== 'none', "a trainee's printed scorecard carries the watermark");
+    check(own.after === 'none', 'after printing their scorecard, a printed page is blank again for a trainee');
     // the written Takeaway after the Knowledge Check is a textarea the trainee types and pastes into
     await t.goto(BASE + '/#day-1-quiz-tk'); await t.waitForTimeout(400);
     let field = await t.$('#app textarea');
