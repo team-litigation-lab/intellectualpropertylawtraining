@@ -110,3 +110,7 @@ All slides are 1600×900 WebP at quality 68, about half the size of the original
     python3 -c "from PIL import Image; import sys; [Image.open(f).convert('RGB').resize((1600,900), Image.LANCZOS).save(f, 'WEBP', quality=68, method=6) for f in sys.argv[1:]]" assets/slides/dayN/*.webp
 
 Re-check the sources before each new cohort. USPTO fees change by rule-making, and the public-domain year moves forward every January 1.
+
+## 🧑‍💼 Staff edition (self-paced)
+
+LSH staff take this same course from its Staff card on the LSH Training Portal: same site, nothing a trainer runs. The Portal's ticket names the topic `STAFF INTELLECTUAL PROPERTY LAW`; `js/lsh-staff.js` (loaded before the course's own script) sees it, and then every day is open, the trainer's parts (Presenter view, attendance, facilitator guide, trainer review, rankings) are out, and the wording says staff instead of trainee. `worker/lsh-storage.js` (`editionEnv`) keeps staff records under `ipstaff:`, apart from the trainees' `ip:`, with sessions of their own. For trainees and trainers nothing changes. Checked by `node tools/staff-edition-test.cjs`.

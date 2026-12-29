@@ -824,6 +824,7 @@ dl.gl.gp>div{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr
 <main id="app"><section class="band"><div class="wrap"><p class="eyebrow">Loading course</p></div></section></main>
 <footer class="band foot"><div class="wrap fnav" id="fnav"></div><div class="wrap"><b>© 2026 Legal Support Help. All Rights Reserved.</b> · LSH Intellectual Property Law Training · Lab case files use fictional clients for practice.</div></footer>
 
+<script src="js/lsh-staff.js"></script>   <!-- 🧑‍💼 the self-paced staff edition: first, so the course's script can ask it -->
 <script src="data/course.js"></script>
 <script src="js/case-profile.js"></script>
 <script src="grading.js"></script>
@@ -850,7 +851,8 @@ const PASS = 70;
 const ATTY = C.attorney || 'Atty. Priya Raman', ATTY_SHORT = C.attorneyShort || 'Atty. Raman';
 
 /* ---------- state: this trainee's record ---------- */
-const KEY = 'lsh-ip-progress-v1';
+const STAFF = !!(window.lshStaff && lshStaff.on());   // 🧑‍💼 the self-paced staff edition (js/lsh-staff.js): its own progress in this browser
+const KEY = 'lsh-ip-progress-v1' + (STAFF ? '-staff' : '');
 let P = null;
 try { P = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
 if (!P || typeof P !== 'object') {
@@ -891,7 +893,7 @@ const SYS = [
   ['aig', 'AI Grader', "Each activity's written work note, graded against the case file; latest of 3 attempts"],
   ['tr', 'Trainer Review', "Your trainer's score on each day's work, with their note"],
   ['final', 'Final Assessment', 'Twenty-five questions across all five days, best attempt'],
-];
+].filter(([k]) => !STAFF || k !== 'tr');   // (nobody reviews the staff edition)
 
 /* ---------- runtime: identity, shared scorecards, AI grading ---------- */
 const RT = {user: null, db: null, uid: null, trainer: false, asTrainee: false, rows: [], names: {}, rev: {}, myRev: null};
@@ -933,7 +935,7 @@ async function loadMyReview() {
 }
 
 /* ---------- gating ---------- */
-const unlocked = day => day === 1 || isTrainer() || (dp(day - 1).kc?.best ?? -1) >= PASS;
+const unlocked = day => day === 1 || STAFF || isTrainer() || (dp(day - 1).kc?.best ?? -1) >= PASS;
 const seenPct = d => Math.round(100 * dp(d.day).seen.length / d.slides.length);
 const labPct = d => avg(Object.values(dp(d.day).act).map(a => a.score));
 
@@ -943,7 +945,7 @@ const PORTAL_URL = 'https://cm-training-activity.pages.dev/programs.html';   // 
    Admin | LSH Academy Index, then Sign out. Every pill is a link to an existing page; the two menus are keyboard menus. */
 const isTrainer = () => !!RT.trainer && !RT.asTrainee;
 // the Final Assessment opens once every day's Knowledge Check is passed (a trainer, or a trainee who already sat it, keeps access)
-const finalOpen = () => isTrainer() || !!P.final || D.every(d => (dp(d.day).kc?.best ?? -1) >= PASS);   // 🔁 Switch View shows a trainer the course as a trainee sees it
+const finalOpen = () => STAFF || isTrainer() || !!P.final || D.every(d => (dp(d.day).kc?.best ?? -1) >= PASS);   // 🔁 Switch View shows a trainer the course as a trainee sees it
 const navDay = h => { const m = h.match(/^day-(\d)/); return m ? +m[1] : (resumeTarget() || D.filter(x => unlocked(x.day)).pop() || D[0]).day; };
 function nav(h) {
   const nd = navDay(h);
@@ -953,7 +955,7 @@ function nav(h) {
   const menu = (k, label, items) => `<div class="nd ${on[k] ? 'on' : ''}"><button type="button" class="ndb" aria-haspopup="true" aria-expanded="false" ${on[k] ? 'aria-current="page"' : ''}>${label}<span class="car" aria-hidden="true">▾</span></button><div class="ndm" role="menu" hidden>${items.map(([href, ic, t, sm]) => `<a role="menuitem" href="${href}"><span aria-hidden="true">${ic}</span><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></a>`).join('')}</div></div>`;
   const adm = !!window.state?.isAdmin || !!RT.trainer;
   const sw = adm ? `<button type="button" class="sw" id="navsw" aria-pressed="${!RT.asTrainee}" title="${RT.asTrainee ? 'Trainee view: days open as a trainee sees them. Switch to the trainer view.' : 'Trainer view: every day open. Switch to the trainee view.'}"><span class="lg">Switch </span>View<em>${RT.asTrainee ? 'Trainee' : 'Trainer'}</em></button>`
-    : `<a class="sw" href="#admin" title="Sign in as a trainer to switch between the trainer and trainee views"><span class="lg">Switch </span>View</a>`;
+    : STAFF ? '' : `<a class="sw" href="#admin" title="Sign in as a trainer to switch between the trainer and trainee views"><span class="lg">Switch </span>View</a>`;
   document.getElementById('nav').innerHTML =
     `<a href="#overview" ${cur('overview')}>Dashboard</a><a href="#case-profile" ${cur('case')}><span class="lg">Case </span>Profile</a><a href="#practice" ${cur('practice')}>Practice</a>` +
     menu('tools', 'Tools', [['#tools', '🧰', 'Know Your Tools', `${TOOLS.length} tools, one at a time`], ['#case-status', '🔎', 'IP Status Lookup', 'Practice serial and registration lookup']]) +
