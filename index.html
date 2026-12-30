@@ -1188,6 +1188,23 @@ function overview() {
     </div>
     <div class="mgrid">${days.join('')}${finalCard}${caseCard}${atlas}</div>
   </div></section>`;
+  fitAtlas(app.querySelector('.mc-atlas .atl'));
+}
+// the Atlas card shows every chip it has room for; on a very short screen the last ones fold into one "+N more" chip
+// that opens the full quick reference (the card's Open link goes there too), so no chip is ever cut off
+function fitAtlas(box) {
+  if (!box) return;
+  const chips = [...box.querySelectorAll('.ap:not(.ap-more)')], more = document.createElement('a');
+  more.className = 'ap ap-g ap-more'; more.href = '#case-profile-quickref';
+  const over = () => { const B = box.getBoundingClientRect(); return [...box.children].some(c => !c.hidden && c.getBoundingClientRect().bottom > B.bottom + .5); };
+  let q = 0;
+  const run = () => { q = 0; if (!box.isConnected) return ro.disconnect();
+    chips.forEach(c => c.hidden = false); more.remove();
+    if (!over()) return;
+    box.append(more);
+    for (let n = 1; n <= chips.length; n++) { chips[chips.length - n].hidden = true; more.textContent = `+${n} more`; more.setAttribute('aria-label', `${n} more quick-reference topics`); if (!over()) break; } };
+  const ro = new ResizeObserver(() => { if (!q) q = requestAnimationFrame(run); });
+  ro.observe(box); document.fonts?.ready.then(run); run();
 }
 
 /* ---------- the day's flow: one path through the day, as on the other LSH courses ----------
