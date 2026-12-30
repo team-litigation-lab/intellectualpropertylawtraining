@@ -20,7 +20,7 @@ window.lshStaff = {on: on};
 if(!yes) return;
 
 var css = document.createElement("style");
-css.textContent = [".lsc-fb", ".trv", "#navsw", "#swview", "#pvopen", "[href='#admin-open']", "[href='#attendance']", "[href='#guide']", "[href^='#sop']", ".lsh-staff-off"]
+css.textContent = [".lsc-fb", ".trv", "#navsw", "#swview", "#pvopen", "[href='#admin-open']", "[href='#attendance']", "[href='#guide']", "#nav [href='#admin']", "[href^='#sop']", ".lsh-staff-off"]
   .map(function(s){ return "html.lsh-staff " + s; }).join(",") + "{display:none !important}";
 document.head.appendChild(css);
 
@@ -29,6 +29,9 @@ var WORDS = [
   [/Progress, scores, daily outputs, rank/g, "Each day's scores and progress"], [/Ranked by/g, "Sorted by"], [/ranked by/g, "sorted by"], [/Each trainee ranked in the batch/g, "Each person's progress"], [/\bRank\b/g, "#"],
   [/, and trainers see the batch's check-ins on the same page/g, ""], [/your trainer sees this Scorecard/g, "training administrators see this Scorecard"], [/the same overall your trainer sees/g, "the same overall a training administrator sees"],
   [/ Your trainer adds a Trainer Review for each day\./g, ""], [/ and visible to your trainer/g, ""], [/ to send (?:your )?scores to your trainer/g, " to keep your scores on your record"],
+  [/(\d+% )(?:on the Knowledge Check )?(?:passes,? the day and )?opens (?:the next(?: day| one)?|Day \d|course completion)/gi, "$1passes the day"], [/passes the day and opens the next(?: one)?/g, "passes the day"], [/(\d+% or more )opens Day \d/g, "$1passes the day"], [/You need (\d+%) to open the next day/g, "You need $1 to pass the day"],
+  [/it counts 0 in (the day's score|Day 5's score) until it is/gi, "it isn't in $1 until it is"], [/It counts 0 until then/g, "It isn't counted until then"], [/one not done counts 0/g, "one not done yet isn't counted"],
+  [/a Knowledge Check that opens the next day/g, "a Knowledge Check. Every day is open: go at your own pace"], [/Day \d is now open\. /g, ""], [/ It opened Day \d\./g, ""], [/Classroom Discussion: /g, "Lesson: "], [/Classroom Discussion/g, "Lesson"], [/^(\s*)Classroom(?: Activity)?(\s*)$/gi, "$1Lesson$2"],
   [/70% passes and opens the next day/g, "70% passes"], [/(?:Pass|pass)(?:ing)? (?:it )?(?:to open|opens) Day \d/g, "70% passes"], [/Before each new cohort/g, "Each year"], [/before each new cohort/g, "each year"],
   [/\b(?:tell|contact) your trainer\b/gi, "tell a training administrator"], [/\byour trainer\b/g, "a training administrator"], [/\bYour trainer\b/g, "A training administrator"],
   [/\bBatch ID\b/g, "Group"], [/\bBatch [Ss]heet\b/g, "Scorecard"], [/\bAll batches\b/g, "All groups"], [/\bNo batch\b/g, "No group"], [/\(no batch\)/g, "(no group)"], [/\b(this|every|the|whole) batch\b/gi, "$1 group"], [/\bby batch\b/g, "by group"], [/^\s*Batch(\s*)$/g, "Group$1"], [/\bBatch (?=B\d)/g, "Group "], [/\bArchive This Batch\b/g, "Archive This Group"],
@@ -36,7 +39,7 @@ var WORDS = [
   [/(students, )?\btrainees\b/g, function(m, s){ return s ? m : "staff"; }], [/\bTrainees\b/g, "Staff"], [/\bTrainee\b/g, "Staff member"], [/\btrainee\b/g, "staff member"],
   [/\bTrainers\b/g, "Admins"], [/\btrainers\b/g, "admins"], [/\ba trainer\b/g, "an admin"], [/\bTrainer\b/g, "Admin"], [/\btrainer\b/g, "admin"]
 ];
-var MAYBE = /train|batch|rank|cohort|opens? /i;
+var MAYBE = /train|batch|rank|cohort|class|counts 0|open(?:s|ed)? |open\./i;
 function say(t){ for(var i = 0; i < WORDS.length; i++) t = t.replace(WORDS[i][0], WORDS[i][1]); return t; }
 function words(root){
   var n, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
