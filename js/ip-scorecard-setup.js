@@ -113,8 +113,10 @@
     if (d.day === D().length) out.push(finalPiece(P));
     return out;
   }
-  // a day's score: every piece together, one not done counting 0; none done: no score
-  function dayScore(d, P) { const ps = piecesOf(d, P || {}); return ps.some((p) => fin(p.score)) ? Math.round(ps.reduce((s, p) => s + (fin(p.score) ? p.score : 0), 0) / ps.length) : null; }
+  // a day's score: every piece together, one not done counting 0; none done: no score.
+  // 🧑‍💼 the staff edition: the average of the pieces done, since a day passes on its Knowledge Check alone
+  const staff = () => !!(window.lshStaff && window.lshStaff.on());
+  function dayScore(d, P) { let ps = piecesOf(d, P || {}); if (staff()) ps = ps.filter((p) => fin(p.score)); return ps.some((p) => fin(p.score)) ? Math.round(ps.reduce((s, p) => s + (fin(p.score) ? p.score : 0), 0) / ps.length) : null; }
 
   function dayCard(d, P) {
     const x = (P.days || {})[d.day] || {}, pieces = piecesOf(d, P), kc = x.kc && x.kc.best;
